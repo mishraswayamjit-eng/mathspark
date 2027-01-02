@@ -28,12 +28,15 @@ export default function AskSparkyButton({
   full = false,
   onInk = false,
   className,
+  onBeforeOpen,
 }: {
   compact?: boolean | 'lap';
   full?: boolean;
   /** On the ink header bar (PageHeader's right slot). */
   onInk?: boolean;
   className?: string;
+  /** Runs just before the chat opens: a screen with several questions publishes the one this button belongs to. */
+  onBeforeOpen?: () => void;
 }) {
   const pathname = usePathname();
   const { student } = useStudent();
@@ -46,7 +49,10 @@ export default function AskSparkyButton({
         full={full}
         hideLabelUnder={compact === 'lap' ? 'lap' : compact ? 'tab' : undefined}
         className={`${compact === 'lap' ? 'px-3 lap:px-4' : compact ? 'px-3 tab:px-4' : ''} ${className ?? ''}`.trim()}
-        onClick={requestOpenSparky}
+        onClick={() => {
+          if (onBeforeOpen) onBeforeOpen();
+          requestOpenSparky();
+        }}
       >
         Ask Sparky
       </Button>

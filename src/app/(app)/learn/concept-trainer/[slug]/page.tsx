@@ -7,6 +7,7 @@ import ListRow, { StatusPill } from '@/components/ui/ListRow';
 import TopicSticker from '@/components/ui/TopicSticker';
 import { WidePage } from '@/components/ui/PageColumn';
 import EmptyState from '@/components/ui/EmptyState';
+import LoadFailed from '@/components/ui/LoadFailed';
 import LoadingState from '@/components/ui/LoadingState';
 import { CardGrid, ExpandCard, InfoBox, LearnSubPage, SparkyIntro } from '@/components/lesson/learnParts';
 import { trainerLook } from '@/components/lesson/learnLooks';
@@ -21,21 +22,34 @@ export default function ConceptTrainerRunner() {
   const [trainer, setTrainer] = useState<ConceptTrainer | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  // The request did not come back (network, server): a kind "try again", not "not available".
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   const [openModule, setOpenModule] = useState<number | null>(0);
   // Currently-open item: [moduleIndex, itemIndex] or null for the list view.
   const [active, setActive] = useState<[number, number] | null>(null);
 
   useEffect(() => {
+    let live = true;
+    setLoading(true);
+    setFailed(false);
+    setNotFound(false);
     fetch(`/api/concept-trainers/${slug}`)
       .then((r) => {
-        if (!r.ok) { setNotFound(true); return null; }
+        // No such trainer (or a slug it refuses): "isn't available yet".
+        if (r.status === 400 || r.status === 404) { if (live) setNotFound(true); return null; }
+        if (!r.ok) throw new Error(`concept-trainers ${r.status}`);
         return r.json();
       })
-      .then((d: ConceptTrainer | null) => { if (d) setTrainer(d); })
-      .catch((err) => { logError('[concept-trainer] fetch', err); setNotFound(true); })
-      .finally(() => setLoading(false));
-  }, [slug]);
+      .then((d: ConceptTrainer | null) => { if (d && live) setTrainer(d); })
+      .catch((err) => {
+        logError('[concept-trainer] fetch', err);
+        if (live) setFailed(true);
+      })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, [slug, attempt]);
 
   // ── Loading / not-found ─────────────────────────────────────────────────
   if (loading) {
@@ -46,6 +60,16 @@ export default function ConceptTrainerRunner() {
           <LoadingState rows={4} label="Getting the trainer ready" />
         </div>
       </WidePage>
+    );
+  }
+
+  if (failed) {
+    return (
+      <LoadFailed
+        layout="shell"
+        header={<PageHeader title="Concept trainer" backHref="/learn/concept-trainer" backLabel="Back" />}
+        onRetry={() => setAttempt((n) => n + 1)}
+      />
     );
   }
 

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import * as fs from 'fs';
 import * as path from 'path';
 import { logError } from '@/lib/logger';
+import { PREDICTOR_OFF_MESSAGE, isPastPapersEnabled } from '@/lib/pastPapers';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +19,10 @@ function loadData() {
 // GET /api/ipm-predictor              → meta + insights + all grade keys
 // GET /api/ipm-predictor?grade=4      → single grade prediction
 export async function GET(req: Request) {
+  // Built from past papers: behind the "Past papers" switch (src/lib/pastPapers.ts).
+  if (!isPastPapersEnabled()) {
+    return NextResponse.json({ error: PREDICTOR_OFF_MESSAGE, reason: 'past-papers-off' }, { status: 403 });
+  }
   try {
     const { searchParams } = new URL(req.url);
     const grade = searchParams.get('grade');

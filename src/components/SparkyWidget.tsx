@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import Sparky from '@/components/Sparky';
 import { subscribeOpenSparky } from '@/lib/sparkyContext';
-import { isPracticeSessionPath, isSparkyWidgetHidden } from '@/lib/navVisibility';
+import { isPracticeSessionPath, isSparkyWidgetHidden, isTestResultsPath } from '@/lib/navVisibility';
 import { useStudent } from '@/components/shell/StudentProvider';
 
 // Only this button is in the app shell's eager bundle. The chat panel (and with
@@ -102,7 +102,10 @@ export default function SparkyWidget() {
   // A practice session keeps the screen clear: no floating button there. The
   // widget itself stays, so the session's own "Ask Sparky" buttons still open the chat.
   // The same goes for a Living Maths lesson, where the button sat on top of the choices.
-  const noFloatingButton = isPracticeSessionPath(pathname) || /^\/learn\/living\/[^/]+/.test(pathname);
+  // A test's results review has no navigation and no floating button either: each opened
+  // question there has its own "Ask Sparky".
+  const noFloatingButton =
+    isPracticeSessionPath(pathname) || /^\/learn\/living\/[^/]+/.test(pathname) || isTestResultsPath(pathname);
 
   // Auto-close the sheet whenever the student navigates to another page.
   useEffect(() => { setOpen(false); }, [pathname]);

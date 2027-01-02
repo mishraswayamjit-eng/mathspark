@@ -114,10 +114,12 @@ test.describe('Worked Example Detail — solution reveal', () => {
 });
 
 test.describe('Worked Example Detail — error handling', () => {
-  test('an unknown example id gets a kind message and "Try again"', async ({ authenticatedPage: page }) => {
+  // A 404 is "no such example" (a way back to the list), not a failed load: retrying it
+  // would only fail again. A request that does not come back gets "That didn't load." + Try again.
+  test('an unknown example id gets a kind message and a way back to the list', async ({ authenticatedPage: page }) => {
     await page.goto('/learn/examples/invalid-id-12345', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('heading', { name: /couldn.t (find|open) that example/i })).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /couldn.t find that example/i })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('link', { name: 'See all examples' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Back to examples' })).toBeVisible();
   });
 });

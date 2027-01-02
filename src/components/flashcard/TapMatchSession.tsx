@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFlashcardDeck } from '@/hooks/useFlashcardDeck';
 import dynamic from 'next/dynamic';
-import { GameScreen, GameTopBar, GameLoading, CountChip, Meter, SessionEnd, StatTile } from './GameParts';
+import { GameScreen, GameTopBar, GameLoading, GameLoadFailed, CountChip, Meter, SessionEnd, StatTile } from './GameParts';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { useSounds } from '@/hooks/useSounds';
@@ -115,6 +115,8 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
   const { playCorrect, playWrong, playStreak, playMastery } = useSounds();
 
   const [phase, setPhase] = useState<Phase>('loading');
+  // The deck did not come back: a kind "try again" (see useFlashcardDeck).
+  const [loadFailed, setLoadFailed] = useState(false);
   const [level, setLevel] = useState(0); // index into PAIR_COUNTS
   const [tiles, setTiles] = useState<MatchTile[]>([]);
   const [flippedIds, setFlippedIds] = useState<string[]>([]);
@@ -177,6 +179,7 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
   // ── Load deck ──────────────────────────────────────────────────────────────
 
   const loadDeck = useCallback(() => {
+    setLoadFailed(false);
     fetchDeck()
       .then((data) => {
         if (!data || data.cards.length === 0) {
@@ -186,7 +189,7 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
           setupLevel(0, data.cards as CardWithProgress[]);
         }
       })
-      .catch((err) => { logError('[TapMatch] fetch deck', err); router.replace('/flashcards'); });
+      .catch((err) => { logError('[TapMatch] fetch deck', err); setLoadFailed(true); });
   }, [fetchDeck, router, setupLevel]);
 
   useEffect(() => { loadDeck(); }, [loadDeck]);
@@ -244,7 +247,7 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
         cardsCorrect: Math.max(0, totalPairs - missedPairsRef.current.size),
         duration: elapsed,
       }),
-    }).catch((err) => logError('[fetch]', err));
+    }).then((r) => { if (!r.ok) throw new Error(`flashcards/session ${r.status}`); }).catch((err) => logError('[TapMatch] save session', err));
   }, [phase, totalPairs, elapsed, playMastery]);
 
   // ── Handle tile tap ────────────────────────────────────────────────────────
@@ -291,7 +294,7 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ cardId: first.pairId, correct: !missedPairsRef.current.has(first.pairId) }),
-            }).catch((err) => logError('[fetch]', err));
+            }).then((r) => { if (!r.ok) throw new Error(`flashcards/progress ${r.status}`); }).catch((err) => logError('[TapMatch] save progress', err));
           }
 
           if (newConsec >= 3) {
@@ -330,6 +333,10 @@ export default function TapMatchSession({ deckId, conceptId }: TapMatchSessionPr
   const gridCols = tileCount <= 12 ? 'grid-cols-3 tab:grid-cols-4' : 'grid-cols-4 tab:grid-cols-5';
 
   // ── Render: Loading ────────────────────────────────────────────────────────
+
+  if (phase === 'loading' && loadFailed) {
+    return <GameLoadFailed title="Tap Match" onRetry={loadDeck} />;
+  }
 
   if (phase === 'loading') {
     return <GameLoading title="Tap Match" label="Getting your match game ready" />;

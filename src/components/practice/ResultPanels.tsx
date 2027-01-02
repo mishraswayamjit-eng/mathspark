@@ -260,7 +260,7 @@ export function ResultPanel({
 
       {/* After a miss: the worked steps, in the open */}
       {!right && view.steps === 'open' && hasSteps && <StepByStep steps={steps} />}
-      {noSolution && <NoSolutionNote />}
+      {noSolution && <NoSolutionNote hasLesson={view.lesson !== 'none'} />}
       {!right && view.steps === 'open' && onPictureSteps && (
         <div className="tab:hidden">
           <Button variant="secondary" full icon="book" onClick={onPictureSteps}>

@@ -5,6 +5,8 @@ import { logError } from '@/lib/logger';
 import { useParams, useRouter } from 'next/navigation';
 import TestSessionView from './TestSessionView';
 import TestSessionSkeleton from './TestSessionSkeleton';
+import LoadFailed from '@/components/ui/LoadFailed';
+import Button from '@/components/ui/Button';
 import type { MockTestDetail, MockTestResponse, AnswerKey } from '@/types';
 
 // ── Timer hook ────────────────────────────────────────────────────────────────
@@ -33,6 +35,9 @@ function useTestTimer(endsAtLocalMs: number | null) {
 /** What GET /api/mock-tests/[testId] returns: the test plus the server's clock. */
 type LoadedTest = MockTestDetail & { remainingMs?: number; serverNow?: string };
 
+/** The test is not this child's to open (signed out, someone else's, no such test): back to Tests. */
+const GO_BACK_STATUSES = [401, 403, 404];
+
 /** Saves are retried this many times before a submit gives up and asks the child to try again. */
 const SAVE_RETRIES = 4;
 
@@ -56,6 +61,9 @@ export default function TestEnginePage() {
   const [autoSubmitted,  setAutoSubmitted]  = useState(false);
   const [isOffline,      setIsOffline]      = useState(false);
   const [endsAtLocalMs,  setEndsAtLocalMs]  = useState<number | null>(null);
+  // The test did not come back (network, server): a kind "try again", not a silent bounce.
+  const [loadFailed,     setLoadFailed]     = useState(false);
+  const [loadAttempt,    setLoadAttempt]    = useState(0);
 
   const questionStartRef = useRef<number>(Date.now());
   const currentNumRef    = useRef(1);
@@ -64,11 +72,15 @@ export default function TestEnginePage() {
 
   // Load test data
   useEffect(() => {
+    let live = true;
     async function load() {
+      setLoadFailed(false);
       try {
         const res = await fetch(`/api/mock-tests/${testId}`, { cache: 'no-store' });
-        if (!res.ok) { router.replace('/test'); return; }
+        if (GO_BACK_STATUSES.includes(res.status)) { router.replace('/test'); return; }
+        if (!res.ok) throw new Error(`mock-tests ${res.status}`);
         const data: LoadedTest = await res.json();
+        if (!live) return;
         if (data.status === 'completed') {
           router.replace(`/test/${testId}/results`);
           return;
@@ -94,12 +106,14 @@ export default function TestEnginePage() {
         }
 
         setLoading(false);
-      } catch {
-        router.replace('/test');
+      } catch (err) {
+        logError('[test] fetch', err);
+        if (live) setLoadFailed(true);
       }
     }
     load();
-  }, [testId]); // eslint-disable-line react-hooks/exhaustive-deps
+    return () => { live = false; };
+  }, [testId, loadAttempt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Timer
   const remaining = useTestTimer(endsAtLocalMs);
@@ -277,6 +291,15 @@ export default function TestEnginePage() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [showNavigator, showSubmitModal, showQuitModal, ending]);
+
+  // Calm, like the test itself: no header, the way on and the way back.
+  if (loadFailed) {
+    return (
+      <LoadFailed layout="shell" onRetry={() => setLoadAttempt((n) => n + 1)}>
+        <Button variant="secondary" full href="/test">Back to Tests</Button>
+      </LoadFailed>
+    );
+  }
 
   if (loading || !test) {
     return <TestSessionSkeleton />;

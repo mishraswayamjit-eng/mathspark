@@ -1,0 +1,3770 @@
+{
+ "stores": {
+  "bank": {
+   "2": {
+    "rows": 1490,
+    "rows_default": 1490,
+    "no_useful_note": 800,
+    "no_useful_note__default": 800,
+    "no_real_hint": 764,
+    "no_real_hint__default": 764,
+    "letter_only_step": 272,
+    "letter_only_step__default": 272,
+    "steps_lt2": 772,
+    "steps_lt2__default": 772,
+    "no_steps": 772,
+    "no_steps__default": 772,
+    "filler_hint": 772,
+    "filler_hint__default": 772,
+    "telegraphic": 69,
+    "telegraphic__default": 69,
+    "duplicate_options": 4,
+    "duplicate_options__default": 4
+   },
+   "3": {
+    "rows": 1606,
+    "rows_default": 1606,
+    "no_useful_note": 772,
+    "no_useful_note__default": 772,
+    "no_real_hint": 667,
+    "no_real_hint__default": 667,
+    "letter_only_step": 244,
+    "letter_only_step__default": 244,
+    "steps_lt2": 667,
+    "steps_lt2__default": 667,
+    "no_steps": 667,
+    "no_steps__default": 667,
+    "filler_hint": 681,
+    "filler_hint__default": 681,
+    "telegraphic": 104,
+    "telegraphic__default": 104,
+    "duplicate_options": 1,
+    "duplicate_options__default": 1,
+    "wrong_note_praises": 25,
+    "wrong_note_praises__default": 25,
+    "correct_note_contradicts": 25,
+    "correct_note_contradicts__default": 25,
+    "names_other_letter": 25,
+    "names_other_letter__default": 25,
+    "last_step_no_answer": 14,
+    "last_step_no_answer__default": 14
+   },
+   "4": {
+    "rows": 2074,
+    "rows_default": 2074,
+    "telegraphic": 34,
+    "telegraphic__default": 34,
+    "no_useful_note": 1,
+    "no_useful_note__default": 1,
+    "last_step_no_answer": 1,
+    "last_step_no_answer__default": 1
+   },
+   "5": {
+    "rows": 3336,
+    "rows_gated": 960,
+    "rows_default": 2376,
+    "no_useful_note": 361,
+    "no_useful_note__default": 361,
+    "last_step_no_answer": 15,
+    "last_step_no_answer__default": 5,
+    "last_step_no_answer__gated": 10,
+    "filler_hint": 5,
+    "filler_hint__default": 2,
+    "correct_note_contradicts": 2,
+    "correct_note_contradicts__gated": 1,
+    "forbidden_word": 5,
+    "forbidden_word__default": 5,
+    "telegraphic": 1,
+    "telegraphic__default": 1,
+    "filler_hint__gated": 3,
+    "correct_note_contradicts__default": 1
+   },
+   "6": {
+    "rows": 3508,
+    "rows_default": 3508,
+    "no_useful_note": 969,
+    "no_useful_note__default": 969,
+    "filler_hint": 869,
+    "filler_hint__default": 869,
+    "letter_only_step": 352,
+    "letter_only_step__default": 352,
+    "telegraphic": 101,
+    "telegraphic__default": 101,
+    "duplicate_options": 1,
+    "duplicate_options__default": 1,
+    "correct_note_contradicts": 4,
+    "correct_note_contradicts__default": 4,
+    "last_step_no_answer": 4,
+    "last_step_no_answer__default": 4,
+    "steps_lt2": 482,
+    "steps_lt2__default": 482,
+    "no_real_hint": 478,
+    "no_real_hint__default": 478,
+    "no_steps": 478,
+    "no_steps__default": 478
+   },
+   "7": {
+    "rows": 2272,
+    "rows_default": 2272,
+    "steps_lt2": 678,
+    "steps_lt2__default": 678,
+    "last_step_no_answer": 137,
+    "last_step_no_answer__default": 137,
+    "no_useful_note": 749,
+    "no_useful_note__default": 749,
+    "filler_hint": 612,
+    "filler_hint__default": 612,
+    "no_real_hint": 471,
+    "no_real_hint__default": 471,
+    "no_steps": 471,
+    "no_steps__default": 471
+   },
+   "8": {
+    "rows": 1094,
+    "rows_default": 1094,
+    "filler_hint": 465,
+    "filler_hint__default": 465,
+    "no_useful_note": 478,
+    "no_useful_note__default": 478,
+    "last_step_no_answer": 2,
+    "last_step_no_answer__default": 2,
+    "no_real_hint": 459,
+    "no_real_hint__default": 459,
+    "steps_lt2": 459,
+    "steps_lt2__default": 459,
+    "no_steps": 459,
+    "no_steps__default": 459,
+    "letter_only_step": 1,
+    "letter_only_step__default": 1
+   },
+   "9": {
+    "rows": 1101,
+    "rows_default": 1101,
+    "no_useful_note": 490,
+    "no_useful_note__default": 490,
+    "filler_hint": 478,
+    "filler_hint__default": 478,
+    "forbidden_word": 1,
+    "forbidden_word__default": 1,
+    "letter_only_step": 5,
+    "letter_only_step__default": 5,
+    "no_real_hint": 461,
+    "no_real_hint__default": 461,
+    "steps_lt2": 461,
+    "steps_lt2__default": 461,
+    "no_steps": 461,
+    "no_steps__default": 461
+   }
+  },
+  "bank_sources": {
+   "2": {
+    "other": 1218,
+    "pyq": 272
+   },
+   "3": {
+    "other": 1362,
+    "pyq": 244
+   },
+   "4": {
+    "other": 1700,
+    "pyq": 374
+   },
+   "5": {
+    "gated:ai_generated": 658,
+    "pyq": 347,
+    "other": 2029,
+    "gated:ipm_textbook": 302
+   },
+   "6": {
+    "other": 3113,
+    "pyq": 395
+   },
+   "7": {
+    "other": 2272
+   },
+   "8": {
+    "other": 1021,
+    "pyq": 73
+   },
+   "9": {
+    "other": 1030,
+    "pyq": 71
+   }
+  },
+  "drills_all_unique": {
+   "questions": 2100,
+   "no_real_hint": 175,
+   "letter_only_step": 327,
+   "telegraphic": 86,
+   "steps_lt2": 272,
+   "no_steps": 178,
+   "filler_hint": 432,
+   "no_useful_note": 587,
+   "last_step_no_answer": 73,
+   "forbidden_word": 2,
+   "figure_missing": 6,
+   "correct_note_contradicts": 3,
+   "wrong_note_praises": 2,
+   "names_other_letter": 2
+  },
+  "drills_served": {
+   "2": {
+    "questions": 123,
+    "no_real_hint": 39,
+    "letter_only_step": 45,
+    "telegraphic": 7,
+    "steps_lt2": 42,
+    "no_steps": 42,
+    "filler_hint": 45,
+    "no_useful_note": 50,
+    "one_above": 45,
+    "last_step_no_answer": 3,
+    "wrong_note_praises": 1,
+    "correct_note_contradicts": 1,
+    "names_other_letter": 1
+   },
+   "3": {
+    "questions": 277,
+    "one_below": 119,
+    "no_real_hint": 88,
+    "letter_only_step": 95,
+    "telegraphic": 17,
+    "steps_lt2": 91,
+    "no_steps": 91,
+    "filler_hint": 102,
+    "no_useful_note": 125,
+    "last_step_no_answer": 4,
+    "one_above": 55,
+    "figure_missing": 2,
+    "wrong_note_praises": 2,
+    "correct_note_contradicts": 2,
+    "names_other_letter": 2
+   },
+   "4": {
+    "questions": 347,
+    "telegraphic": 14,
+    "two_or_more_below": 65,
+    "no_real_hint": 63,
+    "letter_only_step": 66,
+    "steps_lt2": 64,
+    "no_steps": 64,
+    "filler_hint": 77,
+    "no_useful_note": 95,
+    "one_above": 127,
+    "one_below": 80,
+    "forbidden_word": 2,
+    "last_step_no_answer": 2,
+    "figure_missing": 2,
+    "wrong_note_praises": 2,
+    "correct_note_contradicts": 2,
+    "names_other_letter": 2
+   },
+   "5": {
+    "questions": 675,
+    "one_below": 56,
+    "telegraphic": 28,
+    "two_or_more_below": 97,
+    "no_real_hint": 55,
+    "letter_only_step": 114,
+    "steps_lt2": 55,
+    "no_steps": 55,
+    "filler_hint": 125,
+    "no_useful_note": 166,
+    "one_above": 386,
+    "forbidden_word": 2,
+    "figure_missing": 2,
+    "last_step_no_answer": 1,
+    "wrong_note_praises": 1,
+    "correct_note_contradicts": 1,
+    "names_other_letter": 1
+   },
+   "6": {
+    "questions": 851,
+    "one_below": 95,
+    "no_useful_note": 243,
+    "filler_hint": 141,
+    "letter_only_step": 102,
+    "two_or_more_below": 81,
+    "no_real_hint": 10,
+    "telegraphic": 32,
+    "steps_lt2": 50,
+    "no_steps": 10,
+    "forbidden_word": 1,
+    "one_above": 264,
+    "last_step_no_answer": 27,
+    "correct_note_contradicts": 1
+   },
+   "7": {
+    "questions": 737,
+    "steps_lt2": 65,
+    "no_useful_note": 230,
+    "last_step_no_answer": 41,
+    "filler_hint": 145,
+    "two_or_more_below": 129,
+    "one_above": 89,
+    "one_below": 237,
+    "letter_only_step": 94,
+    "telegraphic": 39,
+    "correct_note_contradicts": 1,
+    "no_real_hint": 7,
+    "no_steps": 7
+   },
+   "8": {
+    "questions": 504,
+    "one_above": 41,
+    "one_below": 194,
+    "steps_lt2": 57,
+    "no_useful_note": 171,
+    "two_or_more_below": 185,
+    "filler_hint": 125,
+    "last_step_no_answer": 32,
+    "letter_only_step": 73,
+    "telegraphic": 33,
+    "figure_missing": 1,
+    "no_real_hint": 11,
+    "no_steps": 11
+   },
+   "9": {
+    "questions": 225,
+    "one_below": 47,
+    "two_or_more_below": 144,
+    "steps_lt2": 30,
+    "no_useful_note": 80,
+    "filler_hint": 67,
+    "last_step_no_answer": 14,
+    "letter_only_step": 47,
+    "telegraphic": 25,
+    "figure_missing": 1,
+    "no_real_hint": 9,
+    "no_steps": 9
+   }
+  },
+  "daily": {
+   "3": {
+    "ids": 2928,
+    "unique": 883,
+    "no_useful_note": 91
+   },
+   "4": {
+    "ids": 2928,
+    "unique": 1565,
+    "no_useful_note": 1,
+    "last_step_no_answer": 1
+   },
+   "5": {
+    "ids": 2928,
+    "unique": 1341,
+    "last_step_no_answer": 4,
+    "telegraphic": 1,
+    "forbidden_word": 2
+   },
+   "stored_2": {
+    "questions": 1485,
+    "no_real_hint": 489,
+    "letter_only_step": 511,
+    "steps_lt2": 497,
+    "no_steps": 497,
+    "filler_hint": 511,
+    "figure_missing": 10,
+    "telegraphic": 78,
+    "names_other_letter": 25,
+    "last_step_no_answer": 14,
+    "duplicate_options": 1
+   },
+   "stored_6": {
+    "questions": 1825,
+    "filler_hint": 218,
+    "letter_only_step": 190,
+    "telegraphic": 56,
+    "figure_missing": 5,
+    "steps_lt2": 1,
+    "last_step_no_answer": 1
+   },
+   "stored_7": {
+    "questions": 1825,
+    "steps_lt2": 143,
+    "filler_hint": 130,
+    "last_step_no_answer": 90,
+    "telegraphic": 7,
+    "letter_only_step": 34,
+    "figure_missing": 2
+   },
+   "stored_8": {
+    "questions": 1555,
+    "steps_lt2": 44,
+    "filler_hint": 63,
+    "forbidden_word": 1,
+    "figure_missing": 9,
+    "letter_only_step": 17,
+    "last_step_no_answer": 25,
+    "telegraphic": 2
+   },
+   "stored_9": {
+    "questions": 985,
+    "steps_lt2": 16,
+    "filler_hint": 32,
+    "forbidden_word": 1,
+    "last_step_no_answer": 8,
+    "figure_missing": 5,
+    "letter_only_step": 11,
+    "telegraphic": 1
+   }
+  },
+  "mock_pools": {
+   "2": {
+    "generated": 1218,
+    "pyq": 272,
+    "pyq_no_steps": 272,
+    "pyq_no_steps_no_note": 272,
+    "generated_no_steps": 500,
+    "generated_no_steps_no_note": 500
+   },
+   "3": {
+    "generated": 1362,
+    "pyq": 244,
+    "pyq_no_steps": 230,
+    "pyq_no_steps_no_note": 230,
+    "generated_no_steps": 437,
+    "generated_no_steps_no_note": 437
+   },
+   "4": {
+    "generated": 1700,
+    "pyq": 374
+   },
+   "5": {
+    "pyq": 347,
+    "generated": 2029
+   },
+   "6": {
+    "generated": 3113,
+    "pyq": 395,
+    "generated_no_steps": 478,
+    "generated_no_steps_no_note": 478
+   },
+   "7": {
+    "generated": 2272,
+    "generated_no_steps": 471,
+    "generated_no_steps_no_note": 471
+   },
+   "8": {
+    "generated": 1021,
+    "pyq": 73,
+    "generated_no_steps": 459,
+    "generated_no_steps_no_note": 459
+   },
+   "9": {
+    "generated": 1030,
+    "pyq": 71,
+    "generated_no_steps": 461,
+    "generated_no_steps_no_note": 461
+   }
+  },
+  "worked_examples": {
+   "2": {
+    "examples": 5,
+    "steps_lt2": 5,
+    "practice_link_other_grade": 9,
+    "practice_link_missing": 2
+   },
+   "3": {
+    "examples": 2,
+    "steps_lt2": 2,
+    "practice_link_other_grade": 3,
+    "practice_link_missing": 3
+   },
+   "5": {
+    "examples": 87,
+    "practice_link_missing": 60,
+    "practice_link_other_grade": 154,
+    "telegraphic": 1,
+    "figure_missing": 1
+   },
+   "6": {
+    "examples": 65,
+    "practice_link_other_grade": 86,
+    "practice_link_missing": 20,
+    "telegraphic": 30
+   },
+   "7": {
+    "examples": 1,
+    "steps_lt2": 1,
+    "practice_link_other_grade": 3
+   },
+   "8": {
+    "examples": 37,
+    "practice_link_missing": 16,
+    "practice_link_other_grade": 89,
+    "figure_missing": 4
+   },
+   "9": {
+    "examples": 15,
+    "practice_link_other_grade": 37,
+    "practice_link_missing": 5,
+    "figure_missing": 2
+   }
+  },
+  "lessons": {
+   "fractions": {
+    "range": [
+     2,
+     6
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "area-perimeter": {
+    "range": [
+     3,
+     7
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "equations": {
+    "range": [
+     4,
+     7
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "time-calendar": {
+    "range": [
+     2,
+     5
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "ratios": {
+    "range": [
+     5,
+     8
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "geometry": {
+    "range": [
+     3,
+     7
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "place-value": {
+    "range": [
+     2,
+     6
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "decimals": {
+    "range": [
+     4,
+     8
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "percentage": {
+    "range": [
+     5,
+     9
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "hcf-lcm": {
+    "range": [
+     4,
+     8
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "factors-primes": {
+    "range": [
+     4,
+     8
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "integers": {
+    "range": [
+     5,
+     9
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "bodmas": {
+    "range": [
+     4,
+     8
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "squares-roots": {
+    "range": [
+     4,
+     9
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "sequences": {
+    "range": [
+     3,
+     8
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "profit-loss": {
+    "range": [
+     5,
+     9
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "simple-interest": {
+    "range": [
+     5,
+     9
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "addition-subtraction": {
+    "range": [
+     4,
+     6
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "multiplication-division": {
+    "range": [
+     4,
+     6
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "algebraic-expressions": {
+    "range": [
+     4,
+     7
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   },
+   "speed-distance-time": {
+    "range": [
+     5,
+     7
+    ],
+    "levels": 5,
+    "quiz": 40,
+    "quiz_no_solution": 40
+   }
+  },
+  "concept_trainers": {
+   "percent": {
+    "range": [
+     5,
+     9
+    ],
+    "items": 80,
+    "steps": 240
+   },
+   "fractions-g4": {
+    "range": [
+     4,
+     4
+    ],
+    "items": 64,
+    "steps": 192
+   },
+   "fractions-g5": {
+    "range": [
+     5,
+     5
+    ],
+    "items": 80,
+    "steps": 240
+   },
+   "fractions-g6": {
+    "range": [
+     6,
+     6
+    ],
+    "items": 79,
+    "steps": 237
+   }
+  },
+  "flashcards": {
+   "2": {
+    "cards": 153,
+    "duplicate_backs_same_deck": 3,
+    "decks": 13
+   },
+   "3": {
+    "cards": 131,
+    "forbidden_word": 1,
+    "duplicate_backs_same_deck": 1,
+    "decks": 9
+   },
+   "4": {
+    "cards": 166,
+    "duplicate_backs_same_deck": 6,
+    "decks": 16
+   },
+   "5": {
+    "cards": 143,
+    "forbidden_word": 1,
+    "duplicate_backs_same_deck": 3,
+    "decks": 9
+   },
+   "6": {
+    "cards": 129,
+    "forbidden_word": 1,
+    "duplicate_backs_same_deck": 1,
+    "decks": 16
+   },
+   "7": {
+    "cards": 122,
+    "duplicate_backs_same_deck": 2,
+    "decks": 14
+   },
+   "8": {
+    "cards": 121,
+    "decks": 13
+   },
+   "9": {
+    "cards": 121,
+    "duplicate_backs_same_deck": 9,
+    "decks": 6
+   }
+  },
+  "per_grade_counts": {
+   "2": {
+    "stories": 2,
+    "strategies": 3,
+    "mistake_patterns": 1,
+    "hands_on": 0,
+    "worked_examples": 5,
+    "flashcards": 153,
+    "lessons": 3,
+    "concept_trainers": 0,
+    "teach_scripts": 0,
+    "bank_rows": 1490
+   },
+   "3": {
+    "stories": 5,
+    "strategies": 17,
+    "mistake_patterns": 18,
+    "hands_on": 0,
+    "worked_examples": 2,
+    "flashcards": 131,
+    "lessons": 6,
+    "concept_trainers": 0,
+    "teach_scripts": 0,
+    "bank_rows": 1606
+   },
+   "4": {
+    "stories": 10,
+    "strategies": 24,
+    "mistake_patterns": 29,
+    "hands_on": 3,
+    "worked_examples": 0,
+    "flashcards": 166,
+    "lessons": 15,
+    "concept_trainers": 1,
+    "teach_scripts": 2074,
+    "bank_rows": 2074
+   },
+   "5": {
+    "stories": 23,
+    "strategies": 34,
+    "mistake_patterns": 38,
+    "hands_on": 3,
+    "worked_examples": 87,
+    "flashcards": 143,
+    "lessons": 21,
+    "concept_trainers": 2,
+    "teach_scripts": 3336,
+    "bank_rows": 3336
+   },
+   "6": {
+    "stories": 25,
+    "strategies": 34,
+    "mistake_patterns": 41,
+    "hands_on": 0,
+    "worked_examples": 65,
+    "flashcards": 129,
+    "lessons": 20,
+    "concept_trainers": 2,
+    "teach_scripts": 0,
+    "bank_rows": 3508
+   },
+   "7": {
+    "stories": 27,
+    "strategies": 35,
+    "mistake_patterns": 39,
+    "hands_on": 0,
+    "worked_examples": 1,
+    "flashcards": 122,
+    "lessons": 16,
+    "concept_trainers": 1,
+    "teach_scripts": 0,
+    "bank_rows": 2272
+   },
+   "8": {
+    "stories": 20,
+    "strategies": 35,
+    "mistake_patterns": 28,
+    "hands_on": 0,
+    "worked_examples": 37,
+    "flashcards": 121,
+    "lessons": 11,
+    "concept_trainers": 1,
+    "teach_scripts": 0,
+    "bank_rows": 1094
+   },
+   "9": {
+    "stories": 11,
+    "strategies": 30,
+    "mistake_patterns": 14,
+    "hands_on": 0,
+    "worked_examples": 15,
+    "flashcards": 121,
+    "lessons": 5,
+    "concept_trainers": 1,
+    "teach_scripts": 0,
+    "bank_rows": 1101
+   }
+  },
+  "stories_quality": {
+   "stories": 30,
+   "challenge_without_answer": 30,
+   "grade_range_reversed": []
+  },
+  "teach_orphans": 0,
+  "predictor": {
+   "2": {
+    "years": 0,
+    "yearRange": "?-?",
+    "focus": 0,
+    "always": 0
+   },
+   "3": {
+    "years": 17,
+    "yearRange": "2008-2024",
+    "focus": 1,
+    "always": 1
+   },
+   "4": {
+    "years": 10,
+    "yearRange": "2016-2025",
+    "focus": 5,
+    "always": 11
+   },
+   "5": {
+    "years": 0,
+    "yearRange": "?-?",
+    "focus": 0,
+    "always": 0
+   },
+   "6": {
+    "years": 10,
+    "yearRange": "2016-2025",
+    "focus": 5,
+    "always": 11
+   },
+   "7": {
+    "years": 0,
+    "yearRange": "?-?",
+    "focus": 0,
+    "always": 0
+   },
+   "8": {
+    "years": 5,
+    "yearRange": "2020-2024",
+    "focus": 5,
+    "always": 6
+   },
+   "9": {
+    "years": 5,
+    "yearRange": "2020-2024",
+    "focus": 5,
+    "always": 5
+   }
+  },
+  "living_g5": {
+   "gr5_placevalue": {
+    "real": 138,
+    "ai": 31,
+    "textbook": 40
+   },
+   "gr5_operations1": {
+    "real": 16,
+    "ai": 33,
+    "textbook": 21
+   },
+   "gr5_operations2": {
+    "real": 23,
+    "ai": 38,
+    "textbook": 29
+   },
+   "gr5_divisibility": {
+    "real": 29,
+    "ai": 11,
+    "textbook": 5
+   },
+   "gr5_integers": {
+    "real": 14,
+    "ai": 20,
+    "textbook": 0
+   },
+   "gr5_bodmas": {
+    "real": 163,
+    "ai": 36,
+    "textbook": 10
+   },
+   "gr5_squares": {
+    "real": 86,
+    "ai": 27,
+    "textbook": 23
+   },
+   "gr5_hcflcm": {
+    "real": 223,
+    "ai": 25,
+    "textbook": 0
+   },
+   "gr5_algebra": {
+    "real": 59,
+    "ai": 3,
+    "textbook": 12
+   },
+   "gr5_equations": {
+    "real": 199,
+    "ai": 73,
+    "textbook": 12
+   },
+   "gr5_fractions": {
+    "real": 260,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr5_decimals": {
+    "real": 23,
+    "ai": 30,
+    "textbook": 1
+   },
+   "gr5_sequences": {
+    "real": 41,
+    "ai": 15,
+    "textbook": 35
+   },
+   "gr5_variation": {
+    "real": 65,
+    "ai": 28,
+    "textbook": 0
+   },
+   "gr5_percentage": {
+    "real": 197,
+    "ai": 21,
+    "textbook": 0
+   },
+   "gr5_profitloss": {
+    "real": 16,
+    "ai": 40,
+    "textbook": 0
+   },
+   "gr5_interest": {
+    "real": 78,
+    "ai": 37,
+    "textbook": 0
+   },
+   "gr5_speed": {
+    "real": 22,
+    "ai": 30,
+    "textbook": 0
+   },
+   "gr5_angles": {
+    "real": 86,
+    "ai": 20,
+    "textbook": 15
+   },
+   "gr5_triangles": {
+    "real": 7,
+    "ai": 22,
+    "textbook": 0
+   },
+   "gr5_area": {
+    "real": 91,
+    "ai": 28,
+    "textbook": 33
+   },
+   "gr5_counting": {
+    "real": 85,
+    "ai": 0,
+    "textbook": 4
+   },
+   "gr5_measurement": {
+    "real": 64,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr5_mixed": {
+    "real": 48,
+    "ai": 0,
+    "textbook": 0
+   }
+  },
+  "living_g4": {
+   "gr4_numbers": {
+    "real": 64,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_factors": {
+    "real": 81,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_fractions": {
+    "real": 89,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_operations": {
+    "real": 168,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_decimals": {
+    "real": 65,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_units": {
+    "real": 47,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_algebra": {
+    "real": 73,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_equations": {
+    "real": 109,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_puzzles": {
+    "real": 17,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_sequences": {
+    "real": 65,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_time": {
+    "real": 0,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_angles": {
+    "real": 61,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_triangles": {
+    "real": 55,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_quads": {
+    "real": 76,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_circle": {
+    "real": 31,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_data": {
+    "real": 8,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_squares": {
+    "real": 27,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_ratio": {
+    "real": 32,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_ages": {
+    "real": 34,
+    "ai": 0,
+    "textbook": 0
+   },
+   "gr4_counting": {
+    "real": 5,
+    "ai": 0,
+    "textbook": 0
+   }
+  },
+  "nodes": {
+   "gr4_numbers": {
+    "grade": 4,
+    "all": 117,
+    "default": 117,
+    "default_easy": 36,
+    "default_medium": 58,
+    "default_hard": 23
+   },
+   "gr4_factors": {
+    "grade": 4,
+    "all": 160,
+    "default": 160,
+    "default_easy": 30,
+    "default_medium": 86,
+    "default_hard": 44
+   },
+   "gr4_fractions": {
+    "grade": 4,
+    "all": 142,
+    "default": 142,
+    "default_easy": 43,
+    "default_medium": 75,
+    "default_hard": 24
+   },
+   "gr4_operations": {
+    "grade": 4,
+    "all": 201,
+    "default": 201,
+    "default_easy": 74,
+    "default_medium": 99,
+    "default_hard": 28
+   },
+   "gr4_decimals": {
+    "grade": 4,
+    "all": 112,
+    "default": 112,
+    "default_easy": 21,
+    "default_medium": 70,
+    "default_hard": 21
+   },
+   "gr4_units": {
+    "grade": 4,
+    "all": 103,
+    "default": 103,
+    "default_easy": 15,
+    "default_medium": 69,
+    "default_hard": 19
+   },
+   "gr4_algebra": {
+    "grade": 4,
+    "all": 131,
+    "default": 131,
+    "default_easy": 64,
+    "default_medium": 51,
+    "default_hard": 16
+   },
+   "gr4_equations": {
+    "grade": 4,
+    "all": 134,
+    "default": 134,
+    "default_easy": 14,
+    "default_medium": 97,
+    "default_hard": 23
+   },
+   "gr4_puzzles": {
+    "grade": 4,
+    "all": 61,
+    "default": 61,
+    "default_easy": 5,
+    "default_medium": 28,
+    "default_hard": 28
+   },
+   "gr4_sequences": {
+    "grade": 4,
+    "all": 86,
+    "default": 86,
+    "default_easy": 24,
+    "default_medium": 36,
+    "default_hard": 26
+   },
+   "gr4_time": {
+    "grade": 4,
+    "all": 72,
+    "default": 72,
+    "default_easy": 7,
+    "default_medium": 26,
+    "default_hard": 39
+   },
+   "gr4_angles": {
+    "grade": 4,
+    "all": 119,
+    "default": 119,
+    "default_easy": 66,
+    "default_medium": 32,
+    "default_hard": 21
+   },
+   "gr4_triangles": {
+    "grade": 4,
+    "all": 106,
+    "default": 106,
+    "default_easy": 45,
+    "default_medium": 35,
+    "default_hard": 26
+   },
+   "gr4_quads": {
+    "grade": 4,
+    "all": 126,
+    "default": 126,
+    "default_easy": 68,
+    "default_medium": 38,
+    "default_hard": 20
+   },
+   "gr4_circle": {
+    "grade": 4,
+    "all": 72,
+    "default": 72,
+    "default_easy": 16,
+    "default_medium": 32,
+    "default_hard": 24
+   },
+   "gr4_data": {
+    "grade": 4,
+    "all": 77,
+    "default": 77,
+    "default_easy": 28,
+    "default_medium": 34,
+    "default_hard": 15
+   },
+   "gr4_squares": {
+    "grade": 4,
+    "all": 70,
+    "default": 70,
+    "default_easy": 11,
+    "default_medium": 35,
+    "default_hard": 24
+   },
+   "gr4_ratio": {
+    "grade": 4,
+    "all": 69,
+    "default": 69,
+    "default_easy": 8,
+    "default_medium": 45,
+    "default_hard": 16
+   },
+   "gr4_ages": {
+    "grade": 4,
+    "all": 58,
+    "default": 58,
+    "default_easy": 7,
+    "default_medium": 33,
+    "default_hard": 18
+   },
+   "gr4_counting": {
+    "grade": 4,
+    "all": 58,
+    "default": 58,
+    "default_easy": 13,
+    "default_medium": 15,
+    "default_hard": 30
+   },
+   "gr2_numbers": {
+    "grade": 2,
+    "all": 116,
+    "default": 116,
+    "default_easy": 60,
+    "default_medium": 49,
+    "default_hard": 7
+   },
+   "gr2_addition": {
+    "grade": 2,
+    "all": 15,
+    "default": 15,
+    "default_easy": 14,
+    "default_medium": 1,
+    "default_hard": 0
+   },
+   "gr2_shapes": {
+    "grade": 2,
+    "all": 21,
+    "default": 21,
+    "default_easy": 15,
+    "default_medium": 5,
+    "default_hard": 1
+   },
+   "gr3_numbers": {
+    "grade": 3,
+    "all": 63,
+    "default": 63,
+    "default_easy": 0,
+    "default_medium": 48,
+    "default_hard": 15
+   },
+   "gr3_multiply": {
+    "grade": 3,
+    "all": 3,
+    "default": 3,
+    "default_easy": 2,
+    "default_medium": 1,
+    "default_hard": 0
+   },
+   "gr3_fractions": {
+    "grade": 3,
+    "all": 109,
+    "default": 109,
+    "default_easy": 8,
+    "default_medium": 93,
+    "default_hard": 8
+   },
+   "gr3_geometry": {
+    "grade": 3,
+    "all": 0,
+    "default": 0,
+    "default_easy": 0,
+    "default_medium": 0,
+    "default_hard": 0
+   },
+   "gr5_placevalue": {
+    "grade": 5,
+    "all": 246,
+    "default": 169,
+    "default_easy": 77,
+    "default_medium": 64,
+    "default_hard": 28
+   },
+   "gr5_operations1": {
+    "grade": 5,
+    "all": 82,
+    "default": 21,
+    "default_easy": 0,
+    "default_medium": 11,
+    "default_hard": 10
+   },
+   "gr5_operations2": {
+    "grade": 5,
+    "all": 117,
+    "default": 40,
+    "default_easy": 8,
+    "default_medium": 18,
+    "default_hard": 14
+   },
+   "gr5_divisibility": {
+    "grade": 5,
+    "all": 59,
+    "default": 40,
+    "default_easy": 3,
+    "default_medium": 27,
+    "default_hard": 10
+   },
+   "gr5_integers": {
+    "grade": 5,
+    "all": 46,
+    "default": 20,
+    "default_easy": 10,
+    "default_medium": 2,
+    "default_hard": 8
+   },
+   "gr5_bodmas": {
+    "grade": 5,
+    "all": 226,
+    "default": 177,
+    "default_easy": 32,
+    "default_medium": 130,
+    "default_hard": 15
+   },
+   "gr5_squares": {
+    "grade": 5,
+    "all": 170,
+    "default": 104,
+    "default_easy": 24,
+    "default_medium": 68,
+    "default_hard": 12
+   },
+   "gr5_hcflcm": {
+    "grade": 5,
+    "all": 263,
+    "default": 236,
+    "default_easy": 156,
+    "default_medium": 71,
+    "default_hard": 9
+   },
+   "gr5_algebra": {
+    "grade": 5,
+    "all": 105,
+    "default": 83,
+    "default_easy": 48,
+    "default_medium": 27,
+    "default_hard": 8
+   },
+   "gr5_equations": {
+    "grade": 5,
+    "all": 307,
+    "default": 212,
+    "default_easy": 177,
+    "default_medium": 17,
+    "default_hard": 18
+   },
+   "gr5_fractions": {
+    "grade": 5,
+    "all": 296,
+    "default": 293,
+    "default_easy": 160,
+    "default_medium": 112,
+    "default_hard": 21
+   },
+   "gr5_decimals": {
+    "grade": 5,
+    "all": 74,
+    "default": 33,
+    "default_easy": 11,
+    "default_medium": 16,
+    "default_hard": 6
+   },
+   "gr5_sequences": {
+    "grade": 5,
+    "all": 114,
+    "default": 56,
+    "default_easy": 8,
+    "default_medium": 30,
+    "default_hard": 18
+   },
+   "gr5_variation": {
+    "grade": 5,
+    "all": 107,
+    "default": 78,
+    "default_easy": 15,
+    "default_medium": 49,
+    "default_hard": 14
+   },
+   "gr5_percentage": {
+    "grade": 5,
+    "all": 231,
+    "default": 210,
+    "default_easy": 148,
+    "default_medium": 47,
+    "default_hard": 15
+   },
+   "gr5_profitloss": {
+    "grade": 5,
+    "all": 75,
+    "default": 28,
+    "default_easy": 9,
+    "default_medium": 10,
+    "default_hard": 9
+   },
+   "gr5_interest": {
+    "grade": 5,
+    "all": 128,
+    "default": 85,
+    "default_easy": 32,
+    "default_medium": 49,
+    "default_hard": 4
+   },
+   "gr5_speed": {
+    "grade": 5,
+    "all": 73,
+    "default": 33,
+    "default_easy": 13,
+    "default_medium": 11,
+    "default_hard": 9
+   },
+   "gr5_angles": {
+    "grade": 5,
+    "all": 156,
+    "default": 110,
+    "default_easy": 73,
+    "default_medium": 12,
+    "default_hard": 25
+   },
+   "gr5_triangles": {
+    "grade": 5,
+    "all": 41,
+    "default": 13,
+    "default_easy": 0,
+    "default_medium": 2,
+    "default_hard": 11
+   },
+   "gr5_area": {
+    "grade": 5,
+    "all": 187,
+    "default": 108,
+    "default_easy": 74,
+    "default_medium": 24,
+    "default_hard": 10
+   },
+   "gr5_counting": {
+    "grade": 5,
+    "all": 89,
+    "default": 85,
+    "default_easy": 6,
+    "default_medium": 63,
+    "default_hard": 16
+   },
+   "gr5_measurement": {
+    "grade": 5,
+    "all": 79,
+    "default": 79,
+    "default_easy": 24,
+    "default_medium": 37,
+    "default_hard": 18
+   },
+   "gr5_mixed": {
+    "grade": 5,
+    "all": 65,
+    "default": 63,
+    "default_easy": 2,
+    "default_medium": 49,
+    "default_hard": 12
+   },
+   "gr6_percentages": {
+    "grade": 6,
+    "all": 0,
+    "default": 0,
+    "default_easy": 0,
+    "default_medium": 0,
+    "default_hard": 0
+   },
+   "gr6_integers": {
+    "grade": 6,
+    "all": 5,
+    "default": 5,
+    "default_easy": 4,
+    "default_medium": 1,
+    "default_hard": 0
+   },
+   "gr6_algebra": {
+    "grade": 6,
+    "all": 113,
+    "default": 113,
+    "default_easy": 47,
+    "default_medium": 62,
+    "default_hard": 4
+   },
+   "gr6_geometry": {
+    "grade": 6,
+    "all": 133,
+    "default": 133,
+    "default_easy": 66,
+    "default_medium": 48,
+    "default_hard": 19
+   },
+   "gr6_fractions": {
+    "grade": 6,
+    "all": 111,
+    "default": 111,
+    "default_easy": 43,
+    "default_medium": 60,
+    "default_hard": 8
+   },
+   "gr7_algebra": {
+    "grade": 7,
+    "all": 50,
+    "default": 50,
+    "default_easy": 18,
+    "default_medium": 26,
+    "default_hard": 6
+   },
+   "gr7_percentages": {
+    "grade": 7,
+    "all": 58,
+    "default": 58,
+    "default_easy": 30,
+    "default_medium": 22,
+    "default_hard": 6
+   },
+   "gr7_ratio": {
+    "grade": 7,
+    "all": 133,
+    "default": 133,
+    "default_easy": 54,
+    "default_medium": 63,
+    "default_hard": 16
+   },
+   "gr7_geometry": {
+    "grade": 7,
+    "all": 51,
+    "default": 51,
+    "default_easy": 19,
+    "default_medium": 25,
+    "default_hard": 7
+   },
+   "gr7_triangles": {
+    "grade": 7,
+    "all": 6,
+    "default": 6,
+    "default_easy": 3,
+    "default_medium": 2,
+    "default_hard": 1
+   },
+   "gr8_ratio": {
+    "grade": 8,
+    "all": 38,
+    "default": 38,
+    "default_easy": 6,
+    "default_medium": 15,
+    "default_hard": 17
+   },
+   "gr8_polynomials": {
+    "grade": 8,
+    "all": 10,
+    "default": 10,
+    "default_easy": 0,
+    "default_medium": 7,
+    "default_hard": 3
+   },
+   "gr8_linear": {
+    "grade": 8,
+    "all": 18,
+    "default": 18,
+    "default_easy": 0,
+    "default_medium": 12,
+    "default_hard": 6
+   },
+   "gr8_mensuration": {
+    "grade": 8,
+    "all": 10,
+    "default": 10,
+    "default_easy": 0,
+    "default_medium": 3,
+    "default_hard": 7
+   },
+   "gr8_quads": {
+    "grade": 8,
+    "all": 0,
+    "default": 0,
+    "default_easy": 0,
+    "default_medium": 0,
+    "default_hard": 0
+   },
+   "gr9_number": {
+    "grade": 9,
+    "all": 9,
+    "default": 9,
+    "default_easy": 0,
+    "default_medium": 3,
+    "default_hard": 6
+   },
+   "gr9_polynomials": {
+    "grade": 9,
+    "all": 7,
+    "default": 7,
+    "default_easy": 0,
+    "default_medium": 6,
+    "default_hard": 1
+   },
+   "gr9_surface": {
+    "grade": 9,
+    "all": 0,
+    "default": 0,
+    "default_easy": 0,
+    "default_medium": 0,
+    "default_hard": 0
+   },
+   "gr9_coordinate": {
+    "grade": 9,
+    "all": 0,
+    "default": 0,
+    "default_easy": 0,
+    "default_medium": 0,
+    "default_hard": 0
+   }
+  }
+ },
+ "classes": {},
+ "filler_hints_top": [
+  [
+   "Check your answer by substituting back.",
+   2846
+  ],
+  [
+   "Read the question carefully and identify what's being asked.",
+   2806
+  ],
+  [
+   "Try working step by step.",
+   2806
+  ],
+  [
+   "Read the question carefully. What information is given?",
+   230
+  ],
+  [
+   "Think step by step — try to work it out.",
+   230
+  ],
+  [
+   "Check if your answer makes sense!",
+   230
+  ],
+  [
+   "Read the question carefully and look at any pictures.",
+   199
+  ],
+  [
+   "Think step by step — what do you know?",
+   199
+  ],
+  [
+   "Try each answer to see which one fits!",
+   199
+  ],
+  [
+   "Check your answer.",
+   93
+  ]
+ ],
+ "filler_notes_top": [
+  [
+   "Read the question again — are you finding the right thing?",
+   975
+  ],
+  [
+   "Not quite — try again!",
+   816
+  ],
+  [
+   "Not quite!",
+   690
+  ],
+  [
+   "Incorrect.",
+   418
+  ],
+  [
+   "Well done!",
+   272
+  ],
+  [
+   "Well done! Correct!",
+   230
+  ],
+  [
+   "Correct.",
+   210
+  ],
+  [
+   "Incorrect — recheck your calculation.",
+   144
+  ]
+ ],
+ "filler_steps_top": [
+  [
+   "Apply the relevant formula or method to compute the answer.",
+   358
+  ],
+  [
+   "The correct answer is C.",
+   76
+  ],
+  [
+   "The answer is C.",
+   68
+  ],
+  [
+   "The correct answer is B.",
+   60
+  ],
+  [
+   "The answer is B.",
+   59
+  ],
+  [
+   "The correct answer is D.",
+   57
+  ],
+  [
+   "The answer is A.",
+   53
+  ],
+  [
+   "The correct answer is A.",
+   37
+  ],
+  [
+   "The answer is D.",
+   27
+  ],
+  [
+   "Answer: B",
+   26
+  ],
+  [
+   "Answer: A",
+   21
+  ],
+  [
+   "Answer: C",
+   18
+  ],
+  [
+   "Answer: D",
+   14
+  ]
+ ],
+ "examples": {
+  "g2_no_useful_note": [
+   "BOOST_EXT_G2_PP_01_039_05",
+   "BOOST_EXT_G2_PP_01_039_06",
+   "BOOST_EXT_G2_PP_01_039_07",
+   "BOOST_EXT_G2_PP_02_023_05",
+   "BOOST_EXT_G2_PP_02_023_06",
+   "BOOST_EXT_G2_PP_02_023_07",
+   "BOOST_EXT_G2_PP_05_004_05",
+   "BOOST_EXT_G2_PP_05_004_06",
+   "BOOST_EXT_G2_PP_05_004_07",
+   "BOOST_EXT_G2_PP_05_026_05"
+  ],
+  "g2_no_real_hint": [
+   "EXT_G2_PP_01_001",
+   "EXT_G2_PP_01_002",
+   "EXT_G2_PP_01_007",
+   "EXT_G2_PP_01_009",
+   "EXT_G2_PP_01_010",
+   "EXT_G2_PP_01_011",
+   "EXT_G2_PP_01_012",
+   "EXT_G2_PP_01_013",
+   "EXT_G2_PP_01_014",
+   "EXT_G2_PP_01_015"
+  ],
+  "g2_letter_only_step": [
+   "EXT_G2_PP_01_001",
+   "EXT_G2_PP_01_002",
+   "EXT_G2_PP_01_007",
+   "EXT_G2_PP_01_009",
+   "EXT_G2_PP_01_010",
+   "EXT_G2_PP_01_011",
+   "EXT_G2_PP_01_012",
+   "EXT_G2_PP_01_013",
+   "EXT_G2_PP_01_014",
+   "EXT_G2_PP_01_015"
+  ],
+  "g2_steps_lt2": [
+   "EXT_G2_PP_01_001",
+   "EXT_G2_PP_01_002",
+   "EXT_G2_PP_01_007",
+   "EXT_G2_PP_01_009",
+   "EXT_G2_PP_01_010",
+   "EXT_G2_PP_01_011",
+   "EXT_G2_PP_01_012",
+   "EXT_G2_PP_01_013",
+   "EXT_G2_PP_01_014",
+   "EXT_G2_PP_01_015"
+  ],
+  "g2_no_steps": [
+   "EXT_G2_PP_01_001",
+   "EXT_G2_PP_01_002",
+   "EXT_G2_PP_01_007",
+   "EXT_G2_PP_01_009",
+   "EXT_G2_PP_01_010",
+   "EXT_G2_PP_01_011",
+   "EXT_G2_PP_01_012",
+   "EXT_G2_PP_01_013",
+   "EXT_G2_PP_01_014",
+   "EXT_G2_PP_01_015"
+  ],
+  "g2_filler_hint": [
+   "EXT_G2_PP_01_001",
+   "EXT_G2_PP_01_002",
+   "EXT_G2_PP_01_007",
+   "EXT_G2_PP_01_009",
+   "EXT_G2_PP_01_010",
+   "EXT_G2_PP_01_011",
+   "EXT_G2_PP_01_012",
+   "EXT_G2_PP_01_013",
+   "EXT_G2_PP_01_014",
+   "EXT_G2_PP_01_015"
+  ],
+  "g2_telegraphic": [
+   "EXT_G2_PP_01_023",
+   "EXT_G2_PP_02_028",
+   "EXT_G2_PP_02_037",
+   "EXT_G2_PP_02_040",
+   "EXT_G2_PP_04_027",
+   "EXT_G2_PP_04_035",
+   "EXT_G2_PP_04_036",
+   "EXT_G2_PP_05_013",
+   "EXT_G2_PP_06_004",
+   "EXT_G2_PP_06_009"
+  ],
+  "g2_duplicate_options": [
+   "EXT_G2_PP_01_032",
+   "EXT_G2_PP_02_023",
+   "EXT_G2_PP_02_038",
+   "EXT_G2_PP_04_001"
+  ],
+  "g3_no_useful_note": [
+   "BOOST_EXT_G3_MF_2008_001_05",
+   "BOOST_EXT_G3_MF_2008_001_06",
+   "BOOST_EXT_G3_MF_2008_001_07",
+   "BOOST_EXT_G3_MF_2008_011_05",
+   "BOOST_EXT_G3_MF_2008_011_06",
+   "BOOST_EXT_G3_MF_2008_011_07",
+   "BOOST_EXT_G3_MF_2015_004_05",
+   "BOOST_EXT_G3_MF_2015_004_06",
+   "BOOST_EXT_G3_MF_2015_004_07",
+   "BOOST_EXT_G3_MF_2016_002_05"
+  ],
+  "g3_no_real_hint": [
+   "EXT_G3_MF_2008_001",
+   "EXT_G3_MF_2008_002",
+   "EXT_G3_MF_2008_003",
+   "EXT_G3_MF_2008_004",
+   "EXT_G3_MF_2008_005",
+   "EXT_G3_MF_2008_007",
+   "EXT_G3_MF_2008_008",
+   "EXT_G3_MF_2008_009",
+   "EXT_G3_MF_2008_010",
+   "EXT_G3_MF_2008_011"
+  ],
+  "g3_letter_only_step": [
+   "EXT_G3_MF_2008_001",
+   "EXT_G3_MF_2008_002",
+   "EXT_G3_MF_2008_003",
+   "EXT_G3_MF_2008_004",
+   "EXT_G3_MF_2008_005",
+   "EXT_G3_MF_2008_007",
+   "EXT_G3_MF_2008_008",
+   "EXT_G3_MF_2008_009",
+   "EXT_G3_MF_2008_010",
+   "EXT_G3_MF_2008_011"
+  ],
+  "g3_steps_lt2": [
+   "EXT_G3_MF_2008_001",
+   "EXT_G3_MF_2008_002",
+   "EXT_G3_MF_2008_003",
+   "EXT_G3_MF_2008_004",
+   "EXT_G3_MF_2008_005",
+   "EXT_G3_MF_2008_007",
+   "EXT_G3_MF_2008_008",
+   "EXT_G3_MF_2008_009",
+   "EXT_G3_MF_2008_010",
+   "EXT_G3_MF_2008_011"
+  ],
+  "g3_no_steps": [
+   "EXT_G3_MF_2008_001",
+   "EXT_G3_MF_2008_002",
+   "EXT_G3_MF_2008_003",
+   "EXT_G3_MF_2008_004",
+   "EXT_G3_MF_2008_005",
+   "EXT_G3_MF_2008_007",
+   "EXT_G3_MF_2008_008",
+   "EXT_G3_MF_2008_009",
+   "EXT_G3_MF_2008_010",
+   "EXT_G3_MF_2008_011"
+  ],
+  "g3_filler_hint": [
+   "EXT_G3_MF_2008_001",
+   "EXT_G3_MF_2008_002",
+   "EXT_G3_MF_2008_003",
+   "EXT_G3_MF_2008_004",
+   "EXT_G3_MF_2008_005",
+   "EXT_G3_MF_2008_007",
+   "EXT_G3_MF_2008_008",
+   "EXT_G3_MF_2008_009",
+   "EXT_G3_MF_2008_010",
+   "EXT_G3_MF_2008_011"
+  ],
+  "g3_telegraphic": [
+   "EXT_G3_MF_2008_007",
+   "EXT_G3_MF_2008_010",
+   "EXT_G3_MF_2008_011",
+   "EXT_G3_MF_2009_003",
+   "EXT_G3_MF_2009_011",
+   "EXT_G3_MF_2009_012",
+   "EXT_G3_MF_2010_004",
+   "EXT_G3_MF_2011_008",
+   "EXT_G3_MF_2012_014",
+   "EXT_G3_MF_2013_007"
+  ],
+  "g3_duplicate_options": [
+   "EXT_G3_MF_2012_008"
+  ],
+  "g3_wrong_note_praises": [
+   "EXT_G3_MF_2014_004",
+   "EXT_G3_MF_2014_005",
+   "EXT_G3_MF_2014_006",
+   "EXT_G3_MF_2014_007",
+   "EXT_G3_MF_2014_008",
+   "EXT_G3_MF_2014_009",
+   "EXT_G3_MF_2014_010",
+   "EXT_G3_MF_2014_011",
+   "EXT_G3_MF_2014_014",
+   "EXT_G3_MF_2016_004"
+  ],
+  "g3_correct_note_contradicts": [
+   "EXT_G3_MF_2014_004",
+   "EXT_G3_MF_2014_005",
+   "EXT_G3_MF_2014_006",
+   "EXT_G3_MF_2014_007",
+   "EXT_G3_MF_2014_008",
+   "EXT_G3_MF_2014_009",
+   "EXT_G3_MF_2014_010",
+   "EXT_G3_MF_2014_011",
+   "EXT_G3_MF_2014_014",
+   "EXT_G3_MF_2016_004"
+  ],
+  "g3_names_other_letter": [
+   "EXT_G3_MF_2014_004",
+   "EXT_G3_MF_2014_005",
+   "EXT_G3_MF_2014_006",
+   "EXT_G3_MF_2014_007",
+   "EXT_G3_MF_2014_008",
+   "EXT_G3_MF_2014_009",
+   "EXT_G3_MF_2014_010",
+   "EXT_G3_MF_2014_011",
+   "EXT_G3_MF_2014_014",
+   "EXT_G3_MF_2016_004"
+  ],
+  "g3_last_step_no_answer": [
+   "EXT_G3_MF_2024_001",
+   "EXT_G3_MF_2024_002",
+   "EXT_G3_MF_2024_003",
+   "EXT_G3_MF_2024_004",
+   "EXT_G3_MF_2024_005",
+   "EXT_G3_MF_2024_006",
+   "EXT_G3_MF_2024_007",
+   "EXT_G3_MF_2024_008",
+   "EXT_G3_MF_2024_009",
+   "EXT_G3_MF_2024_010"
+  ],
+  "g4_telegraphic": [
+   "EXT_G4_FP_2021_010",
+   "EXT_G4_FP_2020_037",
+   "EXT_G4_FP_2020_025",
+   "EXT_G4_FP_2024_038",
+   "EXT_G4_FP_2021_024",
+   "EXT_G4_FP_2022_020",
+   "EXT_G4_FP_2025_015",
+   "EXT_G4_FP_2021_004",
+   "EXT_G4_FP_2023_035",
+   "EXT_G4_FP_2021_028"
+  ],
+  "g4_no_useful_note": [
+   "Q_DH_016"
+  ],
+  "g4_last_step_no_answer": [
+   "Q_CH09_015"
+  ],
+  "g5_no_useful_note": [
+   "EXT_G5_FP_2016_022",
+   "EXT_G5_FP_2017_037",
+   "EXT_G5_FP_2018_004",
+   "EXT_G5_FP_2018_027",
+   "EXT_G5_FP_2019_005",
+   "EXT_G5_FP_2019_007",
+   "EXT_G5_FP_2020_002",
+   "EXT_G5_FP_2020_022",
+   "EXT_G5_FP_2021_015",
+   "EXT_G5_FP_2022_018"
+  ],
+  "g5_last_step_no_answer": [
+   "EXT_G5_WS_B2_005",
+   "IPMTB_grade5_ch09_q021",
+   "IPMTB_grade5_ch20_q014",
+   "EXT_G5_FP_2022_021",
+   "EXT_G5_WS_B4_023",
+   "EXT_G5_WS_B4_024",
+   "EXT_G5_WS_B4_025",
+   "AIGEN_grade5_1cf27d7b-f1a5-41fa-b3f5-c2d9b7c060bf",
+   "AIGEN_grade5_7c249154-dca4-4d06-a59f-547f23a57264",
+   "AIGEN_grade5_b0a099f5-1f5a-4bcc-b0f9-a80714b4267a"
+  ],
+  "g5_filler_hint": [
+   "EXT_G5_FP_2017_010",
+   "EXT_G5_FP_2024_036",
+   "AIGEN_grade5_6f42c2e1-b3f6-45d6-960a-62c081980083",
+   "AIGEN_grade5_538cb8ab-f187-453f-9a26-229497da7d6f",
+   "AIGEN_grade5_d6513269-c473-4b1b-9971-db049a135cf4"
+  ],
+  "g5_correct_note_contradicts": [
+   "IPMTB_grade5_ch07_q031",
+   "EXT_G5_WS_B2_024"
+  ],
+  "g5_forbidden_word": [
+   "EXT_G5_WS_B4_021",
+   "EXT_G5_WS_B2_020",
+   "EXT_G5_WS_B2_024",
+   "EXT_G5_WS_B3_018",
+   "EXT_G5_FP_2019_016"
+  ],
+  "g5_telegraphic": [
+   "EXT_G5_WS_B6_022"
+  ],
+  "g6_no_useful_note": [
+   "BOOST_EXT_G6_FP_2022_027_05",
+   "BOOST_EXT_G6_FP_2022_027_06",
+   "BOOST_EXT_G6_FP_2022_027_07",
+   "EXT_G6_FP_2016_001",
+   "EXT_G6_FP_2016_002",
+   "EXT_G6_FP_2016_003",
+   "EXT_G6_FP_2016_004",
+   "EXT_G6_FP_2016_005",
+   "EXT_G6_FP_2016_007",
+   "EXT_G6_FP_2016_008"
+  ],
+  "g6_filler_hint": [
+   "EXT_G6_FP_2016_001",
+   "EXT_G6_FP_2016_002",
+   "EXT_G6_FP_2016_003",
+   "EXT_G6_FP_2016_004",
+   "EXT_G6_FP_2016_005",
+   "EXT_G6_FP_2016_007",
+   "EXT_G6_FP_2016_008",
+   "EXT_G6_FP_2016_010",
+   "EXT_G6_FP_2016_011",
+   "EXT_G6_FP_2016_012"
+  ],
+  "g6_letter_only_step": [
+   "EXT_G6_FP_2016_001",
+   "EXT_G6_FP_2016_002",
+   "EXT_G6_FP_2016_003",
+   "EXT_G6_FP_2016_004",
+   "EXT_G6_FP_2016_005",
+   "EXT_G6_FP_2016_007",
+   "EXT_G6_FP_2016_008",
+   "EXT_G6_FP_2016_010",
+   "EXT_G6_FP_2016_011",
+   "EXT_G6_FP_2016_012"
+  ],
+  "g6_telegraphic": [
+   "EXT_G6_FP_2016_004",
+   "EXT_G6_FP_2016_008",
+   "EXT_G6_FP_2016_010",
+   "EXT_G6_FP_2016_014",
+   "EXT_G6_FP_2016_015",
+   "EXT_G6_FP_2016_020",
+   "EXT_G6_FP_2016_022",
+   "EXT_G6_FP_2016_023",
+   "EXT_G6_FP_2016_027",
+   "EXT_G6_FP_2016_029"
+  ],
+  "g6_duplicate_options": [
+   "EXT_G6_FP_2016_007"
+  ],
+  "g6_correct_note_contradicts": [
+   "EXT_G6_FP_2023_037",
+   "EXT_G6_FP_2023_038",
+   "EXT_G6_FP_2023_039",
+   "EXT_G6_FP_2023_040"
+  ],
+  "g6_last_step_no_answer": [
+   "EXT_G6_FP_2023_037",
+   "EXT_G6_FP_2023_038",
+   "EXT_G6_FP_2023_039",
+   "EXT_G6_FP_2023_040"
+  ],
+  "g6_steps_lt2": [
+   "EXT_G6_FP_2023_037",
+   "EXT_G6_FP_2023_038",
+   "EXT_G6_FP_2023_039",
+   "EXT_G6_FP_2023_040",
+   "VAR_G6_vary_angles_V02",
+   "VAR_G6_vary_angles_V05",
+   "VAR_G6_vary_angles_V106",
+   "VAR_G6_vary_angles_V108",
+   "VAR_G6_vary_angles_V128",
+   "VAR_G6_vary_angles_V13"
+  ],
+  "g6_no_real_hint": [
+   "VAR_G6_vary_angles_V02",
+   "VAR_G6_vary_angles_V05",
+   "VAR_G6_vary_angles_V106",
+   "VAR_G6_vary_angles_V108",
+   "VAR_G6_vary_angles_V128",
+   "VAR_G6_vary_angles_V13",
+   "VAR_G6_vary_angles_V130",
+   "VAR_G6_vary_angles_V131",
+   "VAR_G6_vary_angles_V148",
+   "VAR_G6_vary_angles_V167"
+  ],
+  "g6_no_steps": [
+   "VAR_G6_vary_angles_V02",
+   "VAR_G6_vary_angles_V05",
+   "VAR_G6_vary_angles_V106",
+   "VAR_G6_vary_angles_V108",
+   "VAR_G6_vary_angles_V128",
+   "VAR_G6_vary_angles_V13",
+   "VAR_G6_vary_angles_V130",
+   "VAR_G6_vary_angles_V131",
+   "VAR_G6_vary_angles_V148",
+   "VAR_G6_vary_angles_V167"
+  ],
+  "g7_steps_lt2": [
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH01_002",
+   "EXT_G7_WS_CH01_003",
+   "EXT_G7_WS_CH01_004",
+   "EXT_G7_WS_CH01_005",
+   "EXT_G7_WS_CH02_001",
+   "EXT_G7_WS_CH02_002",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G7_WS_CH03_003"
+  ],
+  "g7_last_step_no_answer": [
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH01_002",
+   "EXT_G7_WS_CH01_003",
+   "EXT_G7_WS_CH01_004",
+   "EXT_G7_WS_CH01_005",
+   "EXT_G7_WS_CH02_001",
+   "EXT_G7_WS_CH02_002",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G7_WS_CH03_003"
+  ],
+  "g7_no_useful_note": [
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH01_002",
+   "EXT_G7_WS_CH01_003",
+   "EXT_G7_WS_CH01_004",
+   "EXT_G7_WS_CH01_005",
+   "EXT_G7_WS_CH02_001",
+   "EXT_G7_WS_CH02_002",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G7_WS_CH03_003"
+  ],
+  "g7_filler_hint": [
+   "EXT_G7_WS_CH02_001",
+   "EXT_G7_WS_CH02_002",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G7_WS_CH03_003",
+   "EXT_G7_WS_CH04_001",
+   "EXT_G7_WS_CH04_002",
+   "EXT_G7_WS_CH04_003",
+   "EXT_G7_WS_CH04_004",
+   "EXT_G7_WS_CH04_005"
+  ],
+  "g7_no_real_hint": [
+   "VAR_G7_vary_angles_V104",
+   "VAR_G7_vary_angles_V108",
+   "VAR_G7_vary_angles_V110",
+   "VAR_G7_vary_angles_V112",
+   "VAR_G7_vary_angles_V120",
+   "VAR_G7_vary_angles_V121",
+   "VAR_G7_vary_angles_V124",
+   "VAR_G7_vary_angles_V13",
+   "VAR_G7_vary_angles_V151",
+   "VAR_G7_vary_angles_V153"
+  ],
+  "g7_no_steps": [
+   "VAR_G7_vary_angles_V104",
+   "VAR_G7_vary_angles_V108",
+   "VAR_G7_vary_angles_V110",
+   "VAR_G7_vary_angles_V112",
+   "VAR_G7_vary_angles_V120",
+   "VAR_G7_vary_angles_V121",
+   "VAR_G7_vary_angles_V124",
+   "VAR_G7_vary_angles_V13",
+   "VAR_G7_vary_angles_V151",
+   "VAR_G7_vary_angles_V153"
+  ],
+  "g8_filler_hint": [
+   "EXT_G8_MF_2020_001",
+   "EXT_G8_MF_2020_002",
+   "EXT_G8_MF_2020_007",
+   "EXT_G8_MF_2020_013",
+   "EXT_G8_MF_2024_011",
+   "EXT_G8_MF_2024_015",
+   "VAR_G8_vary_equation_V10",
+   "VAR_G8_vary_equation_V106",
+   "VAR_G8_vary_equation_V11",
+   "VAR_G8_vary_equation_V110"
+  ],
+  "g8_no_useful_note": [
+   "EXT_G8_MF_2020_002",
+   "EXT_G8_MF_2020_007",
+   "EXT_G8_MF_2021_005",
+   "EXT_G8_MF_2021_010",
+   "EXT_G8_MF_2021_015",
+   "EXT_G8_MF_2022_006",
+   "EXT_G8_MF_2022_011",
+   "EXT_G8_MF_2023_011",
+   "EXT_G8_MF_2023_012",
+   "EXT_G8_MF_2023_013"
+  ],
+  "g8_last_step_no_answer": [
+   "EXT_G8_MF_2022_006",
+   "EXT_G8_MF_2024_004"
+  ],
+  "g8_no_real_hint": [
+   "VAR_G8_vary_equation_V10",
+   "VAR_G8_vary_equation_V106",
+   "VAR_G8_vary_equation_V11",
+   "VAR_G8_vary_equation_V110",
+   "VAR_G8_vary_equation_V115",
+   "VAR_G8_vary_equation_V116",
+   "VAR_G8_vary_equation_V119",
+   "VAR_G8_vary_equation_V121",
+   "VAR_G8_vary_equation_V131",
+   "VAR_G8_vary_equation_V134"
+  ],
+  "g8_steps_lt2": [
+   "VAR_G8_vary_equation_V10",
+   "VAR_G8_vary_equation_V106",
+   "VAR_G8_vary_equation_V11",
+   "VAR_G8_vary_equation_V110",
+   "VAR_G8_vary_equation_V115",
+   "VAR_G8_vary_equation_V116",
+   "VAR_G8_vary_equation_V119",
+   "VAR_G8_vary_equation_V121",
+   "VAR_G8_vary_equation_V131",
+   "VAR_G8_vary_equation_V134"
+  ],
+  "g8_no_steps": [
+   "VAR_G8_vary_equation_V10",
+   "VAR_G8_vary_equation_V106",
+   "VAR_G8_vary_equation_V11",
+   "VAR_G8_vary_equation_V110",
+   "VAR_G8_vary_equation_V115",
+   "VAR_G8_vary_equation_V116",
+   "VAR_G8_vary_equation_V119",
+   "VAR_G8_vary_equation_V121",
+   "VAR_G8_vary_equation_V131",
+   "VAR_G8_vary_equation_V134"
+  ],
+  "g8_letter_only_step": [
+   "EXT_G8_MF_2020_006"
+  ],
+  "g9_no_useful_note": [
+   "EXT_G9_MF_2020_001",
+   "EXT_G9_MF_2020_009",
+   "EXT_G9_MF_2020_012",
+   "EXT_G9_MF_2020_014",
+   "EXT_G9_MF_2021_006",
+   "EXT_G9_MF_2021_007",
+   "EXT_G9_MF_2021_009",
+   "EXT_G9_MF_2021_014",
+   "EXT_G9_MF_2021_015",
+   "EXT_G9_MF_2022_002"
+  ],
+  "g9_filler_hint": [
+   "EXT_G9_MF_2020_002",
+   "EXT_G9_MF_2020_004",
+   "EXT_G9_MF_2020_007",
+   "EXT_G9_MF_2020_008",
+   "EXT_G9_MF_2020_009",
+   "EXT_G9_MF_2020_014",
+   "EXT_G9_MF_2022_003",
+   "EXT_G9_MF_2022_006",
+   "EXT_G9_MF_2022_010",
+   "EXT_G9_MF_2022_013"
+  ],
+  "g9_forbidden_word": [
+   "EXT_G9_MF_2020_005"
+  ],
+  "g9_letter_only_step": [
+   "EXT_G9_MF_2020_009",
+   "EXT_G9_MF_2020_010",
+   "EXT_G9_MF_2021_013",
+   "EXT_G9_MF_2022_006",
+   "EXT_G9_MF_2023_010"
+  ],
+  "g9_no_real_hint": [
+   "VAR_G9_vary_equation_V03",
+   "VAR_G9_vary_equation_V09",
+   "VAR_G9_vary_equation_V100",
+   "VAR_G9_vary_equation_V104",
+   "VAR_G9_vary_equation_V105",
+   "VAR_G9_vary_equation_V106",
+   "VAR_G9_vary_equation_V107",
+   "VAR_G9_vary_equation_V108",
+   "VAR_G9_vary_equation_V11",
+   "VAR_G9_vary_equation_V110"
+  ],
+  "g9_steps_lt2": [
+   "VAR_G9_vary_equation_V03",
+   "VAR_G9_vary_equation_V09",
+   "VAR_G9_vary_equation_V100",
+   "VAR_G9_vary_equation_V104",
+   "VAR_G9_vary_equation_V105",
+   "VAR_G9_vary_equation_V106",
+   "VAR_G9_vary_equation_V107",
+   "VAR_G9_vary_equation_V108",
+   "VAR_G9_vary_equation_V11",
+   "VAR_G9_vary_equation_V110"
+  ],
+  "g9_no_steps": [
+   "VAR_G9_vary_equation_V03",
+   "VAR_G9_vary_equation_V09",
+   "VAR_G9_vary_equation_V100",
+   "VAR_G9_vary_equation_V104",
+   "VAR_G9_vary_equation_V105",
+   "VAR_G9_vary_equation_V106",
+   "VAR_G9_vary_equation_V107",
+   "VAR_G9_vary_equation_V108",
+   "VAR_G9_vary_equation_V11",
+   "VAR_G9_vary_equation_V110"
+  ],
+  "drill_g2_no_real_hint": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g2_letter_only_step": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g2_telegraphic": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2021_010",
+   "EXT_G3_MF_2024_014",
+   "EXT_G3_MF_2019_005",
+   "EXT_G2_PP_04_035",
+   "EXT_G2_PP_04_027"
+  ],
+  "drill_g2_steps_lt2": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g2_no_steps": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g2_filler_hint": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g2_no_useful_note": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g2_last_step_no_answer": [
+   "EXT_G3_MF_2024_002",
+   "EXT_G3_MF_2024_007",
+   "EXT_G3_MF_2024_014"
+  ],
+  "drill_g2_wrong_note_praises": [
+   "EXT_G3_MF_2018_008"
+  ],
+  "drill_g2_correct_note_contradicts": [
+   "EXT_G3_MF_2018_008"
+  ],
+  "drill_g2_names_other_letter": [
+   "EXT_G3_MF_2018_008"
+  ],
+  "drill_g3_no_real_hint": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g3_letter_only_step": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g3_telegraphic": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2021_010",
+   "EXT_G4_FP_2023_035",
+   "EXT_G3_MF_2024_014",
+   "EXT_G3_MF_2019_005",
+   "EXT_G3_MF_2013_012",
+   "EXT_G3_MF_2019_011",
+   "EXT_G3_MF_2024_008",
+   "EXT_G3_MF_2016_013"
+  ],
+  "drill_g3_steps_lt2": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g3_no_steps": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g3_filler_hint": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g3_no_useful_note": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g3_last_step_no_answer": [
+   "EXT_G3_MF_2024_002",
+   "EXT_G3_MF_2024_007",
+   "EXT_G3_MF_2024_014",
+   "EXT_G3_MF_2024_008"
+  ],
+  "drill_g3_figure_missing": [
+   "EXT_G2_PP_03_005",
+   "EXT_G3_MF_2011_010"
+  ],
+  "drill_g3_wrong_note_praises": [
+   "EXT_G3_MF_2016_013",
+   "EXT_G3_MF_2018_008"
+  ],
+  "drill_g3_correct_note_contradicts": [
+   "EXT_G3_MF_2016_013",
+   "EXT_G3_MF_2018_008"
+  ],
+  "drill_g3_names_other_letter": [
+   "EXT_G3_MF_2016_013",
+   "EXT_G3_MF_2018_008"
+  ],
+  "drill_g4_telegraphic": [
+   "EXT_G4_FP_2023_035",
+   "EXT_G3_MF_2009_003",
+   "EXT_G3_MF_2024_014",
+   "EXT_G3_MF_2019_005",
+   "EXT_G3_MF_2013_012",
+   "EXT_G3_MF_2019_011",
+   "EXT_G3_MF_2024_008",
+   "EXT_G3_MF_2016_013",
+   "EXT_G4_FP_2025_015",
+   "EXT_G4_FP_2024_011"
+  ],
+  "drill_g4_no_real_hint": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g4_letter_only_step": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g4_steps_lt2": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g4_no_steps": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g4_filler_hint": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g4_no_useful_note": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g4_forbidden_word": [
+   "EXT_G5_WS_B4_021",
+   "EXT_G5_WS_B2_020"
+  ],
+  "drill_g4_last_step_no_answer": [
+   "EXT_G3_MF_2024_014",
+   "EXT_G3_MF_2024_008"
+  ],
+  "drill_g4_figure_missing": [
+   "EXT_G2_PP_03_005",
+   "EXT_G3_MF_2011_010"
+  ],
+  "drill_g4_wrong_note_praises": [
+   "EXT_G3_MF_2016_013",
+   "EXT_G3_MF_2018_008"
+  ],
+  "drill_g4_correct_note_contradicts": [
+   "EXT_G3_MF_2016_013",
+   "EXT_G3_MF_2018_008"
+  ],
+  "drill_g4_names_other_letter": [
+   "EXT_G3_MF_2016_013",
+   "EXT_G3_MF_2018_008"
+  ],
+  "drill_g5_telegraphic": [
+   "EXT_G4_FP_2023_035",
+   "EXT_G3_MF_2009_003",
+   "EXT_G6_FP_2016_010",
+   "EXT_G6_FP_2020_019",
+   "EXT_G6_FP_2016_008",
+   "EXT_G6_FP_2020_038",
+   "EXT_G6_FP_2016_009",
+   "EXT_G3_MF_2013_012",
+   "EXT_G6_FP_2017_023",
+   "EXT_G3_MF_2019_011"
+  ],
+  "drill_g5_no_real_hint": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g5_letter_only_step": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g5_steps_lt2": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g5_no_steps": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g5_filler_hint": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g5_no_useful_note": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g5_forbidden_word": [
+   "EXT_G5_WS_B4_021",
+   "EXT_G5_WS_B2_020"
+  ],
+  "drill_g5_figure_missing": [
+   "EXT_G2_PP_03_005",
+   "EXT_G3_MF_2011_010"
+  ],
+  "drill_g5_last_step_no_answer": [
+   "EXT_G3_MF_2024_008"
+  ],
+  "drill_g5_wrong_note_praises": [
+   "EXT_G3_MF_2016_013"
+  ],
+  "drill_g5_correct_note_contradicts": [
+   "EXT_G3_MF_2016_013"
+  ],
+  "drill_g5_names_other_letter": [
+   "EXT_G3_MF_2016_013"
+  ],
+  "drill_g6_no_useful_note": [
+   "EXT_G6_FP_2023_011",
+   "EXT_G6_FP_2016_002",
+   "EXT_G6_FP_2020_016",
+   "EXT_G6_FP_2019_010",
+   "EXT_G6_FP_2016_031",
+   "EXT_G6_FP_2017_024",
+   "EXT_G3_MF_2009_003",
+   "EXT_G6_FP_2019_005",
+   "EXT_G6_FP_2016_010",
+   "EXT_G6_FP_2020_019"
+  ],
+  "drill_g6_filler_hint": [
+   "EXT_G6_FP_2023_011",
+   "EXT_G6_FP_2016_002",
+   "EXT_G6_FP_2020_016",
+   "EXT_G6_FP_2019_010",
+   "EXT_G4_WS2_CH14_007",
+   "EXT_G6_FP_2016_031",
+   "EXT_G6_FP_2017_024",
+   "EXT_G3_MF_2009_003",
+   "EXT_G6_FP_2019_005",
+   "EXT_G6_FP_2016_010"
+  ],
+  "drill_g6_letter_only_step": [
+   "EXT_G6_FP_2023_011",
+   "EXT_G6_FP_2016_002",
+   "EXT_G6_FP_2020_016",
+   "EXT_G6_FP_2019_010",
+   "EXT_G6_FP_2016_031",
+   "EXT_G6_FP_2017_024",
+   "EXT_G3_MF_2009_003",
+   "EXT_G6_FP_2019_005",
+   "EXT_G6_FP_2016_010",
+   "EXT_G6_FP_2020_019"
+  ],
+  "drill_g6_no_real_hint": [
+   "EXT_G3_MF_2009_003",
+   "EXT_G2_PP_04_012",
+   "EXT_G4_FP_2021_032",
+   "EXT_G3_MF_2014_015",
+   "EXT_G3_MF_2016_009",
+   "EXT_G4_FP_2020_006",
+   "EXT_G2_PP_01_024",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022",
+   "EXT_G3_MF_2021_003"
+  ],
+  "drill_g6_telegraphic": [
+   "EXT_G3_MF_2009_003",
+   "EXT_G6_FP_2016_010",
+   "EXT_G6_FP_2020_019",
+   "EXT_G6_FP_2016_008",
+   "EXT_G6_FP_2017_027",
+   "EXT_G6_FP_2019_036",
+   "EXT_G6_FP_2018_033",
+   "EXT_G6_FP_2022_026",
+   "EXT_G6_FP_2021_023",
+   "EXT_G6_FP_2017_033"
+  ],
+  "drill_g6_steps_lt2": [
+   "EXT_G3_MF_2009_003",
+   "EXT_G2_PP_04_012",
+   "EXT_G4_FP_2021_032",
+   "EXT_G7_WS_CH12_001",
+   "EXT_G7_WS_CH25_005",
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH28_001",
+   "EXT_G7_WS_CH12_002",
+   "EXT_G7_WS_CH08_006"
+  ],
+  "drill_g6_no_steps": [
+   "EXT_G3_MF_2009_003",
+   "EXT_G2_PP_04_012",
+   "EXT_G4_FP_2021_032",
+   "EXT_G3_MF_2014_015",
+   "EXT_G3_MF_2016_009",
+   "EXT_G4_FP_2020_006",
+   "EXT_G2_PP_01_024",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022",
+   "EXT_G3_MF_2021_003"
+  ],
+  "drill_g6_forbidden_word": [
+   "EXT_G5_WS_B4_021"
+  ],
+  "drill_g6_last_step_no_answer": [
+   "EXT_G7_WS_CH25_005",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH28_001",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G7_WS_CH17_010",
+   "EXT_G7_WS_CH16_005",
+   "EXT_G7_WS_CH16_003",
+   "EXT_G7_WS_CH16_006"
+  ],
+  "drill_g6_correct_note_contradicts": [
+   "EXT_G6_FP_2023_038"
+  ],
+  "drill_g7_steps_lt2": [
+   "EXT_G7_WS_CH12_001",
+   "EXT_G7_WS_CH25_005",
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH28_001",
+   "EXT_G7_WS_CH12_002",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G7_WS_CH12_008",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH23_003"
+  ],
+  "drill_g7_no_useful_note": [
+   "EXT_G7_WS_CH25_005",
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH28_001",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G7_WS_CH12_008",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003"
+  ],
+  "drill_g7_last_step_no_answer": [
+   "EXT_G7_WS_CH25_005",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH28_001",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G7_WS_CH17_010",
+   "EXT_G7_WS_CH13_003",
+   "EXT_G7_WS_CH29_006"
+  ],
+  "drill_g7_filler_hint": [
+   "EXT_G7_WS_CH25_005",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003",
+   "EXT_G4_WS2_CH11_006",
+   "EXT_G4_WS2_CH11_007",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G4_WS2_CH11_003"
+  ],
+  "drill_g7_letter_only_step": [
+   "EXT_G8_MF_2020_006",
+   "EXT_G6_FP_2021_001",
+   "EXT_G6_FP_2018_007",
+   "EXT_G6_FP_2021_016",
+   "EXT_G6_FP_2017_029",
+   "EXT_G6_FP_2019_014",
+   "EXT_G6_FP_2023_022",
+   "EXT_G6_FP_2019_023",
+   "EXT_G6_FP_2020_039",
+   "EXT_G6_FP_2023_005"
+  ],
+  "drill_g7_telegraphic": [
+   "EXT_G6_FP_2018_007",
+   "EXT_G6_FP_2021_016",
+   "EXT_G6_FP_2017_029",
+   "EXT_G6_FP_2019_023",
+   "EXT_G6_FP_2020_039",
+   "EXT_G6_FP_2017_032",
+   "EXT_G6_FP_2018_036",
+   "EXT_G6_FP_2017_027",
+   "EXT_G6_FP_2019_036",
+   "EXT_G6_FP_2018_033"
+  ],
+  "drill_g7_correct_note_contradicts": [
+   "EXT_G6_FP_2023_038"
+  ],
+  "drill_g7_no_real_hint": [
+   "EXT_G3_MF_2014_015",
+   "EXT_G3_MF_2016_009",
+   "EXT_G2_PP_03_028",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022",
+   "EXT_G3_MF_2023_003",
+   "EXT_G3_MF_2021_003"
+  ],
+  "drill_g7_no_steps": [
+   "EXT_G3_MF_2014_015",
+   "EXT_G3_MF_2016_009",
+   "EXT_G2_PP_03_028",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022",
+   "EXT_G3_MF_2023_003",
+   "EXT_G3_MF_2021_003"
+  ],
+  "drill_g8_steps_lt2": [
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G7_WS_CH17_010",
+   "EXT_G7_WS_CH18_001"
+  ],
+  "drill_g8_no_useful_note": [
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G9_MF_2022_006",
+   "EXT_G9_MF_2024_012",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003",
+   "EXT_G7_WS_CH03_002"
+  ],
+  "drill_g8_filler_hint": [
+   "EXT_G9_MF_2020_007",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G9_MF_2022_006",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G9_MF_2023_001",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003",
+   "EXT_G4_WS2_CH11_006",
+   "EXT_G4_WS2_CH11_007"
+  ],
+  "drill_g8_last_step_no_answer": [
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G7_WS_CH17_010",
+   "EXT_G7_WS_CH18_001",
+   "EXT_G7_WS_CH18_010",
+   "EXT_G7_WS_CH20_005",
+   "EXT_G7_WS_CH18_002"
+  ],
+  "drill_g8_letter_only_step": [
+   "EXT_G9_MF_2022_006",
+   "EXT_G9_MF_2020_010",
+   "EXT_G8_MF_2020_006",
+   "EXT_G6_FP_2021_001",
+   "EXT_G6_FP_2016_015",
+   "EXT_G6_FP_2018_007",
+   "EXT_G6_FP_2021_016",
+   "EXT_G6_FP_2017_029",
+   "EXT_G6_FP_2019_014",
+   "EXT_G6_FP_2023_022"
+  ],
+  "drill_g8_telegraphic": [
+   "EXT_G6_FP_2016_015",
+   "EXT_G6_FP_2018_007",
+   "EXT_G6_FP_2021_016",
+   "EXT_G6_FP_2017_029",
+   "EXT_G6_FP_2019_023",
+   "EXT_G6_FP_2020_039",
+   "EXT_G6_FP_2017_032",
+   "EXT_G6_FP_2018_036",
+   "EXT_G6_FP_2019_003",
+   "EXT_G6_FP_2017_010"
+  ],
+  "drill_g8_figure_missing": [
+   "EXT_G8_MF_2022_008"
+  ],
+  "drill_g8_no_real_hint": [
+   "EXT_G3_MF_2021_013",
+   "EXT_G2_PP_03_028",
+   "EXT_G2_PP_07_009",
+   "EXT_G3_MF_2020_006",
+   "EXT_G2_PP_06_009",
+   "EXT_G3_MF_2017_014",
+   "EXT_G2_PP_06_030",
+   "EXT_G2_PP_05_019",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022"
+  ],
+  "drill_g8_no_steps": [
+   "EXT_G3_MF_2021_013",
+   "EXT_G2_PP_03_028",
+   "EXT_G2_PP_07_009",
+   "EXT_G3_MF_2020_006",
+   "EXT_G2_PP_06_009",
+   "EXT_G3_MF_2017_014",
+   "EXT_G2_PP_06_030",
+   "EXT_G2_PP_05_019",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022"
+  ],
+  "drill_g9_steps_lt2": [
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH18_001",
+   "EXT_G7_WS_CH18_010",
+   "EXT_G7_WS_CH20_005",
+   "EXT_G7_WS_CH18_002",
+   "EXT_G7_WS_CH18_009"
+  ],
+  "drill_g9_no_useful_note": [
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G9_MF_2022_006",
+   "EXT_G9_MF_2024_012",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G8_MF_2024_008",
+   "EXT_G7_WS_CH18_001",
+   "EXT_G9_MF_2022_014"
+  ],
+  "drill_g9_filler_hint": [
+   "EXT_G9_MF_2020_007",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G9_MF_2022_006",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G9_MF_2023_001",
+   "EXT_G7_WS_CH18_001",
+   "EXT_G7_WS_CH18_010",
+   "EXT_G7_WS_CH20_005",
+   "EXT_G7_WS_CH18_002"
+  ],
+  "drill_g9_last_step_no_answer": [
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH18_001",
+   "EXT_G7_WS_CH18_010",
+   "EXT_G7_WS_CH20_005",
+   "EXT_G7_WS_CH18_002",
+   "EXT_G7_WS_CH18_009",
+   "EXT_G7_WS_CH28_003",
+   "EXT_G7_WS_CH29_007",
+   "EXT_G7_WS_CH29_002"
+  ],
+  "drill_g9_letter_only_step": [
+   "EXT_G9_MF_2022_006",
+   "EXT_G9_MF_2020_010",
+   "EXT_G6_FP_2016_015",
+   "EXT_G6_FP_2019_003",
+   "EXT_G6_FP_2022_003",
+   "EXT_G6_FP_2018_036",
+   "EXT_G6_FP_2017_010",
+   "EXT_G6_FP_2017_032",
+   "EXT_G6_FP_2019_014",
+   "EXT_G6_FP_2019_023"
+  ],
+  "drill_g9_telegraphic": [
+   "EXT_G6_FP_2016_015",
+   "EXT_G6_FP_2019_003",
+   "EXT_G6_FP_2018_036",
+   "EXT_G6_FP_2017_010",
+   "EXT_G6_FP_2017_032",
+   "EXT_G6_FP_2019_023",
+   "EXT_G6_FP_2017_029",
+   "EXT_G6_FP_2018_018",
+   "EXT_G3_MF_2021_013",
+   "EXT_G6_FP_2017_030"
+  ],
+  "drill_g9_figure_missing": [
+   "EXT_G8_MF_2022_008"
+  ],
+  "drill_g9_no_real_hint": [
+   "EXT_G3_MF_2021_013",
+   "EXT_G2_PP_03_028",
+   "EXT_G2_PP_07_009",
+   "EXT_G3_MF_2020_006",
+   "EXT_G2_PP_06_009",
+   "EXT_G3_MF_2017_014",
+   "EXT_G2_PP_06_030",
+   "EXT_G2_PP_05_019",
+   "EXT_G3_MF_2023_003"
+  ],
+  "drill_g9_no_steps": [
+   "EXT_G3_MF_2021_013",
+   "EXT_G2_PP_03_028",
+   "EXT_G2_PP_07_009",
+   "EXT_G3_MF_2020_006",
+   "EXT_G2_PP_06_009",
+   "EXT_G3_MF_2017_014",
+   "EXT_G2_PP_06_030",
+   "EXT_G2_PP_05_019",
+   "EXT_G3_MF_2023_003"
+  ],
+  "daily_g3_no_useful_note": [
+   "VAR2_EXT_G3_MF_2018_002_04",
+   "VAR2_EXT_G3_MF_2017_006_02",
+   "VAR2_EXT_G3_MF_2016_002_04",
+   "BOOST_EXT_G3_MF_2018_002_06",
+   "BOOST_EXT_G3_MF_2020_005_07",
+   "BOOST_EXT_G3_MF_2021_003_05",
+   "BOOST_EXT_G3_MF_2019_008_05",
+   "BOOST_EXT_G3_MF_2017_010_07",
+   "BOOST_EXT_G3_MF_2018_006_06",
+   "VAR2_EXT_G3_MF_2008_011_04_p2b"
+  ],
+  "daily_g4_no_useful_note": [
+   "Q_DH_016"
+  ],
+  "daily_g4_last_step_no_answer": [
+   "Q_CH09_015"
+  ],
+  "daily_g5_last_step_no_answer": [
+   "EXT_G5_WS_B4_024",
+   "EXT_G5_WS_B4_025",
+   "EXT_G5_WS_B2_005",
+   "EXT_G5_WS_B4_023"
+  ],
+  "daily_g5_telegraphic": [
+   "EXT_G5_WS_B6_022"
+  ],
+  "daily_g5_forbidden_word": [
+   "EXT_G5_WS_B3_018",
+   "EXT_G5_WS_B4_021"
+  ],
+  "daily_stored_g2_no_real_hint": [
+   "EXT_G3_MF_2015_006",
+   "EXT_G3_MF_2012_001",
+   "EXT_G3_MF_2009_008",
+   "EXT_G3_MF_2011_003",
+   "EXT_G2_PP_04_023",
+   "EXT_G2_PP_05_031",
+   "EXT_G3_MF_2023_014",
+   "EXT_G3_MF_2019_003",
+   "EXT_G3_MF_2011_012",
+   "EXT_G3_MF_2021_014"
+  ],
+  "daily_stored_g2_letter_only_step": [
+   "EXT_G3_MF_2015_006",
+   "EXT_G3_MF_2012_001",
+   "EXT_G3_MF_2009_008",
+   "EXT_G3_MF_2011_003",
+   "EXT_G2_PP_04_023",
+   "EXT_G2_PP_05_031",
+   "EXT_G3_MF_2023_014",
+   "EXT_G3_MF_2019_003",
+   "EXT_G3_MF_2011_012",
+   "EXT_G3_MF_2021_014"
+  ],
+  "daily_stored_g2_steps_lt2": [
+   "EXT_G3_MF_2015_006",
+   "EXT_G3_MF_2012_001",
+   "EXT_G3_MF_2009_008",
+   "EXT_G3_MF_2011_003",
+   "EXT_G2_PP_04_023",
+   "EXT_G2_PP_05_031",
+   "EXT_G3_MF_2023_014",
+   "EXT_G3_MF_2019_003",
+   "EXT_G3_MF_2011_012",
+   "EXT_G3_MF_2021_014"
+  ],
+  "daily_stored_g2_no_steps": [
+   "EXT_G3_MF_2015_006",
+   "EXT_G3_MF_2012_001",
+   "EXT_G3_MF_2009_008",
+   "EXT_G3_MF_2011_003",
+   "EXT_G2_PP_04_023",
+   "EXT_G2_PP_05_031",
+   "EXT_G3_MF_2023_014",
+   "EXT_G3_MF_2019_003",
+   "EXT_G3_MF_2011_012",
+   "EXT_G3_MF_2021_014"
+  ],
+  "daily_stored_g2_filler_hint": [
+   "EXT_G3_MF_2015_006",
+   "EXT_G3_MF_2012_001",
+   "EXT_G3_MF_2009_008",
+   "EXT_G3_MF_2011_003",
+   "EXT_G2_PP_04_023",
+   "EXT_G2_PP_05_031",
+   "EXT_G3_MF_2023_014",
+   "EXT_G3_MF_2019_003",
+   "EXT_G3_MF_2011_012",
+   "EXT_G3_MF_2021_014"
+  ],
+  "daily_stored_g2_figure_missing": [
+   "EXT_G2_PP_01_038",
+   "EXT_G3_MF_2012_013",
+   "EXT_G3_MF_2011_010",
+   "EXT_G2_PP_03_005",
+   "EXT_G2_PP_01_021",
+   "EXT_G2_PP_04_004",
+   "EXT_G2_PP_02_024",
+   "EXT_G2_PP_07_017",
+   "EXT_G3_MF_2018_001",
+   "EXT_G2_PP_07_024"
+  ],
+  "daily_stored_g2_telegraphic": [
+   "EXT_G3_MF_2011_008",
+   "EXT_G3_MF_2019_005",
+   "EXT_G3_MF_2013_010",
+   "EXT_G3_MF_2018_015",
+   "EXT_G3_MF_2019_011",
+   "EXT_G3_MF_2019_010",
+   "EXT_G3_MF_2008_011",
+   "EXT_G3_MF_2022_003",
+   "EXT_G3_MF_2019_001",
+   "EXT_G3_MF_2021_010"
+  ],
+  "daily_stored_g2_names_other_letter": [
+   "EXT_G3_MF_2018_006",
+   "EXT_G3_MF_2018_008",
+   "EXT_G3_MF_2022_012",
+   "EXT_G3_MF_2014_008",
+   "EXT_G3_MF_2016_004",
+   "EXT_G3_MF_2014_009",
+   "EXT_G3_MF_2018_007",
+   "EXT_G3_MF_2014_010",
+   "EXT_G3_MF_2022_013",
+   "EXT_G3_MF_2014_004"
+  ],
+  "daily_stored_g2_last_step_no_answer": [
+   "EXT_G3_MF_2024_003",
+   "EXT_G3_MF_2024_005",
+   "EXT_G3_MF_2024_009",
+   "EXT_G3_MF_2024_001",
+   "EXT_G3_MF_2024_010",
+   "EXT_G3_MF_2024_013",
+   "EXT_G3_MF_2024_012",
+   "EXT_G3_MF_2024_008",
+   "EXT_G3_MF_2024_011",
+   "EXT_G3_MF_2024_002"
+  ],
+  "daily_stored_g2_duplicate_options": [
+   "EXT_G2_PP_02_023"
+  ],
+  "daily_stored_g6_filler_hint": [
+   "EXT_G6_FP_2016_012",
+   "EXT_G6_FP_2024_006",
+   "EXT_G6_FP_2024_008",
+   "EXT_G6_FP_2019_010",
+   "EXT_G6_FP_2024_031",
+   "EXT_G6_FP_2025_020",
+   "EXT_G6_FP_2019_030",
+   "EXT_G6_FP_2024_029",
+   "EXT_G6_FP_2017_022",
+   "EXT_G6_FP_2018_030"
+  ],
+  "daily_stored_g6_letter_only_step": [
+   "EXT_G6_FP_2016_012",
+   "EXT_G6_FP_2024_006",
+   "EXT_G6_FP_2024_008",
+   "EXT_G6_FP_2019_010",
+   "EXT_G6_FP_2024_031",
+   "EXT_G6_FP_2019_030",
+   "EXT_G6_FP_2024_029",
+   "EXT_G6_FP_2017_022",
+   "EXT_G6_FP_2018_030",
+   "EXT_G6_FP_2019_017"
+  ],
+  "daily_stored_g6_telegraphic": [
+   "EXT_G6_FP_2019_017",
+   "EXT_G6_FP_2021_015",
+   "EXT_G6_FP_2018_023",
+   "EXT_G6_FP_2022_027",
+   "EXT_G6_FP_2020_031",
+   "EXT_G6_FP_2017_016",
+   "EXT_G6_FP_2016_004",
+   "EXT_G6_FP_2020_027",
+   "EXT_G6_FP_2019_032",
+   "EXT_G6_FP_2021_016"
+  ],
+  "daily_stored_g6_figure_missing": [
+   "EXT_G6_FP_2025_019",
+   "EXT_G6_FP_2024_015",
+   "EXT_G6_FP_2025_006",
+   "EXT_G6_FP_2024_017",
+   "EXT_G6_FP_2025_026"
+  ],
+  "daily_stored_g6_steps_lt2": [
+   "EXT_G6_FP_2023_038"
+  ],
+  "daily_stored_g6_last_step_no_answer": [
+   "EXT_G6_FP_2023_038"
+  ],
+  "daily_stored_g7_steps_lt2": [
+   "EXT_G7_WS_CH12_006",
+   "EXT_G7_WS_CH13_005",
+   "EXT_G7_WS_CH15_001",
+   "EXT_G7_WS_CH14_012",
+   "EXT_G7_WS_CH23_004",
+   "EXT_G7_WS_CH15_011",
+   "EXT_G7_WS_CH29_004",
+   "EXT_G7_WS_CH14_009",
+   "EXT_G7_WS_CH06_012",
+   "EXT_G7_WS_CH09_003"
+  ],
+  "daily_stored_g7_filler_hint": [
+   "EXT_G7_WS_CH15_001",
+   "EXT_G7_WS_CH14_012",
+   "EXT_G7_WS_CH23_004",
+   "EXT_G7_WS_CH15_011",
+   "EXT_G7_WS_CH14_009",
+   "EXT_G7_WS_CH06_012",
+   "EXT_G7_WS_CH14_003",
+   "EXT_G7_WS_CH06_016",
+   "EXT_G7_WS_CH08_004",
+   "EXT_G7_WS_CH14_010"
+  ],
+  "daily_stored_g7_last_step_no_answer": [
+   "EXT_G8_MF_2024_004",
+   "EXT_G7_WS_CH23_004",
+   "EXT_G7_WS_CH29_004",
+   "EXT_G7_WS_CH09_003",
+   "EXT_G7_WS_CH29_005",
+   "EXT_G7_WS_CH28_003",
+   "EXT_G7_WS_CH16_005",
+   "EXT_G7_WS_CH29_008",
+   "EXT_G7_WS_CH29_006",
+   "EXT_G8_MF_2022_006"
+  ],
+  "daily_stored_g7_telegraphic": [
+   "EXT_G6_FP_2020_031",
+   "EXT_G6_FP_2019_040",
+   "EXT_G6_FP_2018_023",
+   "EXT_G6_FP_2019_017",
+   "EXT_G6_FP_2016_009",
+   "EXT_G6_FP_2021_016",
+   "EXT_G6_FP_2016_022"
+  ],
+  "daily_stored_g7_letter_only_step": [
+   "EXT_G6_FP_2020_031",
+   "EXT_G6_FP_2019_040",
+   "EXT_G6_FP_2021_033",
+   "EXT_G6_FP_2016_040",
+   "EXT_G6_FP_2021_039",
+   "EXT_G6_FP_2017_001",
+   "EXT_G6_FP_2022_028",
+   "EXT_G6_FP_2022_015",
+   "EXT_G6_FP_2018_023",
+   "EXT_G6_FP_2024_018"
+  ],
+  "daily_stored_g7_figure_missing": [
+   "EXT_G8_MF_2021_004",
+   "EXT_G8_MF_2022_008"
+  ],
+  "daily_stored_g8_steps_lt2": [
+   "EXT_G7_WS_CH14_005",
+   "EXT_G7_WS_CH14_012",
+   "EXT_G7_WS_CH14_010",
+   "EXT_G7_WS_CH15_011",
+   "EXT_G7_WS_CH16_004",
+   "EXT_G7_WS_CH29_003",
+   "EXT_G7_WS_CH16_001",
+   "EXT_G7_WS_CH05_002",
+   "EXT_G7_WS_CH14_009",
+   "EXT_G7_WS_CH11_003"
+  ],
+  "daily_stored_g8_filler_hint": [
+   "EXT_G7_WS_CH14_005",
+   "EXT_G9_MF_2020_008",
+   "EXT_G9_MF_2020_009",
+   "EXT_G9_MF_2020_002",
+   "EXT_G7_WS_CH14_012",
+   "EXT_G9_MF_2023_014",
+   "EXT_G6_FP_2024_035",
+   "EXT_G7_WS_CH14_010",
+   "EXT_G9_MF_2024_011",
+   "EXT_G7_WS_CH15_011"
+  ],
+  "daily_stored_g8_forbidden_word": [
+   "EXT_G9_MF_2020_005"
+  ],
+  "daily_stored_g8_figure_missing": [
+   "EXT_G9_MF_2022_002",
+   "EXT_G8_MF_2022_008",
+   "EXT_G8_MF_2021_004",
+   "EXT_G9_MF_2020_014",
+   "EXT_G8_MF_2020_002",
+   "EXT_G9_MF_2022_005",
+   "EXT_G8_MF_2020_014",
+   "EXT_G9_MF_2020_015",
+   "EXT_G8_MF_2023_010"
+  ],
+  "daily_stored_g8_letter_only_step": [
+   "EXT_G9_MF_2020_009",
+   "EXT_G6_FP_2024_035",
+   "EXT_G6_FP_2016_040",
+   "EXT_G9_MF_2023_010",
+   "EXT_G6_FP_2022_028",
+   "EXT_G8_MF_2020_006",
+   "EXT_G9_MF_2021_013",
+   "EXT_G6_FP_2017_001",
+   "EXT_G6_FP_2019_040",
+   "EXT_G9_MF_2020_010"
+  ],
+  "daily_stored_g8_last_step_no_answer": [
+   "EXT_G7_WS_CH16_004",
+   "EXT_G7_WS_CH29_003",
+   "EXT_G8_MF_2022_006",
+   "EXT_G8_MF_2024_004",
+   "EXT_G7_WS_CH16_001",
+   "EXT_G7_WS_CH05_002",
+   "EXT_G7_WS_CH23_004",
+   "EXT_G7_WS_CH20_001",
+   "EXT_G7_WS_CH17_009",
+   "EXT_G7_WS_CH22_003"
+  ],
+  "daily_stored_g8_telegraphic": [
+   "EXT_G6_FP_2019_040",
+   "EXT_G6_FP_2020_031"
+  ],
+  "daily_stored_g9_steps_lt2": [
+   "EXT_G7_WS_CH15_011",
+   "EXT_G7_WS_CH16_004",
+   "EXT_G7_WS_CH14_005",
+   "EXT_G7_WS_CH14_009",
+   "EXT_G7_WS_CH15_001",
+   "EXT_G7_WS_CH11_003",
+   "EXT_G7_WS_CH29_003",
+   "EXT_G7_WS_CH14_012",
+   "EXT_G7_WS_CH16_001",
+   "EXT_G7_WS_CH14_010"
+  ],
+  "daily_stored_g9_filler_hint": [
+   "EXT_G7_WS_CH15_011",
+   "EXT_G9_MF_2020_002",
+   "EXT_G9_MF_2024_008",
+   "EXT_G9_MF_2024_011",
+   "EXT_G9_MF_2024_010",
+   "EXT_G7_WS_CH14_005",
+   "EXT_G9_MF_2022_003",
+   "EXT_G9_MF_2022_010",
+   "EXT_G9_MF_2020_009",
+   "EXT_G7_WS_CH14_009"
+  ],
+  "daily_stored_g9_forbidden_word": [
+   "EXT_G9_MF_2020_005"
+  ],
+  "daily_stored_g9_last_step_no_answer": [
+   "EXT_G7_WS_CH16_004",
+   "EXT_G7_WS_CH29_003",
+   "EXT_G7_WS_CH16_001",
+   "EXT_G7_WS_CH20_001",
+   "EXT_G7_WS_CH05_002",
+   "EXT_G7_WS_CH01_005",
+   "EXT_G7_WS_CH22_003",
+   "EXT_G7_WS_CH02_001"
+  ],
+  "daily_stored_g9_figure_missing": [
+   "EXT_G9_MF_2022_002",
+   "EXT_G8_MF_2022_008",
+   "EXT_G9_MF_2020_014",
+   "EXT_G9_MF_2020_015",
+   "EXT_G9_MF_2022_005"
+  ],
+  "daily_stored_g9_letter_only_step": [
+   "EXT_G9_MF_2020_010",
+   "EXT_G9_MF_2020_009",
+   "EXT_G9_MF_2021_013",
+   "EXT_G9_MF_2023_010",
+   "EXT_G8_MF_2020_006",
+   "EXT_G6_FP_2022_028",
+   "EXT_G6_FP_2019_040",
+   "EXT_G6_FP_2024_035",
+   "EXT_G6_FP_2017_001",
+   "EXT_G6_FP_2016_040"
+  ],
+  "daily_stored_g9_telegraphic": [
+   "EXT_G6_FP_2019_040"
+  ],
+  "mock_g2_pyq_no_steps_no_note": [
+   "EXT_G2_PP_01_001",
+   "EXT_G2_PP_01_002",
+   "EXT_G2_PP_01_007",
+   "EXT_G2_PP_01_009",
+   "EXT_G2_PP_01_010",
+   "EXT_G2_PP_01_011",
+   "EXT_G2_PP_01_012",
+   "EXT_G2_PP_01_013",
+   "EXT_G2_PP_01_014",
+   "EXT_G2_PP_01_015"
+  ],
+  "mock_g2_generated_no_steps_no_note": [
+   "VAR_G2_vary_addition_subtraction_V03",
+   "VAR_G2_vary_addition_subtraction_V04",
+   "VAR_G2_vary_addition_subtraction_V05",
+   "VAR_G2_vary_addition_subtraction_V06",
+   "VAR_G2_vary_addition_subtraction_V08",
+   "VAR_G2_vary_addition_subtraction_V101",
+   "VAR_G2_vary_addition_subtraction_V11",
+   "VAR_G2_vary_addition_subtraction_V111",
+   "VAR_G2_vary_addition_subtraction_V119",
+   "VAR_G2_vary_addition_subtraction_V123"
+  ],
+  "mock_g3_pyq_no_steps_no_note": [
+   "EXT_G3_MF_2008_001",
+   "EXT_G3_MF_2008_002",
+   "EXT_G3_MF_2008_003",
+   "EXT_G3_MF_2008_004",
+   "EXT_G3_MF_2008_005",
+   "EXT_G3_MF_2008_007",
+   "EXT_G3_MF_2008_008",
+   "EXT_G3_MF_2008_009",
+   "EXT_G3_MF_2008_010",
+   "EXT_G3_MF_2008_011"
+  ],
+  "mock_g3_generated_no_steps_no_note": [
+   "VAR_G3_vary_addition_subtraction_V03",
+   "VAR_G3_vary_addition_subtraction_V06",
+   "VAR_G3_vary_addition_subtraction_V100",
+   "VAR_G3_vary_addition_subtraction_V104",
+   "VAR_G3_vary_addition_subtraction_V107",
+   "VAR_G3_vary_addition_subtraction_V11",
+   "VAR_G3_vary_addition_subtraction_V110",
+   "VAR_G3_vary_addition_subtraction_V115",
+   "VAR_G3_vary_addition_subtraction_V124",
+   "VAR_G3_vary_addition_subtraction_V126"
+  ],
+  "mock_g6_generated_no_steps_no_note": [
+   "VAR_G6_vary_angles_V02",
+   "VAR_G6_vary_angles_V05",
+   "VAR_G6_vary_angles_V106",
+   "VAR_G6_vary_angles_V108",
+   "VAR_G6_vary_angles_V128",
+   "VAR_G6_vary_angles_V13",
+   "VAR_G6_vary_angles_V130",
+   "VAR_G6_vary_angles_V131",
+   "VAR_G6_vary_angles_V148",
+   "VAR_G6_vary_angles_V167"
+  ],
+  "mock_g7_generated_no_steps_no_note": [
+   "VAR_G7_vary_angles_V104",
+   "VAR_G7_vary_angles_V108",
+   "VAR_G7_vary_angles_V110",
+   "VAR_G7_vary_angles_V112",
+   "VAR_G7_vary_angles_V120",
+   "VAR_G7_vary_angles_V121",
+   "VAR_G7_vary_angles_V124",
+   "VAR_G7_vary_angles_V13",
+   "VAR_G7_vary_angles_V151",
+   "VAR_G7_vary_angles_V153"
+  ],
+  "mock_g8_generated_no_steps_no_note": [
+   "VAR_G8_vary_equation_V10",
+   "VAR_G8_vary_equation_V106",
+   "VAR_G8_vary_equation_V11",
+   "VAR_G8_vary_equation_V110",
+   "VAR_G8_vary_equation_V115",
+   "VAR_G8_vary_equation_V116",
+   "VAR_G8_vary_equation_V119",
+   "VAR_G8_vary_equation_V121",
+   "VAR_G8_vary_equation_V131",
+   "VAR_G8_vary_equation_V134"
+  ],
+  "mock_g9_generated_no_steps_no_note": [
+   "VAR_G9_vary_equation_V03",
+   "VAR_G9_vary_equation_V09",
+   "VAR_G9_vary_equation_V100",
+   "VAR_G9_vary_equation_V104",
+   "VAR_G9_vary_equation_V105",
+   "VAR_G9_vary_equation_V106",
+   "VAR_G9_vary_equation_V107",
+   "VAR_G9_vary_equation_V108",
+   "VAR_G9_vary_equation_V11",
+   "VAR_G9_vary_equation_V110"
+  ],
+  "worked_practice_other_grade": [
+   "WE_0001->VAR_EXT_G9_MF_2023_001_03",
+   "WE_0001->BOOST_EXT_G6_FP_2022_040_05",
+   "WE_0002->BOOST_EXT_G7_WS_CH21_008_05",
+   "WE_0003->VAR2_EXT_G3_MF_2008_009_03",
+   "WE_0003->VAR2_EXT_G3_MF_2020_004_02",
+   "WE_0003->VAR_EXT_G8_MF_2024_001_05_b2",
+   "WE_0004->VAR2_EXT_G8_MF_2023_006_02",
+   "WE_0004->VAR2_EXT_G6_FP_2025_005_01",
+   "WE_0004->VAR_EXT_G8_MF_2021_002_04",
+   "WE_0005->EXT_G7_WS_CH17_008"
+  ],
+  "worked_telegraphic": [
+   "WE_0005",
+   "WE_0039",
+   "WE_0040",
+   "WE_0041",
+   "WE_0042",
+   "WE_0043",
+   "WE_0044",
+   "WE_0065",
+   "WE_0067",
+   "WE_0068"
+  ],
+  "worked_figure_missing": [
+   "WE_0026",
+   "WE_0030",
+   "WE_0033",
+   "WE_0046",
+   "WE_0177",
+   "WE_0179",
+   "WE_0180"
+  ],
+  "worked_steps_lt2": [
+   "WE_0174",
+   "WE_0175",
+   "WE_0189",
+   "WE_0190",
+   "WE_0191",
+   "WE_0192",
+   "WE_0198",
+   "WE_0199"
+  ],
+  "flashcard_forbidden_word": [
+   "FC_G3_ROMAN_004",
+   "FC_G5_PCT_007_V2",
+   "FC_G6_PCT2_003_V3"
+  ]
+ }
+}

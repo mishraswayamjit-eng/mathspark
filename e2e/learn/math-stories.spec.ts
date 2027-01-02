@@ -4,8 +4,9 @@ import { waitForDataLoad } from '../helpers/wait';
 
 // /learn/stories: the stories for the child's grade (data/math-stories.json),
 // a "Kind of story" chip row (All + only the categories that have a story for
-// this grade), and cards that open (aria-expanded) to the story, its maths
-// connection, Sparky's challenge and a "Think about it..." hint toggle.
+// this grade), and cards that open (aria-expanded) to the story and its maths
+// connection. "Sparky's challenge" is hidden until the stories carry checked answers
+// (owner decision, 1 Jan 2027; src/lib/storyChallenge.ts): no story has one yet.
 // The default test child is in Grade 4, which has stories in several categories.
 
 async function openStories(page: Page): Promise<void> {
@@ -58,7 +59,6 @@ test.describe('Math Stories — card interaction', () => {
     await expect(card).toHaveAttribute('aria-expanded', 'true');
 
     await expect(page.getByText('Maths connection', { exact: true })).toBeVisible();
-    await expect(page.getByText("Sparky's challenge", { exact: true })).toBeVisible();
 
     // Tapping again closes it
     await card.click();
@@ -66,21 +66,12 @@ test.describe('Math Stories — card interaction', () => {
     await expect(page.getByText('Maths connection', { exact: true })).toHaveCount(0);
   });
 
-  test("Sparky's challenge has a hint toggle", async ({ authenticatedPage: page }) => {
+  test("no Sparky's challenge is shown while the stories have no answers", async ({ authenticatedPage: page }) => {
     await openStories(page);
     await storyCards(page).first().click();
-
-    const hintBtn = page.getByRole('button', { name: /think about it/i });
-    await expect(hintBtn).toBeVisible();
-    await expect(hintBtn).toHaveAttribute('aria-expanded', 'false');
-    await hintBtn.click();
-
-    const hint = page.getByRole('note').filter({ hasText: /try working it out/i });
-    await expect(hint).toBeVisible();
-    const hideBtn = page.getByRole('button', { name: 'Hide hint' });
-    await expect(hideBtn).toHaveAttribute('aria-expanded', 'true');
-    await hideBtn.click();
-    await expect(hint).toHaveCount(0);
+    await expect(page.getByText('Maths connection', { exact: true })).toBeVisible();
+    await expect(page.getByText("Sparky's challenge", { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /think about it|check my answer/i })).toHaveCount(0);
   });
 
   test('category filter narrows the stories to that kind', async ({ authenticatedPage: page }) => {

@@ -94,6 +94,9 @@ test.describe('Test Results — a closer look', () => {
     await expect(q1).toHaveAttribute('aria-expanded', 'true');
     // The keyed answer is always marked; the child's own answer is marked too
     await expect(page.getByText(/(Your answer|Right answer)/).first()).toBeVisible();
+    // The opened question has its own "Ask Sparky" (the test is marked); it opens the chat
+    await page.getByRole('button', { name: 'Ask Sparky' }).first().click();
+    await expect(page.getByRole('dialog', { name: 'Sparky chat' })).toBeVisible({ timeout: 15_000 });
   });
 
   test('Study plan shows the plan', async ({ authenticatedPage: page }) => {

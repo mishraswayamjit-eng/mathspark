@@ -33,6 +33,8 @@ import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
 import DailySkeleton from './DailySkeleton';
 import { PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
 import { DAILY_XP_ALL_EARNED_LINE } from '@/lib/xpCapNote';
+import { optionNote } from '@/lib/kindNote';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
 
 // ── Adapt JSON question → QuestionCard's Question type ───────────────────────
 
@@ -62,10 +64,12 @@ function adaptQuestion(
       text: s.text,
       latex: s.latex,
     })) as StepItem[],
-    misconceptionA: '',
-    misconceptionB: '',
-    misconceptionC: '',
-    misconceptionD: '',
+    // The notes come with the grades built from the bank; the screen shows one only
+    // through the kind-note gate (optionNote).
+    misconceptionA: cq.misconceptions?.A ?? '',
+    misconceptionB: cq.misconceptions?.B ?? '',
+    misconceptionC: cq.misconceptions?.C ?? '',
+    misconceptionD: cq.misconceptions?.D ?? '',
     source: 'daily_challenge',
   };
   // The figure and narration, when the server sent them (Grades 3, 4 and 5).
@@ -248,6 +252,10 @@ export default function DailyChallengePage() {
     const pickIndex = answered && selected ? 'ABCD'.indexOf(selected) : -1;
     publishScreenContext({
       screen: 'practice',
+      // A bank question (Grades 3-5, the ones that come with their notes): the chat reads
+      // it, and once answered its verified steps, from the bank by id. A stored copy
+      // (other grades) is described by its words only.
+      questionId: liveQuestion.misconceptions && liveQuestion.sourceId ? liveQuestion.sourceId : undefined,
       topicName: 'Daily Challenge',
       questionText: liveQuestion.questionText,
       options,
@@ -473,6 +481,7 @@ export default function DailyChallengePage() {
   const totalQ = challenge.questions.length;
   const doneCount = currentIdx + (answered ? 1 : 0);
   const isLast = currentIdx + 1 >= totalQ;
+  const mistakeNote = answered && !isCorrect ? optionNote(adaptedQuestion, selected, true) : '';
 
   // The same stage as a practice session (practice.html): the question card on
   // the stage, the answer panel inside it once answered, the one button that
@@ -551,6 +560,14 @@ export default function DailyChallengePage() {
                       </p>
                     </div>
 
+                    {/* The note for the choice picked, when a real one exists (the right answer is ticked) */}
+                    {mistakeNote && (
+                      <div className="ui-hint">
+                        <p className="text-caption font-extrabold mb-0.5 inline-flex items-center gap-1"><Icon name="hint" size={16} tone="hint" /> Common mistake</p>
+                        <p className="text-label">{mistakeNote}</p>
+                      </div>
+                    )}
+
                     {/* Hints */}
                     {hintLevel > 0 && (
                       <HintSystem
@@ -574,6 +591,7 @@ export default function DailyChallengePage() {
         }
         footer={answered ? (
           <ActionBar aria-label="Question actions">
+            <AskSparkyButton compact />
             <Button
               variant={isCorrect ? 'good' : 'primary'}
               iconEnd="arrow-right"

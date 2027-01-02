@@ -28,8 +28,11 @@ function offered(grade: number) {
 }
 
 describe('the drill band rule', () => {
-  it('takes the child\'s grade, the grades below and one grade above', () => {
-    expect(inDrillBand(2, 4)).toBe(true);
+  it('takes the child\'s grade, one grade below and one grade above (owner decision, 1 Jan 2027)', () => {
+    expect(inDrillBand(2, 4)).toBe(false);
+    expect(inDrillBand(3, 4)).toBe(true);
+    expect(inDrillBand(3, 5)).toBe(false);
+    expect(inDrillBand(4, 5)).toBe(true);
     expect(inDrillBand(4, 4)).toBe(true);
     expect(inDrillBand(5, 4)).toBe(true);
     expect(inDrillBand(6, 4)).toBe(false);
@@ -97,8 +100,9 @@ describe('Grades 4 and 5 (numbers reported with the change)', () => {
 
   it('pins the session counts so a change to the bank or the rule is seen', () => {
     // Before the help rule (src/lib/drillHelp.ts, Jan 2027): 27 and 55 sessions.
-    expect(count(4)).toEqual({ sessions: 19, questions: 190 });
-    expect(count(5)).toEqual({ sessions: 44, questions: 440 });
+    // Before the one-grade-below floor (1 Jan 2027): 19 and 44 sessions.
+    expect(count(4)).toEqual({ sessions: 17, questions: 170 });
+    expect(count(5)).toEqual({ sessions: 40, questions: 400 });
   });
 
   it('leaves a level where every question can be given exactly as the bank has it', () => {

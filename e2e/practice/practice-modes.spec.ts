@@ -55,11 +55,10 @@ test.describe('Daily Challenge — /practice/daily', () => {
     await expect(optionA).toBeVisible({ timeout: 10_000 });
     await optionA.click();
 
-    // Right or not, the answer panel opens with one button to move on
-    await expect(
-      page.getByRole('group', { name: 'Question actions' })
-        .getByRole('button', { name: /^(Next|Got it|See results)$/ }),
-    ).toBeVisible({ timeout: 10_000 });
+    // Right or not, the answer panel opens with one button to move on, and Ask Sparky beside it
+    const actions = page.getByRole('group', { name: 'Question actions' });
+    await expect(actions.getByRole('button', { name: /^(Next|Got it|See results)$/ })).toBeVisible({ timeout: 10_000 });
+    await expect(actions.getByRole('button', { name: 'Ask Sparky' })).toBeVisible();
     // The answer is locked in: no answer card can be tapped any more (the right
     // one now shows a tick instead of its letter)
     await expect(

@@ -30,11 +30,29 @@ const GENERIC_HINTS = new Set<string>([
   'apply the formula step by step',
 ]);
 
+/**
+ * Templated hints that name only the topic (written by a generator for whole batches),
+ * compared after `normHint`. Kept in step with GENERIC_HINT_TEMPLATES in the script.
+ */
+const GENERIC_HINT_TEMPLATES: readonly RegExp[] = [
+  /^read the question carefully\. this tests your understanding of [^.]+\. identify what information is given and what you need to find$/,
+  /^write down the key formula or relationship for [^.]+\. think step by step about how to connect the given values to the answer$/,
+  /^try a simpler version of the problem first, then apply the same method to the actual numbers$/,
+  /^try a simpler version with smaller numbers to check your method works, then apply it to the real question$/,
+];
+
 /** A step that only names an option letter ("The answer is C.", "Answer: A"), or is empty. */
 const LETTER_STEP = /^(?:the (?:correct )?answer is|answer:)\s*(?:option\s*)?\(?[A-D]?\)?\s*[.!]?$/i;
 
 /** A step with no working in it. */
-const FILLER_STEP = /^(?:apply the relevant formula or method\b|identify: this is an? .* problem\. note the given information)/i;
+const FILLER_STEP =
+  /^(?:apply the relevant formula or method\b|identify: this is an? .* problem\. note the given information|follow bodmas: brackets, orders, division\/multiplication, addition\/subtraction\.?$)/i;
+
+/**
+ * A step that only states the answer's value ("The answer is 48"): no working, so it does
+ * not count as a step of a worked solution (a solution may still end with one).
+ */
+const ANSWER_ONLY_STEP = /^(?:so,? )?the (?:correct |final )?answer is\s*(?:\S+\s*){1,4}[.!]?$/i;
 
 function normHint(text: string): string {
   return text.replace(/\s+/g, ' ').trim().toLowerCase().replace(/[.!?]+$/, '').trim();
@@ -43,7 +61,8 @@ function normHint(text: string): string {
 /** True when a hint is boilerplate that says nothing about the question (or is blank). */
 export function isPlaceholderHint(text: unknown): boolean {
   if (typeof text !== 'string' || text.trim() === '') return true;
-  return GENERIC_HINTS.has(normHint(text));
+  const n = normHint(text);
+  return GENERIC_HINTS.has(n) || GENERIC_HINT_TEMPLATES.some((t) => t.test(n));
 }
 
 interface StepLike {
@@ -72,13 +91,13 @@ export function isLetterOnlyStep(s: unknown): boolean {
   return LETTER_STEP.test(stepText(s));
 }
 
-/** The steps that carry working (not blank, not a letter, not filler). */
+/** The steps that carry working (not blank, not a letter, not filler, not a bare "The answer is 48"). */
 export function realSteps(steps: unknown): unknown[] {
   if (!Array.isArray(steps)) return [];
   return steps.filter((s) => {
     const t = stepText(s);
     if (!t && !stepLatex(s)) return false;
-    return !LETTER_STEP.test(t) && !FILLER_STEP.test(t);
+    return !LETTER_STEP.test(t) && !FILLER_STEP.test(t) && !ANSWER_ONLY_STEP.test(t);
   });
 }
 

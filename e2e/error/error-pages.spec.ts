@@ -54,13 +54,26 @@ test.describe('Invalid route params', () => {
     await expect(page.getByRole('heading', { name: 'Your results' })).toHaveCount(0);
   });
 
+  // A server failure is not a reason to leave: the test (or its results) says it did not
+  // load, with Try again and a way back to Tests, and the child stays where they were.
+  for (const path of ['/test/e2e-server-fails', '/test/e2e-server-fails/results']) {
+    test(`a server failure on ${path} offers Try again and a way back, without leaving`, async ({ authenticatedPage: page }) => {
+      await page.route('**/api/mock-tests/e2e-server-fails', (route) => route.fulfill({ status: 500, body: '{}' }));
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await expect(page.getByRole('heading', { name: "That didn't load." })).toBeVisible({ timeout: 30_000 });
+      await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Back to Tests', exact: true })).toHaveAttribute('href', '/test');
+      expect(new URL(page.url()).pathname).toBe(path);
+    });
+  }
+
   test('invalid learn example ID shows a kind message and a way back', async ({ authenticatedPage: page }) => {
     await page.goto('/learn/examples/nonexistent-example', { waitUntil: 'domcontentloaded' });
 
     await expect(
-      page.getByRole('heading', { name: /^We couldn't (find|open) that example/ }),
+      page.getByRole('heading', { name: /^We couldn't find that example/ }),
     ).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'See all examples' })).toHaveAttribute('href', '/learn/examples');
     await expect(page.getByRole('link', { name: 'Back to examples' })).toHaveAttribute('href', '/learn/examples');
   });
 });
@@ -70,17 +83,23 @@ test.describe('Invalid route params', () => {
  * ──────────────────────────────────────────────────────────────────────────── */
 
 test.describe('Error recovery — retry buttons', () => {
-  test('"Try again" on a failed screen reloads it', async ({ authenticatedPage: page }) => {
-    // A worked example that does not exist shows the kind message with "Try again"
-    await page.goto('/learn/examples/bad-id-triggers-error', { waitUntil: 'domcontentloaded' });
-    const message = page.getByRole('heading', { name: /^We couldn't (find|open) that example/ });
-    await expect(message).toBeVisible({ timeout: 20_000 });
+  test('a load that does not come back says so, and "Try again" asks again', async ({ authenticatedPage: page }) => {
+    // The strategies request fails once (a server failure): the kind "That didn't load."
+    // state with "Try again", never the "No strategies found." empty state.
+    let failNext = true;
+    await page.route('**/api/strategies**', (route) => {
+      if (failNext) { failNext = false; return route.fulfill({ status: 500, body: '{}' }); }
+      return route.continue();
+    });
+    await page.goto('/learn/strategies', { waitUntil: 'domcontentloaded' });
+    const message = page.getByRole('heading', { name: "That didn't load." });
+    await expect(message).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: 'No strategies found.' })).toHaveCount(0);
 
-    // "Try again" reloads the page (it asks again, and the same kind message comes back)
-    const reloaded = page.waitForEvent('load', { timeout: 20_000 });
+    // "Try again" asks again in place (no page reload), and the strategies come back
     await page.getByRole('button', { name: 'Try again' }).click();
-    await reloaded;
-    await expect(message).toBeVisible({ timeout: 20_000 });
+    await expect(message).toHaveCount(0, { timeout: 30_000 });
+    await expect(page.locator('li > button[aria-expanded]').first()).toBeVisible({ timeout: 30_000 });
   });
 });
 

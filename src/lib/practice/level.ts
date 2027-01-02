@@ -91,11 +91,61 @@ export interface LevelOffer {
  * pinned level: the next level up (if any), then Mixed. The same list serves a level
  * that has run out of new questions (the next level up or Mixed, never the same level).
  */
-export function levelOffers(level: PracticeLevel | null): LevelOffer[] {
-  if (!level) return [{ level: 'hard', label: `Try ${LEVEL_LABEL.hard} next` }];
+export function levelOffers(level: PracticeLevel | null, counts?: LevelCounts | null): LevelOffer[] {
+  if (!level) return levelIsEmpty(counts, 'hard') ? [] : [{ level: 'hard', label: `Try ${LEVEL_LABEL.hard} next` }];
   const offers: LevelOffer[] = [];
-  const up = nextLevelUp(level);
+  // The next level up that has questions (from Easy, Hard when Medium has none).
+  let up = nextLevelUp(level);
+  while (up && levelIsEmpty(counts, up)) up = nextLevelUp(up);
   if (up) offers.push({ level: up, label: `Try ${LEVEL_LABEL[up]} next` });
   offers.push({ level: null, label: `Back to ${MIXED_LABEL}` });
   return offers;
+}
+
+// ── Which levels have questions ("level availability") ───────────────────────
+//
+// A level with no question to serve is not offered as if it had some: the topic page's
+// picker and the practice top bar show it disabled with a kind line. The counts come
+// from the server (src/lib/practice/levelCounts.ts: the same pool a pinned level draws
+// from, with the generated-source switches applied exactly as serving applies them).
+// Unknown counts (null: a failed read) change nothing: every level is offered, as before.
+
+/** How many questions each level can serve, for a topic or one chapter. */
+export type LevelCounts = Record<PracticeLevel, number>;
+
+/** Counts by stored difficulty ("Easy", "Medium", "Hard"); anything else is not counted. */
+export function countLevels(rows: Iterable<{ difficulty: string }>): LevelCounts {
+  const out: LevelCounts = { easy: 0, medium: 0, hard: 0 };
+  for (const r of Array.from(rows)) {
+    for (const l of PRACTICE_LEVELS) {
+      if (r.difficulty === DIFFICULTY_OF[l]) out[l] += 1;
+    }
+  }
+  return out;
+}
+
+/** True only when the counts are known and the level has no question (Mixed is never empty here). */
+export function levelIsEmpty(counts: LevelCounts | null | undefined, level: PracticeLevel | null): boolean {
+  return !!counts && level !== null && !(counts[level] > 0);
+}
+
+/** The level to use: the chosen one, or Mixed (null) when it is known to have no question. */
+export function usableLevel(choice: PracticeLevel | null, counts: LevelCounts | null | undefined): PracticeLevel | null {
+  return levelIsEmpty(counts, choice) ? null : choice;
+}
+
+/** A topic's level counts: the whole topic, and each chapter by id (a chapter with no row is absent). */
+export interface TopicLevelCounts {
+  all: LevelCounts;
+  chapters: Record<string, LevelCounts>;
+}
+
+/** One chapter's counts (none when it has no row). */
+export function chapterLevelCounts(levels: TopicLevelCounts, chapterId: string): LevelCounts {
+  return levels.chapters[chapterId] ?? { easy: 0, medium: 0, hard: 0 };
+}
+
+/** The kind line for a level with no question yet. */
+export function emptyLevelLine(level: PracticeLevel, where: 'topic' | 'chapter' = 'topic'): string {
+  return `No ${LEVEL_LABEL[level]} questions in this ${where} yet. Try another level.`;
 }

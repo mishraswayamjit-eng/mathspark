@@ -7,6 +7,7 @@ import PageHeader from '@/components/ui/PageHeader';
 import Card from '@/components/ui/Card';
 import ListRow from '@/components/ui/ListRow';
 import LoadingState from '@/components/ui/LoadingState';
+import LoadFailed from '@/components/ui/LoadFailed';
 import Note from '@/components/ui/Note';
 import Panes from '@/components/ui/Panes';
 import Icon, { type IconName } from '@/components/ui/Icon';
@@ -109,29 +110,48 @@ export default function IPMPredictorPage() {
   const [prediction, setPrediction] = useState<GradePrediction | null>(null);
   const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState(false);
+  // A request that did not come back: a kind "try again" where its content would be.
+  const [overviewFailed, setOverviewFailed] = useState(false);
+  const [overviewAttempt, setOverviewAttempt] = useState(0);
+  const [detailFailed, setDetailFailed] = useState(false);
+  const [detailAttempt, setDetailAttempt] = useState(0);
 
   // Load overview
   useEffect(() => {
+    let live = true;
+    setLoading(true);
+    setOverviewFailed(false);
     fetch('/api/ipm-predictor')
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`ipm-predictor ${r.status}`); return r.json(); })
       .then((data) => {
+        if (!live) return;
         setGradeSummaries(data.grades ?? []);
         setInsights(data.insights ?? null);
       })
-      .catch((err) => logError('[fetch]', err))
-      .finally(() => setLoading(false));
-  }, []);
+      .catch((err) => {
+        logError('[predictor] fetch', err);
+        if (live) setOverviewFailed(true);
+      })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, [overviewAttempt]);
 
   // Load grade detail
   useEffect(() => {
+    setDetailFailed(false);
     if (!selectedGrade) { setPrediction(null); return; }
+    let live = true;
     setDetailLoading(true);
     fetch(`/api/ipm-predictor?grade=${selectedGrade}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
-      .then((data) => setPrediction(data.prediction ?? null))
-      .catch((err) => logError('[fetch]', err))
-      .finally(() => setDetailLoading(false));
-  }, [selectedGrade]);
+      .then((r) => { if (!r.ok) throw new Error(`ipm-predictor grade ${r.status}`); return r.json(); })
+      .then((data) => { if (live) setPrediction(data.prediction ?? null); })
+      .catch((err) => {
+        logError('[predictor] fetch grade', err);
+        if (live) { setPrediction(null); setDetailFailed(true); }
+      })
+      .finally(() => { if (live) setDetailLoading(false); });
+    return () => { live = false; };
+  }, [selectedGrade, detailAttempt]);
 
   const grades = [2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -185,6 +205,13 @@ export default function IPMPredictorPage() {
           {(loading || detailLoading) && (
             <div className="tab:max-w-[760px]">
               <LoadingState rows={3} shape="card" label="Getting the predictions ready" />
+            </div>
+          )}
+
+          {/* A grade's prediction that did not come back */}
+          {!detailLoading && selectedGrade && detailFailed && (
+            <div className="tab:max-w-[760px]">
+              <LoadFailed onRetry={() => setDetailAttempt((n) => n + 1)} />
             </div>
           )}
 
@@ -265,8 +292,15 @@ export default function IPMPredictorPage() {
             </div>
           )}
 
+          {/* The overview that did not come back */}
+          {!loading && !selectedGrade && overviewFailed && (
+            <div className="tab:max-w-[760px]">
+              <LoadFailed onRetry={() => setOverviewAttempt((n) => n + 1)} />
+            </div>
+          )}
+
           {/* ── Overview (no grade selected) ───────────────────────────── */}
-          {!loading && !selectedGrade && !detailLoading && (
+          {!loading && !selectedGrade && !detailLoading && !overviewFailed && (
             <Panes
               lap="minmax(0,1fr) 420px"
               main={

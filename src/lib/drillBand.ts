@@ -6,14 +6,16 @@
  * Grades 6 to 9. Each drill question keeps the grade it came from
  * (`originalGrade`), so the band is decided from that.
  *
- * The band rule: a drill question is in a child's band when it was written for
- * their grade or below, or for one grade above (a stretch, never more).
- * Grade 4 gets Grades 2-5, Grade 5 gets Grades 2-6. The same rule holds for
- * every grade.
+ * The band rule (owner decision, 1 Jan 2027): a drill question is in a child's band
+ * when it was written for their grade, for one grade below, or for one grade above
+ * (a stretch, never more). Grade 4 gets Grades 3-5, Grade 5 gets Grades 4-6. The
+ * same rule holds for every grade. (Before: any lower grade, so a Grade 5 drill could
+ * hold a Grade 2 question.)
  *
  * A question is also never given when its answer cannot be checked against the
  * question bank (src/data/drillUnverified.ts): it is no longer in the bank, the
- * bank keys a different answer, or the bank has reworded it. Nor when it has no
+ * bank keys a different answer, or the bank has reworded it; nor when the bank holds it
+ * back (src/lib/heldBack.ts: its notes contradict its key). Nor when it has no
  * real help for a child who is stuck (src/lib/drillHelp.ts): no real hint, or no
  * worked solution (a single step "The answer is C.").
  *
@@ -28,9 +30,13 @@
 import { gradeInRange } from '@/lib/sharedUtils';
 import { DRILL_IDS_COPY_DIFFERS, DRILL_IDS_KEY_DIFFERS, DRILL_IDS_NOT_IN_BANK } from '@/data/drillUnverified';
 import { drillQuestionHasHelp } from '@/lib/drillHelp';
+import { isHeldBackQuestion } from '@/lib/heldBack';
 
 /** How many grades above the child's own grade a drill question may come from. */
 export const DRILL_GRADES_ABOVE = 1;
+
+/** How many grades below the child's own grade a drill question may come from. */
+export const DRILL_GRADES_BELOW = 1;
 
 /** Questions in one drill session; the drill page scores out of this. */
 export const DRILL_SESSION_SIZE = 10;
@@ -76,7 +82,11 @@ export interface DrillData {
 
 /** True when a question written for `originalGrade` is in the band of a `grade` child. */
 export function inDrillBand(originalGrade: unknown, grade: number): boolean {
-  return typeof originalGrade === 'number' && originalGrade <= grade + DRILL_GRADES_ABOVE;
+  return (
+    typeof originalGrade === 'number'
+    && originalGrade >= grade - DRILL_GRADES_BELOW
+    && originalGrade <= grade + DRILL_GRADES_ABOVE
+  );
 }
 
 const UNVERIFIED = new Set<string>([...DRILL_IDS_NOT_IN_BANK, ...DRILL_IDS_KEY_DIFFERS, ...DRILL_IDS_COPY_DIFFERS]);
@@ -93,14 +103,17 @@ function hasHelp(q: DrillQuestionRow): boolean {
   return known;
 }
 
-/** True when a drill question's answer cannot be checked against the question bank. */
+/**
+ * True when a drill question's answer cannot be checked against the question bank, or the
+ * bank holds that question back until a person resolves it (src/lib/heldBack.ts).
+ */
 export function isUnverifiedDrillQuestion(sourceId: string): boolean {
-  return UNVERIFIED.has(sourceId);
+  return UNVERIFIED.has(sourceId) || isHeldBackQuestion(sourceId);
 }
 
 /** True when a drill question may be given to a `grade` child: in band, with a checked answer and real help. */
 export function servableDrillQuestion(q: DrillQuestionRow, grade: number): boolean {
-  return inDrillBand(q.originalGrade, grade) && !UNVERIFIED.has(q.sourceId) && hasHelp(q);
+  return inDrillBand(q.originalGrade, grade) && !isUnverifiedDrillQuestion(q.sourceId) && hasHelp(q);
 }
 
 /**

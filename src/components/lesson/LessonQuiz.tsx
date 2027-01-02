@@ -10,14 +10,22 @@ import Stage from '@/components/ui/Stage';
 import ActionBar from '@/components/ui/ActionBar';
 import Icon from '@/components/ui/Icon';
 import Note from '@/components/ui/Note';
-import type { QuizQuestion } from '@/types/lesson';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
+import { quizLessonIndex } from '@/lib/lessonQuizMap';
+import type { Lesson, QuizQuestion } from '@/types/lesson';
 import { answerFormatHint, isQuizAnswerRight } from './quizAnswer';
+import LessonReview from './LessonReview';
+import { lessonTopicLook } from './learnLooks';
 
 interface LessonQuizProps {
   questions: QuizQuestion[];
   onComplete: (score: number, total: number) => void;
   /** The lesson level's name, for Sparky's screen note. */
   title?: string;
+  /** The level's lessons, for "See it again" after a miss. */
+  lessons?: Lesson[];
+  /** The lesson topic, for the slides' look in "See it again". */
+  topicSlug?: string;
 }
 
 function hasLatex(text: string): boolean {
@@ -31,13 +39,15 @@ const MISS_LINES = [
   'Almost! Have a look at this one.',
 ];
 
-export default function LessonQuiz({ questions, onComplete, title }: LessonQuizProps) {
+export default function LessonQuiz({ questions, onComplete, title, lessons, topicSlug }: LessonQuizProps) {
   const [qIndex, setQIndex] = useState(0);
   const [input, setInput] = useState('');
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [showHint, setShowHint] = useState(false);
   const [feedback, setFeedback] = useState<'correct' | 'miss' | null>(null);
+  // "See it again": the lessons shown again over the quiz, which keeps its place and score.
+  const [review, setReview] = useState<{ from: number; to: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
   const onCompleteRef = useRef(onComplete);
@@ -51,10 +61,12 @@ export default function LessonQuiz({ questions, onComplete, title }: LessonQuizP
   const formatHint = answerFormatHint(q.answer);
 
   // Tell Sparky the quiz question on screen and, once answered, how it was marked.
-  // SAFETY: never the answer.
+  // SAFETY: the answer only once it is on screen (after a miss). Published again when
+  // "See it again" closes, since the slides published their own note.
   useEffect(() => {
-    publishScreenContext(quizScreenContext(title, q.question, feedback));
-  }, [title, q.question, feedback]);
+    if (review) return;
+    publishScreenContext(quizScreenContext(title, q.question, feedback, feedback === 'miss' ? q.answer : undefined));
+  }, [title, q.question, q.answer, feedback, review]);
   useEffect(() => () => clearScreenContext(), []);
 
   // Focus input on new question
@@ -62,10 +74,11 @@ export default function LessonQuiz({ questions, onComplete, title }: LessonQuizP
     inputRef.current?.focus();
   }, [qIndex]);
 
-  // After a miss the child reads the answer and taps to go on: put the button under their finger.
+  // After a miss the child reads the answer and taps to go on: put the button under their finger
+  // (and again on coming back from "See it again").
   useEffect(() => {
-    if (feedback === 'miss') continueRef.current?.focus();
-  }, [feedback]);
+    if (feedback === 'miss' && !review) continueRef.current?.focus();
+  }, [feedback, review]);
 
   // Leaving the quiz: nothing fires afterwards.
   useEffect(() => {
@@ -81,6 +94,7 @@ export default function LessonQuiz({ questions, onComplete, title }: LessonQuizP
       timerRef.current = null;
     }
     setFeedback(null);
+    setReview(null);
     setInput('');
     setShowHint(false);
     if (isLast) {
@@ -115,6 +129,26 @@ export default function LessonQuiz({ questions, onComplete, title }: LessonQuizP
     },
     [check, feedback],
   );
+
+  /** After a miss: back to the lesson that teaches this question, else the level's lessons from the start. */
+  const seeItAgain = useCallback(() => {
+    if (!lessons || lessons.length === 0) return;
+    const i = quizLessonIndex(q, lessons);
+    setReview(i === null ? { from: 0, to: lessons.length - 1 } : { from: i, to: i });
+  }, [lessons, q]);
+
+  if (review && lessons) {
+    return (
+      <LessonReview
+        lessons={lessons}
+        from={review.from}
+        to={review.to}
+        look={topicSlug ? lessonTopicLook(topicSlug) : undefined}
+        title={title}
+        onClose={() => setReview(null)}
+      />
+    );
+  }
 
   // The quiz on the lesson stage: the question large on the stage card, the
   // buttons in an ActionBar (fixed to the bottom on a phone), Sparky beside it
@@ -235,6 +269,14 @@ export default function LessonQuiz({ questions, onComplete, title }: LessonQuizP
         }
         footer={
           <ActionBar aria-label="Answer buttons" className="tab:justify-end">
+            {/* After a miss: the lesson again, or Sparky, before going on */}
+            {feedback === 'miss' && lessons && lessons.length > 0 && (
+              <Button variant="secondary" icon="replay" onClick={seeItAgain} className="tab:min-w-[160px]">
+                See it again
+              </Button>
+            )}
+            {feedback === 'miss' && <AskSparkyButton compact />}
+
             {/* After a miss: the child goes on when they have read the answer */}
             {feedback === 'miss' && (
               <button
@@ -274,7 +316,7 @@ export default function LessonQuiz({ questions, onComplete, title }: LessonQuizP
               {feedback === 'correct'
                 ? 'Spot on. On to the next one!'
                 : feedback === 'miss'
-                ? 'Read the answer, then tap to go on. You will get the next one!'
+                ? 'Read the answer. Tap See it again for the lesson, or ask me how it works.'
                 : 'Take your time. Type your answer, then press Check.'}
             </Note>
           </div>

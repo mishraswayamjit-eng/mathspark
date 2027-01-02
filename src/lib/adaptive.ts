@@ -103,6 +103,92 @@ function nodeIdForKey(topicId: string, key: string): string {
   return '';
 }
 
+/**
+ * The questions of one sub-topic key (empty key = the whole topic): the `where` for the
+ * database read (a cheap superset) and the precise in-app test. A question that names
+ * its own topic (`nodeId`) is served only there: a "Fraction addition" question belongs
+ * to Fractions, though its label also matches the key of Addition & Subtraction. Without
+ * a `nodeId` (or when the key names no topic of the grade) the label decides, by
+ * word-boundary matching, so keys like "ratio" don't leak "Ope(ratio)ns".
+ */
+function subTopicScope(topicId: string, key: string) {
+  const ownNodeId = nodeIdForKey(topicId, key);
+  const byLabel = { subTopic: { contains: key, mode: 'insensitive' as const } };
+  const where = !key
+    ? {}
+    : ownNodeId
+      ? {
+          OR: [
+            { nodeId: ownNodeId },
+            { AND: [{ OR: [{ nodeId: null }, { nodeId: '' }] }, byLabel] },
+          ],
+        }
+      : byLabel;
+  const belongs = (q: { subTopic: string; nodeId?: string | null }) =>
+    !key || (ownNodeId && q.nodeId ? q.nodeId === ownNodeId : matchesSubTopicKey(q.subTopic, key));
+  return { where, belongs };
+}
+
+/**
+ * The questions of one topic of a keyed grade on the topic ladder: its own node, its
+ * label, or generated questions whose topic is only in their id (see ladder.ts). A
+ * question that names its own topic (`nodeId`) belongs only there; one without it is
+ * placed by its label or its id.
+ */
+function ladderScope(topicId: string, key: string, gradeNum: number, ownNodeId: string) {
+  const idPrefixes = variantIdPrefixes(gradeNum, key);
+  const where = {
+    topicId,
+    OR: [
+      { nodeId: ownNodeId },
+      { subTopic: { contains: key, mode: 'insensitive' as const } },
+      ...idPrefixes.map((p) => ({ id: { startsWith: p } })),
+    ],
+  };
+  const belongs = (id: string, subTopic: string, nodeId?: string | null) =>
+    nodeId
+      ? nodeId === ownNodeId
+      : matchesSubTopicKey(subTopic, key) || idPrefixes.some((p) => id.indexOf(p) === 0);
+  return { where, belongs };
+}
+
+/** One question of a pinned level's pool, as `levelPoolRows` reads it. */
+export interface LevelPoolRow extends ChapterQuestion {
+  id: string;
+  difficulty: string;
+}
+
+/**
+ * Every question a pinned level ("Pick a level") can draw from for a topic, before the
+ * difficulty and the child's seen window are applied: the same pool, usable rows and
+ * generated-source switches (`aiSourceFilter`) `getNextQuestionWithLadder` reads with a
+ * level. A keyed grade's topic with the ladder on reads the ladder's pool (the pinned
+ * branch of `pickOnLadder`); when that pool is empty, or in any other case, the scoped
+ * pool of `pickForSubtopic`. A chapter is applied by the caller (`chapterFor`). One
+ * light read; used for the level counts (src/lib/practice/levelCounts.ts).
+ */
+export async function levelPoolRows(topicId: string, subTopicKey: string): Promise<LevelPoolRow[]> {
+  const select = { id: true, subTopic: true, nodeId: true, difficulty: true, questionText: true, questionLatex: true };
+  const gradeMatch = /^grade(\d+)$/.exec(topicId);
+  if (gradeMatch && subTopicKey && process.env.TOPIC_LADDER !== 'off') {
+    const gradeNum = Number(gradeMatch[1]);
+    const wanted = subTopicKey.trim().toLowerCase();
+    const node = getTopicsForGrade(gradeNum).filter((n) => (n.subTopicKey ?? '').toLowerCase() === wanted)[0];
+    if (node) {
+      const { where, belongs } = ladderScope(topicId, wanted, gradeNum, node.id);
+      const rows = await prisma.question.findMany({ where: { ...where, ...USABLE_QUESTION_FILTER, ...aiSourceFilter() }, select });
+      const inTopic = rows.filter((q) => belongs(q.id, q.subTopic, q.nodeId));
+      if (inTopic.length > 0) return inTopic;
+    }
+  }
+  const { where, belongs } = subTopicScope(topicId, subTopicKey);
+  const rows = await prisma.question.findMany({
+    where: { topicId, ...where, ...USABLE_QUESTION_FILTER, ...aiSourceFilter() },
+    select,
+  });
+  return rows.filter(belongs);
+}
+
 // ── Main export ───────────────────────────────────────────────────────────────
 
 /**
@@ -224,20 +310,7 @@ export async function getNextQuestionWithLadder(
     // decides. The DB `contains` is a cheap SUPERSET; precise word-boundary
     // matching is applied in-app (`belongs`) so keys like "ratio" don't leak
     // "Ope(ratio)ns" / "angle" → "Tri(angle)s".
-    const ownNodeId = nodeIdForKey(topicId, key);
-    const byLabel = { subTopic: { contains: key, mode: 'insensitive' as const } };
-    const inKey = !key
-      ? {}
-      : ownNodeId
-        ? {
-            OR: [
-              { nodeId: ownNodeId },
-              { AND: [{ OR: [{ nodeId: null }, { nodeId: '' }] }, byLabel] },
-            ],
-          }
-        : byLabel;
-    const belongs = (q: { subTopic: string; nodeId?: string | null }) =>
-      !key || (ownNodeId && q.nodeId ? q.nodeId === ownNodeId : matchesSubTopicKey(q.subTopic, key));
+    const { where: inKey, belongs } = subTopicScope(topicId, key);
 
     // Parallel DB reads. The topic is read whole but light (three short
     // columns), so a topic of any size is reached; full rows are fetched below
@@ -485,22 +558,7 @@ export async function getNextQuestionWithLadder(
   // the source ranking (`pickBest`) all still apply.
   async function pickOnLadder(key: string, topicLabel: string, gradeNum: number, ownNodeId: string) {
     servedAgain = false;
-    // Generated questions whose topic is only in their id (see ladder.ts).
-    const idPrefixes = variantIdPrefixes(gradeNum, key);
-    const inTopic = {
-      topicId,
-      OR: [
-        { nodeId: ownNodeId },
-        { subTopic: { contains: key, mode: 'insensitive' as const } },
-        ...idPrefixes.map((p) => ({ id: { startsWith: p } })),
-      ],
-    };
-    // A question that names its own topic (`nodeId`) belongs only there; one
-    // without it is placed by its label or its id, as before.
-    const belongs = (id: string, subTopic: string, nodeId?: string | null) =>
-      nodeId
-        ? nodeId === ownNodeId
-        : matchesSubTopicKey(subTopic, key) || idPrefixes.some((p) => id.indexOf(p) === 0);
+    const { where: inTopic, belongs } = ladderScope(topicId, key, gradeNum, ownNodeId);
 
     const ladderWindowStart = new Date(todayStart.getTime() - LADDER_WINDOW_DAYS * DAY_MS);
 

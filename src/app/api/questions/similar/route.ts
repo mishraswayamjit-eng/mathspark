@@ -48,7 +48,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: 'No similar question found' }, { status: 404 });
     }
 
-    const stepByStep = parseUnknownArray(q.stepByStep);
+    const stepByStep = parseUnknownArray(q.stepByStep, q.id);
 
     // correctAnswer is included, as in /api/questions/next: the practice screen
     // marks the answer on the spot (and would otherwise judge every "try a

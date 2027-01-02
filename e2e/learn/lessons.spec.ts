@@ -296,6 +296,22 @@ test.describe('Lesson Session — quiz phase', () => {
     await expect(page.getByText(`Q2 of ${level.quiz.length}`, { exact: true })).toBeVisible();
   });
 
+  test('after a miss, "See it again" shows the lesson and comes back to the same question', async ({ authenticatedPage: page }) => {
+    const level = await fetchLevelOne(page);
+    await advanceToQuiz(page);
+    await answerInput(page).fill('not the answer');
+    await checkButton(page).click();
+
+    await page.getByRole('button', { name: 'See it again' }).click();
+    await expect(page.getByText(/^See it again: /)).toBeVisible();
+    await page.getByRole('button', { name: 'Back to the question' }).click();
+    // The same question, the answer still shown, the score unchanged
+    await expect(page.getByText(`Q1 of ${level.quiz.length}`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`The answer is ${level.quiz[0].answer}`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`0/${level.quiz.length}`, { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Next question' })).toBeVisible();
+  });
+
   test('"Need a hint?" reveals the hint', async ({ authenticatedPage: page }) => {
     const level = await fetchLevelOne(page);
     await advanceToQuiz(page);

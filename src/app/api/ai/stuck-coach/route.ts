@@ -11,13 +11,13 @@ import { buildGroundedUserPrompt } from '@/lib/llm/grounding';
 import { isQuestionInOpenTest } from '@/lib/openTest';
 import { takeAiHelpUse } from '@/lib/llm/aiHelpCap';
 import { entitlementsForStudent } from '@/lib/billing/loadEntitlements';
+import { withFixes } from '@/lib/questionFixes';
+import { hasWorkedSolution } from '@/lib/workedSolution';
+import { stuckCoachFallback } from '@/lib/llm/stuckCoachFallback';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-/** The kind line shown when the model cannot answer (or the day's coaching is used up). */
-const FALLBACK =
-  "I'm having a little trouble right now! 🤔 Try the hints below, or look at the first step and take it one piece at a time.";
 const TEXT_HEADERS = { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' };
 
 /**
@@ -80,7 +80,13 @@ export async function POST(req: Request) {
 
   // Extract verified step text (grounding) without leaking the final answer.
   // We drop the last step, which typically states the answer outright.
-  const steps = parseUnknownArray(question.stepByStep)
+  const parsedSteps = parseUnknownArray(question.stepByStep, questionId);
+  // The kind line when the model cannot answer names the first step only when there is one
+  // (the fix overlay's steps count, as the practice screen shows them).
+  const FALLBACK = stuckCoachFallback(
+    hasWorkedSolution(withFixes({ id: questionId, stepByStep: parsedSteps }, { withSolution: true }).stepByStep),
+  );
+  const steps = parsedSteps
     .map((s) => {
       if (!s || typeof s !== 'object') return '';
       const obj = s as { text?: unknown; latex?: unknown };
