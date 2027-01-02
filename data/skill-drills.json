@@ -5507,9 +5507,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Place value algebra",
           "hints": [
-            "Read the question carefully. This tests your understanding of place value algebra. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for place value algebra. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "The two stars sit in the thousands place and the tens place. Think about how much the same digit is worth in each of those places.",
+            "If the digit is 1, the place values are 1000 and 10, a difference of 990. Each bigger digit adds another 990. How many 990s make 6930?",
+            "Example: in 5*4*1 with a difference of 1980, think 1980 ÷ 990 = 2, so the digit is 2. Check: 2000 − 20 = 1980."
           ],
           "stepByStep": [
             {
@@ -8517,9 +8517,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fraction equations",
           "hints": [
-            "Read the question carefully. This tests your understanding of fraction equations. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fraction equations. Think step by step about how to connect the given values to the answer.",
-            "Similar: If 3x+5=20, then 3x=15, x=5. Check: 3(5)+5=20 ✓."
+            "The four fractions on the left have the same bottom number, 7. Make the right side into sevenths too, so the tops can be compared.",
+            "Divide the top and bottom of 48/28 by 4 to get a fraction in sevenths. The four equal tops on the left must add up to its top.",
+            "Similar: three lots of ✻/5 add up to 18/15. Dividing top and bottom by 3, 18/15 = 6/5. Three equal tops add up to 6, so ✻ is 6 ÷ 3 = 2."
           ],
           "stepByStep": [
             {
@@ -12472,9 +12472,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Sum of squares",
           "hints": [
-            "Read the question carefully. This tests your understanding of sum of squares. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for sum of squares. Think step by step about how to connect the given values to the answer.",
-            "Perfect squares: 1,4,9,16,25,36,49,64,81,100..."
+            "Read the order carefully: first SQUARE each one-digit prime, then ADD the squares.",
+            "The one-digit primes are 2, 3, 5 and 7 (1 is not a prime). Work out 2 × 2, 3 × 3, 5 × 5 and 7 × 7, then add the four results.",
+            "Try a smaller one: the sum of the squares of 1, 2 and 3 is 1 + 4 + 9 = 14."
           ],
           "stepByStep": [
             {
@@ -13371,9 +13371,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Sum of squares",
           "hints": [
-            "Read the question carefully. This tests your understanding of sum of squares. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for sum of squares. Think step by step about how to connect the given values to the answer.",
-            "Perfect squares: 1,4,9,16,25,36,49,64,81,100..."
+            "Read the order carefully: first SQUARE each one-digit prime, then ADD the squares.",
+            "The one-digit primes are 2, 3, 5 and 7 (1 is not a prime). Work out 2 × 2, 3 × 3, 5 × 5 and 7 × 7, then add the four results.",
+            "Try a smaller one: the sum of the squares of 1, 2 and 3 is 1 + 4 + 9 = 14."
           ],
           "stepByStep": [
             {
@@ -13839,9 +13839,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Sum of squares",
           "hints": [
-            "Read the question carefully. This tests your understanding of sum of squares. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for sum of squares. Think step by step about how to connect the given values to the answer.",
-            "Perfect squares: 1,4,9,16,25,36,49,64,81,100..."
+            "Read the order carefully: first SQUARE each one-digit prime, then ADD the squares.",
+            "The one-digit primes are 2, 3, 5 and 7 (1 is not a prime). Work out 2 × 2, 3 × 3, 5 × 5 and 7 × 7, then add the four results.",
+            "Try a smaller one: the sum of the squares of 1, 2 and 3 is 1 + 4 + 9 = 14."
           ],
           "stepByStep": [
             {
@@ -15057,9 +15057,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Sum of squares",
           "hints": [
-            "Read the question carefully. This tests your understanding of sum of squares. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for sum of squares. Think step by step about how to connect the given values to the answer.",
-            "Perfect squares: 1,4,9,16,25,36,49,64,81,100..."
+            "Read the order carefully: first SQUARE each one-digit prime, then ADD the squares.",
+            "The one-digit primes are 2, 3, 5 and 7 (1 is not a prime). Work out 2 × 2, 3 × 3, 5 × 5 and 7 × 7, then add the four results.",
+            "Try a smaller one: the sum of the squares of 1, 2 and 3 is 1 + 4 + 9 = 14."
           ],
           "stepByStep": [
             {
@@ -21542,13 +21542,13 @@
           "stepByStep": [
             {
               "step": 1,
-              "text": "Follow BODMAS: Brackets, Orders, Division/Multiplication, Addition/Subtraction",
-              "latex": ""
+              "text": "Multiplication is done before addition, so start with 28 × 8. Split 28 into 20 and 8: 20 × 8 = 160 and 8 × 8 = 64, and 160 + 64 = 224.",
+              "latex": "28 \\times 8 = 224"
             },
             {
               "step": 2,
-              "text": "The answer is 239",
-              "latex": "\\boxed{239}"
+              "text": "Then add: 224 + 15 = 239. The answer is 239.",
+              "latex": "224 + 15 = 239"
             }
           ],
           "misconceptions": {
@@ -22098,12 +22098,17 @@
           "stepByStep": [
             {
               "step": 1,
-              "text": "Follow BODMAS: Brackets, Orders, Division/Multiplication, Addition/Subtraction",
+              "text": "Multiplication comes before addition and subtraction: 9 × 4 = 36.",
               "latex": ""
             },
             {
               "step": 2,
-              "text": "The answer is 30",
+              "text": "Now subtract: 36 − 6 = 30.",
+              "latex": ""
+            },
+            {
+              "step": 3,
+              "text": "So the answer is 30.",
               "latex": "\\boxed{30}"
             }
           ],
@@ -22425,12 +22430,17 @@
           "stepByStep": [
             {
               "step": 1,
-              "text": "Follow BODMAS: Brackets, Orders, Division/Multiplication, Addition/Subtraction",
+              "text": "Multiplication comes before addition and subtraction: 2 × 10 = 20.",
               "latex": ""
             },
             {
               "step": 2,
-              "text": "The answer is 62",
+              "text": "Now add: 42 + 20 = 62.",
+              "latex": ""
+            },
+            {
+              "step": 3,
+              "text": "So the answer is 62.",
               "latex": "\\boxed{62}"
             }
           ],
@@ -22618,12 +22628,17 @@
           "stepByStep": [
             {
               "step": 1,
-              "text": "Follow BODMAS: Brackets, Orders, Division/Multiplication, Addition/Subtraction",
+              "text": "Multiplication comes before addition and subtraction: 7 × 9 = 63.",
               "latex": ""
             },
             {
               "step": 2,
-              "text": "The answer is 99",
+              "text": "Now add: 36 + 63 = 99.",
+              "latex": ""
+            },
+            {
+              "step": 3,
+              "text": "So the answer is 99.",
               "latex": "\\boxed{99}"
             }
           ],
@@ -22930,12 +22945,22 @@
           "stepByStep": [
             {
               "step": 1,
-              "text": "Follow BODMAS: Brackets, Orders, Division/Multiplication, Addition/Subtraction",
+              "text": "Multiplication comes before addition and subtraction: 3 × 1 = 3.",
               "latex": ""
             },
             {
               "step": 2,
-              "text": "The answer is 40",
+              "text": "Now the sum reads 41 − 3 + 2.",
+              "latex": ""
+            },
+            {
+              "step": 3,
+              "text": "Work from left to right: 41 − 3 = 38, then 38 + 2 = 40.",
+              "latex": ""
+            },
+            {
+              "step": 4,
+              "text": "So the answer is 40.",
               "latex": "\\boxed{40}"
             }
           ],
@@ -23737,12 +23762,22 @@
           "stepByStep": [
             {
               "step": 1,
-              "text": "Follow BODMAS: Brackets, Orders, Division/Multiplication, Addition/Subtraction",
+              "text": "Multiplication comes before addition and subtraction: 4 × 4 = 16.",
               "latex": ""
             },
             {
               "step": 2,
-              "text": "The answer is 9",
+              "text": "Now the sum reads 24 − 16 + 1.",
+              "latex": ""
+            },
+            {
+              "step": 3,
+              "text": "Work from left to right: 24 − 16 = 8, then 8 + 1 = 9.",
+              "latex": ""
+            },
+            {
+              "step": 4,
+              "text": "So the answer is 9.",
               "latex": "\\boxed{9}"
             }
           ],
@@ -24049,12 +24084,22 @@
           "stepByStep": [
             {
               "step": 1,
-              "text": "Follow BODMAS: Brackets, Orders, Division/Multiplication, Addition/Subtraction",
+              "text": "Multiplication comes before addition and subtraction: 5 × 6 = 30.",
               "latex": ""
             },
             {
               "step": 2,
-              "text": "The answer is 46",
+              "text": "Now the sum reads 75 − 30 + 1.",
+              "latex": ""
+            },
+            {
+              "step": 3,
+              "text": "Work from left to right: 75 − 30 = 45, then 45 + 1 = 46.",
+              "latex": ""
+            },
+            {
+              "step": 4,
+              "text": "So the answer is 46.",
               "latex": "\\boxed{46}"
             }
           ],
@@ -24101,13 +24146,13 @@
           "stepByStep": [
             {
               "step": 1,
-              "text": "Follow BODMAS: Brackets, Orders, Division/Multiplication, Addition/Subtraction",
-              "latex": ""
+              "text": "Multiplication is done before addition, even though the addition is written first. So start with 8 × 4 = 32.",
+              "latex": "8 \\times 4 = 32"
             },
             {
               "step": 2,
-              "text": "The answer is 62",
-              "latex": "\\boxed{62}"
+              "text": "Now add: 30 + 32 = 62. The answer is 62.",
+              "latex": "30 + 32 = 62"
             }
           ],
           "misconceptions": {
@@ -28438,9 +28483,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions of a number",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions of a number. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions of a number. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "'Four-ninths of a number is 24' means 4 of the 9 equal parts of the number add up to 24. Find one part first.",
+            "4 parts make 24, so 1 part is 24 ÷ 4 = 6. The whole number is 9 parts. Find it, then take half.",
+            "Try a smaller one: two-fifths of a number is 8. One fifth is 8 ÷ 2 = 4, so the number is 5 × 4 = 20, and half of it is 10."
           ],
           "stepByStep": [
             {
@@ -30151,9 +30196,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions of money",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions of money. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions of money. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "Rs. 2700 is 3 of the 5 equal parts of his money. So what is left in the account is the other 2 parts.",
+            "3 parts make Rs. 2700, so 1 part is Rs. 2700 ÷ 3 = Rs. 900. How many parts are still in the account? Multiply.",
+            "Try a smaller one: Rs. 60 is three-quarters of Meena's money. One quarter is 60 ÷ 3 = 20, so Rs. 20. She has 1 quarter left, so her balance is Rs. 20."
           ],
           "stepByStep": [
             {
@@ -30579,9 +30624,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions of money",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions of money. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions of money. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "Rs. 2700 is 3 of the 5 equal parts of his money. So what is left in the account is the other 2 parts.",
+            "3 parts make Rs. 2700, so 1 part is Rs. 2700 ÷ 3 = Rs. 900. How many parts are still in the account? Multiply.",
+            "Try a smaller one: Rs. 60 is three-quarters of Meena's money. One quarter is 60 ÷ 3 = 20, so Rs. 20. She has 1 quarter left, so her balance is Rs. 20."
           ],
           "stepByStep": [
             {
@@ -31357,9 +31402,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions of capacity",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions of capacity. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions of capacity. Think step by step about how to connect the given values to the answer.",
-            "Similar: Rs.1000 at 10% CI for 2yr: A=1000(1.1)²=1210. CI=210."
+            "First find the size of one small part of the tank. 5/8 full means 5 of the tank's 8 equal parts hold 120 litres.",
+            "5 parts hold 120 litres, so 1 part holds 120 ÷ 5 = 24 litres. Find the full tank (8 parts), then take 2/3 of it.",
+            "Try a smaller one: a tank that is 3/4 full holds 30 litres. 1/4 is 30 ÷ 3 = 10 litres, so the full tank holds 40 litres. When it is 1/2 full it holds 20 litres."
           ],
           "stepByStep": [
             {
@@ -31949,9 +31994,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions of capacity",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions of capacity. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions of capacity. Think step by step about how to connect the given values to the answer.",
-            "Similar: Rs.1000 at 10% CI for 2yr: A=1000(1.1)²=1210. CI=210."
+            "First find the size of one small part of the tank. 5/8 full means 5 of the tank's 8 equal parts hold 120 litres.",
+            "5 parts hold 120 litres, so 1 part holds 120 ÷ 5 = 24 litres. Find the full tank (8 parts), then take 2/3 of it.",
+            "Try a smaller one: a tank that is 3/4 full holds 30 litres. 1/4 is 30 ÷ 3 = 10 litres, so the full tank holds 40 litres. When it is 1/2 full it holds 20 litres."
           ],
           "stepByStep": [
             {
@@ -32274,9 +32319,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions of capacity",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions of capacity. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions of capacity. Think step by step about how to connect the given values to the answer.",
-            "Similar: Rs.1000 at 10% CI for 2yr: A=1000(1.1)²=1210. CI=210."
+            "First find the size of one small part of the tank. 5/8 full means 5 of the tank's 8 equal parts hold 120 litres.",
+            "5 parts hold 120 litres, so 1 part holds 120 ÷ 5 = 24 litres. Find the full tank (8 parts), then take 2/3 of it.",
+            "Try a smaller one: a tank that is 3/4 full holds 30 litres. 1/4 is 30 ÷ 3 = 10 litres, so the full tank holds 40 litres. When it is 1/2 full it holds 20 litres."
           ],
           "stepByStep": [
             {
@@ -32336,9 +32381,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions of money",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions of money. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions of money. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "Rs. 2700 is 3 of the 5 equal parts of his money. So what is left in the account is the other 2 parts.",
+            "3 parts make Rs. 2700, so 1 part is Rs. 2700 ÷ 3 = Rs. 900. How many parts are still in the account? Multiply.",
+            "Try a smaller one: Rs. 60 is three-quarters of Meena's money. One quarter is 60 ÷ 3 = 20, so Rs. 20. She has 1 quarter left, so her balance is Rs. 20."
           ],
           "stepByStep": [
             {
@@ -41762,9 +41807,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Missing number in fractions",
           "hints": [
-            "Read the question carefully. This tests your understanding of missing number in fractions. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for missing number in fractions. Think step by step about how to connect the given values to the answer.",
-            "Similar: SI on Rs.500 at 8% for 3yr = 500×8×3/100 = Rs.120."
+            "Split 11 1/5 into wholes and a fraction. The 8 on the left covers only some of the wholes; the rest must come from □/5.",
+            "11 1/5 − 8 = 3 1/5. So □/5 must equal 3 1/5. Change 3 1/5 into fifths: each whole is 5/5.",
+            "Try a smaller one: 5 + □/4 gives 7 3/4. Taking 5 away leaves 2 3/4. Two wholes are 8/4, and 8/4 + 3/4 = 11/4, so □ = 11."
           ],
           "stepByStep": [
             {
@@ -42309,9 +42354,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Missing number in fractions",
           "hints": [
-            "Read the question carefully. This tests your understanding of missing number in fractions. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for missing number in fractions. Think step by step about how to connect the given values to the answer.",
-            "Similar: SI on Rs.500 at 8% for 3yr = 500×8×3/100 = Rs.120."
+            "Split 7 3/8 into a whole-number part and a fraction part. The 6 on the left takes care of only some of the wholes.",
+            "7 3/8 − 6 = 1 3/8. So □/8 must equal 1 3/8. Change 1 3/8 into eighths: one whole is 8/8.",
+            "Try a smaller one: 2 + □/3 gives 4 1/3. Taking 2 away leaves 2 1/3. Two wholes are 6/3, and 6/3 + 1/3 = 7/3, so □ = 7."
           ],
           "stepByStep": [
             {
@@ -42554,9 +42599,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Missing number in fractions",
           "hints": [
-            "Read the question carefully. This tests your understanding of missing number in fractions. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for missing number in fractions. Think step by step about how to connect the given values to the answer.",
-            "Similar: SI on Rs.500 at 8% for 3yr = 500×8×3/100 = Rs.120."
+            "Split 7 3/8 into a whole-number part and a fraction part. The 6 on the left takes care of only some of the wholes.",
+            "7 3/8 − 6 = 1 3/8. So □/8 must equal 1 3/8. Change 1 3/8 into eighths: one whole is 8/8.",
+            "Try a smaller one: 2 + □/3 gives 4 1/3. Taking 2 away leaves 2 1/3. Two wholes are 6/3, and 6/3 + 1/3 = 7/3, so □ = 7."
           ],
           "stepByStep": [
             {
@@ -49977,9 +50022,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Substitution with squares",
           "hints": [
-            "Read the question carefully. This tests your understanding of substitution with squares. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for substitution with squares. Think step by step about how to connect the given values to the answer.",
-            "Perfect squares: 1,4,9,16,25,36,49,64,81,100..."
+            "m² means m × m. Put the numbers in place of the letters, square each one, then add.",
+            "With m = 5 and n = 6, you need 5 × 5 and 6 × 6. Square each number first, and only then add the two results.",
+            "Try a smaller one: if m = 2 and n = 3, then m² + n² is 4 + 9 = 13. Notice this is not the same as squaring 2 + 3."
           ],
           "stepByStep": [
             {
@@ -51421,9 +51466,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Substitution with squares",
           "hints": [
-            "Read the question carefully. This tests your understanding of substitution with squares. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for substitution with squares. Think step by step about how to connect the given values to the answer.",
-            "Perfect squares: 1,4,9,16,25,36,49,64,81,100..."
+            "m² means m × m. Put the numbers in place of the letters, square each one, then add.",
+            "With m = 5 and n = 6, you need 5 × 5 and 6 × 6. Square each number first, and only then add the two results.",
+            "Try a smaller one: if m = 2 and n = 3, then m² + n² is 4 + 9 = 13. Notice this is not the same as squaring 2 + 3."
           ],
           "stepByStep": [
             {
@@ -133145,9 +133190,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Cost problems",
           "hints": [
-            "Read the question carefully. This tests your understanding of cost problems. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for cost problems. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "You know the price of an orange, so you can find the cost of the 3 oranges. What is left of the Rs. 85 must be the cost of the 2 apples.",
+            "3 oranges cost 3 × 15 = Rs. 45. So 2 apples cost 85 − 45 = Rs. 40. Find the price of one apple, then add up 3 apples and 2 oranges.",
+            "Example: 2 pens and 1 book cost Rs. 50, and the book costs Rs. 30. The 2 pens cost 50 − 30 = Rs. 20, so one pen is Rs. 10. Then 1 pen and 2 books cost 10 + 60 = Rs. 70."
           ],
           "stepByStep": [
             {
@@ -135051,9 +135096,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Cost problems",
           "hints": [
-            "Read the question carefully. This tests your understanding of cost problems. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for cost problems. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "You know the price of an orange, so you can find the cost of the 3 oranges. What is left of the Rs. 85 must be the cost of the 2 apples.",
+            "3 oranges cost 3 × 15 = Rs. 45. So 2 apples cost 85 − 45 = Rs. 40. Find the price of one apple, then add up 3 apples and 2 oranges.",
+            "Example: 2 pens and 1 book cost Rs. 50, and the book costs Rs. 30. The 2 pens cost 50 − 30 = Rs. 20, so one pen is Rs. 10. Then 1 pen and 2 books cost 10 + 60 = Rs. 70."
           ],
           "stepByStep": [
             {
@@ -136274,9 +136319,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Cost problems",
           "hints": [
-            "Read the question carefully. This tests your understanding of cost problems. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for cost problems. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "You know the price of an orange, so you can find the cost of the 3 oranges. What is left of the Rs. 85 must be the cost of the 2 apples.",
+            "3 oranges cost 3 × 15 = Rs. 45. So 2 apples cost 85 − 45 = Rs. 40. Find the price of one apple, then add up 3 apples and 2 oranges.",
+            "Example: 2 pens and 1 book cost Rs. 50, and the book costs Rs. 30. The 2 pens cost 50 − 30 = Rs. 20, so one pen is Rs. 10. Then 1 pen and 2 books cost 10 + 60 = Rs. 70."
           ],
           "stepByStep": [
             {
@@ -136851,9 +136896,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Cost problems",
           "hints": [
-            "Read the question carefully. This tests your understanding of cost problems. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for cost problems. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "You know the price of an orange, so you can find the cost of the 3 oranges. What is left of the Rs. 85 must be the cost of the 2 apples.",
+            "3 oranges cost 3 × 15 = Rs. 45. So 2 apples cost 85 − 45 = Rs. 40. Find the price of one apple, then add up 3 apples and 2 oranges.",
+            "Example: 2 pens and 1 book cost Rs. 50, and the book costs Rs. 30. The 2 pens cost 50 − 30 = Rs. 20, so one pen is Rs. 10. Then 1 pen and 2 books cost 10 + 60 = Rs. 70."
           ],
           "stepByStep": [
             {
@@ -146311,9 +146356,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Rate problems",
           "hints": [
-            "Read the question carefully. This tests your understanding of rate problems. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for rate problems. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "First find how many words Anay types in 1 minute. Then think about what half of a minute means.",
+            "In 3 minutes he types 126 words, so in 1 minute he types 126 ÷ 3 words. Half a minute gives half of that.",
+            "Example: Meera reads 80 pages in 4 hours. In 1 hour she reads 80 ÷ 4 = 20 pages, so in half an hour she reads 20 ÷ 2 = 10 pages."
           ],
           "stepByStep": [
             {
@@ -147282,9 +147327,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Rate problems",
           "hints": [
-            "Read the question carefully. This tests your understanding of rate problems. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for rate problems. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "First find how many words Anay types in 1 minute. Then think about what half of a minute means.",
+            "In 3 minutes he types 126 words, so in 1 minute he types 126 ÷ 3 words. Half a minute gives half of that.",
+            "Example: Meera reads 80 pages in 4 hours. In 1 hour she reads 80 ÷ 4 = 20 pages, so in half an hour she reads 20 ÷ 2 = 10 pages."
           ],
           "stepByStep": [
             {
@@ -147542,9 +147587,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Rate problems",
           "hints": [
-            "Read the question carefully. This tests your understanding of rate problems. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for rate problems. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "First find how many words Anay types in 1 minute. Then think about what half of a minute means.",
+            "In 3 minutes he types 126 words, so in 1 minute he types 126 ÷ 3 words. Half a minute gives half of that.",
+            "Example: Meera reads 80 pages in 4 hours. In 1 hour she reads 80 ÷ 4 = 20 pages, so in half an hour she reads 20 ÷ 2 = 10 pages."
           ],
           "stepByStep": [
             {
@@ -148186,9 +148231,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Rate problems",
           "hints": [
-            "Read the question carefully. This tests your understanding of rate problems. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for rate problems. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "First find how many words Anay types in 1 minute. Then think about what half of a minute means.",
+            "In 3 minutes he types 126 words, so in 1 minute he types 126 ÷ 3 words. Half a minute gives half of that.",
+            "Example: Meera reads 80 pages in 4 hours. In 1 hour she reads 80 ÷ 4 = 20 pages, so in half an hour she reads 20 ÷ 2 = 10 pages."
           ],
           "stepByStep": [
             {
@@ -148954,9 +148999,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Rate problems",
           "hints": [
-            "Read the question carefully. This tests your understanding of rate problems. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for rate problems. Think step by step about how to connect the given values to the answer.",
-            "Try a simpler version of the problem first, then apply the same method to the actual numbers."
+            "First find how many words Anay types in 1 minute. Then think about what half of a minute means.",
+            "In 3 minutes he types 126 words, so in 1 minute he types 126 ÷ 3 words. Half a minute gives half of that.",
+            "Example: Meera reads 80 pages in 4 hours. In 1 hour she reads 80 ÷ 4 = 20 pages, so in half an hour she reads 20 ÷ 2 = 10 pages."
           ],
           "stepByStep": [
             {
@@ -150584,9 +150629,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions in time",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions in time. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions in time. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "3/5 of the exercise takes 24 minutes. Find how long 1/5 takes, then how long the whole exercise (5/5) takes.",
+            "3 fifths take 24 minutes, so 1 fifth takes 24 ÷ 3 = 8 minutes. Multiply by 5 for the whole exercise, then count that many minutes on from 11 am.",
+            "Try a smaller one: 2/3 of a job takes 10 minutes. 1/3 takes 10 ÷ 2 = 5 minutes, so the whole job takes 3 × 5 = 15 minutes. Starting at 2 pm, it ends at 2:15 pm."
           ],
           "stepByStep": [
             {
@@ -151110,9 +151155,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions in time",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions in time. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions in time. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "3/5 of the exercise takes 24 minutes. Find how long 1/5 takes, then how long the whole exercise (5/5) takes.",
+            "3 fifths take 24 minutes, so 1 fifth takes 24 ÷ 3 = 8 minutes. Multiply by 5 for the whole exercise, then count that many minutes on from 11 am.",
+            "Try a smaller one: 2/3 of a job takes 10 minutes. 1/3 takes 10 ÷ 2 = 5 minutes, so the whole job takes 3 × 5 = 15 minutes. Starting at 2 pm, it ends at 2:15 pm."
           ],
           "stepByStep": [
             {
@@ -151636,9 +151681,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions in time",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions in time. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions in time. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "3/5 of the exercise takes 24 minutes. Find how long 1/5 takes, then how long the whole exercise (5/5) takes.",
+            "3 fifths take 24 minutes, so 1 fifth takes 24 ÷ 3 = 8 minutes. Multiply by 5 for the whole exercise, then count that many minutes on from 11 am.",
+            "Try a smaller one: 2/3 of a job takes 10 minutes. 1/3 takes 10 ÷ 2 = 5 minutes, so the whole job takes 3 × 5 = 15 minutes. Starting at 2 pm, it ends at 2:15 pm."
           ],
           "stepByStep": [
             {
@@ -152173,9 +152218,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions in time",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions in time. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions in time. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "3/5 of the exercise takes 24 minutes. Find how long 1/5 takes, then how long the whole exercise (5/5) takes.",
+            "3 fifths take 24 minutes, so 1 fifth takes 24 ÷ 3 = 8 minutes. Multiply by 5 for the whole exercise, then count that many minutes on from 11 am.",
+            "Try a smaller one: 2/3 of a job takes 10 minutes. 1/3 takes 10 ÷ 2 = 5 minutes, so the whole job takes 3 × 5 = 15 minutes. Starting at 2 pm, it ends at 2:15 pm."
           ],
           "stepByStep": [
             {
@@ -152619,9 +152664,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions in time",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions in time. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions in time. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "3/5 of the exercise takes 24 minutes. Find how long 1/5 takes, then how long the whole exercise (5/5) takes.",
+            "3 fifths take 24 minutes, so 1 fifth takes 24 ÷ 3 = 8 minutes. Multiply by 5 for the whole exercise, then count that many minutes on from 11 am.",
+            "Try a smaller one: 2/3 of a job takes 10 minutes. 1/3 takes 10 ÷ 2 = 5 minutes, so the whole job takes 3 × 5 = 15 minutes. Starting at 2 pm, it ends at 2:15 pm."
           ],
           "stepByStep": [
             {
@@ -153287,9 +153332,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Sum of consecutive numbers",
           "hints": [
-            "Read the question carefully. This tests your understanding of sum of consecutive numbers. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for sum of consecutive numbers. Think step by step about how to connect the given values to the answer.",
-            "Check each option systematically. Eliminate impossible answers first."
+            "On the 1st she saves Rs. 1, on the 2nd Rs. 2, and so on until the last day of the month. How many days did February 2022 have? (2022 was not a leap year.)",
+            "February 2022 had 28 days, so you need 1 + 2 + 3 + ... up to 28. A quick way: pair the first and last numbers. 1 + 28 = 29, 2 + 27 = 29, and so on. How many pairs are there?",
+            "Example: 1 + 2 + 3 + 4 + 5 + 6. Pair them: 1 + 6 = 7, 2 + 5 = 7, 3 + 4 = 7. That is 3 pairs of 7, so the total is 3 × 7 = 21."
           ],
           "stepByStep": [
             {
@@ -154124,9 +154169,9 @@
           "originalGrade": 5,
           "subTopic": "Grade 5 — Fractions in time",
           "hints": [
-            "Read the question carefully. This tests your understanding of fractions in time. Identify what information is given and what you need to find.",
-            "Write down the key formula or relationship for fractions in time. Think step by step about how to connect the given values to the answer.",
-            "To compare fractions: find common denominator. 2/3 vs 3/4: 8/12 vs 9/12."
+            "3/5 of the exercise takes 24 minutes. Find how long 1/5 takes, then how long the whole exercise (5/5) takes.",
+            "3 fifths take 24 minutes, so 1 fifth takes 24 ÷ 3 = 8 minutes. Multiply by 5 for the whole exercise, then count that many minutes on from 11 am.",
+            "Try a smaller one: 2/3 of a job takes 10 minutes. 1/3 takes 10 ÷ 2 = 5 minutes, so the whole job takes 3 × 5 = 15 minutes. Starting at 2 pm, it ends at 2:15 pm."
           ],
           "stepByStep": [
             {
