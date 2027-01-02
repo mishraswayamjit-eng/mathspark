@@ -470,7 +470,7 @@ describe('refusals', () => {
     const { living } = serve('gr5_interest', 'AIGEN_grade5_13ec64a9-af2a-471b-88ae-9949ae5230a8');
     expect(living).not.toBeNull();
     expect(living?.scene.board).toBe('bar');
-    expect(living?.scene.answer.value).toEqual({ n: 60, d: 1 });
+    expect((living?.scene as BarScene | undefined)?.answer.value).toEqual({ n: 60, d: 1 });
     expect(living?.after.length).toBeGreaterThan(0);
   });
 });
