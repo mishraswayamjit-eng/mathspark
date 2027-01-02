@@ -265,7 +265,7 @@ describe('sequence strip coverage', () => {
     // eslint-disable-next-line no-console
     console.log('sequence strip coverage', JSON.stringify({ ...TALLY, shapes: SHAPES }));
     // 114 and 81 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
-    // 101 until 3 Jan 2027: the Easy round added 12 (G5D_SEQUENCES_*, scripts/authoring/build_g5_easy.py); 3 served.
+    // 101 until 3 Jan 2027: the Easy round added 12 (G5D_SEQUENCES_*, scripts/authoring/build_g5_easy.py); 6 served.
     expect(TALLY.lessons).toBe(113);
     expect(TALLY.made).toBeGreaterThanOrEqual(68);
     expect(TALLY.handBacks).toBeLessThanOrEqual(7);
@@ -305,12 +305,12 @@ describe('sequence strip coverage', () => {
       // Lead's ruling 2: three-term doubling whose key is a total (a price), not the boxes.
       'AIGEN_grade5_c5bfda2b-73f7-4fbe-8216-f7cfa6212a05': /./,
       // The Easy round (3 Jan 2027, scripts/authoring/g5d_sequences.py): lessons whose board is not written in the
-      // lines the strip reads (a story's term or position, a sum in words, gaps that grow without a jumps row).
-      // Each plays its own lesson; serving them would mean rewriting the lessons, never loosening the strip.
-      G5D_SEQUENCES_002: /no goal the strip knows/, G5D_SEQUENCES_003: /no sequence line/, G5D_SEQUENCES_004: /no sequence line/,
+      // lines the strip reads (what is left after equal take-aways; steps that take turns, up then down; gaps that
+      // grow without a jumps row). Each plays its own lesson; serving them would mean rewriting the lessons, never
+      // loosening the strip.
+      G5D_SEQUENCES_001: /no goal the strip knows/, G5D_SEQUENCES_002: /no goal the strip knows/,
       G5D_SEQUENCES_007: /no single rule/, G5D_SEQUENCES_008: /no single rule/,
-      G5D_SEQUENCES_009: /no sequence line/, G5D_SEQUENCES_010: /no sequence line/, G5D_SEQUENCES_011: /no sequence line/,
-      G5D_SEQUENCES_012: /no sequence line/,
+      G5D_SEQUENCES_009: /no single rule/, G5D_SEQUENCES_010: /no single rule/,
     };
     expect(Object.keys(REFUSED).sort()).toEqual(Object.keys(expected).sort());
     for (const [id, why] of Object.entries(expected)) expect(REFUSED[id], id).toMatch(why);

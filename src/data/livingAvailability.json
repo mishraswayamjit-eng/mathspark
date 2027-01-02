@@ -209,18 +209,18 @@
         "textbook": 28
       },
       "served": {
-        "real": 75,
+        "real": 77,
         "ai": 27,
         "textbook": 22
       },
       "boards": {
-        "squares": 118,
+        "squares": 120,
         "expr": 5,
         "flow": 1
       },
       "chapters": {
         "gr5_squares.squares": {
-          "real": 17,
+          "real": 19,
           "ai": 0,
           "textbook": 17
         },
@@ -431,16 +431,16 @@
         "textbook": 31
       },
       "served": {
-        "real": 40,
+        "real": 43,
         "ai": 15,
         "textbook": 26
       },
       "boards": {
-        "sequence": 81
+        "sequence": 84
       },
       "chapters": {
         "gr5_sequences.next": {
-          "real": 3,
+          "real": 5,
           "ai": 0,
           "textbook": 26
         },
@@ -455,7 +455,7 @@
           "textbook": 0
         },
         "gr5_sequences.word": {
-          "real": 1,
+          "real": 2,
           "ai": 15,
           "textbook": 0
         }
