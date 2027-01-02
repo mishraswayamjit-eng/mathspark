@@ -20,6 +20,13 @@ describe('lesson screen notes for Sparky', () => {
     expect(Object.keys(quizScreenContext('L', 'Q', 'miss'))).not.toContain('answer');
   });
 
+  it('a quiz question after a miss: the answer the screen shows, as a shown line; never while open or after a right answer', () => {
+    expect(quizScreenContext('L', 'What is 3 + 4?', 'miss', '7').shownLines).toEqual(['The answer is 7']);
+    expect(quizScreenContext('L', 'What is 3 + 4?', null, '7').shownLines).toBeUndefined();
+    expect(quizScreenContext('L', 'What is 3 + 4?', 'correct', '7').shownLines).toBeUndefined();
+    expect(quizScreenContext('L', 'What is 3 + 4?', 'miss', '  ').shownLines).toBeUndefined();
+  });
+
   it('a hands-on screen: the lesson and its line; with a task, the task as the question', () => {
     const see = handsOnScreenContext('Fractions', 'Equal parts', 'These four pieces are the same size.', null);
     expect(see).toEqual({ screen: 'lesson', topicName: 'Fractions', lessonTitle: 'Hands-on: Equal parts', stepText: 'These four pieces are the same size.' });

@@ -26,14 +26,25 @@ export function slideScreenContext(levelTitle: string | undefined, lessonTitle: 
   };
 }
 
-/** A lesson quiz question on screen and, once answered, how it was marked. Never the answer. */
-export function quizScreenContext(levelTitle: string | undefined, question: string, feedback: 'correct' | 'miss' | null): ScreenContext {
-  return {
+/**
+ * A lesson quiz question on screen and, once answered, how it was marked. The answer
+ * only when the screen shows it (after a miss: "The answer is ..."), as a line already
+ * on screen; never while the question is open.
+ */
+export function quizScreenContext(
+  levelTitle: string | undefined,
+  question: string,
+  feedback: 'correct' | 'miss' | null,
+  shownAnswer?: string,
+): ScreenContext {
+  const ctx: ScreenContext = {
     screen: 'lesson',
     lessonTitle: levelTitle ? `${levelTitle} (quiz)` : 'Lesson quiz',
     questionText: question,
     outcome: feedback === 'correct' ? 'right' : feedback === 'miss' ? 'not yet' : undefined,
   };
+  if (feedback === 'miss' && shownAnswer && shownAnswer.trim()) ctx.shownLines = [`The answer is ${shownAnswer.trim()}`];
+  return ctx;
 }
 
 /** A hands-on lesson screen: the lesson, what Sparky says on it, and the task when there is one. */
