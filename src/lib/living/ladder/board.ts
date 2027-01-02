@@ -106,6 +106,10 @@ export function applyFrame(s: LadderBoardState, f: LadderFrame): void {
     const t = f.join.into;
     s.tokens.set(t.id, { id: t.id, rung: t.rung, value: t.value, text: text(t.value), col: t.col });
   }
+  if (f.split) {
+    s.tokens.delete(f.split.token);
+    for (const t of f.split.into) s.tokens.set(t.id, { id: t.id, rung: t.rung, value: t.value, text: text(t.value), col: t.col });
+  }
   if (f.group) s.cut = true;
   if (f.fill) {
     if (f.fill.glasses !== undefined) s.glasses = f.fill.glasses;
@@ -253,6 +257,7 @@ function textsOf(scene: LadderScene): Texts {
     if (f.move) out.tokens.push(text(f.move.value));
     if (f.back) out.tokens.push(text(f.back.value));
     if (f.join) out.tokens.push(text(f.join.into.value));
+    for (const t of f.split?.into ?? []) out.tokens.push(text(t.value));
     for (const l of Object.values(f.ask?.lopsided ?? {})) if (l.token) out.tokens.push(l.token.text);
     if (f.chip) out.side.push(f.chip);
     if (f.fact) out.side.push(f.fact.text);
@@ -273,6 +278,7 @@ export function usedSteps(scene: LadderScene): Set<number> {
     if (f.fact) used.add(f.fact.step);
     if (f.move) { const r = at.get(f.move.token); if (r) used.add(stepBetween(r, f.move.to)); at.set(f.move.token, f.move.to); }
     if (f.join) at.set(f.join.into.id, f.join.into.rung);
+    for (const t of f.split?.into ?? []) at.set(t.id, t.rung);
   }
   return used;
 }
@@ -303,7 +309,7 @@ function tryLayout(scene: LadderScene, W: number, H: number, f: number, side: bo
   const downX = upX + upW + Math.round(12 * f);
   const tokW = Math.max(...T.tokens.map((t) => numW(t, fonts.token)), numW('00', fonts.token)) + Math.round(20 * f);
   const tokH = Math.round(fonts.token * 1.3);
-  const nCols = Math.max(1, ...framesOf(scene).flatMap((fr) => (fr.place ?? []).map((t) => t.col + 1)));
+  const nCols = Math.max(1, ...framesOf(scene).flatMap((fr) => [...(fr.place ?? []), ...(fr.split?.into ?? [])].map((t) => t.col + 1)));
   const colGap = Math.round(10 * f);
   const cols = Array.from({ length: nCols }, (_, c) => railX + Math.round(14 * f) + tokW / 2 + c * (tokW + colGap));
   const ladderRight = Math.max(downX + downW, cols[cols.length - 1] + tokW / 2) + pad;
