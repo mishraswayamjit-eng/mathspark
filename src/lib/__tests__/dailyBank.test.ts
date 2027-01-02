@@ -138,5 +138,9 @@ describe('toChallengeQuestions', () => {
     expect(qs[0].options.map((o) => o.text)).toEqual([rows[0].option1, rows[0].option2, rows[0].option3, rows[0].option4]);
     expect(qs[0].correctAnswer).toBe(rows[0].correctAnswer);
     expect(Array.isArray(qs[0].stepByStep)).toBe(true);
+    // The mistake notes travel with the question (the screen gates them through kindNote).
+    expect(qs[0].misconceptions).toEqual({
+      A: rows[0].misconceptionA, B: rows[0].misconceptionB, C: rows[0].misconceptionC, D: rows[0].misconceptionD,
+    });
   });
 });

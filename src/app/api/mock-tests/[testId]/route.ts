@@ -2,13 +2,10 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getAuthenticatedStudentId } from '@/lib/studentAuth';
 import { logError } from '@/lib/logger';
+import { parseUnknownArray } from '@/lib/jsonFields';
 import { addWeeklyXP } from '@/lib/leaderboard';
 import { withVisual } from '@/lib/figures/lookup';
 import { completeMockTest, isPastAnswerDeadline, MOCK_TEST_XP_PER_CORRECT } from '@/lib/mockTest';
-
-function safeParseSteps(json: string | null): unknown[] {
-  try { return JSON.parse(json ?? '[]'); } catch { return []; }
-}
 
 // GET /api/mock-tests/[testId]
 export async function GET(
@@ -96,7 +93,7 @@ export async function GET(
         return {
           ...r,
           question: isCompleted
-            ? withVisual({ ...r.question, stepByStep: safeParseSteps(stepByStep) }, { withSolution: true })
+            ? withVisual({ ...r.question, stepByStep: parseUnknownArray(stepByStep, r.question.id) }, { withSolution: true })
             : withVisual({ ...qRest, stepByStep: [] }, { withSolution: false }),
         };
       }),

@@ -26,7 +26,9 @@ import { testTypeLabel } from '@/lib/testTypeLabel';
 import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting';
 import NoSolutionNote from '@/components/practice/NoSolutionNote';
 import { realSteps } from '@/lib/drillHelp';
+import AskSparkyButton from '@/components/shell/AskSparkyButton';
 import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
+import { reviewScreenContext } from '@/lib/screenNotes';
 import { TIMED_SET_TYPE, timedSetTopic } from '@/lib/timedSet';
 
 // Test results, drawn (Notebook look). The page (results/page.tsx) loads the
@@ -202,26 +204,23 @@ export function reviewHasSolution(q: ResultQuestion): boolean {
 /** One question of the test, opened to show the answers, the common mistake and the steps. */
 function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
   const [open, setOpen] = useState(false);
-  const q = r.question;
 
-  // While a question is open, Sparky's chat knows which one it is (the test is graded,
-  // so the question is no longer held back). Never the keyed answer itself.
+  // An opened question is what Sparky sees (the same note practice sends after an
+  // answer: the question, the choices, the child's pick and how it was marked). The
+  // test is marked, so the chat may use the verified steps. Closed: nothing.
+  const question = r.question;
+  const sparkyContext = () =>
+    question ? reviewScreenContext(question, r.selectedAnswer, r.isCorrect === true, topicBucketFor(question).name) : null;
   useEffect(() => {
-    if (!open || !q) return;
-    publishScreenContext({
-      screen: 'practice',
-      questionId: q.id,
-      topicName: topicBucketFor(q).name,
-      questionText: q.questionText,
-      options: [q.option1, q.option2, q.option3, q.option4],
-      chosen: r.selectedAnswer ?? undefined,
-      outcome: r.isCorrect ? 'right' : r.selectedAnswer ? 'not yet' : undefined,
-    });
+    if (!open || !question) return undefined;
+    const ctx = sparkyContext();
+    if (ctx) publishScreenContext(ctx);
     return () => clearScreenContext();
-  }, [open, q, r.selectedAnswer, r.isCorrect]);
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!q) return null;
+  if (!r.question) return null;
 
+  const q = r.question;
   const options: Array<{ key: string; text: string }> = [
     { key: 'A', text: q.option1 }, { key: 'B', text: q.option2 },
     { key: 'C', text: q.option3 }, { key: 'D', text: q.option4 },
@@ -306,9 +305,21 @@ function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
             </div>
           )}
 
-          <Button variant="secondary" full iconEnd="arrow-right" href={topicBucketFor(q).href}>
-            Practise similar
-          </Button>
+          {/* With no worked solution, the note above already carries Ask Sparky. */}
+          <div className={reviewHasSolution(q) ? 'grid gap-2 tab:grid-cols-2' : 'grid gap-2'}>
+            <Button variant="secondary" full iconEnd="arrow-right" href={topicBucketFor(q).href}>
+              Practise similar
+            </Button>
+            {reviewHasSolution(q) ? (
+              <AskSparkyButton
+                full
+                onBeforeOpen={() => {
+                  const ctx = sparkyContext();
+                  if (ctx) publishScreenContext(ctx);
+                }}
+              />
+            ) : null}
+          </div>
         </div>
       )}
     </div>

@@ -7,6 +7,7 @@ import { TOPIC_TREE } from '@/data/topicTree';
 import { matchesSubTopicKey } from '@/lib/sharedUtils';
 import fixesJson from '@/data/questionFixes/fixes.json';
 import dailyPlan from '@/data/dailyChallenge/plan.json';
+import { HELD_BACK_QUESTION_IDS, isHeldBackQuestion } from '@/lib/heldBack';
 
 /**
  * Content integrity ratchets (design/INTEGRITY-AUDIT.md).
@@ -175,13 +176,7 @@ function countBank(grade: number, flag: Flag): number {
   return n;
 }
 
-// ── Ceilings (1 Jan 2027). Lower them when content is fixed; never raise them. ───────────────
-// Re-measured 2 Jan 2027 on rel-4-1 after merging production (rel-4-1a3): Grade 5 steps, hints and
-// notes for the generated and past-paper rows, and the drill copies' help, lowered every Grade 5 and
-// drill ceiling below. One raise, not a content change: production's kind-note gate now hides
-// placeholder notes ("Correct!", "Not quite!"), so the 25 Grade 3 rows whose wrong options carry
-// "Correct!"-style notes (still counted, and pinned, under `misleading`) now show no note at all:
-// Grade 3 noUsefulNote 747 -> 772. The notes a child can read did not grow worse; the count became true.
+// ── Ceilings (1 Jan 2027, re-measured on rel-4-1a). Lower them when content is fixed; never raise them.
 
 /** Bank rows per grade, every source (AI_QUESTIONS_SERVE / AI_TEXTBOOK_SERVE rows included). */
 const BANK_CEILINGS: Record<Flag, Record<number, number>> = {
@@ -190,7 +185,8 @@ const BANK_CEILINGS: Record<Flag, Record<number, number>> = {
   // No hint that is about this question.
   noRealHint: { 2: 764, 3: 667, 4: 0, 5: 0, 6: 478, 7: 471, 8: 459, 9: 461 },
   // No wrong option has a note a child may read that gives a reason.
-  noUsefulNote: { 2: 800, 3: 772, 4: 1, 5: 15, 6: 969, 7: 749, 8: 478, 9: 490 },
+  // (Grade 3 is 772 on rel-4-1a: kindNote.ts now also hides placeholder notes such as "Correct!".)
+  noUsefulNote: { 2: 800, 3: 772, 4: 1, 5: 361, 6: 969, 7: 749, 8: 478, 9: 490 },
   // Praises a wrong option, or a step/hint names a letter that is not the key.
   misleading: { 2: 0, 3: 25, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
   // Key not among the options, an empty option, or two options the same.
@@ -212,6 +208,22 @@ describe('content integrity ratchets: question bank', () => {
   }
 });
 
+describe('held-back list (src/data/heldBackQuestions.json, scripts/audit/held_back.py)', () => {
+  it('holds exactly the bank rows that mislead (notes or steps contradict the key) or have bad options', () => {
+    const expected = BANK.filter((r) => {
+      const f = FLAGS.get(r.id)!;
+      return f.has('misleading') || f.has('badOptions');
+    }).map((r) => r.id).sort();
+    expect([...HELD_BACK_QUESTION_IDS].sort()).toEqual(expected);
+  });
+
+  it('no servable bank row misleads or has bad options', () => {
+    const servable = BANK.filter((r) => !isHeldBackQuestion(r.id));
+    const bad = servable.filter((r) => FLAGS.get(r.id)!.has('misleading') || FLAGS.get(r.id)!.has('badOptions'));
+    expect(bad.map((r) => r.id)).toEqual([]);
+  });
+});
+
 describe('content integrity ratchets: skill drills as served (src/lib/drillBand.ts)', () => {
   const DRILLS = JSON.parse(readFileSync(path.join(ROOT, 'data', 'skill-drills.json'), 'utf8')) as DrillData;
 
@@ -230,7 +242,8 @@ describe('content integrity ratchets: skill drills as served (src/lib/drillBand.
   // Grades 4 and 5. data/skill-drills.json is being repaired (Release 4.1): lower these then.
   const DRILL_CEILINGS: Record<number, Partial<Record<Flag, number>>> = {
     4: { noSteps: 0, noRealHint: 0, noUsefulNote: 18, misleading: 0, badOptions: 0 },
-    5: { noSteps: 0, noRealHint: 0, noUsefulNote: 49, misleading: 0, badOptions: 0 },
+    // noUsefulNote 49 -> 39 with the one-grade-below drill floor (1 Jan 2027).
+    5: { noSteps: 0, noRealHint: 0, noUsefulNote: 39, misleading: 0, badOptions: 0 },
   };
 
   for (const grade of [4, 5]) {
@@ -245,9 +258,10 @@ describe('content integrity ratchets: skill drills as served (src/lib/drillBand.
       }
     });
 
-    it(`Grade ${grade}: no drill question comes from more than one grade above`, () => {
+    it(`Grade ${grade}: no drill question comes from more than one grade above or below`, () => {
       for (const q of Array.from(servedDrillQuestions(grade).values())) {
         expect((q as unknown as { originalGrade: number }).originalGrade).toBeLessThanOrEqual(grade + 1);
+        expect((q as unknown as { originalGrade: number }).originalGrade).toBeGreaterThanOrEqual(grade - 1);
       }
     });
   }
@@ -256,7 +270,7 @@ describe('content integrity ratchets: skill drills as served (src/lib/drillBand.
 describe('content integrity ratchets: daily challenge plan', () => {
   const plan = dailyPlan as unknown as { grades: Record<string, string[][]> };
   const CEILINGS: Record<string, { noSteps: number; missing: number; otherGrade: number }> = {
-    3: { noSteps: 374, missing: 0, otherGrade: 0 },
+    3: { noSteps: 0, missing: 0, otherGrade: 0 },
     4: { noSteps: 0, missing: 0, otherGrade: 0 },
     5: { noSteps: 0, missing: 0, otherGrade: 0 },
   };

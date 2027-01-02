@@ -13,6 +13,7 @@ import { useStudent } from '@/components/shell/StudentProvider';
 import PageHeader from '@/components/ui/PageHeader';
 import ListRow from '@/components/ui/ListRow';
 import EmptyState from '@/components/ui/EmptyState';
+import LoadFailed from '@/components/ui/LoadFailed';
 import Note from '@/components/ui/Note';
 import Icon from '@/components/ui/Icon';
 import SectionTitle from '@/components/ui/SectionTitle';
@@ -143,6 +144,9 @@ export default function SkillDrillTopicsPage() {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState<DrillProgress>({});
+  // A request that did not come back: a kind "try again", never "not ready yet".
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   // The child's grade: from the app shell (the server's word) when it is known,
   // otherwise from the copy this device keeps, otherwise Grade 4.
   const { student: shellStudent } = useStudent();
@@ -151,19 +155,37 @@ export default function SkillDrillTopicsPage() {
   useEffect(() => {
     setProgress(loadProgress());
 
+    let live = true;
+    setLoading(true);
+    setFailed(false);
     const grade = shellGrade !== null ? String(shellGrade) : (localStorage.getItem('mathspark_student_grade') || '4');
     fetch(`/api/skill-drills?grade=${grade}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`skill-drills ${r.status}`); return r.json(); })
       .then((d: { meta: Meta; topics: Record<string, TopicInfo> }) => {
+        if (!live) return;
         setMeta(d.meta);
         setTopics(d.topics);
       })
-      .catch((err) => logError('[fetch]', err))
-      .finally(() => setLoading(false));
-  }, [shellGrade]);
+      .catch((err) => {
+        logError('[skill-drill] fetch', err);
+        if (live) setFailed(true);
+      })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, [shellGrade, attempt]);
 
   if (loading) {
     return <SkillDrillTopicsSkeleton />;
+  }
+
+  if (failed) {
+    return (
+      <LoadFailed
+        layout="shell"
+        header={<PageHeader title="Skill drills" backHref="/practice" backLabel="Back to Practise" />}
+        onRetry={() => setAttempt((n) => n + 1)}
+      />
+    );
   }
 
   if (!topics || !meta) {

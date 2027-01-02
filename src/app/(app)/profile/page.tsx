@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import VoicePicker from '@/components/voice/VoicePicker';
 import { getTopicsForGrade } from '@/data/topicTree';
 import { logError } from '@/lib/logger';
+import LoadFailed from '@/components/ui/LoadFailed';
 import { useStudent } from '@/components/shell/StudentProvider';
 import { resolveStudentId } from '@/components/shell/restoreStudentId';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
@@ -31,7 +32,6 @@ import {
 import SectionTitle from '@/components/ui/SectionTitle';
 import LookRow from '@/components/look/LookRow';
 import Card from '@/components/ui/Card';
-import EmptyState from '@/components/ui/EmptyState';
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
@@ -107,6 +107,7 @@ export default function ProfilePage() {
   // UI
   const [loading,    setLoading]    = useState(true);
   const [fetchError, setFetchError] = useState(false);
+  const [attempt,    setAttempt]    = useState(0);
   const [loggingOut, setLoggingOut] = useState(false);
   const [toast,   setToast]     = useState<{ msg: string; ok: boolean } | null>(null);
 
@@ -117,6 +118,8 @@ export default function ProfilePage() {
 
   useEffect(() => {
     let cancelled = false;
+    setFetchError(false);
+    setLoading(true);
     // An empty localStorage (iOS clears it) is not "signed out": ask the
     // session first, and only send a truly signed-out visitor to /start.
     resolveStudentId(shellStudent).then((who) => {
@@ -142,7 +145,7 @@ export default function ProfilePage() {
         .then((r) => {
           // Signed out (the session ran out): go and sign in again.
           if (r.status === 401 || r.status === 404) { router.replace('/student/login'); return null; }
-          if (!r.ok) throw new Error("Fetch failed");
+          if (!r.ok) throw new Error(`profile ${r.status}`);
           return r.json();
         })
         .then((d) => {
@@ -172,14 +175,14 @@ export default function ProfilePage() {
         })
         .catch((err) => {
           if (cancelled) return;
-          logError('[profile] fetch student settings', err);
+          logError('[profile] fetch', err);
           setFetchError(true);
           setLoading(false);
         });
     }
 
     return () => { cancelled = true; };
-  }, []);  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [attempt]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const NOT_SAVED = "That didn't save. Please try again.";
 
@@ -395,12 +398,7 @@ export default function ProfilePage() {
     return (
       <ProfileFrame onBack={goBack}>
         <div className="max-w-[560px]">
-          <EmptyState
-            mood="thinking"
-            title="Sparky could not find your profile"
-            line="Check your connection and try again."
-            action={{ label: 'Try again', onClick: () => window.location.reload() }}
-          />
+          <LoadFailed onRetry={() => setAttempt((n) => n + 1)} />
         </div>
       </ProfileFrame>
     );

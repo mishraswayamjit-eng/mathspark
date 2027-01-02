@@ -101,8 +101,9 @@ export default function SparkyWidget() {
 
   // A practice session keeps the screen clear: no floating button there. The
   // widget itself stays, so the session's own "Ask Sparky" buttons still open the chat.
-  // The same goes for a Living Maths lesson, where the button sat on top of the choices,
-  // and a test's review, which has no navigation and opens the chat from its own buttons.
+  // The same goes for a Living Maths lesson, where the button sat on top of the choices.
+  // A test's results review has no navigation and no floating button either: each opened
+  // question there has its own "Ask Sparky".
   const noFloatingButton =
     isPracticeSessionPath(pathname) || /^\/learn\/living\/[^/]+/.test(pathname) || isTestResultsPath(pathname);
 

@@ -8,6 +8,7 @@ import Icon from '@/components/ui/Icon';
 import { withCommas } from '@/lib/livingHub';
 import type { ChapterChoice } from '@/lib/chapters/offer';
 import type { TimedSetOffer } from '@/lib/timedSet';
+import type { TopicLevelCounts } from '@/lib/practice/level';
 import { standingFor, type StandingNode, type TopicProgressData } from '@/components/topics/topicStanding';
 
 // The body of a topic page in the Notebook look, as a page of the notebook (learn.html).
@@ -53,6 +54,10 @@ export interface TopicRouteProps {
   timedSetOffer?: TimedSetOffer | null;
   /** "Timed set" (TimedSetEntry), drawn after the level picker, before any chapter list. */
   timedSet?: ReactNode;
+  /** How many questions each level can serve (topic and chapters); null or absent: every level offered. */
+  levels?: TopicLevelCounts | null;
+  /** The picked level and the chapters with none of it (TopicRouteView works it out). */
+  levelGap?: { name: string; chapters: readonly string[] } | null;
 }
 
 /**
@@ -111,6 +116,7 @@ export default function TopicRouteNotebook({
   living,
   levelPicker,
   timedSet,
+  levelGap,
 }: TopicRouteProps) {
   const standing = standingFor(node, progress);
   const waiting = !standing && !settled;
@@ -140,6 +146,7 @@ export default function TopicRouteNotebook({
                   practiceHref={practiceHref}
                   chapters={chapters}
                   animated={living ? living.chapters : null}
+                  levelGap={levelGap}
                 />
               ) : undefined,
           })}

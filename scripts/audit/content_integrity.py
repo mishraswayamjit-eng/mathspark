@@ -75,9 +75,9 @@ KIND_THIRD = re.compile(r"\b(?:students?|learners?|pupils?)\b|\b(?:the|a|this|th
 KIND_DRAFT = re.compile(
     r"\bwait\b|\blet me\b|\brecalculat\w*|\bactually\b|\bmore likely\b|\bhmm+\b|\btodo\b|\?\?|\bcheck this\b", re.I)
 KIND_MAX = 300
-# src/lib/kindNote.ts PLACEHOLDER: a note that is only "Not quite!", "Try again", "Correct!" teaches nothing.
+# kindNote.ts PLACEHOLDER: "Not quite!", "Try again", "Correct!" teach nothing and are never shown.
 KIND_PLACEHOLDER = re.compile(
-    r"^(?:not quite|not quite\s*[\u2014\u2013-]\s*(?:try again|keep going)|try again|keep trying|good try|correct|right"
+    r"^(?:not quite|not quite\s*[—–-]\s*(?:try again|keep going)|try again|keep trying|good try|correct|right"
     r"|well done|well done!?\s*correct|nice try|almost)[.!\s]*$", re.I)
 
 # Words child-facing copy must never say (CLAUDE.md tone rule), as whole words.

@@ -11,6 +11,8 @@
  * fields in `prisma/schema.prisma`.
  */
 
+import { logError } from '@/lib/logger';
+
 /** Parse a JSON string into a `string[]`, returning `[]` on any failure. */
 export function parseStringArray(raw: string | null | undefined): string[] {
   if (!raw) return [];
@@ -45,13 +47,20 @@ export function parseFeatureFlags(raw: string | null | undefined): Record<string
 /**
  * Parse a JSON string into an arbitrary `unknown[]` (e.g. `Question.stepByStep`).
  * Callers must narrow further before use.
+ *
+ * A stored value that is not a JSON list still gives `[]` (the child sees "no steps"),
+ * but it is logged with `logError`, so a broken row is found instead of hiding. Pass
+ * `questionId` when the value is a question's: only that id is logged, never child data.
  */
-export function parseUnknownArray(raw: string | null | undefined): unknown[] {
+export function parseUnknownArray(raw: string | null | undefined, questionId?: string): unknown[] {
   if (!raw) return [];
   try {
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
+    if (Array.isArray(parsed)) return parsed;
+    logError(`[jsonFields] stored list is not a list${questionId ? ` (question ${questionId})` : ''}`);
+    return [];
+  } catch (err) {
+    logError(`[jsonFields] stored list is not valid JSON${questionId ? ` (question ${questionId})` : ''}`, err);
     return [];
   }
 }

@@ -78,7 +78,7 @@ async function loadScreenQuestion(studentId: string, questionId: string, answere
   // Once the child has answered, the worked steps are on their screen: Sparky gets
   // the bank's steps (with corrections), never the browser's copy. Before, no steps.
   const { stepByStep, ...rest } = row;
-  const parsed = answered ? parseUnknownArray(stepByStep) : [];
+  const parsed = answered ? parseUnknownArray(stepByStep, questionId) : [];
   const fixed = withFixes({ ...rest, stepByStep: parsed }, { withSolution: answered });
   const options = fixed.interactionType
     ? []

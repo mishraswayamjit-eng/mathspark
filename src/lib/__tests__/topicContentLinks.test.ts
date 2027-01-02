@@ -256,7 +256,6 @@ describe('what a Grade 4 child sees on each topic page', () => {
         "gr4_sequences": [
           "Lesson: Sequences & Series",
           "2 maths stories (Look for: Fibonacci in Flowers, Gauss and 1+2+3+...+100)",
-          "Skill drill · Level 1",
           "Flashcards: Sequences & Patterns",
         ],
         "gr4_squares": [

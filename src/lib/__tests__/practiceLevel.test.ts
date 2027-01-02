@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   PRACTICE_LEVELS,
+  chapterLevelCounts,
+  countLevels,
   difficultyForLevel,
+  emptyLevelLine,
+  levelIsEmpty,
+  usableLevel,
   levelForPractice,
   levelOffers,
   levelStorageKey,
@@ -97,5 +102,36 @@ describe('levelOffers (the end screen and a level that has run out)', () => {
     ]);
     expect(levelOffers('hard')).toEqual([{ level: null, label: 'Back to Mixed' }]);
     for (const l of PRACTICE_LEVELS) expect(levelOffers(l).some((o) => o.level === l)).toBe(false);
+  });
+});
+
+describe('level availability', () => {
+  it('counts rows by stored difficulty', () => {
+    expect(countLevels([{ difficulty: 'Easy' }, { difficulty: 'Hard' }, { difficulty: 'Hard' }, { difficulty: 'odd' }])).toEqual({ easy: 1, medium: 0, hard: 2 });
+  });
+
+  it('a level is empty only when the counts are known and it has none; Mixed never', () => {
+    const c = { easy: 0, medium: 3, hard: 1 };
+    expect(levelIsEmpty(c, 'easy')).toBe(true);
+    expect(levelIsEmpty(c, 'medium')).toBe(false);
+    expect(levelIsEmpty(c, null)).toBe(false);
+    expect(levelIsEmpty(null, 'easy')).toBe(false);
+    expect(usableLevel('easy', c)).toBeNull();
+    expect(usableLevel('hard', c)).toBe('hard');
+    expect(usableLevel('easy', null)).toBe('easy');
+  });
+
+  it('the offers skip an empty level', () => {
+    expect(levelOffers(null, { easy: 1, medium: 1, hard: 0 })).toEqual([]);
+    expect(levelOffers('easy', { easy: 4, medium: 0, hard: 2 })).toEqual([
+      { level: 'hard', label: 'Try Hard next' },
+      { level: null, label: 'Back to Mixed' },
+    ]);
+    expect(levelOffers('easy', { easy: 4, medium: 0, hard: 0 })).toEqual([{ level: null, label: 'Back to Mixed' }]);
+  });
+
+  it('a chapter with no row has no question at any level; the empty line is kind', () => {
+    expect(chapterLevelCounts({ all: { easy: 1, medium: 1, hard: 1 }, chapters: {} }, 'x')).toEqual({ easy: 0, medium: 0, hard: 0 });
+    expect(emptyLevelLine('easy', 'chapter')).toBe('No Easy questions in this chapter yet. Try another level.');
   });
 });

@@ -8,6 +8,7 @@ import ListRow from '@/components/ui/ListRow';
 import Button from '@/components/ui/Button';
 import SectionTitle from '@/components/ui/SectionTitle';
 import EmptyState from '@/components/ui/EmptyState';
+import LoadFailed from '@/components/ui/LoadFailed';
 import LoadingState from '@/components/ui/LoadingState';
 import Panes from '@/components/ui/Panes';
 import TopicSticker from '@/components/ui/TopicSticker';
@@ -213,11 +214,7 @@ export default function FlashcardsHub({ decks, stats, loading, fetchError, onOpe
   if (fetchError) {
     return (
       <div className="max-w-[560px]">
-        <EmptyState
-          title="Could not load flashcards."
-          line="Check your connection."
-          action={{ label: 'Retry', onClick: onRetry }}
-        />
+        <LoadFailed onRetry={onRetry} />
       </div>
     );
   }

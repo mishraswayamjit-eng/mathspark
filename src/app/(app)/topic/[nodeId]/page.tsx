@@ -7,10 +7,12 @@ import EmptyState from '@/components/ui/EmptyState';
 import { isExtraTopic } from '@/components/topics/TopicList';
 import TopicPageBody from '@/components/topics/TopicPageBody';
 import { chapterChoicesForNode } from '@/lib/chapters/counts';
+import { levelCountsFor } from '@/lib/practice/levelCounts';
 import { livingForTopic } from '@/lib/livingAvailability';
 import { buildTopicGroups, practiceSummary } from './topicContent';
 import { isPastPapersEnabled } from '@/lib/pastPapers';
 import { timedSetOfferFor } from '@/lib/timedSetPaper';
+import { chaptersOfferedFor } from '@/lib/chapters/offer';
 
 // One page per topic: the home of everything for it, laid out as a page of the
 // notebook (design/looks/notebook/learn.html).
@@ -33,6 +35,9 @@ import { timedSetOfferFor } from '@/lib/timedSetPaper';
 //   timedSet  "Timed set" (src/lib/timedSet.ts): offered when the topic has ten eligible
 //          Medium/Hard questions (Grade 5 exam chapters), from one light read per topic,
 //          cached in server memory (src/lib/timedSetPaper.ts). Not in sample mode.
+//   levels  how many questions each level ("Pick a level") can serve, for the topic and each
+//          chapter (src/lib/practice/levelCounts.ts: the pool a pinned level draws from, with
+//          the source switches applied). An empty level is shown disabled. Null on a failed read.
 
 interface TopicPageProps {
   params: { nodeId: string };
@@ -86,9 +91,10 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
     ? `${basePracticeHref}${basePracticeHref.indexOf('?') === -1 ? '?' : '&'}sample=true`
     : basePracticeHref;
   const groups = buildTopicGroups(node);
-  const [chapters, timedSetOffer] = await Promise.all([
+  const [chapters, timedSetOffer, levels] = await Promise.all([
     chapterChoicesForNode(node.id),
     sample ? Promise.resolve(null) : timedSetOfferFor(node.id),
+    levelCountsFor(node.dbTopicId, node.subTopicKey ?? '', chaptersOfferedFor(node.id).length > 0),
   ]);
   const living = livingForTopic(node.id);
 
@@ -106,6 +112,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
           practiceLine={practiceSummary(node, isPastPapersEnabled())}
           topicName={node.name}
           chapters={chapters}
+          levels={levels}
           living={living ? { served: living.served, chapters: living.chapters } : null}
           timedSetOffer={timedSetOffer}
         />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { handsOnScreenContext, quizScreenContext, slideScreenContext } from '../screenNotes';
+import { handsOnScreenContext, quizScreenContext, reviewScreenContext, slideScreenContext } from '../screenNotes';
 import { teachScreenLines } from '../teach/screenLines';
 import { buildScreenNote } from '../llm/tutorPrompt';
 import type { TeachBeat } from '../teach/types';
@@ -18,6 +18,13 @@ describe('lesson screen notes for Sparky', () => {
     expect(quizScreenContext(undefined, 'Q', 'miss').outcome).toBe('not yet');
     expect(quizScreenContext(undefined, 'Q', 'correct').outcome).toBe('right');
     expect(Object.keys(quizScreenContext('L', 'Q', 'miss'))).not.toContain('answer');
+  });
+
+  it('a quiz question after a miss: the answer the screen shows, as a shown line; never while open or after a right answer', () => {
+    expect(quizScreenContext('L', 'What is 3 + 4?', 'miss', '7').shownLines).toEqual(['The answer is 7']);
+    expect(quizScreenContext('L', 'What is 3 + 4?', null, '7').shownLines).toBeUndefined();
+    expect(quizScreenContext('L', 'What is 3 + 4?', 'correct', '7').shownLines).toBeUndefined();
+    expect(quizScreenContext('L', 'What is 3 + 4?', 'miss', '  ').shownLines).toBeUndefined();
   });
 
   it('a hands-on screen: the lesson and its line; with a task, the task as the question', () => {
@@ -52,5 +59,23 @@ describe('lesson screen notes for Sparky', () => {
     const note = buildScreenNote(slideScreenContext('Level 1', 'Halves', { text: 'A half is one of two equal parts.' }), null);
     expect(note).toContain('Lesson: Level 1: Halves');
     expect(note).toContain('Showing now: A half is one of two equal parts.');
+  });
+
+  it('a test question on the results review: like practice after an answer, never the key', () => {
+    const q = { id: 'Q1', questionText: 'What is 6 x 7?', option1: '42', option2: '48', option3: '36', option4: '13', correctAnswer: 'A' };
+    const ctx = reviewScreenContext(q, 'B', false, 'Multiplication');
+    expect(ctx).toEqual({
+      screen: 'practice',
+      questionId: 'Q1',
+      topicName: 'Multiplication (test review)',
+      questionText: 'What is 6 x 7?',
+      options: ['42', '48', '36', '13'],
+      chosen: '48',
+      outcome: 'not yet',
+    });
+    expect(JSON.stringify(ctx)).not.toContain('correctAnswer');
+    // Skipped: no pick, marked not yet (the right answer is already on screen).
+    expect(reviewScreenContext(q, null, false, undefined)).toMatchObject({ chosen: undefined, outcome: 'not yet', topicName: 'Test review' });
+    expect(reviewScreenContext(q, 'A', true, undefined).outcome).toBe('right');
   });
 });

@@ -12,6 +12,8 @@ import Icon, { type IconName } from '@/components/ui/Icon';
 import { logError } from '@/lib/logger';
 import { logContentView } from '@/lib/contentView';
 import { useStudentGrade } from '@/components/lesson/useStudentGrade';
+import LoadFailed from '@/components/ui/LoadFailed';
+import { storyChallenge } from '@/lib/storyChallenge';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -25,6 +27,8 @@ interface Story {
   storyText: string;
   mathConnection: string;
   sparkyQuestion: string;
+  /** The challenge's checked answer; the challenge is shown only with one (src/lib/storyChallenge.ts). */
+  sparkyAnswer?: string;
   funFactor: number;
   linkedConcepts: string[];
 }
@@ -71,6 +75,9 @@ export default function MathStoriesPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [showAnswer, setShowAnswer] = useState<Set<string>>(new Set());
+  // A request that did not come back: a kind "try again", never "no stories".
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   // The child's grade from the app shell (null for a moment when it is not known yet).
   const grade = useStudentGrade();
 
@@ -80,13 +87,17 @@ export default function MathStoriesPage() {
     const params = new URLSearchParams();
     params.set('grade', String(grade));
     setLoading(true);
+    setFailed(false);
     fetch(`/api/stories?${params.toString()}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`stories ${r.status}`); return r.json(); })
       .then((data) => { if (live) setAllStories(data.stories ?? []); })
-      .catch((err) => logError('[fetch]', err))
+      .catch((err) => {
+        logError('[stories] fetch', err);
+        if (live) setFailed(true);
+      })
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
-  }, [grade]);
+  }, [grade, attempt]);
 
   const stories = selectedCategory
     ? allStories.filter((s) => s.contextCategory === selectedCategory)
@@ -117,7 +128,7 @@ export default function MathStoriesPage() {
       intro={
         <SparkyIntro
           title="Did you know maths is everywhere?"
-          line="Cricket, rockets, pizza, money — every story ends with a Sparky challenge!"
+          line="Cricket, rockets, pizza, money — there is maths in every story!"
         />
       }
       side={
@@ -147,14 +158,18 @@ export default function MathStoriesPage() {
       {/* Loading */}
       {loading && <LoadingState rows={4} shape="card" label="Getting the stories ready" />}
 
+      {/* The request did not come back */}
+      {!loading && failed && <LoadFailed onRetry={() => setAttempt((n) => n + 1)} />}
+
       {/* Story cards */}
-      {!loading && stories.length > 0 && (
+      {!loading && !failed && stories.length > 0 && (
         <CardGrid>
           {stories.map((story) => {
             const catMeta = getCatMeta(story.contextCategory);
             const isExpanded = expandedId === story.id;
             const answerShown = showAnswer.has(story.id);
             const look = subjectLook(story.topicId);
+            const challenge = storyChallenge(story);
 
             return (
               <ExpandCard
@@ -184,37 +199,31 @@ export default function MathStoriesPage() {
                   <Highlight wrap>{story.mathConnection}</Highlight>
                 </InfoBox>
 
-                {/* Sparky's question */}
-                <div className="space-y-2">
-                  <Note sparky="thinking" sparkySize={48} title="Sparky's challenge" under="var(--color-card)">
-                    {story.sparkyQuestion}
-                  </Note>
+                {/* Sparky's challenge: only with its checked answer (src/lib/storyChallenge.ts) */}
+                {challenge && (
+                  <div className="space-y-2">
+                    <Note sparky="thinking" sparkySize={48} title="Sparky's challenge" under="var(--color-card)">
+                      {challenge.question}
+                    </Note>
 
-                  {/* Think about it / show hint */}
-                  <div className="flex justify-end">
-                    <button
-                      type="button"
-                      aria-expanded={answerShown}
-                      onClick={(e) => { e.stopPropagation(); toggleAnswer(story.id); }}
-                      className="min-h-[48px] inline-flex items-center gap-1.5 text-label font-extrabold text-action bg-[color:var(--pill-surface)] border-2 border-[color:var(--card-line)] px-4 rounded-full hover:border-[color:var(--card-line-strong)] transition-colors [--icon-fill:transparent]"
-                    >
-                      {answerShown ? 'Hide hint' : <>Think about it... <Icon name="hint" size={20} /></>}
-                    </button>
-                  </div>
-
-                  {answerShown && (
-                    <div className="ui-hint animate-fade-in" role="note">
-                      <p className="text-label">
-                        Try working it out! Re-read the story for the numbers you need.
-                        {story.linkedConcepts.length > 0 && (
-                          <span className="block mt-1">
-                            Related: {story.linkedConcepts.join(', ')}
-                          </span>
-                        )}
-                      </p>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        aria-expanded={answerShown}
+                        onClick={(e) => { e.stopPropagation(); toggleAnswer(story.id); }}
+                        className="min-h-[48px] inline-flex items-center gap-1.5 text-label font-extrabold text-action bg-[color:var(--pill-surface)] border-2 border-[color:var(--card-line)] px-4 rounded-full hover:border-[color:var(--card-line-strong)] transition-colors [--icon-fill:transparent]"
+                      >
+                        {answerShown ? 'Hide the answer' : <>Check my answer <Icon name="hint" size={20} /></>}
+                      </button>
                     </div>
-                  )}
-                </div>
+
+                    {answerShown && (
+                      <div className="ui-hint animate-fade-in" role="note">
+                        <p className="text-label">{challenge.answer}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Footer */}
                 <p className="text-caption text-ink-muted pt-1">
@@ -227,7 +236,7 @@ export default function MathStoriesPage() {
       )}
 
       {/* Empty state */}
-      {!loading && stories.length === 0 && (
+      {!loading && !failed && stories.length === 0 && (
         selectedCategory ? (
           <EmptyState
             mood="thinking"

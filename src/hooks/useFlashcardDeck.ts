@@ -3,7 +3,6 @@
 import { useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStudent } from '@/components/shell/StudentProvider';
-import { logError } from '@/lib/logger';
 
 export interface DeckResponse {
   cards: unknown[];
@@ -22,9 +21,13 @@ export interface DeckResponse {
  * `withOptions`: ask the server for each card's four quiz choices (Quiz Blitz,
  * Speed Round), so the card bank is never bundled into the page.
  *
+ * Resolves null only when no child is signed in (after sending them to /start).
+ * A request that does not come back (network, server) rejects: the caller logs it
+ * and shows the kind "That didn't load." state, so it never looks like an empty deck.
+ *
  * Usage:
  *   const { fetchDeck } = useFlashcardDeck(deckId);
- *   useEffect(() => { fetchDeck().then(data => { ... }); }, [fetchDeck]);
+ *   useEffect(() => { fetchDeck().then(data => { ... }).catch(showLoadFailed); }, [fetchDeck]);
  */
 export function useFlashcardDeck(deckId: string, options?: { limit?: number; withOptions?: boolean }) {
   const router = useRouter();
@@ -46,18 +49,14 @@ export function useFlashcardDeck(deckId: string, options?: { limit?: number; wit
 
     return fetch(`/api/flashcards/deck?${params}`)
       .then((r) => {
-        if (!r.ok) throw new Error('Fetch failed');
+        if (!r.ok) throw new Error(`flashcards/deck ${r.status}`);
         return r.json();
       })
       .then((data): DeckResponse => ({
         cards: data.cards ?? [],
         deckName: data.deckName ?? deckId,
         topicColor: data.topicColor,
-      }))
-      .catch((err) => {
-        logError('[useFlashcardDeck]', err);
-        return null;
-      });
+      }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deckId]);
 

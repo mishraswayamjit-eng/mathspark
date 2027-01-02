@@ -153,8 +153,8 @@ const GRADE4_CONTENT: Record<string, TopicContent> = {
   },
   gr4_sequences: {
     lessonSlug: 'sequences',
-    drillTopicId: 'patterns_sequences',
-    drillLevelId: 'L1',
+    // No drill: with the one-grade-below floor (1 Jan 2027) the patterns drill has no
+    // Grade 4 session left (its questions are Grade 2 or Grade 6 and above).
     storyTopicIds: ['patterns'],
     flashcardTopicId: 'sequences',
   },

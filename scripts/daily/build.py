@@ -24,7 +24,12 @@ scripts/bank/sync.mjs loads):
     see GRADE3_FAMILIES; a question no family takes is left out;
   - question text, four non-empty and different options, and a key A-D;
   - a question that talks about a figure, diagram, table or graph only when the app
-    holds that figure (src/data/questionFigures/figures.json or questionDiagrams.ts).
+    holds that figure (src/data/questionFigures/figures.json or questionDiagrams.ts);
+  - a real worked solution: at least one step that is more than "The answer is C."
+    (the audit's rule, scripts/audit/content_integrity.py real_steps), with the fix
+    overlay (src/data/questionFixes/fixes.json) laid on top as the app serves it;
+  - not held back (src/data/heldBackQuestions.json: notes that contradict the key, or
+    two options the same; src/lib/heldBack.ts).
 
 How a day is put together (deterministic: the same bank gives the same file):
   - five different topics (families, for Grade 3) a day, chosen by a smooth weighted rotation (weight = the
@@ -44,6 +49,9 @@ import math
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "audit"))
+from content_integrity import real_steps  # noqa: E402  (one rule for "a real worked step")
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "src", "data", "dailyChallenge", "plan.json")
@@ -133,6 +141,22 @@ def figure_ids():
     return ids
 
 
+def fixes():
+    with open(os.path.join(ROOT, "src", "data", "questionFixes", "fixes.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def held_back_ids():
+    with open(os.path.join(ROOT, "src", "data", "heldBackQuestions.json"), encoding="utf-8") as f:
+        return set(json.load(f)["questions"].keys())
+
+
+def served_steps(q, fix_rows):
+    """The steps a child is shown: the fix overlay's when it has them, else the bank's."""
+    fx = fix_rows.get(q["id"]) or {}
+    return fx["steps"] if isinstance(fx.get("steps"), list) else q.get("stepByStep")
+
+
 def option_texts(q):
     opts = q.get("options")
     if not isinstance(opts, list):
@@ -140,7 +164,7 @@ def option_texts(q):
     return [str(o.get("text", "") if isinstance(o, dict) else "").strip() for o in opts]
 
 
-def why_not(q, grade, extras, figures):
+def why_not(q, grade, extras, figures, fix_rows=None, held=frozenset()):
     """None when the question may be picked, else the reason it may not."""
     source = str(q.get("source") or "")
     if source in EXCLUDED_SOURCES:
@@ -165,15 +189,19 @@ def why_not(q, grade, extras, figures):
         return "needs a figure the app does not hold"
     if q.get("difficulty") not in LEVEL_RANK:
         return "no difficulty"
+    if q["id"] in held:
+        return "held back"
+    if not real_steps(served_steps(q, fix_rows or {})):
+        return "no worked solution"
     return None
 
 
-def load_grade(grade, extras, figures):
+def load_grade(grade, extras, figures, fix_rows, held):
     eligible, skipped = [], {}
     for path in sorted(glob.glob(os.path.join(ROOT, "data", "bank", f"grade{grade}", "*.json"))):
         with open(path, encoding="utf-8-sig") as f:
             for q in json.load(f):
-                reason = why_not(q, grade, extras, figures)
+                reason = why_not(q, grade, extras, figures, fix_rows, held)
                 if reason is None:
                     eligible.append(q)
                 else:
@@ -321,6 +349,8 @@ def stats(grade, days, level_of, node_of, eligible_count, skipped):
 def build():
     extras = extra_nodes()
     figures = figure_ids()
+    fix_rows = fixes()
+    held = held_back_ids()
     plan = {
         "about": "Built by scripts/daily/build.py from data/bank. Question ids only: the text, options, "
                  "answer, hints and steps are read from the database when the challenge is served and marked. "
@@ -332,7 +362,7 @@ def build():
     }
     details = {}
     for g in GRADES:
-        eligible, skipped = load_grade(g, extras, figures)
+        eligible, skipped = load_grade(g, extras, figures, fix_rows, held)
         days, level_of, node_of = build_grade(g, eligible, extras)
         plan["grades"][str(g)] = days
         details[g] = (days, level_of, node_of, len(eligible), skipped)

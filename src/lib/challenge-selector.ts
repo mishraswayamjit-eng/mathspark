@@ -23,6 +23,8 @@ export interface ChallengeQuestion {
   visual?: import('@/lib/figures/types').ServedVisual;
   speech?: import('@/types').QuestionSpeech;
   voiceSigs?: Record<string, string>;
+  /** The note for each choice (bank grades); shown after a miss only through kindNote's gate. */
+  misconceptions?: Partial<Record<'A' | 'B' | 'C' | 'D', string>>;
 }
 
 export interface DailyChallenge {

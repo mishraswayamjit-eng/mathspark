@@ -15,9 +15,11 @@ For each drill question whose bank row has the SAME question text, options (ids 
 and keyed answer, each of the three teaching fields is replaced by the bank row's when the
 drill's is thin and the bank's is better:
 
-  hints           thin: fewer than two hints that are not boilerplate (GENERIC_HINTS)
-  stepByStep      thin: fewer than two steps that are not filler, or a step that only names
-                  an option letter ("The answer is C.", "Answer: A")
+  hints           thin: fewer than two hints that are not boilerplate (GENERIC_HINTS, or a
+                  GENERIC_HINT_TEMPLATES line that only names the topic)
+  stepByStep      thin: fewer than two steps that are not filler ("Follow BODMAS: ...", a bare
+                  "The answer is 48"), or a step that only names an option letter
+                  ("The answer is C.", "Answer: A")
   misconceptions  thin: a wrong option's note is missing, a bare placeholder ("Not quite!"),
                   or uses a word the app never says to a child ("Incorrect.")
 
@@ -56,10 +58,23 @@ GENERIC_HINTS = {
     "apply the formula step by step",
 }
 
+# Templated hints that name only the topic (written by a generator for whole batches),
+# compared after norm(). Kept in step with GENERIC_HINT_TEMPLATES in src/lib/drillHelp.ts.
+GENERIC_HINT_TEMPLATES = [
+    re.compile(r"^read the question carefully\. this tests your understanding of [^.]+\. identify what information is given and what you need to find$"),
+    re.compile(r"^write down the key formula or relationship for [^.]+\. think step by step about how to connect the given values to the answer$"),
+    re.compile(r"^try a simpler version of the problem first, then apply the same method to the actual numbers$"),
+    re.compile(r"^try a simpler version with smaller numbers to check your method works, then apply it to the real question$"),
+]
+
 # A step that only names an option letter, or is empty filler. Kept in step with
 # src/lib/drillHelp.ts.
 LETTER_STEP = re.compile(r"^(?:the (?:correct )?answer is|answer:)\s*(?:option\s*)?\(?[A-D]?\)?\s*[.!]?$", re.I)
-FILLER_STEP = re.compile(r"^(?:apply the relevant formula or method\b|identify: this is an? .* problem\. note the given information)", re.I)
+FILLER_STEP = re.compile(r"^(?:apply the relevant formula or method\b|identify: this is an? .* problem\. note the given information"
+                         r"|follow bodmas: brackets, orders, division/multiplication, addition/subtraction\.?$)", re.I)
+# A step that only states the answer's value ("The answer is 48"): no working, so it does not
+# count as a step of a worked solution (a solution may still end with one).
+ANSWER_ONLY_STEP = re.compile(r"^(?:so,? )?the (?:correct |final )?answer is\s*(?:\S+\s*){1,4}[.!]?$", re.I)
 
 # Wrong-option notes that are only a placeholder.
 PLACEHOLDER_NOTE = re.compile(r"^(?:not quite|not quite\s*[—–-]\s*try again|try again|correct|well done|well done! correct|)$", re.I)
@@ -76,8 +91,15 @@ def same_text(a, b):
     return re.sub(r"\s+", " ", str(a or "")).strip() == re.sub(r"\s+", " ", str(b or "")).strip()
 
 
+def placeholder_hint(h):
+    if not isinstance(h, str) or not h.strip():
+        return True
+    n = norm(h)
+    return n in GENERIC_HINTS or any(t.match(n) for t in GENERIC_HINT_TEMPLATES)
+
+
 def real_hints(hints):
-    return [h for h in (hints or []) if isinstance(h, str) and h.strip() and norm(h) not in GENERIC_HINTS]
+    return [h for h in (hints or []) if not placeholder_hint(h)]
 
 
 def step_text(s):
@@ -95,7 +117,7 @@ def real_steps(steps):
         latex = (s.get("latex") or "").strip() if isinstance(s, dict) else ""
         if not t and not latex:
             continue
-        if LETTER_STEP.match(t) or FILLER_STEP.match(t):
+        if LETTER_STEP.match(t) or FILLER_STEP.match(t) or ANSWER_ONLY_STEP.match(t):
             continue
         out.append(s)
     return out

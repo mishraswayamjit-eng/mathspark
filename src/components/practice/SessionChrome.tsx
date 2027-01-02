@@ -5,7 +5,7 @@ import Sparky, { type SparkyMood } from '@/components/Sparky';
 import IconButton from '@/components/ui/IconButton';
 import Icon from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
-import { LEVEL_LABEL, MIXED_LABEL, PRACTICE_LEVELS, levelForPractice, type PracticeLevel } from '@/lib/practice/level';
+import { LEVEL_LABEL, MIXED_LABEL, PRACTICE_LEVELS, levelForPractice, levelIsEmpty, type LevelCounts, type PracticeLevel } from '@/lib/practice/level';
 
 // The frame around a practice question (practice.html), shared by the session
 // screen and the developer story page so both draw exactly the same thing.
@@ -39,6 +39,7 @@ export function SessionTopBar({
   levelName,
   level,
   onPickLevel,
+  levelCounts,
   progress,
   help,
   right,
@@ -61,6 +62,8 @@ export function SessionTopBar({
    */
   level?: PracticeLevel | null;
   onPickLevel?: (level: PracticeLevel | null) => void;
+  /** How many questions each level can serve in this session's pool: an empty level is offered disabled. */
+  levelCounts?: LevelCounts | null;
   progress: ReactNode;
   /**
    * A help control (Ask Sparky) at the end of the progress row, after the level control:
@@ -106,9 +109,15 @@ export function SessionTopBar({
             className="flex-shrink-0 min-h-[48px] rounded-full border-outline border-line-strong bg-card pl-3 pr-2 text-label font-extrabold text-ink"
           >
             <option value="mixed">{MIXED_LABEL}</option>
-            {PRACTICE_LEVELS.map((l) => (
-              <option key={l} value={l}>{LEVEL_LABEL[l]}</option>
-            ))}
+            {PRACTICE_LEVELS.map((l) => {
+              // A level with no question here stays in the list, disabled, with a kind word.
+              const empty = levelIsEmpty(levelCounts, l) && l !== level;
+              return (
+                <option key={l} value={l} disabled={empty}>
+                  {empty ? `${LEVEL_LABEL[l]} (none yet)` : LEVEL_LABEL[l]}
+                </option>
+              );
+            })}
           </select>
         ) : null}
         {help}

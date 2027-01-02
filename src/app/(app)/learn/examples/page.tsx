@@ -8,6 +8,7 @@ import { LearnSubPage, SparkyIntro, FilterChip, FilterRow, TryNext } from '@/com
 import { subjectLook } from '@/components/lesson/learnLooks';
 import { logError } from '@/lib/logger';
 import { useStudentGrade } from '@/components/lesson/useStudentGrade';
+import LoadFailed from '@/components/ui/LoadFailed';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -42,6 +43,9 @@ export default function WorkedExamplesPage() {
   const [selectedGrade, setSelectedGrade] = useState<number | null>(null);
   // False until the starting filters have been chosen (see below).
   const [ready, setReady] = useState(false);
+  // A request that did not come back: a kind "try again", never "no examples".
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   // The child's grade from the app shell (null for a moment when it is not known yet).
   const studentGrade = useStudentGrade();
   // True once the first list has been shown (or the empty-grade fallback used).
@@ -69,8 +73,10 @@ export default function WorkedExamplesPage() {
     if (selectedGrade) params.set('grade', String(selectedGrade));
     const qs = params.toString();
 
+    setLoading(true);
+    setFailed(false);
     fetch(`/api/worked-examples${qs ? `?${qs}` : ''}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`worked-examples ${r.status}`); return r.json(); })
       .then((data) => {
         if (!live) return;
         // A grade with no examples of its own opens on every grade instead of an empty page.
@@ -85,10 +91,13 @@ export default function WorkedExamplesPage() {
         // The topic chips are the topics that have examples for the chosen grade.
         setTopics(data.topics ?? []);
       })
-      .catch((err) => logError('[fetch]', err))
+      .catch((err) => {
+        logError('[examples] fetch', err);
+        if (live) setFailed(true);
+      })
       .finally(() => { if (live && !refetching) setLoading(false); });
     return () => { live = false; };
-  }, [ready, selectedTopic, selectedGrade]);
+  }, [ready, selectedTopic, selectedGrade, attempt]);
 
   // Available grades
   const grades = [2, 3, 4, 5, 6, 7, 8, 9];
@@ -96,7 +105,7 @@ export default function WorkedExamplesPage() {
   return (
     <LearnSubPage
       title="Sparky explains"
-      subtitle={<>{loading ? 'Worked examples' : `${examples.length} worked examples`} with step-by-step solutions</>}
+      subtitle={<>{loading || failed ? 'Worked examples' : `${examples.length} worked examples`} with step-by-step solutions</>}
       backHref="/learn"
       backLabel="Back"
       intro={
@@ -148,8 +157,11 @@ export default function WorkedExamplesPage() {
       {/* Loading */}
       {loading && <LoadingState rows={6} label="Getting the examples ready" />}
 
+      {/* The request did not come back */}
+      {!loading && failed && <LoadFailed onRetry={() => setAttempt((n) => n + 1)} />}
+
       {/* Examples list */}
-      {!loading && examples.length > 0 && (
+      {!loading && !failed && examples.length > 0 && (
         <ul className="grid grid-cols-1 gap-3 tab:grid-cols-2 tab:gap-4">
           {examples.map((ex) => {
             const look = subjectLook(ex.topic);
@@ -169,7 +181,7 @@ export default function WorkedExamplesPage() {
       )}
 
       {/* Empty state */}
-      {!loading && examples.length === 0 && (
+      {!loading && !failed && examples.length === 0 && (
         <EmptyState
           mood="thinking"
           title="No examples found for this filter."

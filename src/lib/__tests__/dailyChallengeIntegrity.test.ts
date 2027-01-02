@@ -10,6 +10,16 @@ import { isPastPaperSource } from '../mockTest';
 import { isExtraTopicId } from '@/data/topicTree';
 import plan from '@/data/dailyChallenge/plan.json';
 import { DAILY_QUESTIONS, bankDailyGrades, dailyPlanIds, isBankDailyGrade } from '../dailyPlan';
+import { isHeldBackQuestion } from '../heldBack';
+import { hasWorkedSolution } from '../workedSolution';
+import fixesJson from '@/data/questionFixes/fixes.json';
+
+/** The steps a child is shown: the fix overlay's when it has them (src/lib/questionFixes.ts), else the bank's. */
+const FIX_STEPS = fixesJson as unknown as Record<string, { steps?: unknown[] }>;
+function servedSteps(q: BankQuestion): unknown {
+  const fx = FIX_STEPS[q.id];
+  return fx && Array.isArray(fx.steps) ? fx.steps : (q as unknown as { stepByStep?: unknown }).stepByStep;
+}
 
 // Guard for the Daily Challenge of Grades 3, 4 and 5 (Release 4, readiness item B1;
 // Grade 3 added by owner decision: its stored copies held 58 stale Grade 4 keys).
@@ -63,6 +73,10 @@ function problem(id: string, grade: number): string | null {
   if (opts.length !== 4 || opts.some((o) => o === '')) return 'does not have four options';
   if (['A', 'B', 'C', 'D'].indexOf(q.correctAnswer || '') === -1) return 'has no key';
   if (!q.questionText || !q.questionText.trim()) return 'has no question text';
+  // After a miss the child must have a real worked solution to read (audit B9), and a
+  // question whose notes contradict its key, or with two options the same, is held back.
+  if (isHeldBackQuestion(id)) return 'is held back (src/data/heldBackQuestions.json)';
+  if (!hasWorkedSolution(servedSteps(q))) return 'has no worked solution';
   return null;
 }
 

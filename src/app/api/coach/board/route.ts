@@ -153,7 +153,7 @@ export async function POST(req: Request) {
 
     // Parse the steps first, so the corrected ones can replace them.
     const steps: { text: string; latex?: string }[] = [];
-    const rawSteps = parseUnknownArray(row.stepByStep);
+    const rawSteps = parseUnknownArray(row.stepByStep, row.id);
     for (let i = 0; i < rawSteps.length; i++) {
       const s = rawSteps[i];
       if (!s || typeof s !== 'object') continue;

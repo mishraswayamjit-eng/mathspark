@@ -89,7 +89,11 @@ export default function LessonSessionPage({
         }),
       })
         .then((r) => {
-          if (!r.ok) return null;
+          // A refused save is logged (the child still sees the result; XP just is not shown).
+          if (!r.ok) {
+            logError('[lessons] save lesson progress', new Error(`status ${r.status}`));
+            return null;
+          }
           return r.json();
         })
         .then((data) => {
@@ -168,7 +172,7 @@ export default function LessonSessionPage({
         )}
 
         {phase === 'quiz' && (
-          <LessonQuiz questions={level.quiz} onComplete={handleQuizComplete} title={level.label} />
+          <LessonQuiz questions={level.quiz} onComplete={handleQuizComplete} title={level.label} lessons={level.lessons} topicSlug={topicSlug} />
         )}
 
         {phase === 'complete' && (

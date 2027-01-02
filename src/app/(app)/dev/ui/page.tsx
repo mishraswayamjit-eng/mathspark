@@ -9,6 +9,7 @@ import IconButton from '@/components/ui/IconButton';
 import EmptyState from '@/components/ui/EmptyState';
 import LoadingState from '@/components/ui/LoadingState';
 import ErrorScreen from '@/components/ui/ErrorScreen';
+import LoadFailed from '@/components/ui/LoadFailed';
 import StopMark from '@/components/ui/StopMark';
 import SectionTitle from '@/components/ui/SectionTitle';
 import Icon, { ICON_NAMES, type IconName } from '@/components/ui/Icon';
@@ -546,6 +547,7 @@ export default function UiGalleryPage() {
                 />
                 <EmptyState title="Nothing saved yet" line="Tap the star on a card to keep it here." icon="star" />
                 <ErrorScreen layout="inline" title="The home page hit a bump" line="Sparky tripped over a number. Let's try again!" action={{ label: 'Try again', href: '/dev/ui' }} />
+                <LoadFailed onRetry={() => {}} />
               </div>
             }
             side={

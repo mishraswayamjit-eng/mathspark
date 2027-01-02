@@ -11,6 +11,7 @@ import { logError } from '@/lib/logger';
 import { logContentView } from '@/lib/contentView';
 import { useRouter } from 'next/navigation';
 import { useStudentGrade } from '@/components/lesson/useStudentGrade';
+import LoadFailed from '@/components/ui/LoadFailed';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -56,6 +57,9 @@ function getCategoryMeta(cat: string): { icon: IconName; label: string; descript
 export default function StrategyBankPage() {
   const [strategies, setStrategies] = useState<Strategy[]>([]);
   const [loading, setLoading] = useState(true);
+  // A request that did not come back: a kind "try again", never "no strategies".
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   // True when this page was opened by a link to one strategy (from a topic
@@ -76,15 +80,19 @@ export default function StrategyBankPage() {
     if (selectedCategory) params.set('category', selectedCategory);
     params.set('grade', String(grade));
     setLoading(true);
+    setFailed(false);
     fetch(`/api/strategies?${params.toString()}`)
-      .then((r) => { if (!r.ok) throw new Error("Fetch failed"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error(`strategies ${r.status}`); return r.json(); })
       .then((data) => {
         if (live) setStrategies(data.strategies ?? []);
       })
-      .catch((err) => logError('[fetch]', err))
+      .catch((err) => {
+        logError('[strategies] fetch', err);
+        if (live) setFailed(true);
+      })
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
-  }, [selectedCategory, grade]);
+  }, [selectedCategory, grade, attempt]);
 
   // A link to one strategy: /learn/strategies?open=STR_009 opens that card and
   // scrolls to it, once, when the list first arrives. It counts as opening the
@@ -162,8 +170,11 @@ export default function StrategyBankPage() {
       {/* Loading */}
       {loading && <LoadingState rows={4} label="Getting the strategies ready" />}
 
+      {/* The request did not come back */}
+      {!loading && failed && <LoadFailed onRetry={() => setAttempt((n) => n + 1)} />}
+
       {/* Strategy cards grouped by category */}
-      {!loading && strategies.length > 0 && (
+      {!loading && !failed && strategies.length > 0 && (
         <div className="space-y-8">
           {Array.from(grouped.entries()).map(([category, categoryStrategies]) => {
             const meta = getCategoryMeta(category);
@@ -252,7 +263,7 @@ export default function StrategyBankPage() {
       )}
 
       {/* Empty state */}
-      {!loading && strategies.length === 0 && (
+      {!loading && !failed && strategies.length === 0 && (
         <EmptyState
           mood="thinking"
           title="No strategies found."
