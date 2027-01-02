@@ -18,8 +18,8 @@ import * as R from '../build/rational';
 import type { Q } from '../build/rational';
 import { distText, num, operand, parseNum, speedText, timeText, totalTimeText } from './arith';
 import {
-  BOARD_W, BRACE_H, CARD_H, CLOCK_H, LABEL_ROW, LEDGER_ROW, MIN_CLOCK_PX, TRACK_W, TRACK_X, labelWidth, ledgerLines,
-  ledgerWidth, place, type PlacedLabel, type Span,
+  BOARD_W, BRACE_H, CARD_H, CLOCK_H, LABEL_ROW, LEDGER_ROW, MIN_CLOCK_PX, TRACK_W, TRACK_X, ledgerLines,
+  place, type PlacedLabel, type Span,
 } from './board';
 import { choose, heard, spoken } from './build';
 import { frameProblems, type Family } from './frames';
@@ -425,6 +425,52 @@ export const LANE_H = 16;
 export const LEGEND_ROW = 20;
 const MIN_LANE_PX = 10;
 
+/**
+ * The type the two-mover picture is laid out for. CHECK_PAIR_TYPE is the board's own geometry
+ * (12px labels), the one the truth rules check (pairProblems): it decides what the board says and
+ * that it can be drawn. READ_PAIR_TYPE is what the view draws: the same strips with every word at
+ * least the `label` type token (15px), the labels, braces, legend and ladder given the room that
+ * needs. The strips themselves (road, lanes, clock, tokens) are the same in both.
+ */
+export interface PairType {
+  /** Labels, legend, the strips' names and the brace totals, px. */
+  px: number;
+  /** A label character's width (extra bold, kept generous). */
+  charPx: number;
+  labelRow: number;
+  legendRow: number;
+  braceH: number;
+  /** The gap card's text, px. */
+  cardPx: number;
+  /** The ladder (on a phone), px, a character's width and a row. */
+  ledgerPx: number;
+  ledgerCharPx: number;
+  ledgerRow: number;
+}
+
+export const CHECK_PAIR_TYPE: PairType = {
+  px: 12, charPx: 7.2, labelRow: LABEL_ROW, legendRow: LEGEND_ROW, braceH: BRACE_H, cardPx: 14, ledgerPx: 13, ledgerCharPx: 8, ledgerRow: LEDGER_ROW,
+};
+export const READ_PAIR_TYPE: PairType = {
+  px: 15, charPx: 9, labelRow: 20, legendRow: 22, braceH: 32, cardPx: 15, ledgerPx: 15, ledgerCharPx: 9.3, ledgerRow: 22,
+};
+
+/** A label's width in a pair type (CHECK_PAIR_TYPE gives the board's own labelWidth). */
+export function pairLabelWidth(text: string, t: PairType): number {
+  return Math.ceil(text.length * t.charPx) + 6;
+}
+
+/** A ladder line's width in a pair type, with room for the tick. */
+export function pairLedgerWidth(text: string, t: PairType): number {
+  return Math.ceil(text.length * t.ledgerCharPx) + 22;
+}
+
+/** The label's top, by its level, in a row that starts at `rowY` (as board.ts labelTop, at the type's row). */
+export function pairLabelTop(rowY: number, level: 0 | 1, levels: number, above: boolean, t: PairType): number {
+  if (above) return rowY + (levels === 2 ? (level === 0 ? t.labelRow : 0) : 0);
+  return rowY + level * t.labelRow;
+}
+
 export interface PairPiece {
   mover: MoverId;
   phase: string;
@@ -489,7 +535,9 @@ function widest(scene: JourneyScene): Map<string, string> {
   return out;
 }
 
-export function pairLayout(scene: JourneyScene): PairLayout {
+export function pairLayout(scene: JourneyScene, t: PairType = CHECK_PAIR_TYPE): PairLayout {
+  const labelWidth = (text: string) => pairLabelWidth(text, t);
+  const ledgerWidth = (text: string) => pairLedgerWidth(text, t);
   const problems: string[] = [];
   const pair = scene.pair as JourneyPair;
   const texts = widest(scene);
@@ -534,24 +582,24 @@ export function pairLayout(scene: JourneyScene): PairLayout {
 
   let y = 0;
   const legendY = y;
-  y += legendRows * LEGEND_ROW + 2;
+  y += legendRows * t.legendRow + 2;
   const roadBraceY = texts.has('total:dist') ? y : null;
-  if (roadBraceY !== null) y += BRACE_H;
+  if (roadBraceY !== null) y += t.braceH;
   const aLevels = aLabels.some((p) => p.level === 1) ? 2 : aLabels.length > 0 ? 1 : 0;
   const aRowY = y;
-  y += aLevels * LABEL_ROW + 2;
+  y += aLevels * t.labelRow + 2;
   const roadY = y;
   y += 2 * LANE_H + 3;
   const bRowY = y;
   const bLevels = bLabels.some((p) => p.level === 1) ? 2 : bLabels.length > 0 ? 1 : 0;
-  y += bLevels * LABEL_ROW + 8;
+  y += bLevels * t.labelRow + 8;
   const clockY = y;
   y += CLOCK_H + 3;
   const timeRowY = y;
   const timeLevels = timeLabels.some((p) => p.level === 1) ? 2 : timeLabels.length > 0 ? 1 : 0;
-  y += timeLevels * LABEL_ROW;
+  y += timeLevels * t.labelRow;
   const clockBraceY = texts.has('total:time') ? y : null;
-  if (clockBraceY !== null) y += BRACE_H;
+  if (clockBraceY !== null) y += t.braceH;
   const cardY = texts.has('close') ? y + 4 : null;
   if (cardY !== null) {
     y += CARD_H + 4;
@@ -564,7 +612,7 @@ export function pairLayout(scene: JourneyScene): PairLayout {
   for (const l of lines) if (ledgerWidth(l) > BOARD_W - 8) problems.push(`the ladder line "${l}" is too long for a phone`);
   return {
     legendY, legendRows, roadBraceY, aRowY, aLevels, roadY, bRowY, bLevels, clockY, timeRowY, timeLevels, clockBraceY, cardY,
-    ledgerY, ledgerCols: cols, height: ledgerY + rows * LEDGER_ROW + 6, pieces, clock, aLabels, bLabels, timeLabels, problems,
+    ledgerY, ledgerCols: cols, height: ledgerY + rows * t.ledgerRow + 6, pieces, clock, aLabels, bLabels, timeLabels, problems,
   };
 }
 

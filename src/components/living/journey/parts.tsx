@@ -7,7 +7,8 @@
  */
 
 import type { ReactNode } from 'react';
-import { BOARD_W, BRACE_H, LABEL_ROW, framesOf, labelTop, labelWidth, type JourneyBoardState, type PlacedLabel } from '@/lib/living/journey/board';
+import { BOARD_W, framesOf, type JourneyBoardState, type PlacedLabel } from '@/lib/living/journey/board';
+import { pairLabelTop, pairLabelWidth, type PairType } from '@/lib/living/journey/pair';
 import type { JourneyLeg, JourneyScene } from '@/lib/living/journey/types';
 import { topicFamilyClasses } from '@/data/topicColors';
 import type { JourneyStage } from './stageLayout';
@@ -44,32 +45,33 @@ export const INK: Record<JourneyLeg['tone'], string> = {
 
 export interface Box { x: number; y: number; w: number; h: number }
 
-export function Brace({ x, w, y, text, under, ringed, fresh = false }: { x: number; w: number; y: number; text: string | undefined; under: boolean; ringed: boolean; fresh?: boolean }) {
+/** A brace with its total, drawn in the two-mover picture's type `t` (labels at t.px). */
+export function Brace({ x, w, y, text, under, ringed, fresh = false, t }: { x: number; w: number; y: number; text: string | undefined; under: boolean; ringed: boolean; fresh?: boolean; t: PairType }) {
   const label = text ?? '?';
-  const lw = labelWidth(label) + 4;
+  const lw = pairLabelWidth(label, t) + 4;
   const lx = Math.max(-x, Math.min(BOARD_W - x - lw, w / 2 - lw / 2));
   const path = `M1 1 Q1 6 ${w / 4} 6 L${w / 2 - 4} 6 Q${w / 2} 6 ${w / 2} 11 Q${w / 2} 6 ${w / 2 + 4} 6 L${(3 * w) / 4} 6 Q${w - 1} 6 ${w - 1} 1`;
   const labelY = under ? 15 : 1;
   return (
-    <div className="absolute" style={{ left: x, top: y, width: w, height: BRACE_H, visibility: text === undefined ? 'hidden' : 'visible' }}>
+    <div className="absolute" style={{ left: x, top: y, width: w, height: t.braceH, visibility: text === undefined ? 'hidden' : 'visible' }}>
       <svg
         width={w}
         height={12}
         viewBox={`0 0 ${w} 12`}
         aria-hidden="true"
         className="absolute left-0"
-        style={{ top: under ? 1 : BRACE_H - 13, transform: under ? undefined : 'scaleY(-1)' }}
+        style={{ top: under ? 1 : t.braceH - 13, transform: under ? undefined : 'scaleY(-1)' }}
       >
         <path d={path} fill="none" stroke="var(--color-ink)" strokeWidth={2} strokeLinecap="round" />
       </svg>
       <div
         data-label={under ? 'total:time' : 'total:dist'}
-        className="absolute text-center text-[13px] font-extrabold leading-none whitespace-nowrap"
-        style={{ left: lx, width: lw, top: labelY, color: label === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)' }}
+        className="absolute text-center font-extrabold leading-none whitespace-nowrap"
+        style={{ left: lx, width: lw, top: labelY, fontSize: t.px, color: label === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)' }}
       >
         {fresh ? <span className="hlw mint">{label}</span> : label}
       </div>
-      {ringed && <Ring box={{ x: lx, y: labelY, w: lw, h: 13 }} />}
+      {ringed && <Ring box={{ x: lx, y: labelY, w: lw, h: t.px }} />}
     </div>
   );
 }
@@ -93,17 +95,20 @@ export function Ring({ box }: { box: Box }) {
   );
 }
 
-export function Label({ p, rowY, levels, above, text, struck, fresh = false }: {
-  p: PlacedLabel; rowY: number; levels: number; above: boolean; text: string | undefined; struck?: boolean; fresh?: boolean;
+/** A label placed by the two-mover layout, drawn in its type `t` (at t.px). */
+export function Label({ p, rowY, levels, above, text, struck, fresh = false, t }: {
+  p: PlacedLabel; rowY: number; levels: number; above: boolean; text: string | undefined; struck?: boolean; fresh?: boolean; t: PairType;
 }) {
   return (
     <div
       data-label={p.piece === undefined ? p.slot : undefined}
-      className="absolute text-center text-[12px] font-extrabold leading-[15px] whitespace-nowrap"
+      className="absolute text-center font-extrabold whitespace-nowrap"
       style={{
         left: p.x,
-        top: labelTop(rowY, p.level, levels, above),
+        top: pairLabelTop(rowY, p.level, levels, above, t),
         width: p.w,
+        fontSize: t.px,
+        lineHeight: `${t.labelRow - 2}px`,
         visibility: text === undefined ? 'hidden' : 'visible',
         color: text === '?' || struck ? 'var(--color-ink-muted)' : 'var(--color-ink)',
         textDecoration: struck ? 'line-through' : undefined,
