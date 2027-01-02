@@ -18,6 +18,8 @@ import { censusQuestions, type CensusQuestion } from '../../../scripts/living/ce
  *   pairs (counting board)  "8 people, each pair shakes hands once", "points A to H on a circle, join
  *     every pair", "2 games with every other": the group as dots on a ring, each dot's new lines in
  *     turn (n − 1, n − 2, ... 1), added, and checked with n × (n − 1) ÷ 2. The checks walk every pair.
+ *     The other way round ("15 segments: how many points?"): the points arrive one at a time, each
+ *     joining every point before it (1, 2, 3 ... new lines), until the lines told are reached.
  *   missing part (bar board)  "Total 139. Mon 41, Tue 29, Wed 25, Thu 24, Fri ?": the parts end to
  *     end under the total, the lesson's own running sums, then the total take away what we know.
  * Both readers run only for Grade 4 questions, after every other reading of their board refuses.
@@ -38,6 +40,9 @@ const SERVED: ReadonlyArray<readonly [string, 'counting' | 'bar']> = [
   ['EXT_G4_FP_2021_004', 'counting'],
   ['PYQ_2016_Q17', 'counting'],
   ['PYQ_2019_Q07', 'counting'],
+  ['PYQ_2018_Q12', 'counting'],
+  ['EXT_G4_FP_2021_014', 'counting'],
+  ['G4D_COUNTING_008', 'counting'],
   ['G4A_DATA_016', 'bar'],
   ['G4A_DATA_022', 'bar'],
   ['G4D_DATA_005', 'bar'],
@@ -101,6 +106,22 @@ describe('Grade 4 round 43 F', () => {
     expect(g.answer).toBe(12);
   });
 
+  it('pairs the other way round: the points arrive one at a time until the lines told', () => {
+    const run = lessonOf('PYQ_2018_Q12').scene as CountScene;
+    expect(run.pairs?.grow).toBe('run');
+    expect(run.pairs?.fans).toEqual([1, 2, 3, 4, 5]);
+    expect(run.pairs?.pairs).toBe(15);
+    expect(run.answer).toBe(6);
+    expect(run.rows.map((r) => r.text)).toEqual(['1 + 2 = 3', '3 + 3 = 6', '6 + 4 = 10', '10 + 5 = 15', '6', '6 × 5 = 30', '30 ÷ 2 = 15']);
+    const sum = lessonOf('G4D_COUNTING_008').scene as CountScene;
+    expect(sum.pairs?.grow).toBe('sum');
+    expect(sum.answer).toBe(9);
+    expect(sum.rows.map((r) => r.text).slice(0, 2)).toEqual(['1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 = 36', '8 + 1 = 9']);
+    // A point shown before its turn is caught.
+    const early: CountScene = { ...run, lines: run.lines.map((l, i) => (i === 0 ? { ...l, frames: l.frames.map((f) => ({ ...f, show: [...(f.show ?? []), 'dot:5'] })) } : l)) };
+    expect(countProblems(early).length).toBeGreaterThan(0);
+  });
+
   it('pairs: a miscounted fan is caught by the checks', () => {
     const scene = lessonOf('G4D_COUNTING_001').scene as CountScene;
     const bad: CountScene = { ...scene, pairs: { ...scene.pairs!, fans: [...scene.pairs!.fans].reverse() } };
@@ -120,8 +141,8 @@ describe('Grade 4 round 43 F', () => {
     };
     // Check rows come between the sum and the games: not the lesson's order.
     expect(none('G4D_COUNTING_004')).toBeNull();
-    // Points from lines (the other way round): not read.
-    expect(none('G4D_COUNTING_008')).toBeNull();
+    // A different route (15 people, the lesson's own sums): not read.
+    expect(none('EXT_G4_FP_2023_035')).toBeNull();
     // The 18 part is too thin for its number at 20px on a phone.
     expect(none('G4D_DATA_011')).toBeNull();
   });
