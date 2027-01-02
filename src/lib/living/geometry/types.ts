@@ -368,7 +368,10 @@ export type GeoKind = 'angles' | 'angleSum' | 'rectArea' | 'rectPerimeter' | 'tr
   /** A circle: the area, 22/7 of the square on the radius. */
   | 'circleArea'
   /** A circle: the diameter (and radius) back from the circumference. */
-  | 'circleBack';
+  | 'circleBack'
+  // ── Grade 4 (./buildG4RectBack.ts) ──
+  /** A rectangle: the side it does not give, back from its area and the side it gives. */
+  | 'rectBack';
 
 export interface GeoScene extends SceneBase {
   board: 'geometry';
