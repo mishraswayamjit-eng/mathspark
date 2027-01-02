@@ -14,8 +14,13 @@
  *            ringed; the check is the next factor up, "84 ÷ 21 = 4", only 4 each
  *            (design/living-maths/boards/mixed-round3.md)
  *
- * A square number (one factor pairs with itself) is refused: the lessons count those
- * differently. Every number is worked out exactly; no model is called. Checked again, apart
+ *   ways     Grade 4: "In how many ways can 98 be written as one number times another?": the
+ *            pairs; each pair is one way, so the count of pairs is ringed ("3 ways"); the
+ *            factors in order are the check
+ *
+ * A square number (one factor pairs with itself) is refused, except (Grade 4, `square`) when
+ * counting its factors the way its lessons do: the pairs meet at 10 × 10, a pair that gives
+ * one factor, so "5 × 2 − 1 = 9". Every number is worked out exactly; no model is called. Checked again, apart
  * from this file, by digitSolveChecks.ts (pairsProblems). Nothing here grades a child.
  */
 
@@ -28,13 +33,17 @@ export type PairsAsk =
   | { kind: 'between'; above: number; below: number }
   | { kind: 'even' }
   /** The most equal groups when each group must get more than `more`. */
-  | { kind: 'most'; more: number };
+  | { kind: 'most'; more: number }
+  /** Grade 4: how many ways the number is one number times another (the pairs). */
+  | { kind: 'ways' };
 
 export interface PairsInput {
   id: string;
   mode: 'pairs';
   n: number;
   ask: PairsAsk;
+  /** Grade 4: a square number may be counted ('count' only), less 1 for the pair that is one number twice. */
+  square?: boolean;
 }
 
 /** Most factor pairs a scene writes. */
@@ -53,9 +62,11 @@ export function buildPairs(input: PairsInput): DigitScene {
   const pairs: Array<[number, number]> = [];
   for (let a = 1; a * a <= N; a++) if (N % a === 0) pairs.push([a, N / a]);
   const [lastA, lastB] = pairs[pairs.length - 1];
-  if (lastA === lastB) refuse('a square number: one factor pairs with itself');
+  const square = lastA === lastB;
+  if (square && !(input.square && input.ask.kind === 'count')) refuse('a square number: one factor pairs with itself');
   if (pairs.length < 2 || pairs.length > MAX_PAIRS) refuse('two to ten pairs');
-  const factors = pairs.map((p) => p[0]).concat(pairs.map((p) => p[1]).reverse());
+  // A square's last pair is one number twice: it is one factor, listed once.
+  const factors = pairs.map((p) => p[0]).concat(pairs.slice(0, square ? -1 : pairs.length).map((p) => p[1]).reverse());
   const v = hash(input.id);
 
   const rows: DigitRow[] = [];
@@ -66,7 +77,7 @@ export function buildPairs(input: PairsInput): DigitScene {
     const id = 'q' + a;
     rows.push(row(id, 'pair', 'n0', N, [tok('a', a, 'num'), tok('x', '×', 'op'), tok('b', N / a, 'num'), tok('eq', '=', 'op'), tok('N', N, 'num')]));
     factorAt.set(a, tokenKey(id, 'a'));
-    factorAt.set(N / a, tokenKey(id, 'b'));
+    if (N / a !== a) factorAt.set(N / a, tokenKey(id, 'b'));
     return id;
   };
 
@@ -133,7 +144,16 @@ export function buildPairs(input: PairsInput): DigitScene {
   const gap: number[] = [];
   for (let d = lastA + 1; d < lastB; d++) gap.push(d);
   const lastRow = 'q' + lastA;
-  const stop: DigitFrame = {
+  const stop: DigitFrame = square ? {
+    say: `${lastA} times ${lastA}: the two partners are the same number, so this pair gives only one factor. The pairs have met, so we stop.`,
+    lift: [tokenKey(lastRow, 'a'), tokenKey(lastRow, 'b')],
+    ask: {
+      prompt: `After ${lastA}, do we need to keep trying numbers all the way to ${N}?`,
+      choices: v % 2 === 0 ? ['No, only until the pairs meet', `Yes, all the way to ${N}`] : [`Yes, all the way to ${N}`, 'No, only until the pairs meet'],
+      answer: v % 2 === 0 ? 0 : 1,
+      ifNot: `${lastA} is paired with itself. Every number after it would only give a pair we already have.`,
+    },
+  } : {
     say: (gap.length ? `${listOf(gap)} ${gap.length === 1 ? "doesn't" : "don't"} divide ${N} exactly. ` : '') +
       `The next number, ${lastB}, is already in a pair, with ${lastA}. The pairs have met, so we stop.`,
     lift: [tokenKey(lastRow, 'b')],
@@ -149,7 +169,7 @@ export function buildPairs(input: PairsInput): DigitScene {
   lines.push({ kind: 'pairs', of: 'n0', frames });
 
   const k = pairs.length;
-  const total = 2 * k;
+  const total = square ? 2 * k - 1 : 2 * k;
   const ask = input.ask;
   const writeList = (id: string, values: number[], say: string, extra: Partial<DigitFrame> = {}): DigitFrame => {
     const ids: string[] = [];
@@ -163,9 +183,14 @@ export function buildPairs(input: PairsInput): DigitScene {
     }
     return { say, rows: ids, from, ...extra };
   };
+  const K = WORD[k] ? WORD[k].charAt(0).toUpperCase() + WORD[k].slice(1) : String(k);
   const doubleFrame = (): DigitFrame => {
+    if (square) {
+      rows.push(row('w', 'double', 'n0', N, [tok('k', k, 'num'), tok('x', '×', 'op'), tok('t', 2, 'num'), tok('mi', '−', 'op'), tok('o', 1, 'num'), tok('eq', '=', 'op'), tok('S', total, 'num')]));
+      return { say: `${K} pairs, with 2 factors in each, but ${lastA} times ${lastA} gives only one: ${k} times 2 is ${2 * k}, less 1 is ${total}.`, rows: ['w'] };
+    }
     rows.push(row('w', 'double', 'n0', N, [tok('k', k, 'num'), tok('x', '×', 'op'), tok('t', 2, 'num'), tok('eq', '=', 'op'), tok('S', total, 'num')]));
-    return { say: `${WORD[k] ? WORD[k].charAt(0).toUpperCase() + WORD[k].slice(1) : k} pairs, with 2 factors in each: ${k} times 2 is ${total}.`, rows: ['w'] };
+    return { say: `${K} pairs, with 2 factors in each: ${k} times 2 is ${total}.`, rows: ['w'] };
   };
 
   let answer: number;
@@ -177,6 +202,13 @@ export function buildPairs(input: PairsInput): DigitScene {
     rows.push(row('res', 'result', 'n0', N, [tok('v', total, 'num'), tok('w', 'factors', 'label')]));
     end.push({ say: `So ${N} has ${total} factors.`, rows: ['res'], from: { [tokenKey('res', 'v')]: [tokenKey('w', 'S')] }, ringRow: 'res' });
     const f = writeList('L', factors, `Check: here they are in order, ${listOf(factors)}. Count them: ${total}.`);
+    f.tick = f.rows![f.rows!.length - 1];
+    check.push(f);
+  } else if (ask.kind === 'ways') {
+    answer = k;
+    rows.push(row('res', 'result', 'n0', N, [tok('v', k, 'num'), tok('w', 'ways', 'label')]));
+    end.push({ say: `Each pair is one way to write ${N} as one number times another. ${K} pairs, so ${k} ways.`, rows: ['res'], ringRow: 'res' });
+    const f = writeList('L', factors, `Check: the factors in order are ${listOf(factors)}. That is ${total} factors, two in each way: ${k} ways.`);
     f.tick = f.rows![f.rows!.length - 1];
     check.push(f);
   } else if (ask.kind === 'between') {
@@ -251,10 +283,11 @@ export function buildPairs(input: PairsInput): DigitScene {
     board: 'factors',
     goal: 'digits',
     id: input.id,
-    title: ask.kind === 'count' ? `How many factors does ${N} have?` : ask.kind === 'most' ? `The most equal groups of ${N}, more than ${ask.more} each` : ask.kind === 'even' ? `Even factors of ${N}` : `Factors of ${N} from ${ask.above + 1} to ${ask.below - 1}`,
+    title: ask.kind === 'count' ? `How many factors does ${N} have?` : ask.kind === 'ways' ? `How many ways is ${N} one number times another?` : ask.kind === 'most' ? `The most equal groups of ${N}, more than ${ask.more} each` : ask.kind === 'even' ? `Even factors of ${N}` : `Factors of ${N} from ${ask.above + 1} to ${ask.below - 1}`,
     mode: 'pairs',
     divisor: N,
     factorAsk: ask,
+    ...(square ? { square: true } : {}),
     numbers: [{ id: 'n0', digits: String(N).split('') }],
     rows,
     answer,

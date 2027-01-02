@@ -14,6 +14,7 @@
  *            they are written; tries or totals written together sit two to a line
  *   pairs    the number's tiles across the top, the factor pairs two to a line, then the
  *            count, the answer and the lists one under another
+ *   rule     as a nudge: the HCF and the LCM side by side, then one row under another
  *
  * Pure and client-safe; the unit tests check nothing overlaps.
  */
@@ -86,7 +87,8 @@ export function digitLayout(scene: DigitScene): DigitLayout {
     return { width: DIGIT_W, height: y + 22, tileSize, tiles, boxes, rows };
   }
 
-  if (scene.mode === 'nudge') {
+  // rule: the HCF and the LCM side by side, like a nudge's two numbers, and its rows under them.
+  if (scene.mode === 'nudge' || scene.mode === 'rule') {
     const SIGN = 34;
     const widths = scene.numbers.map((n) => n.digits.length * (TILE_BIG + GAP) - GAP);
     let x = (DIGIT_W - (widths[0] + SIGN + (widths[1] ?? 0))) / 2;

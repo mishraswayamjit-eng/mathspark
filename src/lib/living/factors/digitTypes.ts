@@ -24,6 +24,9 @@
  *   pairs    "How many factors does 72 have?": factor pairs from 1 up until they meet, then
  *            the count (or the factors between two numbers, or the even ones), and the list of
  *            factors as the check. (digitPairs.ts)
+ *   rule     Grade 4: "HCF = 24, LCM = 144, one number = 48": HCF × LCM is the two numbers
+ *            multiplied, "24 × 144 = 3456", then "3456 ÷ 48 = 72"; the check multiplies the
+ *            two numbers back. (digitRule.ts)
  *
  * A scene is lines of frames like every Living scene. Rows are written lines of tokens;
  * every number on a row says where it came from (a digit tile, an earlier token), so the
@@ -94,7 +97,11 @@ export type DigitRowKind =
   /** "12, 15, 18, 20", "1, 3, 5, 15": the factors picked out (pairs). */
   | 'pick'
   /** "16 − 4 = 12": all the factors less the odd ones (pairs). */
-  | 'less';
+  | 'less'
+  /** "HCF × LCM = 48 × ?": the rule, with the number we know (rule). */
+  | 'rule'
+  /** "3456 ÷ 48 = 72": the product shared by the number we know (rule). */
+  | 'divide';
 
 export interface DigitRow {
   id: string;
@@ -162,7 +169,7 @@ export interface DigitLine {
 export interface DigitScene extends SceneBase {
   board: 'factors';
   goal: 'digits';
-  mode: 'which' | 'missing' | 'nudge' | 'solve' | 'pairs';
+  mode: 'which' | 'missing' | 'nudge' | 'solve' | 'pairs' | 'rule';
   divisor: number;
   /** missing: which digit the question asks for. */
   pick?: 'smallest' | 'largest';
@@ -181,7 +188,11 @@ export interface DigitScene extends SceneBase {
   /** solve: every way of filling the hidden digits that fits, in the order written. */
   solutions?: Array<Record<string, number>>;
   /** pairs: what is asked about the factors. */
-  factorAsk?: { kind: 'count' } | { kind: 'between'; above: number; below: number } | { kind: 'even' } | { kind: 'most'; more: number };
+  factorAsk?: { kind: 'count' } | { kind: 'between'; above: number; below: number } | { kind: 'even' } | { kind: 'most'; more: number } | { kind: 'ways' };
+  /** pairs, Grade 4: the number is a square, counted as its lessons do (k × 2 − 1). */
+  square?: boolean;
+  /** rule: the HCF and the LCM given, and whether the lesson multiplies the LCM first. `divisor` is the number we know. */
+  rule?: { hcf: number; lcm: number; lcmFirst: boolean };
   /** The value the scene ends on: the number that passes (which), the digit in the stars (missing), the number to add or take away (nudge), the digit, count or sum (solve), the count (pairs; for 'most', the most groups). */
   answer: number;
   lines: DigitLine[];
