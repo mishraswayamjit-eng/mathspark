@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { getLook, hasChosenLook } from '@/lib/look/server';
 import { htmlLookScript, isLookChooserOn } from '@/lib/look/switch';
 import { LookProvider } from '@/lib/look/LookProvider';
+import { QuestsSetting } from '@/lib/look/dress';
+import { isAdventureQuestsOn } from '@/lib/adventure/switch';
 
 // The child's look, for the app (everything under src/app/(app)) and nothing else.
 //
@@ -19,6 +21,8 @@ import { LookProvider } from '@/lib/look/LookProvider';
 //     that sit outside the shell). On a move between pages without a reload the provider
 //     keeps <html> in step itself (LookProvider), and puts Notebook back when the app is left.
 // With LOOK_CHOOSER off nothing is read or written: the provider says Notebook, no script.
+// It also hands down ADVENTURE_QUESTS (src/lib/adventure/switch.ts): off, Adventure keeps the
+// Notebook parts in its own colours (src/lib/look/dress.ts).
 export default function AppLook({ signedIn, children }: { signedIn: boolean; children: ReactNode }) {
   const chooserOn = isLookChooserOn();
   const deviceLook = getLook();
@@ -27,7 +31,7 @@ export default function AppLook({ signedIn, children }: { signedIn: boolean; chi
   return (
     <LookProvider initialLook={deviceLook} chooserOn={chooserOn} chosen={hasChosenLook()} signedIn={signedIn}>
       {script ? <script dangerouslySetInnerHTML={{ __html: script }} /> : null}
-      {children}
+      <QuestsSetting on={isAdventureQuestsOn()}>{children}</QuestsSetting>
     </LookProvider>
   );
 }

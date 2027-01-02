@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventure 2 · Camp (Home) with today's quest · MathSpark mock-up</title>
+<style>
+:root{
+  --ink:#1d2a4d;--ink2:#55627f;--paper:#fff9f0;--card:#fff;--soft:#f6efe2;--line:#eadfcb;
+  --night:#121a33;--gold:#ffc233;--gold-d:#d99a00;--gold-soft:#fff3cf;--gold-ink:#6b4500;
+  --action:#4f46e5;--action-d:#312a9e;--ok:#0e7653;--ok-soft:#dff6ea;
+  --bay:#14a39a;--bay-d:#0a6b66;--bay-soft:#d6f4f0;--learned:#3d7fd9;
+  --hint:#fff1b8;--hint-ink:#5a4300;
+  --display:Fredoka,"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:Nunito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --sh1:0 1px 0 rgba(29,42,77,.06),0 10px 24px -14px rgba(29,42,77,.45);
+  --sh2:0 2px 0 rgba(29,42,77,.06),0 24px 48px -22px rgba(29,42,77,.55);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:600 17px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px;border-radius:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mock{margin:8px 12px;padding:8px 10px;border:2px dashed #b9ab8f;border-radius:14px;font-size:14px;color:var(--ink2);background:#fffdf8}
+.mock b{color:var(--ink)}
+.mock button{min-height:36px;padding:0 12px;border-radius:10px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:14px;margin-left:6px}
+
+.app{display:flex;min-height:100vh}
+.rail{display:none}
+.main{flex:1;min-width:0;padding-bottom:110px}
+
+/* camp scene, morning */
+.scene{position:relative;height:250px;overflow:hidden;background:linear-gradient(#a9dcff 0%,#dff2ff 55%,#fff4dc 100%)}
+.scene svg{position:absolute;display:block}
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:12px;z-index:3}
+.hello{flex:1;min-width:0}
+.hello h1{font:600 26px/1.1 var(--display);color:var(--ink)}
+.hello p{font-size:14px;font-weight:800;color:var(--ink2)}
+.xp{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 8px;border-radius:999px;background:var(--gold-soft);box-shadow:var(--sh1);font-weight:900;font-size:15px;color:var(--gold-ink)}
+.ask{width:48px;height:48px;border-radius:50%;background:var(--night);display:grid;place-items:center;box-shadow:var(--sh1)}
+.bubble{position:absolute;z-index:3;left:118px;bottom:70px;max-width:220px;background:#fff;border-radius:16px;padding:8px 12px;font-size:15px;box-shadow:var(--sh1)}
+.bubble:before{content:"";position:absolute;left:-8px;bottom:14px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.wave{animation:wave 1.8s ease-in-out infinite;transform-origin:98px 68px}
+@keyframes wave{50%{transform:rotate(-14deg)}}
+.smoke{animation:smoke 4s ease-out infinite}
+@keyframes smoke{from{transform:translateY(0);opacity:.8}to{transform:translateY(-30px);opacity:0}}
+
+.col{padding:0 12px;display:grid;gap:14px}
+.quest{position:relative;margin-top:-26px;z-index:4;background:var(--card);border-radius:26px;box-shadow:var(--sh2);padding:18px 16px;border:3px solid var(--gold)}
+.qhead{display:flex;align-items:center;gap:12px}
+.qhead h2{font:600 24px/1.1 var(--display)}
+.qhead p{font-size:14px;font-weight:800;color:var(--ink2)}
+.biglamp{flex:none;width:52px;height:64px}
+.biglamp .halo{opacity:0;transition:opacity .6s}
+.done .biglamp .halo{opacity:1}
+.tasks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;text-align:left;padding:10px 12px;border-radius:18px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.task:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.task .lamp{width:34px;height:42px;flex:none}
+.task .lamp .flame{fill:#e6e9f0;transition:fill .4s}
+.task.lit .lamp .flame{fill:#ffc233}
+.task.lit{background:#fffbea;border-color:#f1d88a;box-shadow:0 4px 0 #e6c766}
+.task b{display:block;font:600 17px/1.2 var(--display)}
+.task small{display:block;font-size:13px;font-weight:800;color:var(--ink2);line-height:1.3}
+.task .pr{margin-left:auto;flex:none;font-size:14px;font-weight:900;color:var(--ink2);background:var(--soft);border-radius:999px;padding:2px 10px}
+.task.lit .pr{background:var(--gold);color:var(--gold-ink)}
+.qdone{display:none;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--gold-soft);color:var(--gold-ink);font-weight:800}
+.done .qdone{display:block;animation:rise .4s both}
+@keyframes rise{from{transform:translateY(10px);opacity:0}}
+
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh1);padding:16px}
+.card h2{font:600 20px/1.2 var(--display)}
+.card .muted{font-size:14px;font-weight:800;color:var(--ink2)}
+.minitrail{display:flex;gap:6px;margin:12px 0;align-items:center}
+.minitrail i{flex:1;max-width:30px;aspect-ratio:1.6;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #b8c3d6}
+.minitrail i.g{background:var(--gold);box-shadow:0 2px 0 var(--gold-d)}
+.minitrail i.l{background:var(--learned);box-shadow:0 2px 0 #2a5ea8}
+.minitrail i.c{box-shadow:inset 0 0 0 3px var(--ink)}
+.btn{min-height:54px;padding:0 20px;border-radius:16px;font:600 18px var(--display);display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none}
+.btn:active{transform:translateY(3px)}
+.btn.primary{background:var(--action);color:#fff;box-shadow:0 4px 0 var(--action-d)}
+.btn.second{background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.log{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;text-align:center}
+.log span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:800;color:var(--ink2)}
+.log .d{width:40px;height:40px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.log .d.on{background:var(--bay-soft)}
+.log .d.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.right{margin-top:14px}
+.summit{display:flex;gap:12px;align-items:center;background:#eef0ff;border:2px solid #c9c6ff}
+.mapmini{display:block;width:100%;height:auto;border-radius:18px;margin:10px 0}
+
+/* bottom tabs (phone) */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--night);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
+.tabs a{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:800;color:#c9c6ff;text-decoration:none;border-radius:16px}
+.tabs a[aria-current]{color:var(--night)}
+.tabs a[aria-current] .disc{background:var(--gold)}
+.disc{width:40px;height:30px;border-radius:999px;display:grid;place-items:center}
+
+@media (min-width:1000px){
+  .tabs{display:none}
+  .rail{display:flex;flex-direction:column;align-items:center;gap:10px;width:84px;flex:none;background:var(--night);padding:16px 0}
+  .rail a,.rail span.dot{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#c9c6ff}
+  .rail .on{background:rgba(255,255,255,.12);color:#fff}
+  .main{padding:20px 24px 40px}
+  .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;align-items:start}
+  .scene{border-radius:30px;height:300px}
+  .col{padding:0}
+  .right{padding-top:0;margin-top:0}
+  .bubble{left:220px;bottom:120px}
+}
+.rm *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="mock"><b>Mock-up:</b> tap the three quest steps to light their lanterns (in the app each lights itself when the step is really done). A day off shows nothing at all: no broken streak, no warning. <button type="button" id="reset">Start the day again</button> <a href="index.html">Back to the gallery</a></p>
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#ffc233"/><path d="m20 9 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#1d2a4d"/></svg>
+    <span class="dot on" aria-current="page" title="Camp"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 22 13 4l10 18z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 22v-7" stroke="currentColor" stroke-width="2.4"/></svg></span>
+    <a href="map.html" aria-label="Map"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6l6-2 8 3 6-2v15l-6 2-8-3-6 2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
+    <a href="practice.html" aria-label="Quests"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 23V3m0 1h13l-3 4 3 4H6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
+    <span class="dot" title="Journal"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="3" width="16" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9h8M9 14h8" stroke="currentColor" stroke-width="2.4"/></svg></span>
+  </nav>
+  <main class="main">
+    <div class="grid">
+      <div>
+        <section class="scene" aria-label="Your camp at Balance Bay">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" style="inset:0;width:100%;height:100%" aria-hidden="true">
+            <circle cx="330" cy="70" r="24" fill="#fff1b8"/>
+            <path d="M0 150 Q70 118 140 140 T280 132 T400 138 V250 H0z" fill="#cfeee3"/>
+            <rect x="0" y="162" width="400" height="90" fill="#8fd3e6"/>
+            <path d="M-20 180 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#c8eef7" stroke-width="3"/>
+            <ellipse cx="200" cy="246" rx="300" ry="50" fill="#f4dca6"/>
+            <!-- lighthouse far right -->
+            <g transform="translate(344 118)"><path d="M4 92 L8 20 H22 L26 92z" fill="#fff" stroke="#1d2a4d" stroke-width="2.2"/><path d="M6 72h19M7 50h17" stroke="#14a39a" stroke-width="6"/><rect x="4" y="8" width="22" height="12" rx="3" fill="#1d2a4d"/><path d="M15 -6v14M4 0h22" stroke="#1d2a4d" stroke-width="2.2" stroke-linecap="round"/><path d="M1 0l-4 7h8zM29 0l-4 7h8z" fill="#ffc233" stroke="#1d2a4d" stroke-width="1.6"/></g>
+            <!-- tent and the camp lantern -->
+            <g transform="translate(200 150)"><path d="M0 64 L40 0 L80 64z" fill="#f2643d" stroke="#1d2a4d" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 0v64" stroke="#1d2a4d" stroke-width="2"/><path d="M26 64 L40 38 L54 64z" fill="#7a2a10"/></g>
+            <g transform="translate(296 176)" id="campLamp"><path d="M8 -10V0" stroke="#1d2a4d" stroke-width="2"/><circle class="halo" cx="8" cy="12" r="22" fill="#ffc233" opacity="0"/><rect x="0" y="0" width="16" height="22" rx="5" fill="#fff" stroke="#1d2a4d" stroke-width="2"/><path id="campFlame" d="M8 5c-3 4-3 8 0 11 3-3 3-7 0-11z" fill="#e6e9f0"/><rect x="-2" y="22" width="20" height="4" rx="2" fill="#1d2a4d"/></g>
+            <g class="smoke"><circle cx="272" cy="186" r="4" fill="#fff" opacity=".7"/></g>
+            <!-- Sparky waving -->
+            <g transform="translate(36 128) scale(.72)" id="homeSparky"></g>
+          </svg>
+          <div class="top">
+            <div class="hello"><h1>Good morning, Riya!</h1><p>Camp at Balance Bay · Grade 5</p></div>
+            <span class="xp"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4z" fill="#ffc233" stroke="#d99a00" stroke-width="1.6"/></svg>1,240 XP</span>
+            <button class="ask" type="button" aria-label="Ask Sparky"><svg width="32" height="32" viewBox="-4 0 132 132" aria-hidden="true" id="askS"></svg></button>
+          </div>
+          <p class="bubble" id="bubble">Today's quest is ready: three small steps.</p>
+        </section>
+
+        <div class="col">
+          <section class="quest" id="quest" aria-labelledby="qh">
+            <div class="qhead">
+              <svg class="biglamp" viewBox="0 0 52 64" aria-hidden="true"><circle class="halo" cx="26" cy="36" r="26" fill="#ffc233" opacity=".35"/><path d="M17 10a9 9 0 0 1 18 0" fill="none" stroke="#5a4300" stroke-width="3"/><rect x="11" y="12" width="30" height="7" rx="3" fill="#5a4300"/><rect x="12" y="19" width="28" height="33" rx="9" fill="#fff8dc" stroke="#5a4300" stroke-width="2.6"/><path id="qFlame" d="M26 26c-5 6-5 12 0 16 5-4 5-10 0-16z" fill="#e6e9f0"/><rect x="13" y="52" width="26" height="6" rx="3" fill="#5a4300"/></svg>
+              <div><h2 id="qh">Today's quest</h2><p>3 small steps · about 15 minutes</p></div>
+            </div>
+            <ul class="tasks">
+              <li><button type="button" class="task" data-k="0" aria-pressed="false"><svg class="lamp" viewBox="0 0 34 42" aria-hidden="true"><rect x="7" y="8" width="20" height="5" rx="2" fill="#5a4300"/><rect x="8" y="13" width="18" height="21" rx="6" fill="#fff" stroke="#5a4300" stroke-width="2.2"/><path class="flame" d="M17 18c-3 4-3 8 0 10 3-2 3-6 0-10z"/><rect x="9" y="34" width="16" height="4" rx="2" fill="#5a4300"/></svg><span><b>Walk 5 steps on Equations</b><small>Sparky picked your next trail</small></span><span class="pr" data-p="2 of 5">2 of 5</span></button></li>
+              <li><button type="button" class="task" data-k="1" aria-pressed="false"><svg class="lamp" viewBox="0 0 34 42" aria-hidden="true"><rect x="7" y="8" width="20" height="5" rx="2" fill="#5a4300"/><rect x="8" y="13" width="18" height="21" rx="6" fill="#fff" stroke="#5a4300" stroke-width="2.2"/><path class="flame" d="M17 18c-3 4-3 8 0 10 3-2 3-6 0-10z"/><rect x="9" y="34" width="16" height="4" rx="2" fill="#5a4300"/></svg><span><b>Today's challenge</b><small>The daily puzzle set, exam-style</small></span><span class="pr" data-p="Not yet">Not yet</span></button></li>
+              <li><button type="button" class="task" data-k="2" aria-pressed="false"><svg class="lamp" viewBox="0 0 34 42" aria-hidden="true"><rect x="7" y="8" width="20" height="5" rx="2" fill="#5a4300"/><rect x="8" y="13" width="18" height="21" rx="6" fill="#fff" stroke="#5a4300" stroke-width="2.2"/><path class="flame" d="M17 18c-3 4-3 8 0 10 3-2 3-6 0-10z"/><rect x="9" y="34" width="16" height="4" rx="2" fill="#5a4300"/></svg><span><b>Look again at 2 saved questions</b><small>From yesterday's quest</small></span><span class="pr" data-p="0 of 2">0 of 2</span></button></li>
+            </ul>
+            <p class="qdone" role="status">Today's quest is done. Your camp lantern is lit. See you tomorrow, explorer!</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="col right">
+        <section class="card" aria-labelledby="ch">
+          <h2 id="ch">Carry on your trail</h2>
+          <p class="muted">Equations quest · Balance Bay · step 5 of 10 next</p>
+          <div class="minitrail" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="l"></i><i class="g"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <a class="btn primary" href="practice.html">Carry on</a>
+        </section>
+
+        <section class="card" aria-labelledby="mh">
+          <h2 id="mh">Your map</h2>
+          <p class="muted">Fraction Orchard and Dot Dunes are big in the exam</p>
+          <svg class="mapmini" viewBox="0 0 320 120" aria-hidden="true">
+            <rect width="320" height="120" rx="18" fill="#8fd3e6"/>
+            <path d="M40 80 C 80 40, 120 100, 160 60 S 240 30, 280 70" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <ellipse cx="44" cy="82" rx="30" ry="17" fill="#ffd49a"/><ellipse cx="108" cy="58" rx="22" ry="13" fill="#a9e3dc"/><ellipse cx="166" cy="70" rx="22" ry="13" fill="#f3a9cb"/><ellipse cx="226" cy="44" rx="20" ry="12" fill="#9ccbf7"/><ellipse cx="280" cy="80" rx="32" ry="18" fill="#ffc9b0"/>
+            <path d="M108 36c-7 0-12 6-12 12 0 8 12 18 12 18s12-10 12-18c0-6-5-12-12-12z" fill="#ffc233" stroke="#1d2a4d" stroke-width="2"/><circle cx="108" cy="48" r="4" fill="#1d2a4d"/>
+          </svg>
+          <a class="btn second" href="map.html">Open the map</a>
+        </section>
+
+        <section class="card" aria-labelledby="lh">
+          <h2 id="lh">This week's logbook</h2>
+          <p class="muted">3 days of exploring so far. Every visit counts.</p>
+          <div class="log" aria-label="Days explored this week: Monday, Tuesday and Thursday">
+            <span><span class="d on"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="8" cy="13" rx="3.4" ry="5" fill="#0a6b66"/><ellipse cx="15" cy="8" rx="3" ry="4.4" fill="#0a6b66"/></svg></span>Mon</span>
+            <span><span class="d on"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="8" cy="13" rx="3.4" ry="5" fill="#0a6b66"/><ellipse cx="15" cy="8" rx="3" ry="4.4" fill="#0a6b66"/></svg></span>Tue</span>
+            <span><span class="d"></span>Wed</span>
+            <span><span class="d on"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="8" cy="13" rx="3.4" ry="5" fill="#0a6b66"/><ellipse cx="15" cy="8" rx="3" ry="4.4" fill="#0a6b66"/></svg></span>Thu</span>
+            <span><span class="d today"></span>Fri</span>
+            <span><span class="d"></span>Sat</span>
+            <span><span class="d"></span>Sun</span>
+          </div>
+        </section>
+
+        <section class="card summit" aria-labelledby="sh">
+          <svg width="56" height="56" viewBox="-40 -46 80 72" aria-hidden="true"><path d="M-36 22L-6 -26L8 -6L16 -18L36 22z" fill="#8f8ce6" stroke="#1d2a4d" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -26l-8 13h16z" fill="#fff"/><path d="M-6 -26v-16" stroke="#1d2a4d" stroke-width="3"/><path d="M-5 -42h14l-4 5 4 5h-14z" fill="#ffc233" stroke="#1d2a4d" stroke-width="2"/></svg>
+          <div style="flex:1"><h2 id="sh">IPM Summit</h2><p class="muted">A practice climb is a timed mock test. Calm and quiet, like the real day.</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<nav class="tabs" aria-label="Main">
+  <a href="home.html" aria-current="page"><span class="disc"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 22 13 4l10 18z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 22v-7" stroke="currentColor" stroke-width="2.6"/></svg></span><span style="color:#fff">Camp</span></a>
+  <a href="map.html"><span class="disc"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6l6-2 8 3 6-2v15l-6 2-8-3-6 2z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>Map</a>
+  <a href="practice.html"><span class="disc"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 23V3m0 1h13l-3 4 3 4H6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>Quests</a>
+  <a href="#"><span class="disc"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="3" width="16" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M9 9h8M9 14h8" stroke="currentColor" stroke-width="2.6"/></svg></span>Journal</a>
+</nav>
+<script>
+function sparky(arm){var ink='#1d2a4d',g='#ffc233',e='#d99a00';
+ return '<g fill="none" stroke="'+ink+'" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M46 110v11h-8M74 110v11h8"/><path d="M22 72c-9 2-12 10-9 17"/><g class="'+(arm?'wave':'')+'"><path d="M98 68c9-3 12-12 8-20"/><circle cx="106" cy="46" r="5.2" fill="'+g+'" stroke="'+e+'" stroke-width="2.4"/></g></g><circle cx="13" cy="90" r="5.2" fill="'+g+'" stroke="'+e+'" stroke-width="2.4"/><path d="M60 26c0-8 7-9 5-16" fill="none" stroke="'+ink+'" stroke-width="4.2" stroke-linecap="round"/><path d="m65 1.5 2.4 5.3 5.3 2.4-5.3 2.4-2.4 5.3-2.4-5.3-5.3-2.4 5.3-2.4z" fill="'+g+'" stroke="'+e+'" stroke-width="2"/><rect x="22" y="31" width="76" height="84" rx="20" fill="'+e+'"/><rect x="22" y="26" width="76" height="84" rx="20" fill="'+g+'"/><path d="M30 30h44a14 14 0 0 1-14 6H34a6 6 0 0 1-4-6z" fill="#fff" opacity=".35"/><rect x="30" y="34" width="60" height="42" rx="12" fill="'+ink+'"/><circle cx="48" cy="51" r="6.2" fill="#fff"/><circle cx="48.8" cy="52" r="2.7" fill="'+ink+'"/><circle cx="72" cy="51" r="6.2" fill="#fff"/><circle cx="72.8" cy="52" r="2.7" fill="'+ink+'"/><path d="M51 62q9 8 18 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><rect x="32.5" y="84" width="13" height="8" rx="4" fill="#fff"/><rect x="53.5" y="84" width="13" height="8" rx="4" fill="#fff"/><rect x="74.5" y="84" width="13" height="8" rx="4" fill="#4f46e5"/><rect x="32.5" y="96" width="13" height="8" rx="4" fill="#fff"/><rect x="53.5" y="96" width="13" height="8" rx="4" fill="#fff"/><rect x="74.5" y="96" width="13" height="8" rx="4" fill="#f2643d"/><circle cx="38" cy="62" r="3.3" fill="#ff9eb5"/><circle cx="82" cy="62" r="3.3" fill="#ff9eb5"/>'}
+document.getElementById('homeSparky').innerHTML=sparky(true);
+document.getElementById('askS').innerHTML=sparky(false).replace(/stroke="#1d2a4d" stroke-width="4.2"/g,'stroke="#fff" stroke-width="4.6"');
+var DONE_P=['5 of 5','Done','2 of 2'];
+function update(){
+  var lit=document.querySelectorAll('.task.lit').length, q=document.getElementById('quest');
+  q.classList.toggle('done',lit===3);
+  document.getElementById('qFlame').setAttribute('fill',lit===3?'#ffc233':'#e6e9f0');
+  document.getElementById('campFlame').setAttribute('fill',lit===3?'#ffc233':'#e6e9f0');
+  document.querySelector('#campLamp .halo').setAttribute('opacity',lit===3?'.45':'0');
+  document.getElementById('bubble').textContent= lit===3?'All three lanterns lit. What a day!': lit?'One lantern lit. '+(3-lit)+' to go.':'Today\'s quest is ready: three small steps.';
+}
+document.querySelectorAll('.task').forEach(function(b){b.addEventListener('click',function(){
+  var on=!b.classList.contains('lit');b.classList.toggle('lit',on);b.setAttribute('aria-pressed',String(on));
+  var pr=b.querySelector('.pr');pr.textContent=on?DONE_P[+b.dataset.k]:pr.dataset.p;update();
+})});
+document.getElementById('reset').onclick=function(){document.querySelectorAll('.task').forEach(function(b){b.classList.remove('lit');b.setAttribute('aria-pressed','false');var pr=b.querySelector('.pr');pr.textContent=pr.dataset.p});update()};
+</script>
+</body>
+</html>

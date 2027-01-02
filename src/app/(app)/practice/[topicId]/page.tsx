@@ -8,7 +8,6 @@ import HintSystem from '@/components/HintSystem';
 import StepByStep from '@/components/StepByStep';
 import AnimatedWalkthrough from '@/components/AnimatedWalkthrough';
 import Sparky from '@/components/Sparky';
-import Confetti from '@/components/Confetti';
 import Button from '@/components/ui/Button';
 import IconButton from '@/components/ui/IconButton';
 import Icon from '@/components/ui/Icon';
@@ -27,10 +26,12 @@ import {
   TOPIC_EMOJI,
   type Phase, type TrialStatus, type BonusMode, type QuestionResult,
 } from '@/components/practice';
-import { LessonProgressBar, XpFloat } from '@/components/practice';
-import { ReviewIntroScreen, SessionEndScreen, NoQuestionsScreen, LoadTroubleScreen, LevelRunOutScreen, LessonIntro } from '@/components/practice';
-import { RetryNudge, ResultPanel, ResultActions, HintNote, LESSON_LABEL } from '@/components/practice';
-import { SessionTopBar, SparkySays, XpChip, SidePane, WorkPaneDock, PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
+import { LessonProgressBar } from '@/components/practice';
+import { ReviewIntroScreen, NoQuestionsScreen, LoadTroubleScreen, LevelRunOutScreen, LessonIntro } from '@/components/practice';
+import { ResultActions, HintNote, LESSON_LABEL } from '@/components/practice';
+import { SparkySays, SidePane, WorkPaneDock, PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
+import type { QuestInfo } from '@/components/practice/dressSlots';
+import { useDress } from '@/lib/look/dress';
 import { retryAfterFirstAnswer, resultView, type RetryState } from '@/components/practice/helpLadder';
 import { logError } from '@/lib/logger';
 import { optionNote } from '@/lib/kindNote';
@@ -140,6 +141,9 @@ export default function PracticePage() {
   const conceptId     = searchParams.get('from') === 'concept' ? searchParams.get('conceptId') : null;
   const SAMPLE_LIMIT  = 5;
   const { playCorrect, playWrong, playStreak, muted, toggleMute } = useSounds();
+  // The parts that draw this screen's slots (src/lib/look/dress.ts): Notebook's, or
+  // Adventure's quest parts. Same props either way; every piece of state stays here.
+  const D = useDress();
 
   // The one topic being practised, when the link named one: the topic-tree node
   // the `subTopic` parameter points at. Every screen of the session names this
@@ -1789,7 +1793,7 @@ export default function PracticePage() {
     // The one session-end screen: score, XP, best run, a kind line, what to do
     // next, then "Practise again" or "Back to Home".
     return (
-      <SessionEndScreen
+      <D.SessionEnd
         results={results}
         totalXp={xp}
         xpCapped={xpCapped}
@@ -1804,6 +1808,7 @@ export default function PracticePage() {
         levelRunOut={level !== null && levelRunOut}
         levelOffers={levelOffered ? levelOffers(level, levelCounts) : undefined}
         onPickLevel={levelOffered ? practiseAtLevel : undefined}
+        level={level}
         shareData={studentId ? {
           studentId,
           studentName,
@@ -1986,22 +1991,47 @@ export default function PracticePage() {
   const stickerTopic = focusNode ? focusNode.id : topicId;
   const subTitle = focusTitle && topicName && topicName !== topicId && topicName !== focusTitle ? topicName : '';
 
+  // Where the session stands, for the parts that draw it (the Adventure trail and story
+  // chips). Worked out from this screen's own state; nothing new is stored or sent.
+  const quest: QuestInfo = {
+    results: results.map((r) => r.wasCorrect),
+    index: qIndex,
+    total: LESSON_SIZE,
+    answered: phase === 'result',
+    settled: revealed,
+    firstRight: phase === 'result' && lastCorrect,
+    firstPick: phase === 'result' ? selected : null,
+    reviewing: isReviewing,
+    review: isReviewing ? { index: reviewIndex, total: reviewQueue.length } : undefined,
+    challenge: currentQuestion.difficulty === 'Hard',
+    level,
+    chapterName: chapter ? chapter.name : undefined,
+    topic: stickerTopic,
+    childInitial: studentName.slice(0, 1),
+    xp,
+    onLadder: ladder !== null,
+  };
+
   // The top of a question screen: back, where the child is, the progress (with the
   // level control and Ask Sparky at its end), XP and voice.
   const header = (
-    <SessionTopBar
-      onBack={() => router.push('/practice')}
-      topic={stickerTopic}
-      title={barTitle}
-      subtitle={subTitle}
-      chapterName={chapter ? chapter.name : undefined}
-      levelName={level ? LEVEL_LABEL[level] : undefined}
-      level={level}
-      onPickLevel={levelOffered ? pickLevelInSession : undefined}
-      levelCounts={levelCounts}
-      progress={progressStrip}
-      help={<AskSparkyButton compact="lap" />}
-      right={<><XpChip xp={xp} />{voiceButton}</>}
+    <D.SessionTop
+      bar={{
+        onBack: () => router.push('/practice'),
+        topic: stickerTopic,
+        title: barTitle,
+        subtitle: subTitle,
+        chapterName: chapter ? chapter.name : undefined,
+        levelName: level ? LEVEL_LABEL[level] : undefined,
+        level,
+        onPickLevel: levelOffered ? pickLevelInSession : undefined,
+        levelCounts,
+        progress: progressStrip,
+        help: <AskSparkyButton compact="lap" />,
+      }}
+      xp={xp}
+      voice={voiceButton}
+      quest={quest}
     />
   );
 
@@ -2015,10 +2045,10 @@ export default function PracticePage() {
     <WidePage className="px-4 pt-4 pb-[calc(24px_+_var(--shell-bottom,0px))] tab:px-0 tab:pt-7 tab:pb-10">
       <div className="mx-auto w-full max-w-[1320px]">
       {/* Mini confetti — per correct answer */}
-      {showMiniConfetti && <Confetti variant="mini" onDone={() => setShowMiniConfetti(false)} />}
+      {showMiniConfetti && <D.Cheer onDone={() => setShowMiniConfetti(false)} quest={quest} />}
 
       {/* XP Float */}
-      {showXpFloat && <XpFloat amount={isReviewing ? XP_REVIEW : XP_CORRECT} />}
+      {showXpFloat && <D.XpGain amount={isReviewing ? XP_REVIEW : XP_CORRECT} quest={quest} />}
 
       {header}
 
@@ -2097,6 +2127,7 @@ export default function PracticePage() {
                 options; from 1180px it is in the working pane beside the stage. */}
             {/* During the second go the option chosen first is marked gently and the
                 others stay open; the answer is not shown until that go is over. */}
+            <D.Board quest={quest}>
             <QuestionCard
               stage
               question={currentQuestion}
@@ -2104,6 +2135,8 @@ export default function PracticePage() {
               selected={retryPick ?? selected}
               markedKey={retryOpen && selected ? selected : undefined}
               hideTopicChip={focusTitle !== ''}
+              optionsAs={D.AnswerOptions}
+              chipsAs={D.QuestionChips}
               onAnswer={handleAnswer}
               onInteractiveAnswer={(answer) => { interactiveAnswerRef.current = answer; }}
               figureSlot={mainFigure || retryOpen ? (
@@ -2116,7 +2149,7 @@ export default function PracticePage() {
                   {/* First miss: a kind line, the first hint, and one more go. No answer yet. */}
                   {retryOpen && (
                     <div ref={retryNudgeRef} className="scroll-mt-4">
-                      <RetryNudge
+                      <D.RetryMoment
                         question={currentQuestion}
                         line={view.line}
                         firstPick={selected}
@@ -2140,7 +2173,7 @@ export default function PracticePage() {
                     {/* The answer and what it means, in the card under the options. */}
                     {revealed && (
                       <div ref={resultSheetRef} className="scroll-mb-28 tab:scroll-mb-6">
-                        <ResultPanel
+                        <D.ResultMoment
                           view={view}
                           question={currentQuestion}
                           firstPick={selected}
@@ -2162,6 +2195,7 @@ export default function PracticePage() {
                 ) : undefined
               }
             />
+            </D.Board>
           </div>
         }
         footer={
@@ -2169,18 +2203,15 @@ export default function PracticePage() {
             {revealed ? (
               <ResultActions view={view} onNext={handleGotIt} onLesson={() => setShowTeach(true)} />
             ) : (
-              <>
-                {/* Phones: a hint and the working space, before answering. From `tab`
-                    both are in the working pane. */}
-                {phase !== 'result' && currentQuestion.hint1 && hintLevel === 0 && (
-                  <Button variant="reward" icon="hint" className="flex-none w-14 px-0 tab:hidden" onClick={() => openHint(1)}>
-                    <span className="sr-only">Need a hint?</span>
-                  </Button>
-                )}
-                <Button variant="secondary" icon="pencil-pad" className="flex-1 tab:hidden" onClick={() => setShowWork(true)}>
-                  Working space
-                </Button>
-              </>
+              // Phones: a hint and the working space, before answering. From `tab`
+              // both are in the working pane.
+              <D.AnswerTools
+                showHint={phase !== 'result' && !!currentQuestion.hint1 && hintLevel === 0}
+                onHint={() => openHint(1)}
+                onWork={() => setShowWork(true)}
+                askSparky={<AskSparkyButton compact />}
+                quest={quest}
+              />
             )}
           </ActionBar>
         }
@@ -2188,13 +2219,13 @@ export default function PracticePage() {
           <SidePane
             stick={revealed}
             sparky={
-              <>
-                {sparkySays}
-                {/* The floating Sparky button is hidden during a session, so the chat is reached from here. */}
-                <Button variant="secondary" full icon="chat" onClick={() => requestOpenSparky()}>
-                  Ask Sparky
-                </Button>
-              </>
+              // Sparky's line, and the chat (the floating Sparky button is hidden during a session).
+              <D.Companion
+                mood={tutor.speaking ? 'happy' : 'thinking'}
+                caption={tutorCaption}
+                onAskSparky={() => requestOpenSparky()}
+                quest={quest}
+              />
             }
             pane={
               // ── Working pane (from `tab`) ──

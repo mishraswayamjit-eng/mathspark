@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventure 2 · The map (Learn) · MathSpark mock-up</title>
+<style>
+:root{
+  --ink:#1d2a4d;--ink2:#55627f;--paper:#fff9f0;--card:#fff;--soft:#f6efe2;--line:#eadfcb;
+  --night:#121a33;--gold:#ffc233;--gold-d:#d99a00;--gold-soft:#fff3cf;--gold-ink:#6b4500;
+  --action:#4f46e5;--action-d:#312a9e;--ok:#0e7653;--ok-soft:#dff6ea;
+  --display:Fredoka,"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:Nunito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --sh1:0 1px 0 rgba(29,42,77,.06),0 10px 24px -14px rgba(29,42,77,.45);
+  --sh2:0 2px 0 rgba(29,42,77,.06),0 24px 48px -22px rgba(29,42,77,.55);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:600 17px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px;border-radius:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mock{margin:8px 12px;padding:8px 10px;border:2px dashed #b9ab8f;border-radius:14px;font-size:14px;color:var(--ink2);background:#fffdf8}
+.mock b{color:var(--ink)}
+
+.app{display:flex;min-height:100vh}
+.rail{display:none}
+.main{flex:1;min-width:0;padding-bottom:96px}
+.head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--night);color:#fff}
+.head h1{font:600 22px/1.15 var(--display)}
+.head small{display:block;font-size:13px;font-weight:700;color:#c9c6ff}
+.head .grow{flex:1;min-width:0}
+.xp{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 8px;border-radius:999px;background:var(--gold-soft);font-weight:900;font-size:15px;color:var(--gold-ink)}
+.askbtn{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+
+/* the map */
+.mapwrap{position:relative;padding:12px}
+.map{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:400/600;border-radius:28px;overflow:hidden;background:radial-gradient(120% 80% at 50% 10%,#bfe8f4 0%,#8fd3e6 55%,#72c2da 100%);box-shadow:var(--sh2)}
+.map svg.sea{position:absolute;inset:0;width:100%;height:100%}
+.isl{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:48px;min-height:48px;text-align:center;border-radius:20px;padding:4px}
+.isl .tag{background:#fff;border-radius:14px;padding:4px 10px;box-shadow:var(--sh1);line-height:1.15}
+.isl .tag b{display:block;font:600 15px/1.15 var(--display)}
+.isl .tag small{display:block;font-size:13px;font-weight:800;color:var(--ink2)}
+@media (max-width:699px){.isl .tag small{display:none}.isl .tag br{display:none}.isl .tag{padding:3px 8px}.isl .tag b{font-size:14px}}
+.lamps{display:inline-flex;gap:3px;margin-top:3px}
+.lamps i{width:9px;height:9px;border-radius:50%;background:#dfe5ee;box-shadow:inset 0 0 0 1.5px #9aa7bb}
+.lamps i.on{background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold-d)}
+.big{display:inline-flex;align-items:center;gap:4px;margin-top:4px;background:var(--gold);color:var(--gold-ink);font-size:13px;font-weight:900;padding:1px 8px;border-radius:999px;box-shadow:0 2px 0 var(--gold-d)}
+.isl[aria-pressed="true"] .tag{outline:3px solid var(--ink);outline-offset:1px}
+.here{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
+.here .bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.cloud{animation:cloud 40s linear infinite}
+@keyframes cloud{from{transform:translateX(-60px)}to{transform:translateX(460px)}}
+
+/* the panel (sheet on phones, pane on laptops) */
+.panel{background:var(--card);border-radius:28px 28px 0 0;box-shadow:0 -12px 36px -18px rgba(29,42,77,.55);margin-top:-24px;position:relative;z-index:3;padding:18px 16px 24px}
+.grab{width:44px;height:5px;border-radius:9px;background:#d9cfbd;margin:0 auto 12px}
+.p-head{display:flex;gap:12px;align-items:center}
+.emb{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none}
+.p-head h2{font:600 24px/1.15 var(--display)}
+.p-head p{font-size:15px;color:var(--ink2);font-weight:700}
+.trails{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.trail{display:flex;align-items:center;gap:12px;min-height:64px;width:100%;text-align:left;padding:10px 12px;border-radius:18px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.trail:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.trail .nm{font:600 17px/1.2 var(--display);display:block}
+.trail .bd{font-size:14px;font-weight:800;color:var(--ink2)}
+.trail .go{margin-left:auto;flex:none}
+.trail.next{border-color:var(--gold);box-shadow:0 4px 0 var(--gold-d);background:linear-gradient(90deg,#fffaf0,#fff)}
+.nextchip{display:inline-block;background:var(--gold);color:var(--gold-ink);font-size:13px;font-weight:900;border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.lm{width:44px;height:44px;flex:none}
+
+/* trail view (topic) */
+.back{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-weight:800;color:var(--ink2)}
+.sec{margin-top:16px}
+.sec h3{font:600 18px/1.2 var(--display);margin-bottom:8px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.path{min-height:76px;border-radius:18px;border:2px solid var(--line);background:#fff;box-shadow:0 4px 0 var(--line);text-align:left;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.path b{font:600 17px/1.15 var(--display);display:flex;align-items:center;gap:6px}
+.path span{font-size:13px;font-weight:800;color:var(--ink2);line-height:1.3}
+.path[aria-checked="true"]{border-color:var(--action);box-shadow:0 4px 0 var(--action-d);background:#f4f3ff}
+.marks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mark{display:flex;gap:10px;align-items:center;width:100%;min-height:56px;text-align:left;padding:8px 12px;border-radius:16px;border:2px solid var(--line);background:#fff}
+.mark[aria-checked="true"]{border-color:var(--action);background:#f4f3ff}
+.mark .fl{width:30px;height:30px;flex:none}
+.mark b{display:block;font:600 16px/1.2 var(--display)}
+.mark small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
+.btn{min-height:56px;padding:0 20px;border-radius:16px;font:600 19px var(--display);display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none}
+.btn.primary{background:var(--action);color:#fff;box-shadow:0 4px 0 var(--action-d)}
+.btn.second{background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn:active{transform:translateY(3px)}
+.row2{display:grid;gap:10px;margin-top:16px}
+.summit{margin-top:12px;border-radius:18px;padding:12px 14px;background:#eef0ff;border:2px solid #c9c6ff;font-size:15px}
+
+@media (min-width:1000px){
+  .rail{display:flex;flex-direction:column;align-items:center;gap:10px;width:84px;flex:none;background:var(--night);padding:16px 0}
+  .rail .dot{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#c9c6ff}
+  .rail .dot.on{background:rgba(255,255,255,.12);color:#fff}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px;padding:20px 24px;align-items:start}
+  .mapwrap{padding:0}
+  .map{max-width:none;aspect-ratio:auto;height:calc(100vh - 150px);min-height:620px}
+  .panel{margin:0;border-radius:28px;box-shadow:var(--sh2);position:sticky;top:20px}
+  .grab{display:none}
+  .head{border-radius:0}
+}
+.rm *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p class="mock"><b>Mock-up:</b> tap an island, then a trail (try Balance Bay, then Equations). Island size follows each family's share of the exam (from the topic tree's exam weights). Lamps show the mastery words the app already uses. <a href="index.html">Back to the gallery</a></p>
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#ffc233"/><path d="m20 9 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#1d2a4d"/></svg>
+    <a class="dot" href="home.html" aria-label="Camp"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 22 13 4l10 18z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 22v-7" stroke="currentColor" stroke-width="2.4"/></svg></a>
+    <span class="dot on" aria-current="page" title="Map"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6l6-2 8 3 6-2v15l-6 2-8-3-6 2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+    <a class="dot" href="practice.html" aria-label="Quests"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 23V3m0 1h13l-3 4 3 4H6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
+    <span class="dot" title="Journal"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="3" width="16" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 9h8M9 14h8" stroke="currentColor" stroke-width="2.4"/></svg></span>
+  </nav>
+  <main class="main">
+    <header class="head">
+      <div class="grow"><h1>Your map</h1><small>Grade 5 · 21 exam trails on 5 islands</small></div>
+      <span class="xp"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4z" fill="#ffc233" stroke="#d99a00" stroke-width="1.6"/></svg>1,240 XP</span>
+      <button class="askbtn" type="button" aria-label="Ask Sparky"><svg width="34" height="34" viewBox="-4 0 132 132" aria-hidden="true" id="askS"></svg></button>
+    </header>
+    <div class="layout">
+      <div class="mapwrap">
+        <div class="map" id="map" role="group" aria-label="The islands of Grade 5">
+          <svg class="sea" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="seaSvg">
+            <g opacity=".55" stroke="#c8eef7" stroke-width="2.4" fill="none" stroke-linecap="round">
+              <path d="M30 120q10-5 20 0t20 0"/><path d="M300 250q10-5 20 0t20 0"/><path d="M60 330q10-5 20 0t20 0"/><path d="M250 520q10-5 20 0t20 0"/><path d="M160 430q10-5 20 0t20 0"/>
+            </g>
+            <g class="cloud" opacity=".85"><ellipse cx="0" cy="60" rx="34" ry="12" fill="#fff"/><ellipse cx="18" cy="52" rx="20" ry="12" fill="#fff"/></g>
+            <!-- the sea route joining the islands, then up to the Summit -->
+            <path id="route" d="M110 470 C 160 430, 110 360, 110 330 S 200 300, 290 330 S 330 450, 300 480 M290 330 C 300 270, 320 230, 305 195 M110 330 C 110 250, 130 150, 150 100" fill="none" stroke="#fff" stroke-width="3.4" stroke-dasharray="1 10" stroke-linecap="round"/>
+            <g id="islands"></g>
+            <g id="boat"><path d="M-12 0h24l-4 7h-16z" fill="#fff" stroke="#1d2a4d" stroke-width="1.6"/><path d="M0 0V-16l10 14z" fill="#ffc233" stroke="#1d2a4d" stroke-width="1.4"/>
+              <animateMotion dur="26s" repeatCount="indefinite" rotate="0" path="M110 470 C 160 430, 110 360, 110 330 S 200 300, 290 330 S 330 450, 300 480"/></g>
+          </svg>
+          <div id="labels"></div>
+        </div>
+      </div>
+      <section class="panel" id="panel" aria-live="polite"></section>
+    </div>
+  </main>
+</div>
+<script>
+function sparkyMini(){return '<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M46 110v11h-8M74 110v11h8"/><path d="M22 72c-9 2-12 10-9 17"/><path d="M98 68c9-3 12-12 8-20"/><path d="M60 26c0-8 7-9 5-16"/></g><rect x="22" y="31" width="76" height="84" rx="20" fill="#d99a00"/><rect x="22" y="26" width="76" height="84" rx="20" fill="#ffc233"/><rect x="30" y="34" width="60" height="42" rx="12" fill="#1d2a4d"/><circle cx="48" cy="51" r="6.2" fill="#fff"/><circle cx="72" cy="51" r="6.2" fill="#fff"/><path d="M51 62q9 8 18 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><rect x="32.5" y="84" width="13" height="8" rx="4" fill="#fff"/><rect x="53.5" y="84" width="13" height="8" rx="4" fill="#fff"/><rect x="74.5" y="84" width="13" height="8" rx="4" fill="#4f46e5"/><rect x="32.5" y="96" width="13" height="8" rx="4" fill="#fff"/><rect x="53.5" y="96" width="13" height="8" rx="4" fill="#fff"/><rect x="74.5" y="96" width="13" height="8" rx="4" fill="#f2643d"/>'}
+document.getElementById('askS').innerHTML=sparkyMini();
+
+/* bands as the app names them (masteryBand): dots 0,2,3,4,5 */
+var BAND={0:'Not started',2:'Keep practising',3:'Getting there',4:'Strong',5:'Mastered'};
+/* Grade 5 topics by family, with exam weights from src/data/topicTree.ts; the child's bands are an example */
+var F=[
+ {k:'parts',place:'Fraction Orchard',fam:'Parts and percentages',w:31,x:290,y:470,r:74,mid:'#f2643d',deep:'#b23a14',wash:'#ffe9dd',tint:'#ffc9b0',
+  trails:[['Fractions',4],['Percentage & Money',3],['Profit & Loss',2],['Simple Interest',0]]},
+ {k:'number',place:'Dot Dunes',fam:'Number',w:29,x:105,y:470,r:70,mid:'#ee8517',deep:'#6e3f00',wash:'#ffe8c8',tint:'#ffd49a',
+  trails:[['Numbers & Place Value',5],['Addition & Subtraction',5],['Multiplication & Division',4],['Square Numbers & Roots',3],['Decimal Fractions',2]]},
+ {k:'algebra',place:'Balance Bay',fam:'Algebra',w:14,x:100,y:315,r:54,mid:'#14a39a',deep:'#0a6b66',wash:'#d6f4f0',tint:'#a9e3dc',
+  trails:[['Equations',3,'next'],['Algebraic Expressions',2],['Integers',4],['BODMAS & Order of Operations',5],['Sequences & Series',0]]},
+ {k:'comparing',place:'Mixing Market',fam:'Comparing',w:13,x:300,y:315,r:52,mid:'#d2468e',deep:'#a3246a',wash:'#fce3ef',tint:'#f3a9cb',
+  trails:[['Divisibility, Factors & Primes',4],['HCF & LCM',3],['Ratio, Proportion & Variation',0],['Time, Distance & Speed',2]]},
+ {k:'shape',place:'Shape Peaks',fam:'Shape',w:13,x:305,y:190,r:50,mid:'#2f8fe8',deep:'#17609f',wash:'#dceeff',tint:'#9ccbf7',
+  trails:[['Angles & Lines',3],['Triangles',2],['Area & Perimeter',0]]}
+];
+var SUMMIT={x:150,y:84};
+
+/* islands drawn from each place's own maths */
+function motif(f){
+  var c=f.mid,d=f.deep;
+  if(f.k==='parts') return '<g><circle cx="-14" cy="-14" r="14" fill="'+c+'"/><path d="M-14 -14V-28A14 14 0 0 1 -1 -18z" fill="#fff" opacity=".7"/><path d="M-14 0v14" stroke="'+d+'" stroke-width="4"/><circle cx="18" cy="-6" r="11" fill="'+c+'"/><path d="M18 -6h11A11 11 0 0 0 18 -17z" fill="#fff" opacity=".7"/><path d="M18 5v10" stroke="'+d+'" stroke-width="4"/></g>';
+  if(f.k==='number') return '<g fill="'+c+'"><circle cx="-24" cy="6" r="8"/><circle cx="-6" cy="2" r="6.5"/><circle cx="9" cy="-1" r="5"/><circle cx="21" cy="-3" r="3.6"/><circle cx="30" cy="-4" r="2.4"/></g>';
+  if(f.k==='algebra') return '<g><path d="M-6 14L-3 -26H7L10 14z" fill="#fff" stroke="#1d2a4d" stroke-width="2"/><path d="M-4 -4h13M-3 -16h11" stroke="'+c+'" stroke-width="5"/><path d="M2 -36v8M-10 -32h24" stroke="#1d2a4d" stroke-width="2" stroke-linecap="round"/><path d="M-12 -32l-3 6h6zM16 -32l-3 6h6z" fill="#ffc233" stroke="#1d2a4d" stroke-width="1.4"/></g>';
+  if(f.k==='comparing') return '<g><rect x="-26" y="-14" width="52" height="22" rx="3" fill="#fff" stroke="#1d2a4d" stroke-width="2"/><path d="M-30 -14l6-12h48l6 12z" fill="'+c+'" stroke="#1d2a4d" stroke-width="2"/><path d="M-14 -26l-4 12M2 -26v12M16 -26l4 12" stroke="#fff" stroke-width="3"/></g>';
+  if(f.k==='shape') return '<g><path d="M-34 12L-10 -30L10 4L20 -14L38 12z" fill="'+c+'" stroke="#1d2a4d" stroke-width="2" stroke-linejoin="round"/><path d="M-10 -30l-7 12h14z" fill="#fff"/></g>';
+}
+function drawIslands(){
+  var g='';
+  F.forEach(function(f){
+    var r=f.r;
+    g+='<g transform="translate('+f.x+' '+f.y+')">'+
+      '<ellipse cx="0" cy="'+(r*0.18)+'" rx="'+(r*1.08)+'" ry="'+(r*0.62)+'" fill="#c8eef7" opacity=".6"/>'+
+      '<path d="M'+(-r)+' 0 C '+(-r)+' '+(-r*0.62)+', '+(-r*0.3)+' '+(-r*0.72)+', 0 '+(-r*0.64)+' S '+r+' '+(-r*0.5)+', '+r+' 0 S '+(r*0.4)+' '+(r*0.6)+', 0 '+(r*0.52)+' S '+(-r)+' '+(r*0.4)+', '+(-r)+' 0z" fill="#f4dca6"/>'+
+      '<path d="M'+(-r*0.8)+' -2 C '+(-r*0.8)+' '+(-r*0.5)+', '+(-r*0.2)+' '+(-r*0.56)+', 0 '+(-r*0.5)+' S '+(r*0.8)+' '+(-r*0.4)+', '+(r*0.8)+' -2 S '+(r*0.3)+' '+(r*0.42)+', 0 '+(r*0.36)+' S '+(-r*0.8)+' '+(r*0.3)+', '+(-r*0.8)+' -2z" fill="'+f.tint+'"/>'+
+      '<g transform="translate(0 '+(-r*0.12)+') scale('+(r/60)+')">'+motif(f)+'</g></g>';
+  });
+  // the Summit: the mock tests, calm
+  g+='<g transform="translate('+SUMMIT.x+' '+SUMMIT.y+')"><ellipse cx="0" cy="22" rx="44" ry="14" fill="#f4dca6"/><path d="M-36 22L-6 -26L8 -6L16 -18L36 22z" fill="#8f8ce6" stroke="#1d2a4d" stroke-width="2" stroke-linejoin="round"/><path d="M-6 -26l-8 13h16z" fill="#fff"/><path d="M-6 -26v-16" stroke="#1d2a4d" stroke-width="2"/><path d="M-5 -42h14l-4 5 4 5h-14z" fill="#ffc233" stroke="#1d2a4d" stroke-width="1.4"/></g>';
+  document.getElementById('islands').innerHTML=g;
+}
+function lamps(n){var s='<span class="lamps" aria-hidden="true">';for(var i=0;i<5;i++)s+='<i class="'+(i<n?'on':'')+'"></i>';return s+'</span>'}
+function famLit(f){return f.trails.filter(function(t){return t[1]>=4}).length}
+function placeLabels(){
+  var box=document.getElementById('map').getBoundingClientRect(), svg=document.getElementById('seaSvg');
+  // map viewBox coords -> % with slice: compute scale
+  var vb={w:400,h:600}, s=Math.min(box.width/vb.w, box.height/vb.h), ox=(box.width-vb.w*s)/2, oy=(box.height-vb.h*s)/2;
+  function P(x,y){return {l:ox+x*s, t:oy+y*s}}
+  var h='';
+  F.forEach(function(f,i){
+    var p=P(f.x,f.y+f.r*0.62);
+    h+='<button type="button" class="isl" data-i="'+i+'" aria-pressed="false" style="left:'+p.l+'px;top:'+p.t+'px">'+
+      '<span class="tag"><b>'+f.place+'</b><small>'+f.fam+' · '+famLit(f)+' of '+f.trails.length+' strong</small>'+lamps(Math.round(f.trails.reduce(function(a,t){return a+t[1]},0)/f.trails.length))+
+      (f.w>=25?'<br><span class="big">Big in the exam · '+f.w+'%</span>':'<br><small>'+f.w+'% of the exam</small>')+'</span></button>';
+  });
+  var sp=P(SUMMIT.x,SUMMIT.y+40);
+  h+='<button type="button" class="isl" data-i="summit" aria-pressed="false" style="left:'+sp.l+'px;top:'+sp.t+'px"><span class="tag"><b>IPM Summit</b><small>Practice climbs: timed tests</small></span></button>';
+  var hp=P(F[2].x+6,F[2].y-F[2].r*0.5);
+  h+='<div class="here" style="left:'+hp.l+'px;top:'+hp.t+'px" aria-hidden="true"><div class="bob"><svg width="40" height="52" viewBox="0 0 40 52"><path d="M20 50C8 34 4 26 4 18a16 16 0 0 1 32 0c0 8-4 16-16 32z" fill="#ffc233" stroke="#1d2a4d" stroke-width="2.4"/><circle cx="20" cy="18" r="7" fill="#1d2a4d"/></svg></div></div>';
+  document.getElementById('labels').innerHTML=h;
+  document.querySelectorAll('.isl').forEach(function(b){b.addEventListener('click',function(){openIsland(b.dataset.i)})});
+  var cur=document.querySelector('.isl[data-i="'+state.island+'"]');if(cur)cur.setAttribute('aria-pressed','true');
+}
+function landmark(f,n){
+  // a small tower whose windows light up with the band: it is built up as the trail gets stronger
+  var w='';for(var i=0;i<5;i++){w+='<rect x="17" y="'+(34-i*6)+'" width="10" height="4" rx="1" fill="'+(i<n?'#ffc233':'#e6e9f0')+'"/>'}
+  return '<svg class="lm" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="14" fill="'+f.wash+'"/><path d="M13 40l3-34h12l3 34z" fill="#fff" stroke="'+f.deep+'" stroke-width="2"/>'+w+(n===5?'<path d="m22 0 1.6 3.4 3.4 1.6-3.4 1.6L22 10l-1.6-3.4L17 5l3.4-1.6z" fill="#ffc233" stroke="#d99a00" stroke-width="1"/>':'')+'</svg>';
+}
+var state={island:2,trail:null,path:'mixed',mark:'all'};
+function openIsland(i){
+  state.island=i;state.trail=null;
+  document.querySelectorAll('.isl').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.i==String(i)))});
+  var P=document.getElementById('panel');
+  if(i==='summit'){
+    P.innerHTML='<div class="grab"></div><div class="p-head"><div class="emb" style="background:#eef0ff"><svg width="40" height="40" viewBox="-40 -46 80 72" aria-hidden="true"><path d="M-36 22L-6 -26L8 -6L16 -18L36 22z" fill="#8f8ce6" stroke="#1d2a4d" stroke-width="3"/><path d="M-6 -26v-16" stroke="#1d2a4d" stroke-width="3"/><path d="M-5 -42h14l-4 5 4 5h-14z" fill="#ffc233"/></svg></div><div><h2>IPM Summit</h2><p>Practice climbs: timed mock tests</p></div></div>'+
+      '<p class="summit">The climb is quiet. No scenery, no sounds and no Sparky while the clock runs: just you and the paper, timed like the exam. Sparky waits at base camp and looks through it with you afterwards.</p>'+
+      '<div class="row2"><a class="btn primary" href="#">Start a practice climb</a><a class="btn second" href="#">My past climbs</a></div>';
+    return;
+  }
+  var f=F[i];
+  var rows=f.trails.map(function(t,j){
+    return '<li><button type="button" class="trail'+(t[2]?' next':'')+'" data-t="'+j+'">'+landmark(f,t[1])+'<span><span class="nm">'+t[0]+(t[2]?'<span class="nextchip">Next</span>':'')+'</span><span class="bd">'+BAND[t[1]]+'</span> '+lamps(t[1])+'</span>'+
+      '<svg class="go" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="#1d2a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>';
+  }).join('');
+  P.innerHTML='<div class="grab"></div><div class="p-head"><div class="emb" style="background:'+f.wash+'"><svg width="46" height="46" viewBox="-40 -40 80 70" aria-hidden="true">'+motif(f)+'</svg></div><div><h2>'+f.place+'</h2><p>'+f.fam+' · '+f.trails.length+' trails · '+f.w+'% of the exam</p></div></div>'+
+    '<ul class="trails">'+rows+'</ul>';
+  P.querySelectorAll('.trail').forEach(function(b){b.addEventListener('click',function(){openTrail(+b.dataset.t)})});
+}
+var CH={ 'Equations':[['all','All of Equations','Every kind, mixed'],['solve','Solving simple equations','Find the letter: 2x + 14 = 40.'],['both','Trickier equations','Brackets, fractions and the letter on both sides.'],['formulas','Two letters and formulas','Use one fact to find another.'],['word','Equations in stories','Write the equation from the story, then solve it.']]};
+var PATHS=[['mixed','Surprise me','Mixed: Sparky mixes the levels, easier after a few misses, harder after a run of rights'],['easy','Gentle path','Easy questions only'],['medium','Steady path','Medium questions only'],['hard','Steep path','Hard and exam-style questions']];
+function openTrail(j){
+  var f=F[state.island], t=f.trails[j]; state.trail=j;
+  var chs=CH[t[0]]||[['all','All of '+t[0],'Every kind, mixed']];
+  var P=document.getElementById('panel');
+  P.innerHTML='<div class="grab"></div><button type="button" class="back" id="backI"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6" fill="none" stroke="#55627f" stroke-width="2.6" stroke-linecap="round"/></svg>'+f.place+'</button>'+
+    '<div class="p-head">'+landmark(f,t[1])+'<div><h2>'+t[0]+'</h2><p>'+BAND[t[1]]+' · the lighthouse has '+t[1]+' of 5 windows lit</p></div></div>'+
+    '<div class="sec"><h3>Choose your path</h3><div class="paths" role="radiogroup" aria-label="Choose your path">'+
+      PATHS.map(function(p){return '<button type="button" role="radio" class="path" data-p="'+p[0]+'" aria-checked="'+(state.path===p[0])+'"><b>'+p[1]+'</b><span>'+p[2]+'</span></button>'}).join('')+'</div></div>'+
+    '<div class="sec"><h3>Choose a landmark</h3><ul class="marks" role="radiogroup" aria-label="Choose a landmark">'+
+      chs.map(function(c){return '<li><button type="button" role="radio" class="mark" data-m="'+c[0]+'" aria-checked="'+(state.mark===c[0])+'"><svg class="fl" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 28V4" stroke="#1d2a4d" stroke-width="2.4" stroke-linecap="round"/><path d="M9 4h15l-4 5 4 5H9z" fill="'+f.mid+'" stroke="#1d2a4d" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></button></li>'}).join('')+'</ul></div>'+
+    '<div class="row2"><a class="btn primary" href="practice.html">Start the quest · 10 steps</a><a class="btn second" href="#"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z" fill="#1d2a4d"/></svg> Watch Sparky solve one first</a></div>';
+  document.getElementById('backI').onclick=function(){openIsland(state.island)};
+  P.querySelectorAll('.path').forEach(function(b){b.onclick=function(){state.path=b.dataset.p;P.querySelectorAll('.path').forEach(function(x){x.setAttribute('aria-checked',String(x===b))})}});
+  P.querySelectorAll('.mark').forEach(function(b){b.onclick=function(){state.mark=b.dataset.m;P.querySelectorAll('.mark').forEach(function(x){x.setAttribute('aria-checked',String(x===b))})}});
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){var am=document.querySelector('animateMotion');am&&am.remove();document.getElementById('boat').setAttribute('transform','translate(200 318)')}
+drawIslands();placeLabels();openIsland(2);
+window.addEventListener('resize',placeLabels);
+</script>
+</body>
+</html>

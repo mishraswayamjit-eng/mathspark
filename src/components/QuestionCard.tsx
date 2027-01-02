@@ -113,37 +113,73 @@ interface QuestionCardProps {
   stage?: boolean;
   /** Shown under the options (inside the card on the stage): feedback, a hint, the result. */
   footerSlot?: React.ReactNode;
+  /**
+   * Draws the four options of a multiple-choice question. Default: the options below
+   * (McqOptions). The practice screen passes the part its dress registry picks
+   * (src/lib/look/dress.ts); every other screen keeps the default. Tap, drag and build
+   * questions always draw their own controls.
+   */
+  optionsAs?: React.ComponentType<AnswerOptionsProps>;
+  /** Draws the chips above the question (topic, difficulty). Default: QuestionChips. */
+  chipsAs?: React.ComponentType<QuestionChipsProps>;
 }
 
-const QuestionCard = React.memo(function QuestionCard({
-  question,
-  answered,
-  selected,
-  onAnswer,
-  onInteractiveAnswer,
-  figureSlot,
-  hideTopicChip,
-  markedKey,
-  stage = false,
-  footerSlot,
-}: QuestionCardProps) {
-  // The server's signatures for this question's spoken lines (question, hints,
-  // steps), so the voice can play the stored copy of each.
-  React.useEffect(() => { registerVoiceSignatures(question.voiceSigs); }, [question.voiceSigs]);
+/** The props of a part that draws a question's four options (QuestionCard's `optionsAs`). */
+export interface AnswerOptionsProps {
+  question: Question;
+  answered: boolean;
+  selected: AnswerKey | null;
+  markedKey?: AnswerKey;
+  stage: boolean;
+  onAnswer: (key: AnswerKey, isCorrect: boolean) => void;
+}
 
-  const options: Array<{ key: AnswerKey; text: string }> = [
+/** The props of a part that draws the chips above a question (QuestionCard's `chipsAs`). */
+export interface QuestionChipsProps {
+  question: Question;
+  hideTopicChip?: boolean;
+}
+
+/** The four options of a question, as A to D. */
+function optionsOf(question: Question): Array<{ key: AnswerKey; text: string }> {
+  return [
     { key: 'A', text: question.option1 },
     { key: 'B', text: question.option2 },
     { key: 'C', text: question.option3 },
     { key: 'D', text: question.option4 },
   ];
+}
 
+/** Topic first, then difficulty: the chips above a question. */
+export function QuestionChips({ question, hideTopicChip }: QuestionChipsProps) {
   const level = difficultyLevel(question.difficulty);
   const topicLabel = topicChipLabel(question.subTopic);
   const topicCls = topicClasses(question.topicId || '');
-  // Display only: the stored text, the spoken text and the grading are untouched.
-  const shownText = tidyQuestionText(question.questionText || '');
-  const textCls = (stage ? STAGE_TEXT_CLS : QUESTION_TEXT_CLS)[questionTextSize(shownText)];
+  return (
+    <div className="flex items-center gap-2 flex-wrap flex-1 min-w-0">
+      {topicLabel && !hideTopicChip && (
+        <span
+          className={`inline-flex items-center min-w-0 max-w-full rounded-full px-2.5 py-1 text-caption font-extrabold ${topicCls.bgWash} ${topicCls.textDeep}`}
+          title={question.subTopic}
+        >
+          <span className="truncate">{topicLabel}</span>
+        </span>
+      )}
+      <span className="inline-flex items-center gap-1.5 flex-shrink-0 rounded-full bg-soft px-2.5 py-1 text-caption font-extrabold text-ink">
+        <span className="flex items-center gap-0.5" aria-hidden="true">
+          {LEVEL_DOTS.map((n) => (
+            <span key={n} className={`w-1.5 h-1.5 rounded-full ${n <= level ? 'bg-ink' : 'bg-line'}`} />
+          ))}
+        </span>
+        {question.difficulty}
+      </span>
+    </div>
+  );
+}
+
+/** The four options of a multiple-choice question, as cards (the default `optionsAs`). */
+export function McqOptions({ question, answered, selected, markedKey, stage, onAnswer }: AnswerOptionsProps) {
+  const options = optionsOf(question);
   // Short options (numbers, one or two words) sit two to a row; on the stage they
   // are set big in the display face and centred, as in the mock-up. Big ones too
   // long for half a phone stack in one column there (see optionLayout).
@@ -206,27 +242,77 @@ const QuestionCard = React.memo(function QuestionCard({
     return null;
   }
 
+  return (
+    <div
+      className={`grid ${bigOptions ? bigOptionsGridCls(layout) : compactOptions ? 'gap-3 sm:grid-cols-2' : 'gap-3'} ${
+        stage ? 'pt-1' : ''
+      }`}
+    >
+      {options.map(({ key, text }) => (
+        <button
+          key={key}
+          type="button"
+          disabled={answered || key === markedKey}
+          onClick={() => onAnswer(key, key === question.correctAnswer)}
+          className={cardCls(key)}
+        >
+          {/* Letter badge (a tick on the right answer once answered) */}
+          <span className={badgeCls(key)}>
+            {answered && key === question.correctAnswer ? <Icon name="check" size={20} /> : key}
+          </span>
+
+          {/* Option text — KaTeX if LaTeX markers detected. A big option keeps the
+              text centred by padding the right as wide as the letter badge, except
+              on the narrowest phones, where that room is needed so a short answer
+              such as "400" stays on one line. A big option never breaks inside a
+              word or a sum: one too long for half a phone gets a whole row. */}
+          <span
+            className={
+              bigOptions
+                ? 'flex-1 min-w-0 text-center pr-0 min-[400px]:pr-9 font-display font-semibold leading-tight text-heading tab:text-display lap:text-stage break-words'
+                : `flex-1 min-w-0 text-left font-bold leading-snug [overflow-wrap:anywhere] ${!stage ? 'text-body' : hasLatex(text) ? 'text-question tab:text-heading lap:text-display' : 'text-body tab:text-question'}`
+            }
+          >
+            {hasLatex(text) ? (
+              <KatexRenderer latex={text} displayMode={false} />
+            ) : (
+              text
+            )}
+          </span>
+
+          {optionTag(key)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const QuestionCard = React.memo(function QuestionCard({
+  question,
+  answered,
+  selected,
+  onAnswer,
+  onInteractiveAnswer,
+  figureSlot,
+  hideTopicChip,
+  markedKey,
+  stage = false,
+  footerSlot,
+  optionsAs: Options = McqOptions,
+  chipsAs: Chips = QuestionChips,
+}: QuestionCardProps) {
+  // The server's signatures for this question's spoken lines (question, hints,
+  // steps), so the voice can play the stored copy of each.
+  React.useEffect(() => { registerVoiceSignatures(question.voiceSigs); }, [question.voiceSigs]);
+
+  // Display only: the stored text, the spoken text and the grading are untouched.
+  const shownText = tidyQuestionText(question.questionText || '');
+  const textCls = (stage ? STAGE_TEXT_CLS : QUESTION_TEXT_CLS)[questionTextSize(shownText)];
+
   const meta = (
     // Topic first, then difficulty; the read-aloud button at the right
     <div className={`flex items-center gap-2 ${stage ? '' : 'mb-3'}`}>
-      <div className="flex items-center gap-2 flex-wrap flex-1 min-w-0">
-        {topicLabel && !hideTopicChip && (
-          <span
-            className={`inline-flex items-center min-w-0 max-w-full rounded-full px-2.5 py-1 text-caption font-extrabold ${topicCls.bgWash} ${topicCls.textDeep}`}
-            title={question.subTopic}
-          >
-            <span className="truncate">{topicLabel}</span>
-          </span>
-        )}
-        <span className="inline-flex items-center gap-1.5 flex-shrink-0 rounded-full bg-soft px-2.5 py-1 text-caption font-extrabold text-ink">
-          <span className="flex items-center gap-0.5" aria-hidden="true">
-            {LEVEL_DOTS.map((n) => (
-              <span key={n} className={`w-1.5 h-1.5 rounded-full ${n <= level ? 'bg-ink' : 'bg-line'}`} />
-            ))}
-          </span>
-          {question.difficulty}
-        </span>
-      </div>
+      <Chips question={question} hideTopicChip={hideTopicChip} />
       <ReadAloudButton
         text={questionToSpeech(question)}
         audioSrc={narrationAudioSrc(question.id, 'question')}
@@ -322,47 +408,14 @@ const QuestionCard = React.memo(function QuestionCard({
       )}
     </Suspense>
   ) : (
-    <div
-      className={`grid ${bigOptions ? bigOptionsGridCls(layout) : compactOptions ? 'gap-3 sm:grid-cols-2' : 'gap-3'} ${
-        stage ? 'pt-1' : ''
-      }`}
-    >
-      {options.map(({ key, text }) => (
-        <button
-          key={key}
-          type="button"
-          disabled={answered || key === markedKey}
-          onClick={() => onAnswer(key, key === question.correctAnswer)}
-          className={cardCls(key)}
-        >
-          {/* Letter badge (a tick on the right answer once answered) */}
-          <span className={badgeCls(key)}>
-            {answered && key === question.correctAnswer ? <Icon name="check" size={20} /> : key}
-          </span>
-
-          {/* Option text — KaTeX if LaTeX markers detected. A big option keeps the
-              text centred by padding the right as wide as the letter badge, except
-              on the narrowest phones, where that room is needed so a short answer
-              such as "400" stays on one line. A big option never breaks inside a
-              word or a sum: one too long for half a phone gets a whole row. */}
-          <span
-            className={
-              bigOptions
-                ? 'flex-1 min-w-0 text-center pr-0 min-[400px]:pr-9 font-display font-semibold leading-tight text-heading tab:text-display lap:text-stage break-words'
-                : `flex-1 min-w-0 text-left font-bold leading-snug [overflow-wrap:anywhere] ${!stage ? 'text-body' : hasLatex(text) ? 'text-question tab:text-heading lap:text-display' : 'text-body tab:text-question'}`
-            }
-          >
-            {hasLatex(text) ? (
-              <KatexRenderer latex={text} displayMode={false} />
-            ) : (
-              text
-            )}
-          </span>
-
-          {optionTag(key)}
-        </button>
-      ))}
-    </div>
+    <Options
+      question={question}
+      answered={answered}
+      selected={selected}
+      markedKey={markedKey}
+      stage={stage}
+      onAnswer={onAnswer}
+    />
   );
 
   if (stage) {

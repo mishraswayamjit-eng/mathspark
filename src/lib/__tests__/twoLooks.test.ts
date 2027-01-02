@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'fs';
 import path from 'path';
-import { LOOK_AWARE, isLookAware } from './lookPaths';
+import { DRESS_IMPORT, DRESS_SCREENS, LOOK_AWARE, isDressScreen, isLookAware } from './lookPaths';
 
 /**
  * Guards that keep two looks affordable (design/DESIGN.md, "Two looks";
@@ -62,13 +62,18 @@ const LOOK_NAME: Array<{ what: string; re: RegExp }> = [
   { what: 'LOOK_CHOOSER', re: /\bLOOK_CHOOSER\b/g },
 ];
 
-/** Look names in one file. A route group's layout.tsx may import NotebookOnly and wrap its pages in it. */
+/**
+ * Look names in one file. A route group's layout.tsx may import NotebookOnly and wrap its pages in it.
+ * A dress screen (DRESS_SCREENS in ./lookPaths.ts) may have exactly one look import, DRESS_IMPORT.
+ */
 function lookNames(file: string, text: string): string[] {
   const t = /\/layout\.tsx$/.test(file)
     ? text
         .replace(/import\s*\{\s*NotebookOnly\s*\}\s*from\s*(['"])[^'"]*lib\/look\/LookProvider\1;?/g, '')
         .replace(/<\/?NotebookOnly>/g, '')
-    : text;
+    : isDressScreen(file)
+      ? text.replace(DRESS_IMPORT, '')
+      : text;
   const found: string[] = [];
   for (const { what, re } of LOOK_NAME) for (const m of Array.from(t.matchAll(re))) found.push(`${what}: ${m[0]}`);
   return found;
@@ -104,6 +109,22 @@ describe('two looks: no look in screens', () => {
     // The ratchet only goes down: when a file is cleaned, remove it from KNOWN_OUTSIDE.
     for (const [file, max] of Object.entries(KNOWN_OUTSIDE)) {
       expect(counts[file] ?? 0, `${file} now names a look ${counts[file] ?? 0} times; lower KNOWN_OUTSIDE to match`).toBe(max);
+    }
+  });
+
+  it('a dress screen reads the look only through the dress registry, once', () => {
+    for (const { file } of DRESS_SCREENS) {
+      const entry = CODE.find((c) => c.file === file);
+      expect(entry, `${file} is listed in DRESS_SCREENS but does not exist`).toBeDefined();
+      const text = entry ? entry.text : '';
+      expect(text.split(DRESS_IMPORT).length - 1, `${file} must import the registry exactly as: ${DRESS_IMPORT}`).toBe(1);
+      // Anything else that names a look is caught by the test above; the dress itself is never chosen here.
+      expect(text, file).not.toMatch(/\b(?:NOTEBOOK_DRESS|QUEST_DRESS|DRESSES|dressFor|dressNameFor)\b/);
+    }
+    // Only a dress screen (or a look-aware file) may import the registry.
+    for (const { file, text } of CODE) {
+      if (isLookAware(file) || isDressScreen(file)) continue;
+      expect(text, `${file} imports the dress registry but is not in DRESS_SCREENS`).not.toMatch(/lib\/look\/dress/);
     }
   });
 
