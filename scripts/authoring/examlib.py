@@ -206,6 +206,8 @@ def lesson(beats):
 # ── Narration ────────────────────────────────────────────────────────────────
 
 _SPOKEN = [
+    (r"\s?°C\b", " degrees Celsius"),
+    (r"∠\s*", "angle "),
     (r"(\d):(\d\d)\s*am\b", r"\1 \2 a m"),
     (r"(\d):(\d\d)\s*pm\b", r"\1 \2 p m"),
     (r"\bsq m\b", "square metres"),
@@ -267,10 +269,133 @@ SUBTOPIC = {
     "gr5_profitloss": "Grade 5 — Profit & Loss",
     "gr5_interest": "Grade 5 — Simple interest",
     "gr5_area": "Grade 5 — Area and perimeter",
+    # Round two (G5C). Each label contains its node's subTopicKey (src/data/topicTree.ts), which the
+    # mock-test slots match on: angle, triangle, decimal, integer, money, addition.
+    "gr5_angles": "Grade 5 — Angles",
+    "gr5_triangles": "Grade 5 — Triangles",
+    "gr5_decimals": "Grade 5 — Decimals",
+    "gr5_integers": "Grade 5 — Integers",
+    "gr5_percentage": "Grade 5 — Percentage & Money",
+    "gr5_operations1": "Grade 5 — Addition & Subtraction",
 }
-PREFIX = {"gr5_speed": "SPEED", "gr5_profitloss": "PROFITLOSS", "gr5_interest": "INTEREST", "gr5_area": "AREA"}
+PREFIX = {"gr5_speed": "SPEED", "gr5_profitloss": "PROFITLOSS", "gr5_interest": "INTEREST", "gr5_area": "AREA",
+          "gr5_angles": "ANGLES", "gr5_triangles": "TRIANGLES", "gr5_decimals": "DECIMALS",
+          "gr5_integers": "INTEGERS", "gr5_percentage": "PERCENTAGE", "gr5_operations1": "OPERATIONS1"}
 ID_PREFIX = "G5B_"
 SOURCE = "g5_authored"
+
+
+# ── Strict checks for every choice's note (round two, G5C) ───────────────────
+#
+# Round one and a Grade 4 round both shipped notes whose story did not match the number shown.
+# In strict mode every wrong choice is a slip: (text, note, calc), where `calc` is the slip's
+# arithmetic written with the numbers of the question (for example "2 × 7 × (30 + 20)"). The
+# build then recomputes `calc` on its own, from the string, and the option must show exactly
+# that number. Every number in `calc` must come from the question or its worked steps (or be
+# a small constant), every sum written in any note must be true, and every number a note
+# mentions must come from the question, the steps, the option itself or its slip.
+# A wrong choice with no number (a word choice) has calc None. There is no fallback to a
+# "nearby number": if a slip gives no usable choice, the type function draws new numbers.
+
+CONSTANTS = {F(x) for x in list(range(0, 13)) + [15, 20, 24, 30, 45, 60, 90, 100, 180, 270, 360, 1000]}
+_NUMTOK = re.compile(r"(?<![\d.])[−-]?\d+(?:\.\d+)?(?:/\d+)?")
+_GROUP = re.compile(r"(?<![\d,])(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?!\d)(?!,\d)")
+
+
+def _plain(text):
+    s = _GROUP.sub(lambda m: m.group(0).replace(",", ""), text)
+    for k, v in {"½": "1/2", "¼": "1/4", "¾": "3/4"}.items():
+        s = s.replace(k, v)
+    return s
+
+
+def numbers_of(text, signed=True):
+    """The numbers written in a text, as Fractions, in order ('−12' is −12 when signed; '3/4' is 3/4)."""
+    out = []
+    for m in _NUMTOK.finditer(_plain(text)):
+        t = m.group(0)
+        neg = t[0] in "−-"
+        body = t[1:] if neg else t
+        # A minus sign is a sign only when it does not follow a number (so "20 − 4" is 20 and 4).
+        if neg:
+            before = _plain(text)[:m.start()].rstrip()
+            if not signed or (before and (before[-1].isdigit() or before[-1] in ")°%")):
+                neg = False
+        v = F(body) if "/" not in body else F(int(body.split("/")[0]), int(body.split("/")[1]))
+        out.append(-v if neg else v)
+    return out
+
+
+def calc_value(expr):
+    """The exact value of a slip's arithmetic, read from the string alone (FIXES' parser, with signs)."""
+    s = _plain(expr).replace("°", "").replace("%", "").replace("₹", "")
+    v = FIXES._value(s)
+    need(v is not None, "slip arithmetic %r is not plain arithmetic" % expr)
+    return v
+
+
+_SUMRUN = re.compile(r"[−\-(]?[0-9(][0-9 .()+\-−–×÷/]*(?:=\s*[−\-]?[0-9 .()+\-−–×÷/]*)+[0-9)]")
+
+
+def false_sums(text):
+    """Written sums in a text that do not hold, negatives included (degrees, rupees and per cents ignored)."""
+    clean = _plain(text).replace("°", "").replace("₹", "")
+    out = []
+    for m in _SUMRUN.finditer(clean):
+        run = m.group(0)
+        before = clean[:m.start()].rstrip()[-1:]
+        after = clean[m.end():].lstrip()[:1]
+        if before and (before in "×x*÷/+%^√(=" or (before.isalpha() and clean[m.start() - 1:m.start()] != " ")):
+            continue
+        if after and after in "×*÷/+−–%^":
+            continue
+        sides = run.split("=")
+        vals = [FIXES._value(x) for x in sides]
+        for i in range(len(sides) - 1):
+            a, b = vals[i], vals[i + 1]
+            if a is None or b is None:
+                continue
+            if not (re.search(r"[+×÷/]|\d\s*[−\-–]\s*[\d(]", sides[i]) or re.search(r"[+×÷/]|\d\s*[−\-–]\s*[\d(]", sides[i + 1])):
+                continue
+            if a != b:
+                out.append("%s = %s" % (sides[i].strip(), sides[i + 1].strip()))
+    return out
+
+
+def strict_problems(it, texts, notes, calcs, slot, steps):
+    """Everything untrue or ungrounded about a question's notes (see the comment above)."""
+    out = []
+    grounded = set(numbers_of(it["q"], signed=False)) | {abs(x) for x in numbers_of(it["q"])}
+    for s in steps:
+        grounded |= {abs(x) for x in numbers_of(s)}
+    grounded |= CONSTANTS
+    for i, (text, note, calc) in enumerate(zip(texts, notes, calcs)):
+        letter = "ABCD"[i]
+        for bad in false_sums(note) + false_sums(text):
+            out.append("%s: a sum that is not true: %s" % (letter, bad))
+        shown = numbers_of(text)
+        mine = {abs(x) for x in shown}
+        if i != slot and shown:
+            if not calc:
+                out.append("%s: a numeric wrong choice needs its slip's arithmetic (calc)" % letter)
+            else:
+                calcs_i = calc if isinstance(calc, (list, tuple)) else [calc]
+                if len(calcs_i) != len(shown):
+                    out.append("%s: %d numbers shown but %d slip sums" % (letter, len(shown), len(calcs_i)))
+                for c, v in zip(calcs_i, shown):
+                    got = calc_value(c)
+                    if got != v:
+                        out.append("%s: slip %r gives %s but the choice shows %s" % (letter, c, got, v))
+                    for x in numbers_of(c, signed=False):
+                        if abs(x) not in grounded:
+                            out.append("%s: slip %r uses %s, which is not in the question or the steps" % (letter, c, x))
+                        mine.add(abs(x))
+        elif i != slot and calc:
+            out.append("%s: a word choice has no slip sum" % letter)
+        for x in numbers_of(note):
+            if abs(x) not in grounded and abs(x) not in mine:
+                out.append("%s: the note says %s, which is not in the question, the steps, this choice or its slip" % (letter, x))
+    return out
 
 
 def item(*, q, ans, ans_note, wrong, hints, steps, lesson_beats, key):
@@ -280,18 +405,24 @@ def item(*, q, ans, ans_note, wrong, hints, steps, lesson_beats, key):
             "steps": steps, "lesson": lesson(lesson_beats), "key": key}
 
 
-def assemble(node, number, type_id, tpl, difficulty, it, slot):
-    """Turn a type function's item into a bank row, a lesson and narration, and check all three."""
-    qid = "%s%s_%03d" % (ID_PREFIX, PREFIX[node], number)
+def assemble(node, number, type_id, tpl, difficulty, it, slot, id_prefix=ID_PREFIX, strict=False):
+    """Turn a type function's item into a bank row, a lesson and narration, and check all three.
+    With `strict` (round two), every wrong choice is a (text, note, calc) slip and the notes pass
+    strict_problems()."""
+    qid = "%s%s_%03d" % (id_prefix, PREFIX[node], number)
     where = "%s (%s/%s)" % (qid, type_id, tpl)
     wrong = []
     seen = {it["ans"].strip().lower()}
-    for text, note in it["wrong"]:
+    for entry in it["wrong"]:
+        if strict:
+            need(len(entry) == 3, "%s: a strict wrong choice is (text, note, calc)" % where)
+        text, note = entry[0], entry[1]
+        calc = entry[2] if len(entry) == 3 else None
         k = text.strip().lower()
         if k in seen:
             continue
         seen.add(k)
-        wrong.append((text, note))
+        wrong.append((text, note, calc))
         if len(wrong) == 3:
             break
     if len(wrong) < 3:
@@ -302,8 +433,10 @@ def assemble(node, number, type_id, tpl, difficulty, it, slot):
     # The keyed answer goes in the slot the caller chose (spread evenly over A-D).
     texts = [w[0] for w in wrong]
     notes = [w[1] for w in wrong]
+    calcs = [w[2] for w in wrong]
     texts.insert(slot, it["ans"])
     notes.insert(slot, it["ans_note"])
+    calcs.insert(slot, None)
     letters = "ABCD"
     key = letters[slot]
     need(len(set(t.strip().lower() for t in texts)) == 4, "%s: choices not distinct" % where)
@@ -311,6 +444,13 @@ def assemble(node, number, type_id, tpl, difficulty, it, slot):
     for i, note in enumerate(notes):
         probs = note_problems(note, it["ans"], i == slot)
         need(not probs, "%s: note %s: %s (%s)" % (where, letters[i], probs, note))
+    if strict:
+        probs = strict_problems(it, texts, notes, calcs, slot, it["steps"])
+        need(not probs, "%s: notes: %s" % (where, probs))
+        for h in it["hints"]:
+            need(not false_sums(h), "%s: hint sum not true: %s" % (where, false_sums(h)))
+        for s in it["steps"]:
+            need(not false_sums(s), "%s: step sum not true: %s" % (where, false_sums(s)))
     steps = [{"step": i + 1, "text": s} for i, s in enumerate(it["steps"])]
     row = {
         "id": qid, "node": node, "topicId": "grade5", "subTopic": SUBTOPIC[node], "difficulty": difficulty,
@@ -334,4 +474,6 @@ def assemble(node, number, type_id, tpl, difficulty, it, slot):
               "hints": [spoken(h) for h in row["hints"]], "steps": [spoken(s["text"]) for s in steps]}
     probs = SPEECH.check_entry(qid, speech, row)
     need(not probs, "%s: narration: %s" % (where, probs))
+    if strict:
+        row["_calcs"] = calcs  # kept for the build's own audit and --show; never written to the bank
     return row, it["lesson"], speech
