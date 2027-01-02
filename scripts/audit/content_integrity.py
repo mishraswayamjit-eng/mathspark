@@ -6,8 +6,8 @@ things that leave a child stuck or misled.
     python -X utf8 scripts/audit/content_integrity.py --examples gr5_no_steps   # list ids for one class
 
 Reads only files in the repo (data/, src/data/). Changes nothing. No database: production may
-hold older database-only rows (the bank sync never deletes, and retires only with
-BANK_RETIRE_MISSING=on), which this audit cannot see.
+hold older database-only rows (the bank sync never deletes; it retires them by default
+since 2 Jan 2027, unless BANK_RETIRE_MISSING=off), which this audit cannot see.
 
 What a child sees is the bank row with the fix overlay laid on top (src/lib/questionFixes.ts),
 so fixes.json is applied before any check. Per-option notes go through src/lib/kindNote.ts

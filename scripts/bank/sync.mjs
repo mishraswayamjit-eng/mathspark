@@ -12,8 +12,13 @@
 //   - a question whose content differs is updated to the bank's content;
 //   - a question whose topic-tree node differs gets the bank's node;
 //   - a question in the database and not in the bank is counted and listed.
-//     It is marked `retired` only when BANK_RETIRE_MISSING=on. Nothing is ever
-//     deleted: children's recorded answers point at these rows.
+//     It is marked `retired` (owner decision, 2 Jan 2027: on by default, no
+//     setting needed), unless BANK_RETIRE_MISSING=off. Nothing is ever deleted:
+//     children's recorded answers point at these rows. A question that comes
+//     back into the bank is un-retired by the next sync.
+//     Mind: a question the app writes straight into the database (AI-authored
+//     or textbook import routes) is not in the bank, so the next production
+//     build retires it. Export such rows into the bank files to keep them.
 //
 // Flags and switches:
 //   --check           check the bank files only; never opens the database
@@ -22,7 +27,7 @@
 //   --force-content   allow more than 3,000 content updates in one run
 //   --force-retire    allow retiring more than a fifth of the database
 //   BANK_SYNC=off             skip the sync entirely (an escape hatch for a deploy)
-//   BANK_RETIRE_MISSING=on    mark database-only questions as retired
+//   BANK_RETIRE_MISSING=off   do not retire database-only questions (default: they are retired)
 //
 // Plain Node, no dependencies beyond @prisma/client and Node itself.
 
@@ -164,7 +169,9 @@ async function openDatabase() {
 async function sync(bankRows) {
   const started = Date.now();
   const dryRun = has('--dry-run');
-  const retireMissing = process.env.BANK_RETIRE_MISSING === 'on';
+  // On by default; only an explicit off/false/0/no keeps database-only questions live.
+  const retireSetting = String(process.env.BANK_RETIRE_MISSING || '').trim().toLowerCase();
+  const retireMissing = ['off', 'false', '0', 'no'].indexOf(retireSetting) === -1;
 
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is not set');
   prisma = await openDatabase();
@@ -292,9 +299,9 @@ async function sync(bankRows) {
   }
 
   if (retireMissing && retireCandidates.length > MAX_RETIRE_SHARE * databaseTotal && !has('--force-retire')) {
-    throw new Error('BANK_RETIRE_MISSING=on would retire ' + n(retireCandidates.length) + ' of ' + n(databaseTotal)
+    throw new Error('the sync would retire ' + n(retireCandidates.length) + ' of ' + n(databaseTotal)
       + ' questions, more than a fifth of the database. Nothing was written. Check the bank is complete; '
-      + 'to go ahead anyway, run with --force-retire.');
+      + 'to go ahead anyway, run with --force-retire; to deploy without retiring, set BANK_RETIRE_MISSING=off.');
   }
 
   if (dryRun) {
@@ -359,7 +366,7 @@ async function sync(bankRows) {
     + n(nodeOnlyCount) + ' topic nodes set · ' + n(unretire.length) + ' un-retired · '
     + (retireMissing
       ? n(retiredCount) + ' retired'
-      : '0 retired (BANK_RETIRE_MISSING is not on; ' + n(retireCandidates.length) + ' live questions are only in the database)')
+      : '0 retired (BANK_RETIRE_MISSING is off; ' + n(retireCandidates.length) + ' live questions are only in the database)')
     + ' · ' + n(writeStatements) + ' write statements');
 }
 
