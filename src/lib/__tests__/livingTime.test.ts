@@ -12,6 +12,8 @@
  *  6. What it refuses, and why.
  */
 
+import { readFileSync } from 'fs';
+import path from 'path';
 import { describe, expect, it } from 'vitest';
 import { censusQuestions, type CensusQuestion } from '../../../scripts/living/census';
 import { livingLessonWithChapter, boardOf } from '@/lib/living/registry';
@@ -24,7 +26,7 @@ import { format12, format24, hopLabel, hopMinutes, parseTime } from '@/lib/livin
 import { ledgerProblem, timeProblems } from '@/lib/living/time/checks';
 import { solve, solveAgain, sameAnswer } from '@/lib/living/time/solve';
 import { keyAs, timeFromLesson, whyNotTime } from '@/lib/living/time/fromLesson';
-import { timeBoardAt, timeLayout } from '@/lib/living/time/board';
+import { CHAR_W, LABEL_PX, SIDE_CHAR_W, ledgerRows, timeBoardAt, timeLayout } from '@/lib/living/time/board';
 import { buildDaysBetween, buildWeekdayAfter } from '@/lib/living/time/buildCalendar';
 import { buildTogether } from '@/lib/living/time/buildClock';
 import type { TimeScene, TimeSpec } from '@/lib/living/time/types';
@@ -204,6 +206,15 @@ function servedByTime(grade: number): Served[] {
   return out;
 }
 
+describe('type size', () => {
+  it('LABEL_PX is the label type token (design/tokens.json typography.label)', () => {
+    const tokens = JSON.parse(readFileSync(path.join(process.cwd(), 'design', 'tokens.json'), 'utf8')) as {
+      typography: { label: { $value: { fontSize: string } } };
+    };
+    expect(`${LABEL_PX}px`).toBe(tokens.typography.label.$value.fontSize);
+  });
+});
+
 describe('census: every served time scene', () => {
   const g4 = servedByTime(4);
   const g5 = servedByTime(5);
@@ -237,6 +248,24 @@ describe('census: every served time scene', () => {
         expect((layout.ledger.w - 8) / ((l.length + 3) * 0.6), `${q.id}: ${l}`).toBeGreaterThanOrEqual(13);
       }
       expect((layout.side.w - 14) / (scene.answerText.length * 0.56), `${q.id}: ${scene.answerText}`).toBeGreaterThanOrEqual(14);
+      // And no label is drawn under the label type token (LABEL_PX): the layout makes room instead.
+      const frames = scene.lines.flatMap((st) => st.frames);
+      for (const f of frames) {
+        if (f.ledger) {
+          const parts = ledgerRows(f.ledger, !!f.tick, layout.ledger.w);
+          parts.forEach((row, k) => {
+            const tick = f.tick && k === parts.length - 1 ? 3 : 0;
+            expect((layout.ledger.w - 8) / ((row.length + tick) * CHAR_W), `${q.id}: ${row}`).toBeGreaterThanOrEqual(LABEL_PX);
+          });
+        }
+        for (const t of [f.note, f.card].filter((x): x is string => !!x)) {
+          expect((layout.side.w - 14) / (t.length * SIDE_CHAR_W), `${q.id}: ${t}`).toBeGreaterThanOrEqual(LABEL_PX);
+        }
+      }
+      if (layout.line && !layout.line.stagger) {
+        const labels = frames.flatMap((f) => [f.start?.tick, f.hop?.tick, f.hop?.label]).filter((t): t is string => !!t);
+        for (const t of labels) expect(layout.line.hop, `${q.id}: ${t}`).toBeGreaterThanOrEqual(t.length * CHAR_W * LABEL_PX);
+      }
       const end = timeBoardAt(scene, { line: 1, frame: scene.lines[1].frames.length - 1 });
       expect(end.tick, q.id).not.toBeNull();
       expect(end.card, q.id).toBe(scene.answerText);

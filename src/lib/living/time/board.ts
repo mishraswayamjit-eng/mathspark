@@ -86,6 +86,37 @@ function framesOf(scene: TimeScene): TimeFrame[] {
 export const VIEW_W = 340;
 const PAD = 12;
 
+/**
+ * The least a label on the board is drawn at, in view-box units (the board is drawn about one
+ * unit to a pixel on a phone): the `label` type token (design/tokens.json typography.label,
+ * `text-label`, 15px). Every word and number on the board is at least this size; the layout
+ * makes room rather than shrink a label under it.
+ */
+export const LABEL_PX = 15;
+/** Width of a line of board text per character per unit of font size (a generous estimate). */
+export const CHAR_W = 0.6;
+/** The answer card and the note are estimated a little narrower (short words, no digits run). */
+export const SIDE_CHAR_W = 0.56;
+const SIDE_MIN_W = 200;
+/** A ledger line's tick is drawn after two spaces: three characters more. */
+const TICK_CHARS = 3;
+
+/** Whether a ledger line (with its tick, if ticked) fits the ledger width at LABEL_PX. */
+function ledgerFits(line: string, ticked: boolean, w: number): boolean {
+  return (w - 8) / ((line.length + (ticked ? TICK_CHARS : 0)) * CHAR_W) >= LABEL_PX;
+}
+
+/**
+ * The rows a ledger line takes: one, or, when it would not fit at LABEL_PX, two (broken before
+ * its last " = ", the result on the second row: "30 min + 6 h + 15 min" / "= 6 h 45 min").
+ */
+export function ledgerRows(line: string, ticked: boolean, w: number): string[] {
+  if (ledgerFits(line, ticked, w)) return [line];
+  const at = line.lastIndexOf(' = ');
+  if (at <= 0) return [line];
+  return [line.slice(0, at), line.slice(at + 1)];
+}
+
 export interface Box { x: number; y: number; w: number; h: number }
 
 export interface TimeLayout {
@@ -95,8 +126,12 @@ export interface TimeLayout {
   dials: Partial<Record<DialId, { cx: number; cy: number; r: number }>>;
   /** The read-out under each face. */
   readouts: Partial<Record<DialId, Box>>;
-  /** The time line: its box and the width of one hop (every hop is drawn the same width). */
-  line: (Box & { hop: number; hops: number }) | null;
+  /**
+   * The time line: its box and the width of one hop (every hop is drawn the same width). When the
+   * hops are too narrow for their labels at LABEL_PX, `stagger` puts every other label (above the
+   * arcs and under the ticks) on a second row.
+   */
+  line: (Box & { hop: number; hops: number; stagger: boolean; baseline: number }) | null;
   /** The month page: its box, cell size, whether weekdays head it. */
   page: (Box & { cell: number; head: number }) | null;
   wheel: Box | null;
@@ -124,7 +159,11 @@ export function timeLayout(scene: TimeScene): TimeLayout {
   const wheel = fs.some((f) => f.wheel);
   const weeks = fs.some((f) => f.weeks);
   const yearCount = fs.filter((f) => f.year).length;
-  const ledgerLines = fs.filter((f) => f.ledger).length;
+  const ledgerWidth = VIEW_W - 2 * PAD;
+  const ledgerLines = fs.reduce((n, f) => n + (f.ledger ? ledgerRows(f.ledger, !!f.tick, ledgerWidth).length : 0), 0);
+  // The side slot holds the answer card and every working note: wide enough for the longest at LABEL_PX.
+  const sideTexts = [scene.answerText, ...fs.flatMap((f) => (f.note ? [f.note] : []))];
+  const sideNeed = Math.ceil(14 + Math.max(...sideTexts.map((t) => t.length)) * SIDE_CHAR_W * LABEL_PX);
 
   let y = PAD;
   const dials: TimeLayout['dials'] = {};
@@ -145,7 +184,7 @@ export function timeLayout(scene: TimeScene): TimeLayout {
     });
     const facesRight = PAD + faces.length * faceW;
     const room = VIEW_W - PAD - facesRight;
-    if (room >= 130) side = { x: facesRight + 6, y: top + r - SIDE_H / 2, w: room - 6, h: SIDE_H };
+    if (room >= 130 && room - 6 >= sideNeed) side = { x: facesRight + 6, y: top + r - SIDE_H / 2, w: room - 6, h: SIDE_H };
     y = top + 2 * r + 52;
   }
 
@@ -153,8 +192,14 @@ export function timeLayout(scene: TimeScene): TimeLayout {
   if (line) {
     const n = Math.max(1, hops);
     const w = VIEW_W - 2 * PAD - 20;
-    lineBox = { x: PAD + 10, y, w, h: 70, hop: w / n, hops: n };
-    y += 74;
+    const hop = w / n;
+    const labels = fs.flatMap((f) => [f.start?.tick, f.hop?.tick, f.hop?.label]).filter((t): t is string => !!t);
+    const longest = Math.max(0, ...labels.map((t) => t.length));
+    // Neighbouring labels sit one hop apart (the start's tick reaches right from the start).
+    const stagger = hop < longest * CHAR_W * LABEL_PX + 6;
+    const extra = stagger ? 18 : 0;
+    lineBox = { x: PAD + 10, y, w, h: 70 + 2 * extra, hop, hops: n, stagger, baseline: y + 44 + extra };
+    y += 74 + 2 * extra;
   }
 
   let pageBox: TimeLayout['page'] = null;
@@ -185,12 +230,13 @@ export function timeLayout(scene: TimeScene): TimeLayout {
     y += rows * rowH + 6;
   }
   if (!side) {
-    side = { x: VIEW_W - PAD - 200, y, w: 200, h: SIDE_H };
+    const w = Math.min(VIEW_W - 2 * PAD, Math.max(SIDE_MIN_W, sideNeed));
+    side = { x: VIEW_W - PAD - w, y, w, h: SIDE_H };
     y += SIDE_H + 8;
   }
   const rows = Math.min(3, Math.max(1, ledgerLines));
   const rowH = 28;
-  const ledger = { x: PAD, y, w: VIEW_W - 2 * PAD, h: rows * rowH, rows, rowH };
+  const ledger = { x: PAD, y, w: ledgerWidth, h: rows * rowH, rows, rowH };
   y += rows * rowH + PAD;
   return { w: VIEW_W, h: Math.ceil(y), dials, readouts, line: lineBox, page: pageBox, wheel: wheelBox, weeks: weeksBox, years: yearsBox, side, ledger };
 }

@@ -33,8 +33,11 @@ Under both: the **ledger** (the last three sums, the ticked check in green) and 
 working ends. Colours are design tokens only; both looks come from the token values. The drawing is decorative
 (`aria-hidden`); a live line under the board says what it shows ("The clock shows 3:30 am. Time line: 9:30 pm,
 + 6 h to 3:30 am."). Only the latest move animates (GSAP); with reduced motion, or stepping back, every move simply
-appears. Type: numbers 20 to 22 px on a phone; ledger lines shrink to fit, never under 13 px (tested); hop labels
-12 to 16 px depending on how many hops there are.
+appears. Type: numbers 20 to 22 px on a phone; no label under the `label` type token (15 px, `LABEL_PX` in
+`src/lib/living/time/board.ts`, tested against `design/tokens.json`). The layout makes room instead of shrinking:
+a ledger line too long for 15 px breaks before its last " = " onto a second row, the answer card and notes go
+under the clock faces when the space beside them is too narrow, and time-line labels go on two staggered rows
+when the hops are too narrow for them (15 to 16 px).
 
 ## 2. Shapes served
 

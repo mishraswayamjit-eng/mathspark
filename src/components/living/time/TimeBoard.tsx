@@ -23,7 +23,7 @@ import gsap from 'gsap';
 import { useStageRoom } from '../tape/room';
 import type { LivingBoardProps } from '../boardViews';
 import {
-  cellOf, handAngles, timeBoardAt, timeLayout, turnAngle,
+  CHAR_W, LABEL_PX, SIDE_CHAR_W, cellOf, handAngles, ledgerRows, timeBoardAt, timeLayout, turnAngle,
   type DateTone, type TimeBoardState, type TimeLayout,
 } from '@/lib/living/time/board';
 import { MONTHS, WEEKDAYS, WEEKDAY_SHORT } from '@/lib/living/time/calendar';
@@ -89,7 +89,7 @@ function Face({ id, layout, s, scene }: { id: DialId; layout: TimeLayout; s: Tim
   const label = d?.label ?? scene.lines.flatMap((l) => l.frames).find((f) => f.dial?.id === id && f.dial.label)?.dial?.label;
   return (
     <g data-face={id} style={{ opacity: shown ? 1 : 0.25 }}>
-      {label ? <text x={cx} y={cy - r - 8} textAnchor="middle" fontSize={15} fontWeight={700} fill="var(--color-ink-muted)">{label}</text> : null}
+      {label ? <text x={cx} y={cy - r - 8} textAnchor="middle" fontSize={LABEL_PX} fontWeight={700} fill="var(--color-ink-muted)">{label}</text> : null}
       <circle cx={cx} cy={cy} r={r} fill="var(--color-card)" stroke="var(--color-ink)" strokeWidth={3} />
       {Array.from({ length: 60 }, (_, i) => {
         const a = (i * 6 * Math.PI) / 180;
@@ -101,7 +101,7 @@ function Face({ id, layout, s, scene }: { id: DialId; layout: TimeLayout; s: Tim
         const n = i + 1;
         const a = (n * 30 * Math.PI) / 180;
         const rr = r - 21;
-        return <text key={n} x={cx + rr * Math.sin(a)} y={cy - rr * Math.cos(a) + r * 0.08} textAnchor="middle" fontSize={Math.round(r * 0.24)} fontWeight={700} fill="var(--color-ink)">{n}</text>;
+        return <text key={n} x={cx + rr * Math.sin(a)} y={cy - rr * Math.cos(a) + r * 0.08} textAnchor="middle" fontSize={Math.max(LABEL_PX, Math.round(r * 0.24))} fontWeight={700} fill="var(--color-ink)">{n}</text>;
       })}
       {turning ? (
         <g data-hand="turn" transform={`rotate(${turnHand} ${cx} ${cy})`}>
@@ -135,8 +135,10 @@ function Face({ id, layout, s, scene }: { id: DialId; layout: TimeLayout; s: Tim
 function TimeLine({ layout, s }: { layout: TimeLayout; s: TimeBoardState }) {
   const L = layout.line;
   if (!L || (!s.start && s.hops.length === 0)) return null;
-  const yb = L.y + 44;
-  const font = Math.max(12, Math.min(16, L.hop / 4.6));
+  const yb = L.baseline;
+  const font = Math.max(LABEL_PX, Math.min(16, L.hop / 4.6));
+  // Staggered: every other label one row further from the line, so neighbours never overlap.
+  const lift = (row: number) => (L.stagger && row % 2 === 1 ? 18 : 0);
   const x0 = L.x;
   return (
     <g data-line="">
@@ -154,9 +156,9 @@ function TimeLine({ layout, s }: { layout: TimeLayout; s: TimeBoardState }) {
         return (
           <g key={i} data-hop={i}>
             <path data-arc="" d={`M ${a + 2} ${yb - 3} Q ${(a + b) / 2} ${yb - 38} ${b - 2} ${yb - 3}`} fill="none" stroke={TOPIC} strokeWidth={2.5} strokeLinecap="round" />
-            <text data-hop-label="" x={(a + b) / 2} y={yb - 27} textAnchor="middle" fontSize={font} fontWeight={800} fill={TOPIC} stroke="var(--color-card)" strokeWidth={3} paintOrder="stroke">{h.label}</text>
+            <text data-hop-label="" x={(a + b) / 2} y={yb - 27 - lift(i)} textAnchor="middle" fontSize={font} fontWeight={800} fill={TOPIC} stroke="var(--color-card)" strokeWidth={3} paintOrder="stroke">{h.label}</text>
             <line x1={b} y1={yb - 7} x2={b} y2={yb + 7} stroke="var(--color-ink)" strokeWidth={2.5} />
-            <text x={b} y={yb + 24} textAnchor={last ? 'end' : 'middle'} fontSize={font} fontWeight={last ? 800 : 600} fill={last ? 'var(--color-ink)' : 'var(--color-ink-muted)'}>{h.tick}</text>
+            <text x={b} y={yb + 24 + lift(i + 1)} textAnchor={last ? 'end' : 'middle'} fontSize={font} fontWeight={last ? 800 : 600} fill={last ? 'var(--color-ink)' : 'var(--color-ink-muted)'}>{h.tick}</text>
           </g>
         );
       })}
@@ -171,13 +173,13 @@ function Page({ layout, s }: { layout: TimeLayout; s: TimeBoardState }) {
   const title = p.month === 0 ? 'This month' : `${MONTHS[p.month - 1]}${p.year !== null ? ` ${p.year}` : ''}`;
   const top = P.y + 28 + (p.first >= 0 ? P.head : 0);
   const c = P.cell;
-  const dateFont = Math.round(c * 0.44);
+  const dateFont = Math.max(LABEL_PX, Math.round(c * 0.44));
   return (
     <g data-page={`${p.year ?? ''}-${p.month}`}>
       <text x={P.x + 2} y={P.y + 20} fontSize={18} fontWeight={800} fill="var(--color-ink)">{title}</text>
       {p.first >= 0
         ? WEEKDAY_SHORT.map((w, i) => (
-          <text key={w} x={P.x + i * c + c / 2} y={P.y + 28 + 16} textAnchor="middle" fontSize={14} fontWeight={700} fill={i === 0 ? TOPIC : 'var(--color-ink-muted)'}>{w}</text>
+          <text key={w} x={P.x + i * c + c / 2} y={P.y + 28 + 16} textAnchor="middle" fontSize={LABEL_PX} fontWeight={700} fill={i === 0 ? TOPIC : 'var(--color-ink-muted)'}>{w}</text>
         ))
         : null}
       {Array.from({ length: p.length }, (_, i) => {
@@ -264,12 +266,12 @@ function Years({ layout, s }: { layout: TimeLayout; s: TimeBoardState }) {
         return (
           <g key={y.year} data-year={i}>
             {y.step > 0 ? (
-              <text x={x} y={top - 4} textAnchor="middle" fontSize={15} fontWeight={800} fill={y.leap ? 'var(--color-hint-ink)' : 'var(--color-ink-muted)'}>{`+${y.step}`}</text>
+              <text x={x} y={top - 4} textAnchor="middle" fontSize={LABEL_PX} fontWeight={800} fill={y.leap ? 'var(--color-hint-ink)' : 'var(--color-ink-muted)'}>{`+${y.step}`}</text>
             ) : null}
             <rect x={x + 2} y={top} width={w - 4} height={48} rx={8} fill={y.leap ? HINT_SOFT : 'var(--color-soft)'}
               stroke={last && ringed ? 'var(--color-success)' : 'var(--color-line)'} strokeWidth={last && ringed ? 3 : 1} />
-            <text x={x + w / 2} y={top + 20} textAnchor="middle" fontSize={Math.min(17, w / 3)} fontWeight={800} fill="var(--color-ink)">{y.year}</text>
-            <text x={x + w / 2} y={top + 40} textAnchor="middle" fontSize={Math.min(15, w / 3.2)} fontWeight={600} fill="var(--color-ink-muted)">{WEEKDAY_SHORT[y.weekday]}</text>
+            <text x={x + w / 2} y={top + 20} textAnchor="middle" fontSize={Math.max(LABEL_PX, Math.min(17, w / 3))} fontWeight={800} fill="var(--color-ink)">{y.year}</text>
+            <text x={x + w / 2} y={top + 40} textAnchor="middle" fontSize={LABEL_PX} fontWeight={600} fill="var(--color-ink-muted)">{WEEKDAY_SHORT[y.weekday]}</text>
           </g>
         );
       })}
@@ -282,7 +284,7 @@ function Side({ layout, s }: { layout: TimeLayout; s: TimeBoardState }) {
   const text = s.card ?? s.note;
   if (!text || B.w < 40) return null;
   const card = !!s.card;
-  const font = Math.max(14, Math.min(card ? 24 : 18, (B.w - 14) / (text.length * 0.56)));
+  const font = Math.max(LABEL_PX, Math.min(card ? 24 : 18, (B.w - 14) / (text.length * SIDE_CHAR_W)));
   return (
     <g data-side={card ? 'card' : 'note'}>
       <rect x={B.x} y={B.y} width={B.w} height={B.h} rx={12}
@@ -296,23 +298,32 @@ function Side({ layout, s }: { layout: TimeLayout; s: TimeBoardState }) {
 
 function Ledger({ layout, s }: { layout: TimeLayout; s: TimeBoardState }) {
   const B = layout.ledger;
-  const start = Math.max(0, s.ledger.length - B.rows);
-  const shown = s.ledger.slice(start);
+  // A line too long for LABEL_PX takes two rows (./board.ts ledgerRows); the latest rows show.
+  const rows = s.ledger.flatMap((line, index) => {
+    const ticked = s.tick === index;
+    const parts = ledgerRows(line, ticked, B.w);
+    return parts.map((text, k) => ({ text, index, ticked: ticked && k === parts.length - 1 }));
+  });
+  const start = Math.max(0, rows.length - B.rows);
+  const shown = rows.slice(start);
+  const latestIndex = s.ledger.length - 1;
+  const draw = (row: (typeof rows)[number], i: number) => {
+    const font = Math.max(LABEL_PX, Math.min(20, (B.w - 8) / ((row.text.length + (row.ticked ? 3 : 0)) * CHAR_W)));
+    const on = s.tick === row.index;
+    return (
+      <text key={start + i} x={B.x + 4} y={B.y + i * B.rowH + 21} fontSize={font} fontWeight={800} opacity={row.index === latestIndex || on ? 1 : 0.6}
+        fill={on ? 'var(--color-success)' : 'var(--color-ink)'} style={{ fontVariantNumeric: 'tabular-nums' }}>
+        {row.text}{row.ticked ? '  ✓' : ''}
+      </text>
+    );
+  };
+  // The latest line's rows move in together.
   return (
     <g data-ledger="">
-      {shown.map((line, i) => {
-        const index = start + i;
-        const latest = index === s.ledger.length - 1;
-        const ticked = s.tick === index;
-        const font = Math.max(13, Math.min(20, (B.w - 8) / ((line.length + (ticked ? 3 : 0)) * 0.6)));
-        return (
-          <g key={index} data-ledger-latest={latest ? '' : undefined} opacity={latest || ticked ? 1 : 0.6}>
-            <text x={B.x + 4} y={B.y + i * B.rowH + 21} fontSize={font} fontWeight={800} fill={ticked ? 'var(--color-success)' : 'var(--color-ink)'} style={{ fontVariantNumeric: 'tabular-nums' }}>
-              {line}{ticked ? '  ✓' : ''}
-            </text>
-          </g>
-        );
-      })}
+      {shown.map((row, i) => (row.index === latestIndex ? null : draw(row, i)))}
+      <g data-ledger-latest="">
+        {shown.map((row, i) => (row.index === latestIndex ? draw(row, i) : null))}
+      </g>
     </g>
   );
 }
