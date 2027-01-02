@@ -68,6 +68,8 @@ describe('the app shell and LOOK_CHOOSER', () => {
       '<LookProvider initialLook={deviceLook} chooserOn={chooserOn} chosen={hasChosenLook()} signedIn={signedIn}>',
     );
     expect(look).toContain('{script ? <script dangerouslySetInnerHTML={{ __html: script }} /> : null}');
+    // ADVENTURE_QUESTS is read here, on the server, and handed to the dress registry (src/lib/look/dress.ts).
+    expect(look).toContain('<QuestsSetting on={isAdventureQuestsOn()}>{children}</QuestsSetting>');
     expect(code('src/app/(app)/layout.tsx')).toContain('<AppLook signedIn={studentId !== null}>');
   });
 

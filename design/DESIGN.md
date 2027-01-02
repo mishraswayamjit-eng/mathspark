@@ -417,6 +417,34 @@ there. Wording never differs by look.
 
 A route group's `layout.tsx` may also wrap its pages in `<NotebookOnly>` (grown-up pages, calm screens).
 
+**Experience screens and Adventure quests** (owner decisions 1 to 6, 1 Jan 2027; plan
+`design/adventure/ADVENTURE-2-PLAN.md`). One exception to "written once": a screen in `DRESS_SCREENS`
+(`src/lib/__tests__/lookPaths.ts`) may change shape per look, not only colour. Today that is the practice session
+(`src/app/(app)/practice/[topicId]/page.tsx`: the question, answer feedback and the session end). Such a screen still
+never names a look. It keeps all its state, fetching, grading and the help ladder, and renders its presentational slots
+through the dress registry, `useDress()` from `src/lib/look/dress.ts`, its ONE look import. The registry gives:
+
+- **Notebook dress** (Notebook, and Adventure while `ADVENTURE_QUESTS` is off): the parts Notebook has always drawn,
+  in the look's tokens. Notebook does not change by a pixel (`notebookUnchanged` snapshots, `adventureDress` markup
+  equality).
+- **Quest dress** (Adventure with `ADVENTURE_QUESTS` on, the default): the parts in `src/components/adventure/`, pure
+  logic in `src/lib/adventure/`. The top shows the topic's place with a trail of stepping stones, one per question,
+  coloured by the session's real first answers (gold: right first time; teal: learned with Sparky; never red), and the
+  child's pennant; the chips say "Step 4 of 10" and the path in story words with the plain term ("Steady path ·
+  Medium"; a Hard question is "Challenge stone · Hard", a label only); the answers are big stones; a first miss is
+  "Sparky's lantern" (the same kind line, first hint, one more go and "Show me the way"); a right answer pops gold and
+  sparks fly to the XP satchel (only XP the server credited); the end is camp: the trail recap, the XP counted up, and
+  the topic's lighthouse, whose windows are the mastery band as `MasteryDots` shows it. A new window lights only when
+  the band from `/api/dashboard` is higher than the one this device last showed at camp (a `localStorage` note,
+  harmless to lose); otherwise one calm, true line. Nothing random, no shop, no currency, no streak that can fall.
+
+Both dresses fill every slot with parts taking exactly the same props (`src/components/practice/dressSlots.ts`).
+Quest parts import nothing that grades, writes XP or mastery, reaches the database or calls a model, fetch only
+`GET /api/dashboard` and `GET /api/recommendations`, use kind words only, and animate with transform and opacity only,
+every animation inside `prefers-reduced-motion: no-preference` (or behind `prefersReducedMotion()` in script) with its
+end state drawn otherwise. Story page: `/dev/adventure-quest` (`?state=`, `?dress=notebook`, `?look=notebook`).
+Adding a screen to `DRESS_SCREENS` needs the owner's yes.
+
 **Who sees a chosen look.** Only a signed-in child. Every page before sign-in is Notebook, whatever the device chose
 earlier: the pages outside the app never read the look cookie (they are prerendered), and inside the app
 (`/start`, `/student/login`, `/auth/*`, shared reports and profiles) the provider draws Notebook until a child is
@@ -460,6 +488,8 @@ the 900px line of a full-page shot, and dates drawn on the server follow the rea
 | Test | Checks |
 |---|---|
 | `src/lib/__tests__/designTokens.test.ts` | Every look-scoped token has a value per look; `tokens.css` is exactly what the script writes; every variable the code reads exists; every text/UI pair (hand-kept, plus those read from the parts and `globals.css`) passes 4.5:1 / 3:1 in both looks |
-| `src/lib/__tests__/twoLooks.test.ts` | No look name outside the look-aware paths; no look descendant rule or class variant; the same variables in every look |
+| `src/lib/__tests__/twoLooks.test.ts` | No look name outside the look-aware paths (a dress screen may import only `useDress`); no look descendant rule or class variant; the same variables in every look |
 | `src/lib/__tests__/designRatchet.test.ts` | Counts that may only go down: ink outlines, arbitrary shadows, hex (screens, `.ts` tables, drawing code), `font-hand`, tilt, raw tape/note/stamp/dots/highlighter, the pencil filter, hand-drawn graph paper, the margin line |
-| `src/lib/look/__tests__/` | The switch: on when unset, off only for `off`; with it off, `<html>` has no `data-look` and the shell says `notebook`; with it on and no cookie, the look is Notebook; before sign-in the app is Notebook whatever the cookie (`preLoginLook`) |
+| `src/lib/look/__tests__/` | The switch: on when unset, off only for `off`; with it off, `<html>` has no `data-look` and the shell says `notebook`; with it on and no cookie, the look is Notebook; before sign-in the app is Notebook whatever the cookie (`preLoginLook`, which also checks the quest dress is never drawn before sign-in or with `ADVENTURE_QUESTS=off`) |
+| `src/lib/__tests__/adventureDress.test.ts` | Both dresses fill every slot; the Notebook dress is Notebook's own parts and its wrappers draw the page's old markup; the quest dress only for Adventure with `ADVENTURE_QUESTS` on; quest parts keep the test ids, import nothing that grades, writes XP or mastery or calls a model, send nothing, use kind words, and guard every animation for reduced motion |
+| `src/components/practice/__tests__/notebookUnchanged.test.ts` | Snapshots of the Notebook practice parts taken before the quest dress: never update them to make a change pass |

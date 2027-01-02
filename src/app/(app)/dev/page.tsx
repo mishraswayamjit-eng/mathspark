@@ -39,6 +39,7 @@ const DEV_PAGES: Array<{ href: string; title: string; sub: string }> = [
   { href: '/dev/learn-sub-story', title: 'Learn sub-pages', sub: 'Level map, lessons, hands-on, trainer, examples' },
   { href: '/dev/lesson-story', title: 'Lesson player', sub: 'Explain it to me, board and steps' },
   { href: '/dev/practice-story', title: 'Practice', sub: 'Question, hints, answers and the end screen' },
+  { href: '/dev/adventure-quest', title: 'Adventure quest', sub: 'Practice as a quest: trail, lantern, Challenge stone and camp' },
   { href: '/dev/tests-story', title: 'Tests', sub: 'Hub, running test, results and history' },
   { href: '/dev/cards-story', title: 'Cards and chat', sub: 'Flashcards, Sparky chat and share sheets' },
   { href: '/dev/progress-story', title: 'Progress', sub: 'Progress, report, league and profile' },

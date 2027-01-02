@@ -305,6 +305,7 @@ const PAIRS: Array<[string, string, Kind, string, string[]?]> = [
   ['color.star-ink', 'color.card', 'text', '+XP earned'],
   ['color.strong', 'color.strong-soft', 'text', 'strong band, report rows'],
   ['color.strong', 'color.card', 'text', 'strong band word'],
+  ['color.ink-muted', 'color.strong-soft', 'text', 'Adventure camp: the "learned with Sparky" tile'],
   // Topic families: text is always deep
   ['topic.*.deep', 'color.card', 'text', 'family text on a card'],
   ['topic.*.deep', 'color.canvas', 'text', 'family text on paper'],
