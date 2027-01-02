@@ -28,6 +28,7 @@ import type { TeachBeat } from '@/lib/teach/types';
 import { assembleLesson, keyedIs, numbersIn, type LivingLesson } from '../lessonParts';
 import { buildSquareScene, isqrt, whySquareNot, type Method, type Settle, type SquareSceneInput } from './build';
 import { squareProblems } from './checks';
+import { isGrade4Question } from '../expr/grade4';
 import type { SquareGiven, SquareScene } from './types';
 
 /** Chapters (topic-tree nodes) whose questions get the square and root board. */
@@ -801,6 +802,11 @@ function rootOfSumShape(r: Read): Candidate | null {
     if (given) break;
   }
   if (!given) return null;
+  return rootOfSumFrom(r, given);
+}
+
+/** The candidate for a number found from its square, once the question's squares are known. */
+function rootOfSumFrom(r: Read, given: SquareGiven): Candidate | null {
   const n = given.n as number;
   const m = given.m;
   const T = m === undefined ? (given.k as number) + n * n : given.minus ? m * m - n * n : n * n + m * m;
@@ -820,6 +826,43 @@ function rootOfSumShape(r: Read): Candidate | null {
     start: r.lines[Math.min(...worked)],
     onCard: m === undefined ? [n, given.k as number] : [n, m],
   };
+}
+
+/** Grade 4: "8² + 15² = x²", a letter for the unknown (the Grade 5 lessons write "?² = 8² + 15²"). */
+const SUM_EQ_LETTER = /^(\d+)² \+ (\d+)² = [A-Za-z]²$/;
+
+/**
+ * Grade 4 only: a number found from the sum of two squares, when the question writes it with a
+ * letter ("8² + 15² = x²"), or when a story adds two squares the lesson works out ("9 × 9 = 81",
+ * "12 × 12 = 144", "81 + 144 = 225") and the answer is the number whose square that is ("15").
+ * Then as rootOfSumShape: both squares worked out before the answer, nothing else squared on
+ * the way but the root's own test, and the key is that root.
+ */
+function g4RootOfSum(r: Read): Candidate | null {
+  for (const l of r.lines) {
+    if (after(l, r.answer)) break;
+    const m = SUM_EQ_LETTER.exec(l.text);
+    if (m) return rootOfSumFrom(r, { n: +m[1], m: +m[2], minus: false });
+  }
+  const ai = r.lines.indexOf(r.answer);
+  for (let i = 0; i < ai; i++) {
+    const pm = R.plus.exec(r.lines[i].text);
+    if (!pm || r.lines[i].label) continue;
+    const [A, B, T] = [+pm[1], +pm[2], +pm[3]];
+    const a = isqrt(A);
+    const b = isqrt(B);
+    if (a * a !== A || b * b !== B || a < 2 || b < 2 || a === b || r.key * r.key !== T) continue;
+    // Each square is worked out by the lesson before it adds them.
+    const worked = (side: number, v: number) => r.ideas.some((x, j) => j < i && !r.lines[j].label && !!x && x.kind === 'fact' && x.n === side && x.v === v);
+    if (!worked(a, A) || !worked(b, B)) return null;
+    // Nothing else is squared before the answer: the two squares and the root's own test.
+    for (let j = 0; j < ai; j++) {
+      const x = r.ideas[j];
+      if (x && x.kind !== 'question' && x.n !== a && x.n !== b && x.n !== r.key) return null;
+    }
+    return rootOfSumFrom(r, { n: a, m: b, minus: false });
+  }
+  return null;
 }
 
 const whichLoose = (r: Read) => whichOption(r, true);
@@ -931,6 +974,15 @@ export function squaresReading(questionId: string, beats: TeachBeat[], correctOp
   if (node === G4_CHAPTER) {
     const g4 = g4Pass(r);
     if (g4) return { shape: 'grade4', lesson: g4, why: '' };
+    // Grade 4 questions only (so no Grade 5 reading changes): shapes the Grade 4 lessons write.
+    if (isGrade4Question(questionId)) {
+      const c = g4RootOfSum(r);
+      // Several squares in one line only in the question, before the scene starts.
+      if (c && several.every((l) => after(c.start, l))) {
+        const out = finish(r, c);
+        if (typeof out !== 'string') return { shape: 'grade4RootOfSum', lesson: out, why: '' };
+      }
+    }
   }
   return first;
 }
