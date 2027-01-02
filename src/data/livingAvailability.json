@@ -204,23 +204,23 @@
     },
     "gr5_squares": {
       "questions": {
-        "real": 89,
+        "real": 101,
         "ai": 37,
         "textbook": 28
       },
       "served": {
-        "real": 71,
+        "real": 77,
         "ai": 27,
         "textbook": 22
       },
       "boards": {
-        "squares": 114,
+        "squares": 120,
         "expr": 5,
         "flow": 1
       },
       "chapters": {
         "gr5_squares.squares": {
-          "real": 16,
+          "real": 19,
           "ai": 0,
           "textbook": 17
         },
@@ -235,7 +235,7 @@
           "textbook": 0
         },
         "gr5_squares.word": {
-          "real": 5,
+          "real": 8,
           "ai": 25,
           "textbook": 5
         }
@@ -426,21 +426,21 @@
     },
     "gr5_sequences": {
       "questions": {
-        "real": 52,
+        "real": 64,
         "ai": 18,
         "textbook": 31
       },
       "served": {
-        "real": 37,
+        "real": 43,
         "ai": 15,
         "textbook": 26
       },
       "boards": {
-        "sequence": 78
+        "sequence": 84
       },
       "chapters": {
         "gr5_sequences.next": {
-          "real": 1,
+          "real": 5,
           "ai": 0,
           "textbook": 26
         },
@@ -455,7 +455,7 @@
           "textbook": 0
         },
         "gr5_sequences.word": {
-          "real": 0,
+          "real": 2,
           "ai": 15,
           "textbook": 0
         }
@@ -633,7 +633,7 @@
     },
     "gr5_angles": {
       "questions": {
-        "real": 90,
+        "real": 102,
         "ai": 21,
         "textbook": 22
       },
@@ -731,7 +731,7 @@
     },
     "gr5_counting": {
       "questions": {
-        "real": 82,
+        "real": 94,
         "ai": 0,
         "textbook": 4
       },
