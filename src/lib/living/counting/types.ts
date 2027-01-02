@@ -17,6 +17,9 @@
  *             the units place, those that are not prime struck out, then the tens place; added
  *   greatest  the greatest (odd) number from given digits: the pool and the boxes, the biggest
  *             digit to the biggest place; then the lesson's own ending (hand-back)
+ *   pairs     how many pairs (handshakes, matches, chords) a group makes (Grade 4): the group as
+ *             dots on a ring, each dot in turn joined to the ones after it (n − 1 new lines, then
+ *             n − 2, … down to 1), the new lines added; checked as n × (n − 1), halved
  *
  * A scene is lines of frames like every Living scene. Rows are written lines of tokens; every
  * number on a row says where it came from (a part of the picture, or a token already
@@ -27,7 +30,7 @@
 import type { BaseFrame, SceneBase } from '../scene';
 import type { StepAsk } from '../types';
 
-export type CountShape = 'range' | 'slots' | 'pages' | 'hunt' | 'greatest';
+export type CountShape = 'range' | 'slots' | 'pages' | 'hunt' | 'greatest' | 'pairs';
 
 export type RangeRule = { kind: 'odd' } | { kind: 'even' } | { kind: 'multiple'; k: number };
 
@@ -170,6 +173,37 @@ export interface GreatestDef {
   rival?: number;
 }
 
+/**
+ * How many pairs a group makes (Grade 4 counting): handshakes, matches, lines joining points.
+ * The group is drawn as dots on a ring; the first dot joins each of the others, the second each
+ * after it (its line to the first is drawn already), and so on: n − 1 new lines, then n − 2, …,
+ * down to 1. Those are added. Each pair may play more than one game ("2 games with every other").
+ */
+export interface PairsDef {
+  /** How many in the group: 4 to 10 dots. */
+  n: number;
+  /** The dots' names when the lesson names them ("A" … "H", "M", "C", "V", "S"), one letter each. */
+  names?: string[];
+  /** New lines from each dot in turn, the first dot first: n − 1, n − 2, …, 1. */
+  fans: number[];
+  /** Every pair once: the fans added. */
+  pairs: number;
+  /** Games each pair plays: 1, or 2 ("2 games with every other"). */
+  times: number;
+  /** The ringed count: pairs × times. */
+  total: number;
+  /** What a dot stands for, as the lesson says it: "friends", "points", "players". */
+  dot: { one: string; many: string };
+  /** What a line stands for: "handshakes", "lines", "chords", "pairs". */
+  line: { one: string; many: string };
+  /** What the total counts when each pair plays more than once ("games"). */
+  game?: { one: string; many: string };
+  /** The check: the lesson's "8 × 7 = 56", "56 ÷ 2 = 28" (two rows) or "8 × 7 ÷ 2 = 28" (one row). */
+  check: 'two' | 'one';
+  /** The times row as the lesson writes it: "6 × 2 = 12" (pairs first) or "2 × 45 = 90". */
+  timesOrder?: 'pairs-first' | 'times-first';
+}
+
 /** A piece of a written row: "139", "−", "first". */
 export interface CountToken {
   id: string;
@@ -183,7 +217,8 @@ export type CountRowKind =
   | 'product' | 'whole' | 'half' | 'groups'        // slots
   | 'pages' | 'band' | 'sum' | 'pagecheck'         // pages
   | 'hunt'                                         // hunt
-  | 'number' | 'order' | 'rival';                  // greatest
+  | 'number' | 'order' | 'rival'                   // greatest
+  | 'pairsum' | 'games' | 'both' | 'halve';        // pairs
 
 export interface CountRow {
   id: string;
@@ -215,7 +250,7 @@ export interface CountAsk extends StepAsk {
 export interface CountFrame extends BaseFrame {
   /**
    * Parts of the picture that appear now: 'strip', 'post:from', 'post:to', 'mark:first',
-   * 'mark:last', 'runs', 'pool', 'slot:<id>', 'band:<id>', 'list:<id>', 'tower'.
+   * 'mark:last', 'runs', 'pool', 'slot:<id>', 'band:<id>', 'list:<id>', 'tower', 'dots', 'fan:<i>'.
    */
   show?: string[];
   /** Rows written now. */
@@ -223,7 +258,8 @@ export interface CountFrame extends BaseFrame {
   /**
    * Where a row token comes from, keyed 'r:<row>:<token>': a picture key ('mark:first',
    * 'post:to', 'step', 'fence', 'run', 'runs', 'extra', 'k', 'slot:<id>', 'run:hi',
-   * 'run:short', 'turns', 'list:<id>', 'band:<id>:<field>', 'kept:<band>', 'box:<i>') or a
+   * 'run:short', 'turns', 'list:<id>', 'band:<id>:<field>', 'kept:<band>', 'box:<i>', 'dots',
+   * 'fan:<i>', 'games', 'ends') or a
    * token already written ('r:<row>:<token>').
    */
   from?: Record<string, string[]>;
@@ -254,7 +290,7 @@ export interface CountFrame extends BaseFrame {
   ask?: CountAsk;
 }
 
-export type CountLineKind = 'setup' | 'ends' | 'jumps' | 'fence' | 'slot' | 'multiply' | 'band' | 'add' | 'list' | 'fill' | 'answer' | 'check';
+export type CountLineKind = 'setup' | 'ends' | 'jumps' | 'fence' | 'slot' | 'multiply' | 'band' | 'add' | 'list' | 'fill' | 'answer' | 'check' | 'fan';
 
 export interface CountLine {
   kind: CountLineKind;
@@ -269,6 +305,7 @@ export interface CountScene extends SceneBase {
   pages?: PagesDef;
   hunt?: HuntDef;
   greatest?: GreatestDef;
+  pairs?: PairsDef;
   rows: CountRow[];
   /** The ringed value: the count (greatest: the number formed). */
   answer: number;
