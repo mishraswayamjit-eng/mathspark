@@ -8,7 +8,7 @@ The goal was to find the defects a child would hit before the owner hits them. T
 
 **Scope limits.** No database, no running app, no production environment variables.
 
-- The bank sync never deletes rows, and it retires them only with `BANK_RETIRE_MISSING=on`. Production may therefore still serve **older database-only rows** that these files do not show.
+- The bank sync never deletes rows, and since 2 Jan 2027 it retires database-only rows by default (`BANK_RETIRE_MISSING=off` stops that). When this audit was written it retired them only with `BANK_RETIRE_MISSING=on`, so production could still serve **older database-only rows** that these files do not show.
 - Questions created by the app in code are never retired.
 - Each count below is of what the repo files would serve.
 

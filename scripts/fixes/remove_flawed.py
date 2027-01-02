@@ -11,7 +11,7 @@ found, while their figures and lessons were being made, to be unfit for a child:
     child who follows the story lands on one of the other options.
 The question is removed from data/bank/, and its entry from the narration, lesson and
 figure part files. Run this again after re-running any generator that might put one back.
-The database keeps the row; it is hidden once BANK_RETIRE_MISSING is on.
+The database keeps the row; the next bank sync retires it (on by default; BANK_RETIRE_MISSING=off stops that).
 """
 import glob
 import io

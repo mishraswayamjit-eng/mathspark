@@ -46,6 +46,11 @@ MathSpark (Socratic) is a child-safe, kid-friendly math learning and IPM exam pr
 ### Seeding Data
 - Questions: the bank in `data/bank/gradeN/*.json` is synced by `scripts/bank/sync.mjs` (automatically on
   production builds; locally with `--force`, see above)
+- Retiring (owner decision, 2 Jan 2027): a question that is in the database and not in the bank files is marked
+  `retired` by the sync, by default, with no Vercel setting. `BANK_RETIRE_MISSING=off` stops that; the sync refuses
+  to retire more than a fifth of the database. Nothing is deleted, and a question put back in the bank is
+  un-retired. A question written straight into the database (AI-authored or textbook import) must be exported
+  into the bank files, or the next production build retires it
 - Legacy seed route: `GET /api/seed?secret=xxx&page=0` (also creates topics and plans)
 - Test data: `GET /api/seed-test?secret=xxx` (refused in production)
 - Static JSON data (lessons, skill-drills, etc.) is bundled via `outputFileTracingIncludes` in `next.config.mjs`
