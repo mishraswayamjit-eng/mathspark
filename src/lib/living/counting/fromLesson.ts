@@ -452,7 +452,7 @@ function readLessonG4(
     return multiplesRead(id, { from: 10, to: 99, inclusive: true, wording: 'digits', k: Number(m[1]) }, writes, lists, { beat, op: 0 });
   }
   // Pairs (Release 4.3): Grade 4 questions only, so no Grade 5 lesson in this chapter is read this way.
-  if (isGrade4Question(id)) return readPairsG4(id, beats, answered, given, writes);
+  if (isGrade4Question(id)) return readPairsG4(id, beats, answered, given, writes) ?? readPairsGrowG4(id, answered, given, writes);
   return null;
 }
 
@@ -602,6 +602,67 @@ function readPairsG4(
   }
   // The scene takes over from the lesson's first step after the question.
   return { input, start: { beat: given.beat + 1, op: 0 }, agrees: (s) => s.answer === total };
+}
+
+/** "? points on a circle → 15 segments" */
+const GROW_SEGMENTS = /^\? points on a circle → (\d+) segments$/;
+/** "Points on a circle, every pair joined: 36 lines." */
+const GROW_LINES = /^Points on a circle, every pair joined: (\d+) lines\.$/;
+
+/**
+ * Pairs the other way round (round 43, Grade 4 questions only): the lines are told, the points
+ * asked. The lesson puts the points down one at a time, keeping a running total in its labels
+ * ("2 points: 1", "3 points: 1 + 2 = 3", …) or adding 1 + 2 + … in one row and counting the last
+ * point as one more ("8 + 1 = 9"), then checks with n × (n − 1), halved. Read only when every line
+ * it writes is one of those, in that order, and the answer line names the points.
+ */
+function readPairsGrowG4(
+  id: string,
+  answered: number,
+  given: { beat: number; op: number; text: string },
+  writes: Written[],
+): Read | null {
+  let m: RegExpExecArray | null;
+  let lines = 0;
+  let noun: [string, string];
+  if ((m = GROW_SEGMENTS.exec(given.text))) { lines = Number(m[1]); noun = ['segment', 'segments']; }
+  else if ((m = GROW_LINES.exec(given.text))) { lines = Number(m[1]); noun = ['line', 'lines']; }
+  else return null;
+  let n = 0;
+  for (let k = 4; k <= 10; k++) if (k * (k - 1) === 2 * lines) n = k;
+  if (!n) return null;
+  const answer = writes.find((w) => w.beat === answered && w.label);
+  if (!answer || norm(answer.text) !== `${n} points`) return null;
+  // The labels between the question and the answer: the running total, each line exactly ours.
+  const labels = writes.filter((w) => w.label && w.beat > given.beat && w.beat < answered).map((w) => norm(w.text));
+  const maths = writes.filter((w) => !w.label && w.beat > given.beat).map((w) => ({ beat: w.beat, text: norm(w.text) }));
+  let grow: 'run' | 'sum';
+  let route: string[];
+  if (labels.length > 0) {
+    const want = ['2 points: 1'];
+    let so = 1;
+    for (let k = 3; k <= n; k++) { want.push(`${k} points: ${so} + ${k - 1} = ${so + k - 1}`); so += k - 1; }
+    if (labels.join('|') !== want.join('|')) return null;
+    grow = 'run';
+    route = [];
+  } else {
+    const fans = Array.from({ length: n - 1 }, (_, i) => i + 1);
+    grow = 'sum';
+    route = [`${fans.join(' + ')} = ${lines}`, `${n - 1} + 1 = ${n}`];
+  }
+  // Every maths line is the route (before the answer), then the quick rule, as one row or two.
+  const one = `${n} × ${n - 1} ÷ 2 = ${lines}`;
+  const two = [`${n} × ${n - 1} = ${n * (n - 1)}`, `${n * (n - 1)} ÷ 2 = ${lines}`];
+  const texts = maths.map((w) => w.text);
+  if (route.length > 0 && (maths.length < route.length || maths[route.length - 1].beat >= answered)) return null;
+  if (texts.slice(0, route.length).join('|') !== route.join('|')) return null;
+  const rest = texts.slice(route.length).join('|');
+  let check: 'one' | 'two';
+  if (rest === one) check = 'one';
+  else if (rest === two.join('|')) check = 'two';
+  else return null;
+  const input: PairsInput = { id, shape: 'pairs', n, dot: { one: 'point', many: 'points' }, line: { one: noun[0], many: noun[1] }, check, grow };
+  return { input, start: { beat: given.beat + 1, op: 0 }, agrees: (s) => s.answer === n && s.pairs?.pairs === lines };
 }
 
 /**
