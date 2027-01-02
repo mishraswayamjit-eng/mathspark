@@ -289,7 +289,7 @@ export function g4Candidates(
 }
 
 /** No working before the lesson's first figure, and its answer comes after it. */
-function figureFirst(beats: TeachBeat[], fig: { beat: number; op: number }): boolean {
+export function figureFirst(beats: TeachBeat[], fig: { beat: number; op: number }): boolean {
   const answered = answeredAt(beats);
   if (answered >= 0 && answered <= fig.beat) return false;
   for (let b = 0; b <= fig.beat; b++) {
