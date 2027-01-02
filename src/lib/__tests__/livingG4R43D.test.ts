@@ -32,8 +32,10 @@ const OPEN = [4, 5] as const;
 const NEW_IDS = [
   'G4B_NUMBERS_007', 'G4B_NUMBERS_008', 'G4B_NUMBERS_009',
   'BOOST_EXT_G4_FP_2016_012_05', 'BOOST_EXT_G4_FP_2016_016_05',
-  'G4B_OPERATIONS_051', 'G4B_OPERATIONS_052', 'G4B_OPERATIONS_053', 'G4B_OPERATIONS_054',
-  'G4B_OPERATIONS_055', 'G4B_OPERATIONS_056', 'Q_CH09_020', 'Q_CH11_014_V09',
+  // G4B_OPERATIONS_051 to 056 were served here too, but the expressions board's Grade 4 readers of the
+  // same round (livingG4R43E.test.ts) also teach them, in the same chapter, and this chain steps aside
+  // for that board: they are held there.
+  'Q_CH09_020', 'Q_CH11_014_V09',
   'VAR2_EXT_G4_FP_2017_002_03', 'VAR2_EXT_G4_FP_2024_001_03', 'VAR2_EXT_G4_WS2_CH13_005_03',
   'BOOST_EXT_G4_FP_2024_014_06',
   'G4A_DECIMALS_013', 'G4A_DECIMALS_020', 'G4A_DECIMALS_021', 'G4A_DECIMALS_024', 'G4A_DECIMALS_035',
@@ -51,7 +53,7 @@ describe('Grade 4 chains of written sums on the place-value board', () => {
   }, 120000);
 
   it('every newly served question gets a sound place-value scene that ends on the keyed answer', () => {
-    expect(NEW_IDS.length).toBe(31);
+    expect(NEW_IDS.length).toBe(25);
     for (const id of NEW_IDS) {
       const q = byId.get(id);
       expect(q, id).toBeDefined();

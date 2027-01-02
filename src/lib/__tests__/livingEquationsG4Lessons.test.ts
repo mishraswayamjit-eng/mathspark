@@ -221,12 +221,25 @@ describe('Grade 4 equations lessons that write their equation', () => {
     let served = 0;
     let later = 0;
     let moved = 0;
+    let borrowed = 0;
     for (const r of ROWS) {
       const t = teachFor(r.id);
       if (!t) continue;
       const keyed = keyedOf(r);
       const found = livingLessonWithChapter(NODE, r.id, t.beats, keyed, OPEN);
       if (!found) continue;
+      // Since r43, a lesson the equations board refuses may play on the expressions board through
+      // gr5_algebra (src/lib/living/borrowed.ts): held to that board's truth checks and the key here,
+      // and left out of this file's equations-board counts.
+      if (found.chapter !== 'gr5_equations') {
+        expect(found.chapter, r.id).toBe('gr5_algebra');
+        const other = boardOf(found.lesson.scene);
+        expect(other?.board, r.id).toBe('expr');
+        expect(other ? other.problems(found.lesson.scene) : ['no board'], r.id).toEqual([]);
+        expect(g4GateProblems(found.lesson, t.beats), r.id).toEqual([]);
+        borrowed++;
+        continue;
+      }
       served++;
       if (AUTHORED_LATER.test(r.id)) later++;
       if (isMovedToGrade4(r.id)) moved++;
@@ -243,6 +256,7 @@ describe('Grade 4 equations lessons that write their equation', () => {
     expect(later).toBe(AUTHORED_LATER_SERVED);
     expect(moved).toBe(MOVED_SERVED);
     expect(served - (Object.keys(ADDED).length - Object.keys(GATED).length) - later - moved).toBe(SERVED_BEFORE);
+    expect(borrowed).toBeGreaterThanOrEqual(5);
   });
 
   it('with the default switches, none of them is served', () => {
