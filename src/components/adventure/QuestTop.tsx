@@ -4,7 +4,7 @@ import IconButton from '@/components/ui/IconButton';
 import PlaceScene from '@/components/places/PlaceScene';
 import { placeVars } from '@/components/places/palette';
 import { topicFamily } from '@/data/topicColors';
-import { PRACTICE_LEVELS, levelForPractice } from '@/lib/practice/level';
+import { PRACTICE_LEVELS, levelForPractice, levelIsEmpty } from '@/lib/practice/level';
 import { pathLabel } from '@/lib/adventure/path';
 import { trailSummary } from '@/lib/adventure/trail';
 import type { SessionTopSlotProps } from '@/components/practice/dressSlots';
@@ -85,9 +85,15 @@ export default function QuestTop({ bar, xp, voice, quest }: SessionTopSlotProps)
       </div>
       <p className="sr-only" data-quest-summary="">{summary}</p>
 
-      {/* Row 3: the ladder or review count (when there is one), the path, Ask Sparky. */}
+      {/* Row 3: the ladder or review count (when there is one), the path, Ask Sparky.
+          On a phone the strip takes the whole row and the path wraps under it: beside the
+          story-word select there is no room for the step name ("Warm-up · 0 of 2"). */}
       <div className="min-w-0 flex items-center gap-3 flex-wrap">
-        {showStrip ? <div className="min-w-0 flex-1">{bar.progress}</div> : <div className="flex-1" />}
+        {showStrip ? (
+          <div className="min-w-0 w-full tab:w-auto tab:flex-1" data-quest-strip="">{bar.progress}</div>
+        ) : (
+          <div className="flex-1" />
+        )}
         {bar.onPickLevel ? (
           <select
             aria-label="Level"
@@ -97,9 +103,15 @@ export default function QuestTop({ bar, xp, voice, quest }: SessionTopSlotProps)
             className="flex-shrink-0 min-h-[48px] max-w-full rounded-full border-outline border-line-strong bg-card pl-3 pr-2 text-label font-extrabold text-ink"
           >
             <option value="mixed">{pathLabel(null)}</option>
-            {PRACTICE_LEVELS.map((l) => (
-              <option key={l} value={l}>{pathLabel(l)}</option>
-            ))}
+            {PRACTICE_LEVELS.map((l) => {
+              // As in Notebook: a level with no question here stays in the list, disabled, with a kind word.
+              const empty = levelIsEmpty(bar.levelCounts, l) && l !== bar.level;
+              return (
+                <option key={l} value={l} disabled={empty}>
+                  {empty ? `${pathLabel(l)} (none yet)` : pathLabel(l)}
+                </option>
+              );
+            })}
           </select>
         ) : null}
         {/* Ask Sparky sits in the answer bar on a phone; here from `tab`. */}
