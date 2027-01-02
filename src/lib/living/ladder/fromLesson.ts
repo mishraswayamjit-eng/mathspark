@@ -14,6 +14,17 @@
  *               and "50 ÷ 10 = 5"), or joins a mixed amount ("1000 + 350 = 1350" for
  *               "1 kg 350 g"); the scene hands back to the lesson there
  *
+ * Grade 4 (release 4.3), tried only for Grade 4 question ids and only after every shape above:
+ *   joinUpG4    "18 kg 84 g = ? kg": "84 ÷ 1000 = 0.084", "18 + 0.084 = 18.084"; ends on the key
+ *   splitG4     "2.5 kg = ? kg ? g": "2.5 = 2 + 0.5", "0.5 × 1000 = 500"; ends on "2 kg 500 g"
+ *   joinG4      a mixed amount joined with the change written first ("3 × 1000 = 3000", "3000 +
+ *               450 = 3450"); hands back after those two steps
+ *   convertG4   a one-rung conversion whose sum is not the first maths line
+ *   convert2G4  a conversion two rungs apart, one step at a time ("2 × 60 = 120", "120 × 60 = 7200")
+ * and the Grade 4 glasses read cups, bottles and mugs too, and "X ÷ g = n" after the per-litre line.
+ * With the registry's `accept` (Grade 4 only), a lesson the Grade 4 gate would refuse (a one-step
+ * prelude) gives way to the next reader.
+ *
  * A Living lesson is returned only when every value the scene works out agrees with the line
  * the lesson wrote, the lesson does not answer first, the scene ends on the keyed answer (or
  * hands back to a lesson that carries on), and the scene passes every truth rule
@@ -31,9 +42,10 @@ import { ledgerValue, numbersOf } from '../bar/arith';
 import { LADDERS, UNIT_WORD, factorBetween, familyOf, rungIndex, unitFromWord, type UnitId } from '../units';
 import { num } from '../ratio/format';
 import { givensBefore, labelLines, lit, mathsLines, N, q, questionText, re, startFor, type Line } from '../ratio/read';
-import { buildChange, buildContainers, buildConvert, buildJoin } from './build';
+import { buildChange, buildContainers, buildConvert, buildConvert2, buildJoin, buildJoinUp, buildSplit } from './build';
 import { isGrade4Question } from '../expr/grade4';
 import { ladderProblems } from './checks';
+import type { LessonAccept } from '../registry';
 import type { LadderScene } from './types';
 
 /**
@@ -62,6 +74,8 @@ interface Match {
   from: Line;
   reached: Line;
   value: Q;
+  /** Grade 4 'mixed' answers written in two units ("2 kg 500 g"): the key's numbers, in order. */
+  key?: number[];
 }
 
 type Reader = (ctx: Ctx) => Match[];
@@ -198,7 +212,8 @@ const containers: Reader = (ctx) => {
  * "4 × 250 = 1000" (either order), "15 × 4 = 60". Same recipe and truth rules as `containers`;
  * only the words it reads differ. Grade 4 ids only, so no Grade 5 lesson is read differently.
  */
-const G4_GLASSES = `${N} ?litres?\\. Glasses of ${N} ?ml\\. How many\\?`;
+const G4_GLASSES = `${N} ?litres?\\. (Glasses|Cups|Bottles|Mugs) of ${N} ?ml\\. How many\\?`;
+const G4_VESSEL: Record<string, string> = { Glasses: 'glass', Cups: 'cup', Bottles: 'bottle', Mugs: 'mug' };
 const G4_CONTAINER = /\b(?:a|the) (drum|tank|bottle|jug|bucket|can|pot)\b/i;
 
 const containersG4: Reader = (ctx) => {
@@ -209,13 +224,14 @@ const containersG4: Reader = (ctx) => {
   if (!given || !named || !first) return [];
   const gm = re(G4_GLASSES).exec(given.text) as RegExpExecArray;
   const L = q(gm[1]);
-  const g = q(gm[2]);
+  const g = q(gm[3]);
+  const vessel = G4_VESSEL[gm[2]];
   // The opening sentence names the same litres it puts in the container.
   if (!new RegExp(`\\b${lit(t(L))} litres?\\b`, 'i').test(ctx.beats[0]?.say ?? '')) return [];
   const down = sum(first.text, '×');
   if (!down || !R.eq(down[0], L) || !R.eq(down[1], R.q(1000))) return [];
   const start = ladderStart(ctx.beats, ctx.lines, first);
-  const base = { id: ctx.id, container: named[1].toLowerCase(), glassName: 'glass', litres: L, glass: g, givens: givensFor(ctx, start) };
+  const base = { id: ctx.id, container: named[1].toLowerCase(), glassName: vessel, litres: L, glass: g, givens: givensFor(ctx, start) };
   const after = ctx.lines.slice(1);
   // Per litre: "k × g = 1000" or "g × k = 1000", then "L × k = n".
   let k: Q | null = null;
@@ -229,10 +245,18 @@ const containersG4: Reader = (ctx) => {
   if (!k) return [];
   const per = k;
   const tot = after.find((l) => { const x = sum(l.text, '×'); return x && R.eq(x[0], L) && R.eq(x[1], per); });
-  if (!tot) return [];
-  const n = (sum(tot.text, '×') as [Q, Q, Q])[2];
-  const scene = buildContainers({ ...base, route: 'perLitre' });
-  return [{ name: 'containers per litre (Grade 4 words)', scene: scene && R.eq(scene.answer.value, n) ? scene : null, from: first, reached: tot, value: n }];
+  if (tot) {
+    const n = (sum(tot.text, '×') as [Q, Q, Q])[2];
+    const scene = buildContainers({ ...base, route: 'perLitre' });
+    return [{ name: 'containers per litre (Grade 4 words)', scene: scene && R.eq(scene.answer.value, n) ? scene : null, from: first, reached: tot, value: n }];
+  }
+  // Or, once a litre's glasses are known, the millilitres shared out: "10000 ÷ 125 = 80".
+  const X = down[2];
+  const share = after.find((l) => { const x = sum(l.text, '÷'); return x && R.eq(x[0], X) && R.eq(x[1], g); });
+  if (!share) return [];
+  const n = (sum(share.text, '÷') as [Q, Q, Q])[2];
+  const scene = buildContainers({ ...base, route: 'perLitre', total: 'share' });
+  return [{ name: 'containers per litre, then shared (Grade 4 words)', scene: scene && R.eq(scene.answer.value, n) ? scene : null, from: first, reached: share, value: n }];
 };
 
 /** A lesson of a held shape (a conversion, or glasses from litres): never a prelude, so the switch holds it whole. */
@@ -290,22 +314,174 @@ const join: Reader = (ctx) => {
   return [];
 };
 
+// ── Grade 4 readers (tried only for Grade 4 questions, after every reader above) ──
+// Hours, minutes and seconds one step apart are the time board's (it teaches "6 hours 22 minutes =
+// ? minutes" on a clock face), so these readers leave the time ladder alone; only a conversion two
+// steps apart, which the time board does not teach, is read on it (convert2G4).
+
+/** The time ladder: not for the one-step Grade 4 readers (see above). */
+const timeLadder = (u: UnitId) => familyOf(u) === 'time';
+
+/**
+ * Grade 4: a mixed amount written in its big unit, "18 kg 84 g = ? kg", in the lesson's route:
+ * "84 ÷ 1000 = 0.084", then "18 + 0.084 = 18.084". Ends on the key.
+ */
+const joinUpG4: Reader = (ctx) => {
+  if (!isGrade4Question(ctx.id)) return [];
+  const shape = `${N} ?${UNIT_WORD} ${N} ?${UNIT_WORD} = \\? ?${UNIT_WORD}`;
+  const given = ctx.labels.find((l) => l.beat === 0 && re(shape).test(l.text));
+  if (!given) return [];
+  const g = re(shape).exec(given.text) as RegExpExecArray;
+  const u1 = unitFromWord(g[2]);
+  const u2 = unitFromWord(g[4]);
+  if (!u1 || !u2 || unitFromWord(g[5]) !== u1 || familyOf(u1) !== familyOf(u2) || timeLadder(u1) || rungIndex(u2) - rungIndex(u1) !== 1) return [];
+  const f = factorBetween(u1, u2) as number;
+  const a = q(g[1]);
+  const c = q(g[3]);
+  const i = ctx.lines.findIndex((l) => { const x = sum(l.text, '÷'); return x && R.eq(x[0], c) && R.eq(x[1], R.q(f)); });
+  if (i < 0) return [];
+  const from = ctx.lines[i];
+  const v = (sum(from.text, '÷') as [Q, Q, Q])[2];
+  const joined = ctx.lines.slice(i + 1).find((l) => { const x = sum(l.text, '+'); return x && R.eq(x[0], a) && R.eq(x[1], v); });
+  if (!joined) return [];
+  const w = (sum(joined.text, '+') as [Q, Q, Q])[2];
+  const start = ladderStart(ctx.beats, ctx.lines, from);
+  const scene = buildJoinUp({ id: ctx.id, big: { value: a, unit: u1 }, small: { value: c, unit: u2 }, givens: givensFor(ctx, start) });
+  return [{ name: 'a mixed amount in the big unit (Grade 4)', scene: scene && R.eq(scene.answer.value, w) ? scene : null, from, reached: joined, value: w }];
+};
+
+/**
+ * Grade 4: a decimal amount written as a mixed one, "2.5 kg = ? kg ? g", in the lesson's route:
+ * "2.5 = 2 + 0.5", then "0.5 × 1000 = 500". Ends on the key, which must say "2 kg 500 g".
+ */
+const splitG4: Reader = (ctx) => {
+  if (!isGrade4Question(ctx.id)) return [];
+  const shape = `${N} ?${UNIT_WORD} = \\? ?${UNIT_WORD} \\? ?${UNIT_WORD}`;
+  const given = ctx.labels.find((l) => l.beat === 0 && re(shape).test(l.text));
+  if (!given) return [];
+  const g = re(shape).exec(given.text) as RegExpExecArray;
+  const u1 = unitFromWord(g[2]);
+  const u2 = unitFromWord(g[4]);
+  if (!u1 || !u2 || unitFromWord(g[3]) !== u1 || familyOf(u1) !== familyOf(u2) || timeLadder(u1) || rungIndex(u2) - rungIndex(u1) !== 1) return [];
+  const f = factorBetween(u1, u2) as number;
+  const x = q(g[1]);
+  const splitLine = ctx.lines.find((l) => re(`${lit(t(x))} = ${N} \\+ ${N}`).test(l.text));
+  if (!splitLine) return [];
+  const sm = re(`${lit(t(x))} = ${N} \\+ ${N}`).exec(splitLine.text) as RegExpExecArray;
+  const whole = q(sm[1]);
+  const part = q(sm[2]);
+  if (!R.eq(R.add(whole, part), x)) return [];
+  const down = ctx.lines.find((l) => { const s = sum(l.text, '×'); return s && R.eq(s[0], part) && R.eq(s[1], R.q(f)); });
+  if (!down || down.beat < splitLine.beat) return [];
+  const small = (sum(down.text, '×') as [Q, Q, Q])[2];
+  const start = ladderStart(ctx.beats, ctx.lines, splitLine);
+  const scene = buildSplit({ id: ctx.id, value: x, big: u1, small: u2, givens: givensFor(ctx, start) });
+  const ok = scene && R.eq(scene.answer.value, small) && scene.lines[0].frames.some((fr) => fr.split && R.eq(fr.split.into[0].value, whole));
+  return [{ name: 'a decimal amount as a mixed one (Grade 4)', scene: ok ? scene : null, from: splitLine, reached: down, value: small, key: [R.toNumber(whole), R.toNumber(small)] }];
+};
+
+/**
+ * Grade 4: a mixed amount joined in the small unit when the lesson writes the change first, "3 × 1000
+ * = 3000", then "3000 + 450 = 3450" (the Grade 5 reader `join` wants the sum first). Same recipe;
+ * hands back to the lesson after those two steps.
+ */
+const joinG4: Reader = (ctx) => {
+  if (!isGrade4Question(ctx.id)) return [];
+  const [first, second] = ctx.lines;
+  if (!first || !second) return [];
+  const s1 = sum(first.text, '×');
+  const s2 = sum(second.text, '+');
+  if (!s1 || !s2 || !R.eq(s2[0], s1[2])) return [];
+  const mixed = new RegExp(`(?<![\\d.,])${N} ?${UNIT_WORD} ${N} ?${UNIT_WORD}\\b`, 'gi');
+  let m: RegExpExecArray | null;
+  while ((m = mixed.exec(ctx.question)) !== null) {
+    const u1 = unitFromWord(m[2]);
+    const u2 = unitFromWord(m[4]);
+    if (!u1 || !u2 || familyOf(u1) !== familyOf(u2) || timeLadder(u1) || rungIndex(u2) - rungIndex(u1) !== 1) continue;
+    const f = factorBetween(u1, u2);
+    const a = q(m[1]);
+    const c = q(m[3]);
+    if (f === null || !R.eq(s1[0], a) || !R.eq(s1[1], R.q(f)) || !R.eq(s2[1], c)) continue;
+    const start = ladderStart(ctx.beats, ctx.lines, first);
+    const scene = buildJoin({ id: ctx.id, big: { value: a, unit: u1 }, small: { value: c, unit: u2 }, givens: givensFor(ctx, start) });
+    return [{ name: 'prelude: a mixed amount joined, change first (Grade 4)', scene: scene && R.eq(scene.answer.value, s2[2]) ? scene : null, from: first, reached: second, value: s2[2] }];
+  }
+  return [];
+};
+
+/** The question's given line "N u1 = ? u2", read; null when it is not one. */
+function givenConversion(ctx: Ctx): { N: Q; from: UnitId; to: UnitId } | null {
+  const shape = new RegExp(`^${N} ?${UNIT_WORD} = \\? ?${UNIT_WORD}$`, 'i');
+  const given = ctx.labels.find((l) => l.beat === 0 && shape.test(l.text));
+  if (!given) return null;
+  const g = shape.exec(given.text) as RegExpExecArray;
+  const from = unitFromWord(g[2]);
+  const to = unitFromWord(g[3]);
+  if (!from || !to || familyOf(from) !== familyOf(to)) return null;
+  return { N: q(g[1]), from, to };
+}
+
+/**
+ * Grade 4: a one-rung conversion whose sum is not the lesson's first maths line ("800 ÷ 1000 = ?"
+ * written first, or "1000 + 1000 = 2000" before "2000 ÷ 1000 = 2"). Same recipe as `convert`.
+ */
+const convertG4: Reader = (ctx) => {
+  if (!isGrade4Question(ctx.id)) return [];
+  const c = givenConversion(ctx);
+  if (!c || timeLadder(c.from) || Math.abs(rungIndex(c.from) - rungIndex(c.to)) !== 1) return [];
+  const up = rungIndex(c.from) > rungIndex(c.to);
+  const f = up ? factorBetween(c.to, c.from) : factorBetween(c.from, c.to);
+  if (f === null) return [];
+  const line = ctx.lines.find((l) => { const s = sum(l.text, up ? '÷' : '×'); return s && R.eq(s[0], c.N) && R.eq(s[1], R.q(f)); });
+  if (!line || line === ctx.lines[0]) return [];
+  const value = (sum(line.text, up ? '÷' : '×') as [Q, Q, Q])[2];
+  const start = ladderStart(ctx.beats, ctx.lines, line);
+  const scene = buildConvert({ id: ctx.id, from: c.from, to: c.to, value: c.N, givens: givensFor(ctx, start) });
+  return [{ name: 'convert, after other lines (Grade 4)', scene: scene && R.eq(scene.answer.value, value) ? scene : null, from: line, reached: line, value }];
+};
+
+/** Grade 4: a conversion two rungs apart, one step at a time, as the lesson writes it ("2 × 60 = 120", "120 × 60 = 7200"). */
+const convert2G4: Reader = (ctx) => {
+  if (!isGrade4Question(ctx.id)) return [];
+  const c = givenConversion(ctx);
+  if (!c) return [];
+  const a = rungIndex(c.from);
+  const b = rungIndex(c.to);
+  if (Math.abs(a - b) !== 2) return [];
+  const up = a > b;
+  const op = up ? '÷' : '×';
+  const steps = LADDERS[familyOf(c.from)].steps;
+  const f1 = steps[up ? a - 1 : a];
+  const f2 = steps[up ? a - 2 : a + 1];
+  const i = ctx.lines.findIndex((l) => { const s = sum(l.text, op); return s && R.eq(s[0], c.N) && R.eq(s[1], R.q(f1)); });
+  if (i < 0) return [];
+  const first = ctx.lines[i];
+  const M1 = (sum(first.text, op) as [Q, Q, Q])[2];
+  const second = ctx.lines.slice(i + 1).find((l) => { const s = sum(l.text, op); return s && R.eq(s[0], M1) && R.eq(s[1], R.q(f2)); });
+  if (!second) return [];
+  const M2 = (sum(second.text, op) as [Q, Q, Q])[2];
+  const start = ladderStart(ctx.beats, ctx.lines, first);
+  const scene = buildConvert2({ id: ctx.id, from: c.from, to: c.to, value: c.N, givens: givensFor(ctx, start) });
+  return [{ name: 'convert, two steps (Grade 4)', scene: scene && R.eq(scene.answer.value, M2) ? scene : null, from: first, reached: second, value: M2 }];
+};
+
 const HELD: Reader[] = [convert, containers, containersG4];
 const PRELUDES: Reader[] = [join, change];
+const GRADE4: Reader[] = [joinUpG4, splitG4, joinG4, convertG4, convert2G4];
 
 // ── Splicing ─────────────────────────────────────────────────────────────────
 
 export function ladderFromLessonWith(opts: { serveUnitConversions: boolean }) {
-  return (questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<LadderScene> | null =>
-    attempt(questionId, beats, correctOptionText, node, opts, () => undefined);
+  return (questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string, accept?: LessonAccept<LadderScene>): LivingLesson<LadderScene> | null =>
+    attempt(questionId, beats, correctOptionText, node, opts, () => undefined, accept);
 }
 
 export const ladderFromLesson = ladderFromLessonWith({ serveUnitConversions: SERVE_UNIT_CONVERSIONS });
 
 /** Why the board made no scene for this lesson (for coverage reports and the tests), or null when it made one. */
-export function whyNotLadder(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string, opts = { serveUnitConversions: SERVE_UNIT_CONVERSIONS }): string | null {
+export function whyNotLadder(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string, opts = { serveUnitConversions: SERVE_UNIT_CONVERSIONS }, accept?: LessonAccept<LadderScene>): string | null {
   const reasons: string[] = [];
-  const lesson = attempt(questionId, beats, correctOptionText, node, opts, (r) => reasons.push(r));
+  const lesson = attempt(questionId, beats, correctOptionText, node, opts, (r) => reasons.push(r), accept);
   return lesson ? null : reasons.length > 0 ? reasons.join(' | ') : 'no shape matches the lesson';
 }
 
@@ -316,6 +492,7 @@ function attempt(
   node: string | undefined,
   opts: { serveUnitConversions: boolean },
   why: (reason: string) => void,
+  accept?: LessonAccept<LadderScene>,
 ): LivingLesson<LadderScene> | null {
   if (node !== undefined && node !== MEASUREMENT) return null;
   if (/none of these|all of these|data inadequate|cannot be determined/i.test(correctOptionText)) { why('the key is not a number'); return null; }
@@ -326,7 +503,9 @@ function attempt(
   if (CLOCKS.test(ctx.question)) { why('a clock or calendar story (never this board)'); return null; }
   const answered = answeredAt(beats);
   const answers = numbersIn(correctOptionText);
-  const readers = [...(opts.serveUnitConversions ? HELD : []), ...PRELUDES];
+  // Grade 4 readers come last, so a lesson an earlier reader teaches is taught as before; `accept`
+  // (Grade 4 only) lets a way the registry would refuse give way to the next reader.
+  const readers = [...(opts.serveUnitConversions ? HELD : []), ...PRELUDES, ...(isGrade4Question(questionId) ? GRADE4 : [])];
   for (const reader of readers) {
     for (const m of reader(ctx)) {
       const name = `${m.name} at "${m.from.text}"`;
@@ -334,7 +513,10 @@ function attempt(
       const start = ladderStart(beats, lines, m.from);
       if (answered >= 0 && answered < m.from.beat) { why(`${name}: the lesson answers first`); continue; }
       let lesson: LivingLesson<LadderScene>;
-      if (m.scene.shape !== 'prelude' && keyedIs(correctOptionText, R.toNumber(m.value))) {
+      const onKey = m.key
+        ? answers.length === m.key.length && m.key.every((k, i) => close(k, answers[i]))
+        : keyedIs(correctOptionText, R.toNumber(m.value));
+      if (m.scene.shape !== 'prelude' && onKey) {
         lesson = assembleLesson(beats, m.scene, start);
       } else if (m.scene.shape === 'prelude') {
         const reached = m.reached.beat;
@@ -353,6 +535,7 @@ function attempt(
       }
       const problems = ladderProblems(lesson.scene);
       if (problems.length > 0) { why(`${name}: ${problems.join('; ')}`); continue; }
+      if (accept && !accept(lesson)) { why(`${name}: not for Grade 4 (the Grade 4 gate)`); continue; }
       return lesson;
     }
   }
