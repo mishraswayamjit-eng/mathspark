@@ -392,6 +392,14 @@ RATIOS = [(a, b, c) for a in range(1, 10) for b in range(a + 1, 11) for c in ran
 def m_ratio(rng, k):
     tpl = "ab"[k % 2]
     p, qq, r = rng.choice(RATIOS)
+    # A smallest angle under 20° crowds its label off the Living Maths stage (1 : 6 : 11 gives 10°):
+    # take the next ratio in the list whose smallest angle is 20° or more. No extra draw, so the
+    # questions after this type are unchanged.
+    i = RATIOS.index((p, qq, r))
+    while (180 // sum(RATIOS[i])) * RATIOS[i][0] < 20:
+        i = (i + 1) % len(RATIOS)
+    p, qq, r = RATIOS[i]
+    nparts = lambda n: "1 part" if n == 1 else "%d parts" % n
     s = p + qq + r
     one = 180 // s
     angs = [p * one, qq * one, r * one]
@@ -405,13 +413,13 @@ def m_ratio(rng, k):
             (deg(360 // s * r), "This shares 360° into the parts. The angles of a triangle add up to 180°.", "360 ÷ %d × %d" % (s, r)),
             (deg(one), "This is one part. The largest angle is %d parts." % r, "180 ÷ %d" % s),
             (deg(angs[1]), "This is the middle angle, %d parts. The largest angle is %d parts." % (qq, r), "180 ÷ %d × %d" % (s, qq)),
-            (deg(angs[0]), "This is the smallest angle, %d parts." % p, "180 ÷ %d × %d" % (s, p)),
+            (deg(angs[0]), "This is the smallest angle, %s." % nparts(p), "180 ÷ %d × %d" % (s, p)),
         ]
     else:
         q = "The angles of %s are in the ratio %d : %d : %d. What is its smallest angle?" % (thing, p, qq, r)
         ans_v, word = angs[0], "smallest"
         wrong = [
-            (deg(angs[2]), "This is the largest angle, %d parts. The smallest angle is %d parts." % (r, p), "180 ÷ %d × %d" % (s, r)),
+            (deg(angs[2]), "This is the largest angle, %d parts. The smallest angle is %s." % (r, nparts(p)), "180 ÷ %d × %d" % (s, r)),
             (deg(angs[1]), "This is the middle angle, %d parts." % qq, "180 ÷ %d × %d" % (s, qq)),
             (deg(360 // s * p), "This shares 360° into the parts. The angles of a triangle add up to 180°.", "360 ÷ %d × %d" % (s, p)),
             (deg(180 // 3), "This shares 180° into 3 equal angles. The angles are not equal: there are %d parts in all." % s, "180 ÷ 3"),
@@ -421,7 +429,7 @@ def m_ratio(rng, k):
     guard(ans, wrong)
     hints = [
         "A ratio of %d : %d : %d means the 180° is shared into %d + %d + %d equal parts." % (p, qq, r, p, qq, r),
-        "Find one part first: 180 ÷ (number of parts). Then the %s angle is %d parts." % (word, r if tpl == "a" else p),
+        "Find one part first: 180 ÷ (number of parts). Then the %s angle is %s." % (word, nparts(r if tpl == "a" else p)),
         "A similar one: angles in the ratio 1 : 2 : 3 make 6 parts, so one part is 30° and the angles are 30°, 60° and 90°.",
     ]
     steps = [
@@ -440,7 +448,7 @@ def m_ratio(rng, k):
         B("%d plus %d plus %d is %d parts." % (p, qq, r, s), W("s1", "%d + %d + %d = %d" % (p, qq, r, s))),
         B("%d parts make 180 degrees, so one part is 180 divided by %d, which is %d." % (s, s, one),
           W("s2", "180 ÷ %d = %d" % (s, one)), NOTE("s2", "= %d" % one, "one part")),
-        B("Now each angle: %d parts, %d parts and %d parts." % (p, qq, r),
+        B("Now each angle: %s, %d parts and %d parts." % (nparts(p), qq, r),
           W("s3", "%d × %d = %d" % (p, one, angs[0])), W("s4", "%d × %d = %d" % (qq, one, angs[1])), W("s5", "%d × %d = %d" % (r, one, angs[2]))),
         B("So the %s angle is %d degrees." % (word, ans_v), W("ans", "%s angle = %s" % (word.capitalize(), ans), "answer", True), MARK("ans", ans)),
         B("Check: %d plus %d plus %d is 180." % tuple(angs), W("c1", "%d + %d + %d = 180" % tuple(angs))),

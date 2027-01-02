@@ -1247,7 +1247,7 @@ def t_quad(rng, k, hard):
     else:
         beats.append(B("Which sum gives the difference between the largest and the smallest?",
                        ask=ASK(["(%d − %d) × %s" % (r[3], r[0], n(part)), "%d − %d" % (r[3], r[0]), "(%d + %d) × %s" % (r[3], r[0], n(part))], 0,
-                               "The largest is %d parts and the smallest %d parts, so the gap is %d minus %d parts, each %s degrees." % (r[3], r[0], r[3], r[0], n(part)),
+                               "The largest is %d parts and the smallest %s, so the gap is %d minus %d parts, each %s degrees." % (r[3], "1 part" if r[0] == 1 else "%d parts" % r[0], r[3], r[0], n(part)),
                                rot=k + 1)))
         beats.append(B("%d minus %d is %d parts, and %d times %s is %s." % (r[3], r[0], r[3] - r[0], r[3] - r[0], n(part), n(ans)),
                        W("s3", "%d − %d = %d" % (r[3], r[0], r[3] - r[0])), W("s4", "%d × %s = %s" % (r[3] - r[0], n(part), n(ans))),

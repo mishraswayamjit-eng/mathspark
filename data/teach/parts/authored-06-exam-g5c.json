@@ -5852,7 +5852,7 @@
       "8 − 1"
      ],
      "answer": 1,
-     "ifNot": "The largest is 8 parts and the smallest 1 parts, so the gap is 8 minus 1 parts, each 18 degrees."
+     "ifNot": "The largest is 8 parts and the smallest 1 part, so the gap is 8 minus 1 parts, each 18 degrees."
     }
    },
    {
@@ -26734,12 +26734,12 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "The angles of a triangle are in the ratio 1 to 6 to 11. We want the largest angle.",
+    "say": "The angles of a triangle are in the ratio 2 to 3 to 4. We want the largest angle.",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Angles in the ratio 1 : 6 : 11. Largest angle = ?",
+      "text": "Angles in the ratio 2 : 3 : 4. Largest angle = ?",
       "label": true,
       "tone": "given"
      }
@@ -26758,8 +26758,8 @@
     "ask": {
      "kind": "choose",
      "choices": [
-      "1 + 6 + 11",
-      "1 × 6 × 11",
+      "2 + 3 + 4",
+      "2 × 3 × 4",
       "3"
      ],
      "answer": 0,
@@ -26767,28 +26767,28 @@
     }
    },
    {
-    "say": "1 plus 6 plus 11 is 18 parts.",
+    "say": "2 plus 3 plus 4 is 9 parts.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "1 + 6 + 11 = 18"
+      "text": "2 + 3 + 4 = 9"
      }
     ]
    },
    {
-    "say": "18 parts make 180 degrees, so one part is 180 divided by 18, which is 10.",
+    "say": "9 parts make 180 degrees, so one part is 180 divided by 9, which is 20.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "180 ÷ 18 = 10"
+      "text": "180 ÷ 9 = 20"
      },
      {
       "op": "note",
       "line": "s2",
       "target": {
-       "text": "= 10"
+       "text": "= 20"
       },
       "text": "one part",
       "place": "below"
@@ -26796,32 +26796,32 @@
     ]
    },
    {
-    "say": "Now each angle: 1 parts, 6 parts and 11 parts.",
+    "say": "Now each angle: 2 parts, 3 parts and 4 parts.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "1 × 10 = 10"
+      "text": "2 × 20 = 40"
      },
      {
       "op": "write",
       "id": "s4",
-      "text": "6 × 10 = 60"
+      "text": "3 × 20 = 60"
      },
      {
       "op": "write",
       "id": "s5",
-      "text": "11 × 10 = 110"
+      "text": "4 × 20 = 80"
      }
     ]
    },
    {
-    "say": "So the largest angle is 110 degrees.",
+    "say": "So the largest angle is 80 degrees.",
     "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "Largest angle = 110°",
+      "text": "Largest angle = 80°",
       "label": true,
       "tone": "answer"
      },
@@ -26829,268 +26829,28 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "110°"
+       "text": "80°"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check: 10 plus 60 plus 110 is 180.",
+    "say": "Check: 40 plus 60 plus 80 is 180.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "10 + 60 + 110 = 180"
+      "text": "40 + 60 + 80 = 180"
      }
     ]
    },
    {
-    "say": "So for angles in a ratio: add the parts, find one part, then count the parts you need. The largest angle is 110 degrees."
+    "say": "So for angles in a ratio: add the parts, find one part, then count the parts you need. The largest angle is 80 degrees."
    }
   ]
  },
  "G5C_TRIANGLES_014": {
-  "origin": "authored",
-  "beats": [
-   {
-    "say": "The angles of a triangle are in the ratio 1 to 3 to 8. We want the smallest angle.",
-    "board": [
-     {
-      "op": "write",
-      "id": "q",
-      "text": "Angles in the ratio 1 : 3 : 8. Smallest angle = ?",
-      "label": true,
-      "tone": "given"
-     }
-    ]
-   },
-   {
-    "say": "The three angles share 180 degrees in parts. How many parts are there in all?",
-    "board": [
-     {
-      "op": "write",
-      "id": "r",
-      "text": "Angles of a triangle add up to 180°",
-      "label": true
-     }
-    ],
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "1 × 3 × 8",
-      "3",
-      "1 + 3 + 8"
-     ],
-     "answer": 2,
-     "ifNot": "Each angle is so many parts, so add the parts."
-    }
-   },
-   {
-    "say": "1 plus 3 plus 8 is 12 parts.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s1",
-      "text": "1 + 3 + 8 = 12"
-     }
-    ]
-   },
-   {
-    "say": "12 parts make 180 degrees, so one part is 180 divided by 12, which is 15.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "180 ÷ 12 = 15"
-     },
-     {
-      "op": "note",
-      "line": "s2",
-      "target": {
-       "text": "= 15"
-      },
-      "text": "one part",
-      "place": "below"
-     }
-    ]
-   },
-   {
-    "say": "Now each angle: 1 parts, 3 parts and 8 parts.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s3",
-      "text": "1 × 15 = 15"
-     },
-     {
-      "op": "write",
-      "id": "s4",
-      "text": "3 × 15 = 45"
-     },
-     {
-      "op": "write",
-      "id": "s5",
-      "text": "8 × 15 = 120"
-     }
-    ]
-   },
-   {
-    "say": "So the smallest angle is 15 degrees.",
-    "board": [
-     {
-      "op": "write",
-      "id": "ans",
-      "text": "Smallest angle = 15°",
-      "label": true,
-      "tone": "answer"
-     },
-     {
-      "op": "mark",
-      "line": "ans",
-      "target": {
-       "text": "15°"
-      },
-      "shape": "circle"
-     }
-    ]
-   },
-   {
-    "say": "Check: 15 plus 45 plus 120 is 180.",
-    "board": [
-     {
-      "op": "write",
-      "id": "c1",
-      "text": "15 + 45 + 120 = 180"
-     }
-    ]
-   },
-   {
-    "say": "So for angles in a ratio: add the parts, find one part, then count the parts you need. The smallest angle is 15 degrees."
-   }
-  ]
- },
- "G5C_TRIANGLES_015": {
-  "origin": "authored",
-  "beats": [
-   {
-    "say": "The angles of a triangle are in the ratio 3 to 5 to 12. We want the largest angle.",
-    "board": [
-     {
-      "op": "write",
-      "id": "q",
-      "text": "Angles in the ratio 3 : 5 : 12. Largest angle = ?",
-      "label": true,
-      "tone": "given"
-     }
-    ]
-   },
-   {
-    "say": "The three angles share 180 degrees in parts. How many parts are there in all?",
-    "board": [
-     {
-      "op": "write",
-      "id": "r",
-      "text": "Angles of a triangle add up to 180°",
-      "label": true
-     }
-    ],
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "3",
-      "3 + 5 + 12",
-      "3 × 5 × 12"
-     ],
-     "answer": 1,
-     "ifNot": "Each angle is so many parts, so add the parts."
-    }
-   },
-   {
-    "say": "3 plus 5 plus 12 is 20 parts.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s1",
-      "text": "3 + 5 + 12 = 20"
-     }
-    ]
-   },
-   {
-    "say": "20 parts make 180 degrees, so one part is 180 divided by 20, which is 9.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "180 ÷ 20 = 9"
-     },
-     {
-      "op": "note",
-      "line": "s2",
-      "target": {
-       "text": "= 9"
-      },
-      "text": "one part",
-      "place": "below"
-     }
-    ]
-   },
-   {
-    "say": "Now each angle: 3 parts, 5 parts and 12 parts.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s3",
-      "text": "3 × 9 = 27"
-     },
-     {
-      "op": "write",
-      "id": "s4",
-      "text": "5 × 9 = 45"
-     },
-     {
-      "op": "write",
-      "id": "s5",
-      "text": "12 × 9 = 108"
-     }
-    ]
-   },
-   {
-    "say": "So the largest angle is 108 degrees.",
-    "board": [
-     {
-      "op": "write",
-      "id": "ans",
-      "text": "Largest angle = 108°",
-      "label": true,
-      "tone": "answer"
-     },
-     {
-      "op": "mark",
-      "line": "ans",
-      "target": {
-       "text": "108°"
-      },
-      "shape": "circle"
-     }
-    ]
-   },
-   {
-    "say": "Check: 27 plus 45 plus 108 is 180.",
-    "board": [
-     {
-      "op": "write",
-      "id": "c1",
-      "text": "27 + 45 + 108 = 180"
-     }
-    ]
-   },
-   {
-    "say": "So for angles in a ratio: add the parts, find one part, then count the parts you need. The largest angle is 108 degrees."
-   }
-  ]
- },
- "G5C_TRIANGLES_016": {
   "origin": "authored",
   "beats": [
    {
@@ -27118,11 +26878,11 @@
     "ask": {
      "kind": "choose",
      "choices": [
-      "3 + 4 + 8",
       "3 × 4 × 8",
-      "3"
+      "3",
+      "3 + 4 + 8"
      ],
-     "answer": 0,
+     "answer": 2,
      "ifNot": "Each angle is so many parts, so add the parts."
     }
    },
@@ -27207,6 +26967,246 @@
    },
    {
     "say": "So for angles in a ratio: add the parts, find one part, then count the parts you need. The smallest angle is 36 degrees."
+   }
+  ]
+ },
+ "G5C_TRIANGLES_015": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "The angles of a triangle are in the ratio 3 to 7 to 8. We want the largest angle.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Angles in the ratio 3 : 7 : 8. Largest angle = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The three angles share 180 degrees in parts. How many parts are there in all?",
+    "board": [
+     {
+      "op": "write",
+      "id": "r",
+      "text": "Angles of a triangle add up to 180°",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "3 + 7 + 8",
+      "3 × 7 × 8"
+     ],
+     "answer": 1,
+     "ifNot": "Each angle is so many parts, so add the parts."
+    }
+   },
+   {
+    "say": "3 plus 7 plus 8 is 18 parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3 + 7 + 8 = 18"
+     }
+    ]
+   },
+   {
+    "say": "18 parts make 180 degrees, so one part is 180 divided by 18, which is 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "180 ÷ 18 = 10"
+     },
+     {
+      "op": "note",
+      "line": "s2",
+      "target": {
+       "text": "= 10"
+      },
+      "text": "one part",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Now each angle: 3 parts, 7 parts and 8 parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "3 × 10 = 30"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "7 × 10 = 70"
+     },
+     {
+      "op": "write",
+      "id": "s5",
+      "text": "8 × 10 = 80"
+     }
+    ]
+   },
+   {
+    "say": "So the largest angle is 80 degrees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Largest angle = 80°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "80°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 30 plus 70 plus 80 is 180.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "30 + 70 + 80 = 180"
+     }
+    ]
+   },
+   {
+    "say": "So for angles in a ratio: add the parts, find one part, then count the parts you need. The largest angle is 80 degrees."
+   }
+  ]
+ },
+ "G5C_TRIANGLES_016": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "The angles of a triangle are in the ratio 3 to 5 to 12. We want the smallest angle.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Angles in the ratio 3 : 5 : 12. Smallest angle = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The three angles share 180 degrees in parts. How many parts are there in all?",
+    "board": [
+     {
+      "op": "write",
+      "id": "r",
+      "text": "Angles of a triangle add up to 180°",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3 + 5 + 12",
+      "3 × 5 × 12",
+      "3"
+     ],
+     "answer": 0,
+     "ifNot": "Each angle is so many parts, so add the parts."
+    }
+   },
+   {
+    "say": "3 plus 5 plus 12 is 20 parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3 + 5 + 12 = 20"
+     }
+    ]
+   },
+   {
+    "say": "20 parts make 180 degrees, so one part is 180 divided by 20, which is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "180 ÷ 20 = 9"
+     },
+     {
+      "op": "note",
+      "line": "s2",
+      "target": {
+       "text": "= 9"
+      },
+      "text": "one part",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Now each angle: 3 parts, 5 parts and 12 parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "3 × 9 = 27"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "5 × 9 = 45"
+     },
+     {
+      "op": "write",
+      "id": "s5",
+      "text": "12 × 9 = 108"
+     }
+    ]
+   },
+   {
+    "say": "So the smallest angle is 27 degrees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Smallest angle = 27°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "27°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 27 plus 45 plus 108 is 180.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "27 + 45 + 108 = 180"
+     }
+    ]
+   },
+   {
+    "say": "So for angles in a ratio: add the parts, find one part, then count the parts you need. The smallest angle is 27 degrees."
    }
   ]
  },
