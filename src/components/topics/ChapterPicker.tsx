@@ -2,6 +2,7 @@ import ListRow from '@/components/ui/ListRow';
 import Icon from '@/components/ui/Icon';
 import { topicClasses } from '@/data/topicColors';
 import { practiceHrefWithChapter, type ChapterChoice } from '@/lib/chapters/offer';
+import { practiceHrefWithLevel } from '@/lib/practice/level';
 
 // "Pick a chapter" on a topic page (design/next-level/pick-a-chapter.md): the whole
 // topic first, then one row per chapter in teaching order (its name, one line, how
@@ -32,6 +33,11 @@ export interface ChapterPickerProps {
   chapters: ChapterChoice[];
   /** Questions with an animated explanation, by chapter id; absent when there are none. */
   animated?: Record<string, number> | null;
+  /**
+   * The picked level ("Pick a level") and the chapters that have none of it: those rows
+   * open Mixed practice in the chapter instead, and say so. Absent for Mixed.
+   */
+  levelGap?: { name: string; chapters: readonly string[] } | null;
 }
 
 function questionCount(n: number): string {
@@ -45,7 +51,7 @@ export function animatedCount(count: number, animated: number | undefined): stri
   return n === count && count > 1 ? 'All with an animated explanation' : `${n} with an animated explanation`;
 }
 
-export default function ChapterPicker({ topicId, topicName, practiceHref, chapters, animated }: ChapterPickerProps) {
+export default function ChapterPicker({ topicId, topicName, practiceHref, chapters, animated, levelGap }: ChapterPickerProps) {
   const tc = topicClasses(topicId);
   return (
     <section id="pick-a-chapter" aria-labelledby="pick-a-chapter-heading" data-testid="topic-chapters" className="scroll-mt-6">
@@ -62,10 +68,11 @@ export default function ChapterPicker({ topicId, topicName, practiceHref, chapte
         </li>
         {chapters.map((c) => {
           const moving = animatedCount(c.count, animated ? animated[c.id] : undefined);
+          const noLevel = !!levelGap && levelGap.chapters.indexOf(c.id) !== -1;
           return (
             <li key={c.id} data-testid="topic-chapter" data-chapter={c.id}>
               <ListRow
-                href={practiceHrefWithChapter(practiceHref, c.id)}
+                href={practiceHrefWithChapter(noLevel ? practiceHrefWithLevel(practiceHref, null) : practiceHref, c.id)}
                 icon={<span className="font-display text-title text-ink">{c.order}</span>}
                 tileClass={tc.bgWash}
                 title={c.name}
@@ -73,6 +80,11 @@ export default function ChapterPicker({ topicId, topicName, practiceHref, chapte
                   <>
                     {c.blurb}
                     <span className="block text-caption font-bold text-ink-muted mt-0.5">{questionCount(c.count)}</span>
+                    {noLevel && levelGap ? (
+                      <span className="block text-caption font-bold text-ink-muted mt-0.5" data-testid="topic-chapter-no-level">
+                        No {levelGap.name} questions here yet, so this one is Mixed
+                      </span>
+                    ) : null}
                     {moving ? (
                       <span className="flex items-center gap-1 text-caption font-bold text-ink-muted mt-0.5" data-testid="topic-chapter-living">
                         <Icon name="sparkle" size={16} className="shrink-0" />

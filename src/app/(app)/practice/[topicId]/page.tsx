@@ -52,7 +52,7 @@ import type { LadderInfo } from '@/lib/practice/ladderTypes';
 import { ladderAfterAnswer } from '@/lib/practice/ladder';
 import { TOPIC_TREE } from '@/data/topicTree';
 import { chapterForPractice } from '@/lib/chapters/offer';
-import { LEVEL_LABEL, levelForPractice, levelOffers, practiceHrefWithLevel, type LevelOffer, type PracticeLevel } from '@/lib/practice/level';
+import { LEVEL_LABEL, levelForPractice, levelOffers, practiceHrefWithLevel, type LevelCounts, type LevelOffer, type PracticeLevel } from '@/lib/practice/level';
 import { rememberLevelChoice } from '@/components/topics/LevelPicker';
 import { fetchWithRetry, isAbortError } from '@/lib/practice/fetchWithRetry';
 
@@ -220,6 +220,24 @@ export default function PracticePage() {
   const [chapterAllSeen, setChapterAllSeen] = useState(false);
   // "Pick a level": the picked level has no new questions left (the server said so).
   const [levelRunOut, setLevelRunOut] = useState(false);
+  // How many questions each level can serve in this pool (topic or chapter), so the level
+  // select and the level offers never point at an empty level. Null: not known, all offered.
+  const [levelCounts, setLevelCounts] = useState<LevelCounts | null>(null);
+  useEffect(() => {
+    if (!levelOffered) return;
+    let live = true;
+    const sub = subTopicParam ? `&subTopic=${encodeURIComponent(subTopicParam)}` : '';
+    fetch(`/api/practice/level-counts?topicId=${encodeURIComponent(topicId)}${sub}${chapterEncoded}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { counts?: LevelCounts | null } | null) => {
+        if (live && data && data.counts) setLevelCounts(data.counts);
+      })
+      // Not known: every level stays offered, as before.
+      .catch((err) => logError('[practice] level counts', err));
+    return () => {
+      live = false;
+    };
+  }, [levelOffered, topicId, subTopicParam, chapterEncoded]);
   const [streak,   setStreak]   = useState(0);
   const [feedback, setFeedback] = useState('');
 
@@ -1671,7 +1689,7 @@ export default function PracticePage() {
     // (with a picked level) that level has no new questions left.
     if (loadFailed) return <LoadTroubleScreen onTryAgain={() => window.location.reload()} />;
     if (level && levelRunOut) {
-      return <LevelRunOutScreen levelName={LEVEL_LABEL[level]} offers={levelOffers(level)} onPick={practiseAtLevel} />;
+      return <LevelRunOutScreen levelName={LEVEL_LABEL[level]} offers={levelOffers(level, levelCounts)} onPick={practiseAtLevel} />;
     }
     return <NoQuestionsScreen />;
   }
@@ -1782,7 +1800,7 @@ export default function PracticePage() {
         anotherChapterHref={chapter && focusNode ? `/topic/${encodeURIComponent(focusNode.id)}#pick-a-chapter` : undefined}
         levelName={level ? LEVEL_LABEL[level] : undefined}
         levelRunOut={level !== null && levelRunOut}
-        levelOffers={levelOffered ? levelOffers(level) : undefined}
+        levelOffers={levelOffered ? levelOffers(level, levelCounts) : undefined}
         onPickLevel={levelOffered ? practiseAtLevel : undefined}
         shareData={studentId ? {
           studentId,
@@ -1978,6 +1996,7 @@ export default function PracticePage() {
       levelName={level ? LEVEL_LABEL[level] : undefined}
       level={level}
       onPickLevel={levelOffered ? pickLevelInSession : undefined}
+      levelCounts={levelCounts}
       progress={progressStrip}
       help={<AskSparkyButton compact="lap" />}
       right={<><XpChip xp={xp} />{voiceButton}</>}

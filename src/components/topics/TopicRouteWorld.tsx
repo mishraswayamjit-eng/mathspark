@@ -171,6 +171,7 @@ export default function TopicRouteWorld({
   chapters,
   living,
   levelPicker,
+  levelGap,
 }: TopicRouteProps) {
   const family = topicFamily(node.id);
   const standing = standingFor(node, progress);
@@ -193,6 +194,7 @@ export default function TopicRouteWorld({
         practiceHref={practiceHref}
         chapters={chapters}
         animated={living ? living.chapters : null}
+        levelGap={levelGap}
       />
     ) : undefined;
 
