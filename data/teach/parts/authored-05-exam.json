@@ -4066,31 +4066,42 @@
     ]
    },
    {
-    "say": "140 per cent is 16240 rupees, so 1 per cent is 16240 divided by 140, which is 116.",
+    "say": "Cut the starting sum into 5 equal pieces of 20 per cent each. Then 140 per cent is 7 of those pieces.",
+    "board": [
+     {
+      "op": "write",
+      "id": "pc",
+      "text": "100%: 5 pieces of 20%. 140%: 7 pieces.",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "7 pieces are 16240 rupees. One piece is 16240 divided by 7, which is 2320.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "16240 ÷ 140 = 116"
+      "text": "16240 ÷ 7 = 2320"
      },
      {
       "op": "note",
       "line": "s3",
       "target": {
-       "text": "= 116"
+       "text": "= 2320"
       },
-      "text": "1%",
+      "text": "20%",
       "place": "below"
      }
     ]
    },
    {
-    "say": "The starting sum is 100 per cent: 100 times 116 is 11600.",
+    "say": "The starting sum is 5 pieces: 5 times 2320 is 11600.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "100 × 116 = 11600"
+      "text": "5 × 2320 = 11600"
      }
     ]
    },
@@ -4365,31 +4376,42 @@
     ]
    },
    {
-    "say": "150 per cent is 29550 rupees, so 1 per cent is 29550 divided by 150, which is 197.",
+    "say": "Cut the starting sum into 2 equal pieces of 50 per cent each. Then 150 per cent is 3 of those pieces.",
+    "board": [
+     {
+      "op": "write",
+      "id": "pc",
+      "text": "100%: 2 pieces of 50%. 150%: 3 pieces.",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "3 pieces are 29550 rupees. One piece is 29550 divided by 3, which is 9850.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "29550 ÷ 150 = 197"
+      "text": "29550 ÷ 3 = 9850"
      },
      {
       "op": "note",
       "line": "s3",
       "target": {
-       "text": "= 197"
+       "text": "= 9850"
       },
-      "text": "1%",
+      "text": "50%",
       "place": "below"
      }
     ]
    },
    {
-    "say": "The starting sum is 100 per cent: 100 times 197 is 19700.",
+    "say": "The starting sum is 2 pieces: 2 times 9850 is 19700.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "100 × 197 = 19700"
+      "text": "2 × 9850 = 19700"
      }
     ]
    },
@@ -5871,7 +5893,7 @@
      {
       "op": "write",
       "id": "q",
-      "text": "₹17284 after 2 years, ₹22052 after 6 years",
+      "text": "After 2 years: ₹17284. After 6 years: ₹22052.",
       "label": true,
       "tone": "given"
      },
@@ -6008,7 +6030,7 @@
      {
       "op": "write",
       "id": "q",
-      "text": "₹3960 after 4 years, ₹4455 after 7 years",
+      "text": "After 4 years: ₹3960. After 7 years: ₹4455.",
       "label": true,
       "tone": "given"
      },
@@ -6145,7 +6167,7 @@
      {
       "op": "write",
       "id": "q",
-      "text": "₹19668 after 4 years, ₹23244 after 7 years",
+      "text": "After 4 years: ₹19668. After 7 years: ₹23244.",
       "label": true,
       "tone": "given"
      },
@@ -6453,45 +6475,54 @@
     ]
    },
    {
-    "say": "Now the new sum. At 4 per cent for 6 years, what per cent of itself does it earn?",
+    "say": "The new sum must earn 6768 rupees in 6 years. Simple interest is the same every year. What is one year's share?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "4%",
-      "10%",
-      "24%"
+      "6768 × 6",
+      "6768 − 6",
+      "6768 ÷ 6"
      ],
      "answer": 2,
-     "ifNot": "Simple interest earns the same each year: 4 per cent, 6 times over."
+     "ifNot": "The same amount comes every year, so share 6768 equally over the 6 years."
     }
    },
    {
-    "say": "6 times 4 is 24 per cent.",
+    "say": "6768 divided by 6 is 1128 rupees a year.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "6 × 4% = 24%"
+      "text": "6768 ÷ 6 = 1128"
+     },
+     {
+      "op": "note",
+      "line": "s2",
+      "target": {
+       "text": "= 1128"
+      },
+      "text": "1 year",
+      "place": "below"
      }
     ]
    },
    {
-    "say": "So 24 per cent of the new sum is 6768 rupees. 1 per cent is 6768 divided by 24, which is 282.",
+    "say": "At 4 per cent, each 100 rupees earns 4 rupees a year. So 1128 divided by 4 is the number of hundreds: 282.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "6768 ÷ 24 = 282"
+      "text": "1128 ÷ 4 = 282"
      }
     ]
    },
    {
-    "say": "The sum is 100 per cent: 100 times 282 is 28200.",
+    "say": "282 hundreds is 28200 rupees.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "100 × 282 = 28200"
+      "text": "282 × 100 = 28200"
      },
      {
       "op": "write",
@@ -6521,7 +6552,7 @@
     ]
    },
    {
-    "say": "So to match an interest, work it out first, then see what sum earns it at the new rate and time."
+    "say": "So to match an interest, work it out first, then find one year's share and the hundreds that earn it at the new rate."
    }
   ]
  },
@@ -19469,17 +19500,22 @@
     }
    },
    {
-    "say": "144000 divided by 3600 is 40. So the truck goes 40 metres every second.",
+    "say": "144000 divided by 3600 is 40. So its speed is 40 metres per second.",
     "board": [
      {
       "op": "write",
       "id": "c4",
       "text": "144000 ÷ 3600 = 40"
-     },
+     }
+    ]
+   },
+   {
+    "say": "Metres per second means the metres it covers in each second. So the truck covers 40 metres in one second.",
+    "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "144 km/hr = 40 m/s",
+      "text": "Distance in 1 second = 40 m",
       "label": true,
       "tone": "answer"
      },
@@ -19487,7 +19523,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "40 m/s"
+       "text": "40 m"
       },
       "shape": "circle"
      }
@@ -19709,17 +19745,22 @@
     }
    },
    {
-    "say": "126000 divided by 3600 is 35. So the jeep goes 35 metres every second.",
+    "say": "126000 divided by 3600 is 35. So its speed is 35 metres per second.",
     "board": [
      {
       "op": "write",
       "id": "c4",
       "text": "126000 ÷ 3600 = 35"
-     },
+     }
+    ]
+   },
+   {
+    "say": "Metres per second means the metres it covers in each second. So the jeep covers 35 metres in one second.",
+    "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "126 km/hr = 35 m/s",
+      "text": "Distance in 1 second = 35 m",
       "label": true,
       "tone": "answer"
      },
@@ -19727,7 +19768,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "35 m/s"
+       "text": "35 m"
       },
       "shape": "circle"
      }
@@ -19949,17 +19990,22 @@
     }
    },
    {
-    "say": "90000 divided by 3600 is 25. So the car goes 25 metres every second.",
+    "say": "90000 divided by 3600 is 25. So its speed is 25 metres per second.",
     "board": [
      {
       "op": "write",
       "id": "c4",
       "text": "90000 ÷ 3600 = 25"
-     },
+     }
+    ]
+   },
+   {
+    "say": "Metres per second means the metres it covers in each second. So the car covers 25 metres in one second.",
+    "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "90 km/hr = 25 m/s",
+      "text": "Distance in 1 second = 25 m",
       "label": true,
       "tone": "answer"
      },
@@ -19967,7 +20013,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "25 m/s"
+       "text": "25 m"
       },
       "shape": "circle"
      }
@@ -20189,17 +20235,22 @@
     }
    },
    {
-    "say": "54000 divided by 3600 is 15. So the motorcycle goes 15 metres every second.",
+    "say": "54000 divided by 3600 is 15. So its speed is 15 metres per second.",
     "board": [
      {
       "op": "write",
       "id": "c4",
       "text": "54000 ÷ 3600 = 15"
-     },
+     }
+    ]
+   },
+   {
+    "say": "Metres per second means the metres it covers in each second. So the motorcycle covers 15 metres in one second.",
+    "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "54 km/hr = 15 m/s",
+      "text": "Distance in 1 second = 15 m",
       "label": true,
       "tone": "answer"
      },
@@ -20207,7 +20258,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "15 m/s"
+       "text": "15 m"
       },
       "shape": "circle"
      }
@@ -25466,32 +25517,24 @@
     ]
    },
    {
-    "say": "In the whole hours the bus goes 54 times 4, which is 216 kilometres.",
+    "say": "30 minutes is 30 out of the 60 minutes in an hour, so 4 hours 30 minutes is 4.5 hours. Distance is speed times time: 54 times 4.5 is 243 kilometres.",
     "board": [
+     {
+      "op": "write",
+      "id": "d0a",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d0",
+      "text": "4 hours 30 minutes = 4.5 hours",
+      "label": true
+     },
      {
       "op": "write",
       "id": "d1",
-      "text": "54 × 4 = 216"
-     }
-    ]
-   },
-   {
-    "say": "30 minutes is 30 out of 60 minutes of an hour, so the bus goes that part of 54 kilometres: 27.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d2",
-      "text": "54 × 30 ÷ 60 = 27"
-     }
-    ]
-   },
-   {
-    "say": "216 plus 27 is 243 kilometres.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d3",
-      "text": "216 + 27 = 243"
+      "text": "54 × 4.5 = 243"
      }
     ]
    },
@@ -25516,12 +25559,22 @@
     ]
    },
    {
-    "say": "Check with the whole time at once. 4.5 hours times 54 is 243. It matches.",
+    "say": "Check it in two parts. In the 4 whole hours the bus goes 54 times 4, which is 216 kilometres. In 30 minutes it goes 27. Together that is 243.",
     "board": [
      {
       "op": "write",
-      "id": "chk",
-      "text": "4.5 × 54 = 243"
+      "id": "k1",
+      "text": "54 × 4 = 216"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "54 × 30 ÷ 60 = 27"
+     },
+     {
+      "op": "write",
+      "id": "k3",
+      "text": "216 + 27 = 243"
      }
     ]
    },
@@ -25694,32 +25747,24 @@
     ]
    },
    {
-    "say": "In the whole hours the bus goes 64 times 1, which is 64 kilometres.",
+    "say": "30 minutes is 30 out of the 60 minutes in an hour, so 1 hour 30 minutes is 1.5 hours. Distance is speed times time: 64 times 1.5 is 96 kilometres.",
     "board": [
+     {
+      "op": "write",
+      "id": "d0a",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d0",
+      "text": "1 hour 30 minutes = 1.5 hours",
+      "label": true
+     },
      {
       "op": "write",
       "id": "d1",
-      "text": "64 × 1 = 64"
-     }
-    ]
-   },
-   {
-    "say": "30 minutes is 30 out of 60 minutes of an hour, so the bus goes that part of 64 kilometres: 32.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d2",
-      "text": "64 × 30 ÷ 60 = 32"
-     }
-    ]
-   },
-   {
-    "say": "64 plus 32 is 96 kilometres.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d3",
-      "text": "64 + 32 = 96"
+      "text": "64 × 1.5 = 96"
      }
     ]
    },
@@ -25744,12 +25789,22 @@
     ]
    },
    {
-    "say": "Check with the whole time at once. 1.5 hours times 64 is 96. It matches.",
+    "say": "Check it in two parts. In the 1 whole hours the bus goes 64 times 1, which is 64 kilometres. In 30 minutes it goes 32. Together that is 96.",
     "board": [
      {
       "op": "write",
-      "id": "chk",
-      "text": "1.5 × 64 = 96"
+      "id": "k1",
+      "text": "64 × 1 = 64"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "64 × 30 ÷ 60 = 32"
+     },
+     {
+      "op": "write",
+      "id": "k3",
+      "text": "64 + 32 = 96"
      }
     ]
    },
@@ -25905,32 +25960,24 @@
     ]
    },
    {
-    "say": "In the whole hours the bus goes 48 times 3, which is 144 kilometres.",
+    "say": "30 minutes is 30 out of the 60 minutes in an hour, so 3 hours 30 minutes is 3.5 hours. Distance is speed times time: 48 times 3.5 is 168 kilometres.",
     "board": [
+     {
+      "op": "write",
+      "id": "d0a",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d0",
+      "text": "3 hours 30 minutes = 3.5 hours",
+      "label": true
+     },
      {
       "op": "write",
       "id": "d1",
-      "text": "48 × 3 = 144"
-     }
-    ]
-   },
-   {
-    "say": "30 minutes is 30 out of 60 minutes of an hour, so the bus goes that part of 48 kilometres: 24.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d2",
-      "text": "48 × 30 ÷ 60 = 24"
-     }
-    ]
-   },
-   {
-    "say": "144 plus 24 is 168 kilometres.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d3",
-      "text": "144 + 24 = 168"
+      "text": "48 × 3.5 = 168"
      }
     ]
    },
@@ -25955,12 +26002,22 @@
     ]
    },
    {
-    "say": "Check with the whole time at once. 3.5 hours times 48 is 168. It matches.",
+    "say": "Check it in two parts. In the 3 whole hours the bus goes 48 times 3, which is 144 kilometres. In 30 minutes it goes 24. Together that is 168.",
     "board": [
      {
       "op": "write",
-      "id": "chk",
-      "text": "3.5 × 48 = 168"
+      "id": "k1",
+      "text": "48 × 3 = 144"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "48 × 30 ÷ 60 = 24"
+     },
+     {
+      "op": "write",
+      "id": "k3",
+      "text": "144 + 24 = 168"
      }
     ]
    },
@@ -26116,32 +26173,24 @@
     ]
    },
    {
-    "say": "In the whole hours the bus goes 48 times 2, which is 96 kilometres.",
+    "say": "45 minutes is 45 out of the 60 minutes in an hour, so 2 hours 45 minutes is 2.75 hours. Distance is speed times time: 48 times 2.75 is 132 kilometres.",
     "board": [
+     {
+      "op": "write",
+      "id": "d0a",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d0",
+      "text": "2 hours 45 minutes = 2.75 hours",
+      "label": true
+     },
      {
       "op": "write",
       "id": "d1",
-      "text": "48 × 2 = 96"
-     }
-    ]
-   },
-   {
-    "say": "45 minutes is 45 out of 60 minutes of an hour, so the bus goes that part of 48 kilometres: 36.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d2",
-      "text": "48 × 45 ÷ 60 = 36"
-     }
-    ]
-   },
-   {
-    "say": "96 plus 36 is 132 kilometres.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d3",
-      "text": "96 + 36 = 132"
+      "text": "48 × 2.75 = 132"
      }
     ]
    },
@@ -26166,12 +26215,22 @@
     ]
    },
    {
-    "say": "Check with the whole time at once. 2.75 hours times 48 is 132. It matches.",
+    "say": "Check it in two parts. In the 2 whole hours the bus goes 48 times 2, which is 96 kilometres. In 45 minutes it goes 36. Together that is 132.",
     "board": [
      {
       "op": "write",
-      "id": "chk",
-      "text": "2.75 × 48 = 132"
+      "id": "k1",
+      "text": "48 × 2 = 96"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "48 × 45 ÷ 60 = 36"
+     },
+     {
+      "op": "write",
+      "id": "k3",
+      "text": "96 + 36 = 132"
      }
     ]
    },
@@ -29929,19 +29988,19 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A truck at 48 kilometres per hour has a start of 3 hours. Harsh follows at 72 kilometres per hour. We want where or when he catches up.",
+    "say": "A truck at 48 kilometres per hour has a start of 3 hours. Harsh follows the same way at 72 kilometres per hour. We want where or when he catches up.",
     "board": [
      {
       "op": "write",
       "id": "q1",
-      "text": "Truck 48 km/hr, 3 hour start",
+      "text": "Truck 48 km/hr.",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Harsh 72 km/hr, same road",
+      "text": "Harsh starts 3 hours later at 72 km/hr.",
       "label": true,
       "tone": "given"
      }
@@ -30040,19 +30099,19 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A truck at 30 kilometres per hour has a start of 2 hours. Ishita follows at 54 kilometres per hour. We want where or when she catches up.",
+    "say": "A truck at 30 kilometres per hour has a start of 2 hours. Ishita follows the same way at 54 kilometres per hour. We want where or when she catches up.",
     "board": [
      {
       "op": "write",
       "id": "q1",
-      "text": "Truck 30 km/hr, 2 hour start",
+      "text": "Truck 30 km/hr.",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Ishita 54 km/hr, same road",
+      "text": "Ishita starts 2 hours later at 54 km/hr.",
       "label": true,
       "tone": "given"
      }
@@ -30150,19 +30209,19 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A truck at 36 kilometres per hour has a start of 2 hours. Fatima follows at 54 kilometres per hour. We want where or when she catches up.",
+    "say": "A truck at 36 kilometres per hour has a start of 2 hours. Fatima follows the same way at 54 kilometres per hour. We want where or when she catches up.",
     "board": [
      {
       "op": "write",
       "id": "q1",
-      "text": "Truck 36 km/hr, 2 hour start",
+      "text": "Truck 36 km/hr.",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Fatima 54 km/hr, same road",
+      "text": "Fatima starts 2 hours later at 54 km/hr.",
       "label": true,
       "tone": "given"
      }
@@ -30261,19 +30320,19 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A truck at 30 kilometres per hour has a start of 3 hours. Imran follows at 45 kilometres per hour. We want where or when he catches up.",
+    "say": "A truck at 30 kilometres per hour has a start of 3 hours. Imran follows the same way at 45 kilometres per hour. We want where or when he catches up.",
     "board": [
      {
       "op": "write",
       "id": "q1",
-      "text": "Truck 30 km/hr, 3 hour start",
+      "text": "Truck 30 km/hr.",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Imran 45 km/hr, same road",
+      "text": "Imran starts 3 hours later at 45 km/hr.",
       "label": true,
       "tone": "given"
      }
