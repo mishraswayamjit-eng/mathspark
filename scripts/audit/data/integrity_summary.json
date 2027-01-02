@@ -6,16 +6,16 @@
     "rows_default": 1490,
     "no_useful_note": 800,
     "no_useful_note__default": 800,
-    "letter_only_step": 272,
-    "letter_only_step__default": 272,
     "no_real_hint": 764,
     "no_real_hint__default": 764,
+    "letter_only_step": 272,
+    "letter_only_step__default": 272,
+    "steps_lt2": 772,
+    "steps_lt2__default": 772,
     "no_steps": 772,
     "no_steps__default": 772,
     "filler_hint": 772,
     "filler_hint__default": 772,
-    "steps_lt2": 772,
-    "steps_lt2__default": 772,
     "telegraphic": 69,
     "telegraphic__default": 69,
     "duplicate_options": 4,
@@ -26,26 +26,26 @@
     "rows_default": 1606,
     "no_useful_note": 772,
     "no_useful_note__default": 772,
-    "letter_only_step": 244,
-    "letter_only_step__default": 244,
     "no_real_hint": 667,
     "no_real_hint__default": 667,
+    "letter_only_step": 244,
+    "letter_only_step__default": 244,
+    "steps_lt2": 667,
+    "steps_lt2__default": 667,
     "no_steps": 667,
     "no_steps__default": 667,
     "filler_hint": 681,
     "filler_hint__default": 681,
-    "steps_lt2": 667,
-    "steps_lt2__default": 667,
     "telegraphic": 104,
     "telegraphic__default": 104,
     "duplicate_options": 1,
     "duplicate_options__default": 1,
-    "names_other_letter": 25,
-    "names_other_letter__default": 25,
-    "correct_note_contradicts": 25,
-    "correct_note_contradicts__default": 25,
     "wrong_note_praises": 25,
     "wrong_note_praises__default": 25,
+    "correct_note_contradicts": 25,
+    "correct_note_contradicts__default": 25,
+    "names_other_letter": 25,
+    "names_other_letter__default": 25,
     "last_step_no_answer": 14,
     "last_step_no_answer__default": 14
    },
@@ -92,10 +92,10 @@
     "telegraphic__default": 101,
     "duplicate_options": 1,
     "duplicate_options__default": 1,
-    "last_step_no_answer": 4,
-    "last_step_no_answer__default": 4,
     "correct_note_contradicts": 4,
     "correct_note_contradicts__default": 4,
+    "last_step_no_answer": 4,
+    "last_step_no_answer__default": 4,
     "steps_lt2": 482,
     "steps_lt2__default": 482,
     "no_real_hint": 478,
@@ -106,10 +106,10 @@
    "7": {
     "rows": 2272,
     "rows_default": 2272,
-    "last_step_no_answer": 137,
-    "last_step_no_answer__default": 137,
     "steps_lt2": 678,
     "steps_lt2__default": 678,
+    "last_step_no_answer": 137,
+    "last_step_no_answer__default": 137,
     "no_useful_note": 749,
     "no_useful_note__default": 749,
     "filler_hint": 612,
@@ -130,10 +130,10 @@
     "last_step_no_answer__default": 2,
     "no_real_hint": 459,
     "no_real_hint__default": 459,
-    "no_steps": 459,
-    "no_steps__default": 459,
     "steps_lt2": 459,
     "steps_lt2__default": 459,
+    "no_steps": 459,
+    "no_steps__default": 459,
     "letter_only_step": 1,
     "letter_only_step__default": 1
    },
@@ -150,10 +150,10 @@
     "letter_only_step__default": 5,
     "no_real_hint": 461,
     "no_real_hint__default": 461,
-    "no_steps": 461,
-    "no_steps__default": 461,
     "steps_lt2": 461,
-    "steps_lt2__default": 461
+    "steps_lt2__default": 461,
+    "no_steps": 461,
+    "no_steps__default": 461
    }
   },
   "bank_sources": {
@@ -193,102 +193,102 @@
   },
   "drills_all_unique": {
    "questions": 2100,
-   "letter_only_step": 327,
    "no_real_hint": 175,
-   "no_steps": 178,
+   "letter_only_step": 327,
    "telegraphic": 86,
-   "filler_hint": 445,
    "steps_lt2": 272,
+   "no_steps": 178,
+   "filler_hint": 432,
    "no_useful_note": 587,
    "last_step_no_answer": 73,
    "forbidden_word": 2,
    "figure_missing": 6,
    "correct_note_contradicts": 3,
-   "names_other_letter": 2,
-   "wrong_note_praises": 2
+   "wrong_note_praises": 2,
+   "names_other_letter": 2
   },
   "drills_served": {
    "2": {
     "questions": 123,
-    "letter_only_step": 45,
     "no_real_hint": 39,
-    "no_steps": 42,
+    "letter_only_step": 45,
     "telegraphic": 7,
-    "filler_hint": 45,
     "steps_lt2": 42,
+    "no_steps": 42,
+    "filler_hint": 45,
     "no_useful_note": 50,
     "one_above": 45,
     "last_step_no_answer": 3,
-    "names_other_letter": 1,
+    "wrong_note_praises": 1,
     "correct_note_contradicts": 1,
-    "wrong_note_praises": 1
+    "names_other_letter": 1
    },
    "3": {
     "questions": 277,
     "one_below": 119,
-    "letter_only_step": 95,
     "no_real_hint": 88,
-    "no_steps": 91,
+    "letter_only_step": 95,
     "telegraphic": 17,
-    "filler_hint": 102,
     "steps_lt2": 91,
+    "no_steps": 91,
+    "filler_hint": 102,
     "no_useful_note": 125,
     "last_step_no_answer": 4,
     "one_above": 55,
     "figure_missing": 2,
-    "names_other_letter": 2,
+    "wrong_note_praises": 2,
     "correct_note_contradicts": 2,
-    "wrong_note_praises": 2
+    "names_other_letter": 2
    },
    "4": {
     "questions": 347,
     "telegraphic": 14,
     "two_or_more_below": 65,
-    "letter_only_step": 66,
     "no_real_hint": 63,
-    "no_steps": 64,
-    "filler_hint": 85,
+    "letter_only_step": 66,
     "steps_lt2": 64,
+    "no_steps": 64,
+    "filler_hint": 77,
     "no_useful_note": 95,
     "one_above": 127,
     "one_below": 80,
     "forbidden_word": 2,
     "last_step_no_answer": 2,
     "figure_missing": 2,
-    "names_other_letter": 2,
+    "wrong_note_praises": 2,
     "correct_note_contradicts": 2,
-    "wrong_note_praises": 2
+    "names_other_letter": 2
    },
    "5": {
     "questions": 675,
     "one_below": 56,
     "telegraphic": 28,
     "two_or_more_below": 97,
-    "letter_only_step": 114,
     "no_real_hint": 55,
-    "no_steps": 55,
-    "filler_hint": 133,
+    "letter_only_step": 114,
     "steps_lt2": 55,
+    "no_steps": 55,
+    "filler_hint": 125,
     "no_useful_note": 166,
     "one_above": 386,
     "forbidden_word": 2,
     "figure_missing": 2,
     "last_step_no_answer": 1,
-    "names_other_letter": 1,
+    "wrong_note_praises": 1,
     "correct_note_contradicts": 1,
-    "wrong_note_praises": 1
+    "names_other_letter": 1
    },
    "6": {
     "questions": 851,
     "one_below": 95,
-    "filler_hint": 147,
-    "letter_only_step": 102,
     "no_useful_note": 243,
+    "filler_hint": 141,
+    "letter_only_step": 102,
     "two_or_more_below": 81,
     "no_real_hint": 10,
-    "no_steps": 10,
     "telegraphic": 32,
     "steps_lt2": 50,
+    "no_steps": 10,
     "forbidden_word": 1,
     "one_above": 264,
     "last_step_no_answer": 27,
@@ -297,9 +297,9 @@
    "7": {
     "questions": 737,
     "steps_lt2": 65,
-    "filler_hint": 150,
-    "last_step_no_answer": 41,
     "no_useful_note": 230,
+    "last_step_no_answer": 41,
+    "filler_hint": 145,
     "two_or_more_below": 129,
     "one_above": 89,
     "one_below": 237,
@@ -316,7 +316,7 @@
     "steps_lt2": 57,
     "no_useful_note": 171,
     "two_or_more_below": 185,
-    "filler_hint": 130,
+    "filler_hint": 125,
     "last_step_no_answer": 32,
     "letter_only_step": 73,
     "telegraphic": 33,
@@ -330,7 +330,7 @@
     "two_or_more_below": 144,
     "steps_lt2": 30,
     "no_useful_note": 80,
-    "filler_hint": 69,
+    "filler_hint": 67,
     "last_step_no_answer": 14,
     "letter_only_step": 47,
     "telegraphic": 25,
@@ -342,13 +342,8 @@
   "daily": {
    "3": {
     "ids": 2928,
-    "unique": 1294,
-    "no_useful_note": 465,
-    "no_real_hint": 374,
-    "no_steps": 374,
-    "filler_hint": 374,
-    "steps_lt2": 374,
-    "telegraphic": 20
+    "unique": 883,
+    "no_useful_note": 91
    },
    "4": {
     "ids": 2928,
@@ -359,17 +354,17 @@
    "5": {
     "ids": 2928,
     "unique": 1341,
-    "forbidden_word": 2,
     "last_step_no_answer": 4,
-    "telegraphic": 1
+    "telegraphic": 1,
+    "forbidden_word": 2
    },
    "stored_2": {
     "questions": 1485,
-    "letter_only_step": 511,
     "no_real_hint": 489,
+    "letter_only_step": 511,
+    "steps_lt2": 497,
     "no_steps": 497,
     "filler_hint": 511,
-    "steps_lt2": 497,
     "figure_missing": 10,
     "telegraphic": 78,
     "names_other_letter": 25,
@@ -382,22 +377,22 @@
     "letter_only_step": 190,
     "telegraphic": 56,
     "figure_missing": 5,
-    "last_step_no_answer": 1,
-    "steps_lt2": 1
+    "steps_lt2": 1,
+    "last_step_no_answer": 1
    },
    "stored_7": {
     "questions": 1825,
     "steps_lt2": 143,
     "filler_hint": 130,
     "last_step_no_answer": 90,
-    "letter_only_step": 34,
     "telegraphic": 7,
+    "letter_only_step": 34,
     "figure_missing": 2
    },
    "stored_8": {
     "questions": 1555,
-    "filler_hint": 63,
     "steps_lt2": 44,
+    "filler_hint": 63,
     "forbidden_word": 1,
     "figure_missing": 9,
     "letter_only_step": 17,
@@ -406,8 +401,8 @@
    },
    "stored_9": {
     "questions": 985,
-    "filler_hint": 32,
     "steps_lt2": 16,
+    "filler_hint": 32,
     "forbidden_word": 1,
     "last_step_no_answer": 8,
     "figure_missing": 5,
@@ -1862,6 +1857,18 @@
    "BOOST_EXT_G2_PP_05_004_07",
    "BOOST_EXT_G2_PP_05_026_05"
   ],
+  "g2_no_real_hint": [
+   "EXT_G2_PP_01_001",
+   "EXT_G2_PP_01_002",
+   "EXT_G2_PP_01_007",
+   "EXT_G2_PP_01_009",
+   "EXT_G2_PP_01_010",
+   "EXT_G2_PP_01_011",
+   "EXT_G2_PP_01_012",
+   "EXT_G2_PP_01_013",
+   "EXT_G2_PP_01_014",
+   "EXT_G2_PP_01_015"
+  ],
   "g2_letter_only_step": [
    "EXT_G2_PP_01_001",
    "EXT_G2_PP_01_002",
@@ -1874,7 +1881,7 @@
    "EXT_G2_PP_01_014",
    "EXT_G2_PP_01_015"
   ],
-  "g2_no_real_hint": [
+  "g2_steps_lt2": [
    "EXT_G2_PP_01_001",
    "EXT_G2_PP_01_002",
    "EXT_G2_PP_01_007",
@@ -1899,18 +1906,6 @@
    "EXT_G2_PP_01_015"
   ],
   "g2_filler_hint": [
-   "EXT_G2_PP_01_001",
-   "EXT_G2_PP_01_002",
-   "EXT_G2_PP_01_007",
-   "EXT_G2_PP_01_009",
-   "EXT_G2_PP_01_010",
-   "EXT_G2_PP_01_011",
-   "EXT_G2_PP_01_012",
-   "EXT_G2_PP_01_013",
-   "EXT_G2_PP_01_014",
-   "EXT_G2_PP_01_015"
-  ],
-  "g2_steps_lt2": [
    "EXT_G2_PP_01_001",
    "EXT_G2_PP_01_002",
    "EXT_G2_PP_01_007",
@@ -1952,6 +1947,18 @@
    "BOOST_EXT_G3_MF_2015_004_07",
    "BOOST_EXT_G3_MF_2016_002_05"
   ],
+  "g3_no_real_hint": [
+   "EXT_G3_MF_2008_001",
+   "EXT_G3_MF_2008_002",
+   "EXT_G3_MF_2008_003",
+   "EXT_G3_MF_2008_004",
+   "EXT_G3_MF_2008_005",
+   "EXT_G3_MF_2008_007",
+   "EXT_G3_MF_2008_008",
+   "EXT_G3_MF_2008_009",
+   "EXT_G3_MF_2008_010",
+   "EXT_G3_MF_2008_011"
+  ],
   "g3_letter_only_step": [
    "EXT_G3_MF_2008_001",
    "EXT_G3_MF_2008_002",
@@ -1964,7 +1971,7 @@
    "EXT_G3_MF_2008_010",
    "EXT_G3_MF_2008_011"
   ],
-  "g3_no_real_hint": [
+  "g3_steps_lt2": [
    "EXT_G3_MF_2008_001",
    "EXT_G3_MF_2008_002",
    "EXT_G3_MF_2008_003",
@@ -2000,18 +2007,6 @@
    "EXT_G3_MF_2008_010",
    "EXT_G3_MF_2008_011"
   ],
-  "g3_steps_lt2": [
-   "EXT_G3_MF_2008_001",
-   "EXT_G3_MF_2008_002",
-   "EXT_G3_MF_2008_003",
-   "EXT_G3_MF_2008_004",
-   "EXT_G3_MF_2008_005",
-   "EXT_G3_MF_2008_007",
-   "EXT_G3_MF_2008_008",
-   "EXT_G3_MF_2008_009",
-   "EXT_G3_MF_2008_010",
-   "EXT_G3_MF_2008_011"
-  ],
   "g3_telegraphic": [
    "EXT_G3_MF_2008_007",
    "EXT_G3_MF_2008_010",
@@ -2027,7 +2022,7 @@
   "g3_duplicate_options": [
    "EXT_G3_MF_2012_008"
   ],
-  "g3_names_other_letter": [
+  "g3_wrong_note_praises": [
    "EXT_G3_MF_2014_004",
    "EXT_G3_MF_2014_005",
    "EXT_G3_MF_2014_006",
@@ -2051,7 +2046,7 @@
    "EXT_G3_MF_2014_014",
    "EXT_G3_MF_2016_004"
   ],
-  "g3_wrong_note_praises": [
+  "g3_names_other_letter": [
    "EXT_G3_MF_2014_004",
    "EXT_G3_MF_2014_005",
    "EXT_G3_MF_2014_006",
@@ -2189,13 +2184,13 @@
   "g6_duplicate_options": [
    "EXT_G6_FP_2016_007"
   ],
-  "g6_last_step_no_answer": [
+  "g6_correct_note_contradicts": [
    "EXT_G6_FP_2023_037",
    "EXT_G6_FP_2023_038",
    "EXT_G6_FP_2023_039",
    "EXT_G6_FP_2023_040"
   ],
-  "g6_correct_note_contradicts": [
+  "g6_last_step_no_answer": [
    "EXT_G6_FP_2023_037",
    "EXT_G6_FP_2023_038",
    "EXT_G6_FP_2023_039",
@@ -2237,7 +2232,7 @@
    "VAR_G6_vary_angles_V148",
    "VAR_G6_vary_angles_V167"
   ],
-  "g7_last_step_no_answer": [
+  "g7_steps_lt2": [
    "EXT_G7_WS_CH01_001",
    "EXT_G7_WS_CH01_002",
    "EXT_G7_WS_CH01_003",
@@ -2249,7 +2244,7 @@
    "EXT_G7_WS_CH03_002",
    "EXT_G7_WS_CH03_003"
   ],
-  "g7_steps_lt2": [
+  "g7_last_step_no_answer": [
    "EXT_G7_WS_CH01_001",
    "EXT_G7_WS_CH01_002",
    "EXT_G7_WS_CH01_003",
@@ -2349,7 +2344,7 @@
    "VAR_G8_vary_equation_V131",
    "VAR_G8_vary_equation_V134"
   ],
-  "g8_no_steps": [
+  "g8_steps_lt2": [
    "VAR_G8_vary_equation_V10",
    "VAR_G8_vary_equation_V106",
    "VAR_G8_vary_equation_V11",
@@ -2361,7 +2356,7 @@
    "VAR_G8_vary_equation_V131",
    "VAR_G8_vary_equation_V134"
   ],
-  "g8_steps_lt2": [
+  "g8_no_steps": [
    "VAR_G8_vary_equation_V10",
    "VAR_G8_vary_equation_V106",
    "VAR_G8_vary_equation_V11",
@@ -2422,6 +2417,18 @@
    "VAR_G9_vary_equation_V11",
    "VAR_G9_vary_equation_V110"
   ],
+  "g9_steps_lt2": [
+   "VAR_G9_vary_equation_V03",
+   "VAR_G9_vary_equation_V09",
+   "VAR_G9_vary_equation_V100",
+   "VAR_G9_vary_equation_V104",
+   "VAR_G9_vary_equation_V105",
+   "VAR_G9_vary_equation_V106",
+   "VAR_G9_vary_equation_V107",
+   "VAR_G9_vary_equation_V108",
+   "VAR_G9_vary_equation_V11",
+   "VAR_G9_vary_equation_V110"
+  ],
   "g9_no_steps": [
    "VAR_G9_vary_equation_V03",
    "VAR_G9_vary_equation_V09",
@@ -2434,17 +2441,17 @@
    "VAR_G9_vary_equation_V11",
    "VAR_G9_vary_equation_V110"
   ],
-  "g9_steps_lt2": [
-   "VAR_G9_vary_equation_V03",
-   "VAR_G9_vary_equation_V09",
-   "VAR_G9_vary_equation_V100",
-   "VAR_G9_vary_equation_V104",
-   "VAR_G9_vary_equation_V105",
-   "VAR_G9_vary_equation_V106",
-   "VAR_G9_vary_equation_V107",
-   "VAR_G9_vary_equation_V108",
-   "VAR_G9_vary_equation_V11",
-   "VAR_G9_vary_equation_V110"
+  "drill_g2_no_real_hint": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
   ],
   "drill_g2_letter_only_step": [
    "EXT_G2_PP_07_013",
@@ -2458,7 +2465,16 @@
    "EXT_G3_MF_2012_002",
    "EXT_G2_PP_01_029"
   ],
-  "drill_g2_no_real_hint": [
+  "drill_g2_telegraphic": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2021_010",
+   "EXT_G3_MF_2024_014",
+   "EXT_G3_MF_2019_005",
+   "EXT_G2_PP_04_035",
+   "EXT_G2_PP_04_027"
+  ],
+  "drill_g2_steps_lt2": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2482,28 +2498,7 @@
    "EXT_G3_MF_2012_002",
    "EXT_G2_PP_01_029"
   ],
-  "drill_g2_telegraphic": [
-   "EXT_G2_PP_07_013",
-   "EXT_G2_PP_01_023",
-   "EXT_G3_MF_2021_010",
-   "EXT_G3_MF_2024_014",
-   "EXT_G3_MF_2019_005",
-   "EXT_G2_PP_04_035",
-   "EXT_G2_PP_04_027"
-  ],
   "drill_g2_filler_hint": [
-   "EXT_G2_PP_07_013",
-   "EXT_G2_PP_05_034",
-   "EXT_G2_PP_05_018",
-   "EXT_G2_PP_05_020",
-   "EXT_G2_PP_01_023",
-   "EXT_G3_MF_2018_004",
-   "EXT_G2_PP_05_033",
-   "EXT_G2_PP_01_039",
-   "EXT_G3_MF_2012_002",
-   "EXT_G2_PP_01_029"
-  ],
-  "drill_g2_steps_lt2": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2532,26 +2527,14 @@
    "EXT_G3_MF_2024_007",
    "EXT_G3_MF_2024_014"
   ],
-  "drill_g2_names_other_letter": [
+  "drill_g2_wrong_note_praises": [
    "EXT_G3_MF_2018_008"
   ],
   "drill_g2_correct_note_contradicts": [
    "EXT_G3_MF_2018_008"
   ],
-  "drill_g2_wrong_note_praises": [
+  "drill_g2_names_other_letter": [
    "EXT_G3_MF_2018_008"
-  ],
-  "drill_g3_letter_only_step": [
-   "EXT_G2_PP_07_013",
-   "EXT_G2_PP_05_034",
-   "EXT_G2_PP_05_018",
-   "EXT_G2_PP_05_020",
-   "EXT_G2_PP_01_023",
-   "EXT_G3_MF_2018_004",
-   "EXT_G2_PP_05_033",
-   "EXT_G2_PP_01_039",
-   "EXT_G3_MF_2012_002",
-   "EXT_G2_PP_01_029"
   ],
   "drill_g3_no_real_hint": [
    "EXT_G2_PP_07_013",
@@ -2565,7 +2548,7 @@
    "EXT_G3_MF_2012_002",
    "EXT_G2_PP_01_029"
   ],
-  "drill_g3_no_steps": [
+  "drill_g3_letter_only_step": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2589,7 +2572,7 @@
    "EXT_G3_MF_2024_008",
    "EXT_G3_MF_2016_013"
   ],
-  "drill_g3_filler_hint": [
+  "drill_g3_steps_lt2": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2601,7 +2584,19 @@
    "EXT_G3_MF_2012_002",
    "EXT_G2_PP_01_029"
   ],
-  "drill_g3_steps_lt2": [
+  "drill_g3_no_steps": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g3_filler_hint": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2635,7 +2630,7 @@
    "EXT_G2_PP_03_005",
    "EXT_G3_MF_2011_010"
   ],
-  "drill_g3_names_other_letter": [
+  "drill_g3_wrong_note_praises": [
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
@@ -2643,7 +2638,7 @@
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
-  "drill_g3_wrong_note_praises": [
+  "drill_g3_names_other_letter": [
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
@@ -2659,6 +2654,18 @@
    "EXT_G4_FP_2025_015",
    "EXT_G4_FP_2024_011"
   ],
+  "drill_g4_no_real_hint": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
   "drill_g4_letter_only_step": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
@@ -2671,7 +2678,7 @@
    "EXT_G2_PP_03_006",
    "EXT_G2_PP_07_001"
   ],
-  "drill_g4_no_real_hint": [
+  "drill_g4_steps_lt2": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
    "EXT_G2_PP_03_033",
@@ -2696,18 +2703,6 @@
    "EXT_G2_PP_07_001"
   ],
   "drill_g4_filler_hint": [
-   "EXT_G2_PP_03_002",
-   "EXT_G2_PP_04_003",
-   "EXT_G2_PP_03_033",
-   "EXT_G2_PP_05_028",
-   "EXT_G3_MF_2009_010",
-   "EXT_G5_WS_01_009",
-   "EXT_G2_PP_05_004",
-   "EXT_G2_PP_02_050",
-   "EXT_G2_PP_03_047",
-   "EXT_G2_PP_03_006"
-  ],
-  "drill_g4_steps_lt2": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
    "EXT_G2_PP_03_033",
@@ -2743,7 +2738,7 @@
    "EXT_G2_PP_03_005",
    "EXT_G3_MF_2011_010"
   ],
-  "drill_g4_names_other_letter": [
+  "drill_g4_wrong_note_praises": [
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
@@ -2751,7 +2746,7 @@
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
-  "drill_g4_wrong_note_praises": [
+  "drill_g4_names_other_letter": [
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
@@ -2767,6 +2762,18 @@
    "EXT_G6_FP_2017_023",
    "EXT_G3_MF_2019_011"
   ],
+  "drill_g5_no_real_hint": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
   "drill_g5_letter_only_step": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
@@ -2779,7 +2786,7 @@
    "EXT_G2_PP_03_006",
    "EXT_G2_PP_07_001"
   ],
-  "drill_g5_no_real_hint": [
+  "drill_g5_steps_lt2": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
    "EXT_G2_PP_03_033",
@@ -2804,18 +2811,6 @@
    "EXT_G2_PP_07_001"
   ],
   "drill_g5_filler_hint": [
-   "EXT_G2_PP_03_002",
-   "EXT_G2_PP_04_003",
-   "EXT_G2_PP_03_033",
-   "EXT_G2_PP_05_028",
-   "EXT_G3_MF_2009_010",
-   "EXT_G5_WS_01_009",
-   "EXT_G2_PP_05_004",
-   "EXT_G2_PP_02_050",
-   "EXT_G2_PP_03_047",
-   "EXT_G2_PP_03_006"
-  ],
-  "drill_g5_steps_lt2": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
    "EXT_G2_PP_03_033",
@@ -2850,38 +2845,14 @@
   "drill_g5_last_step_no_answer": [
    "EXT_G3_MF_2024_008"
   ],
-  "drill_g5_names_other_letter": [
+  "drill_g5_wrong_note_praises": [
    "EXT_G3_MF_2016_013"
   ],
   "drill_g5_correct_note_contradicts": [
    "EXT_G3_MF_2016_013"
   ],
-  "drill_g5_wrong_note_praises": [
+  "drill_g5_names_other_letter": [
    "EXT_G3_MF_2016_013"
-  ],
-  "drill_g6_filler_hint": [
-   "EXT_G6_FP_2023_011",
-   "EXT_G6_FP_2016_002",
-   "EXT_G6_FP_2020_016",
-   "EXT_G6_FP_2019_010",
-   "EXT_G4_WS2_CH14_007",
-   "EXT_G6_FP_2016_031",
-   "EXT_G6_FP_2017_024",
-   "EXT_G3_MF_2009_003",
-   "EXT_G6_FP_2019_005",
-   "EXT_G5_WS_B7_021"
-  ],
-  "drill_g6_letter_only_step": [
-   "EXT_G6_FP_2023_011",
-   "EXT_G6_FP_2016_002",
-   "EXT_G6_FP_2020_016",
-   "EXT_G6_FP_2019_010",
-   "EXT_G6_FP_2016_031",
-   "EXT_G6_FP_2017_024",
-   "EXT_G3_MF_2009_003",
-   "EXT_G6_FP_2019_005",
-   "EXT_G6_FP_2016_010",
-   "EXT_G6_FP_2020_019"
   ],
   "drill_g6_no_useful_note": [
    "EXT_G6_FP_2023_011",
@@ -2895,19 +2866,31 @@
    "EXT_G6_FP_2016_010",
    "EXT_G6_FP_2020_019"
   ],
-  "drill_g6_no_real_hint": [
+  "drill_g6_filler_hint": [
+   "EXT_G6_FP_2023_011",
+   "EXT_G6_FP_2016_002",
+   "EXT_G6_FP_2020_016",
+   "EXT_G6_FP_2019_010",
+   "EXT_G4_WS2_CH14_007",
+   "EXT_G6_FP_2016_031",
+   "EXT_G6_FP_2017_024",
    "EXT_G3_MF_2009_003",
-   "EXT_G2_PP_04_012",
-   "EXT_G4_FP_2021_032",
-   "EXT_G3_MF_2014_015",
-   "EXT_G3_MF_2016_009",
-   "EXT_G4_FP_2020_006",
-   "EXT_G2_PP_01_024",
-   "EXT_G2_PP_05_011",
-   "EXT_G2_PP_03_022",
-   "EXT_G3_MF_2021_003"
+   "EXT_G6_FP_2019_005",
+   "EXT_G6_FP_2016_010"
   ],
-  "drill_g6_no_steps": [
+  "drill_g6_letter_only_step": [
+   "EXT_G6_FP_2023_011",
+   "EXT_G6_FP_2016_002",
+   "EXT_G6_FP_2020_016",
+   "EXT_G6_FP_2019_010",
+   "EXT_G6_FP_2016_031",
+   "EXT_G6_FP_2017_024",
+   "EXT_G3_MF_2009_003",
+   "EXT_G6_FP_2019_005",
+   "EXT_G6_FP_2016_010",
+   "EXT_G6_FP_2020_019"
+  ],
+  "drill_g6_no_real_hint": [
    "EXT_G3_MF_2009_003",
    "EXT_G2_PP_04_012",
    "EXT_G4_FP_2021_032",
@@ -2943,6 +2926,18 @@
    "EXT_G7_WS_CH12_002",
    "EXT_G7_WS_CH08_006"
   ],
+  "drill_g6_no_steps": [
+   "EXT_G3_MF_2009_003",
+   "EXT_G2_PP_04_012",
+   "EXT_G4_FP_2021_032",
+   "EXT_G3_MF_2014_015",
+   "EXT_G3_MF_2016_009",
+   "EXT_G4_FP_2020_006",
+   "EXT_G2_PP_01_024",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022",
+   "EXT_G3_MF_2021_003"
+  ],
   "drill_g6_forbidden_word": [
    "EXT_G5_WS_B4_021"
   ],
@@ -2973,17 +2968,17 @@
    "EXT_G7_WS_CH15_007",
    "EXT_G7_WS_CH23_003"
   ],
-  "drill_g7_filler_hint": [
+  "drill_g7_no_useful_note": [
    "EXT_G7_WS_CH25_005",
-   "EXT_G5_WS_B5_008",
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH28_001",
    "EXT_G7_WS_CH08_006",
+   "EXT_G7_WS_CH12_008",
    "EXT_G7_WS_CH15_007",
    "EXT_G7_WS_CH23_003",
    "EXT_G7_WS_CH03_001",
-   "EXT_G7_WS_CH03_003",
-   "EXT_G5_WS_B7_031",
-   "EXT_G4_WS2_CH11_006",
-   "EXT_G4_WS2_CH11_007"
+   "EXT_G7_WS_CH03_003"
   ],
   "drill_g7_last_step_no_answer": [
    "EXT_G7_WS_CH25_005",
@@ -2997,17 +2992,17 @@
    "EXT_G7_WS_CH13_003",
    "EXT_G7_WS_CH29_006"
   ],
-  "drill_g7_no_useful_note": [
+  "drill_g7_filler_hint": [
    "EXT_G7_WS_CH25_005",
-   "EXT_G7_WS_CH11_002",
-   "EXT_G7_WS_CH01_001",
-   "EXT_G7_WS_CH28_001",
    "EXT_G7_WS_CH08_006",
-   "EXT_G7_WS_CH12_008",
    "EXT_G7_WS_CH15_007",
    "EXT_G7_WS_CH23_003",
    "EXT_G7_WS_CH03_001",
-   "EXT_G7_WS_CH03_003"
+   "EXT_G7_WS_CH03_003",
+   "EXT_G4_WS2_CH11_006",
+   "EXT_G4_WS2_CH11_007",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G4_WS2_CH11_003"
   ],
   "drill_g7_letter_only_step": [
    "EXT_G8_MF_2020_006",
@@ -3079,7 +3074,6 @@
    "EXT_G7_WS_CH03_002"
   ],
   "drill_g8_filler_hint": [
-   "EXT_G5_WS_B5_008",
    "EXT_G9_MF_2020_007",
    "EXT_G7_WS_CH15_007",
    "EXT_G7_WS_CH08_006",
@@ -3088,7 +3082,8 @@
    "EXT_G9_MF_2023_001",
    "EXT_G7_WS_CH03_001",
    "EXT_G7_WS_CH03_003",
-   "EXT_G5_WS_B7_031"
+   "EXT_G4_WS2_CH11_006",
+   "EXT_G4_WS2_CH11_007"
   ],
   "drill_g8_last_step_no_answer": [
    "EXT_G7_WS_CH01_001",
@@ -3178,16 +3173,16 @@
    "EXT_G9_MF_2022_014"
   ],
   "drill_g9_filler_hint": [
-   "EXT_G5_WS_B5_008",
    "EXT_G9_MF_2020_007",
    "EXT_G7_WS_CH15_007",
    "EXT_G7_WS_CH08_006",
    "EXT_G9_MF_2022_006",
    "EXT_G7_WS_CH23_003",
    "EXT_G9_MF_2023_001",
-   "EXT_G5_WS_B5_011",
    "EXT_G7_WS_CH18_001",
-   "EXT_G7_WS_CH18_010"
+   "EXT_G7_WS_CH18_010",
+   "EXT_G7_WS_CH20_005",
+   "EXT_G7_WS_CH18_002"
   ],
   "drill_g9_last_step_no_answer": [
    "EXT_G7_WS_CH01_001",
@@ -3251,76 +3246,16 @@
    "EXT_G3_MF_2023_003"
   ],
   "daily_g3_no_useful_note": [
-   "BOOST_EXT_G3_MF_2021_003_05",
-   "VAR_G3_vary_perimeter_area_V152",
-   "VAR_G3_vary_perimeter_area_V333",
-   "VAR2_EXT_G3_MF_2021_003_02",
-   "VAR_G3_vary_bodmas_V464",
-   "VAR_G3_vary_addition_subtraction_V406",
+   "VAR2_EXT_G3_MF_2018_002_04",
+   "VAR2_EXT_G3_MF_2017_006_02",
+   "VAR2_EXT_G3_MF_2016_002_04",
    "BOOST_EXT_G3_MF_2018_002_06",
-   "VAR_G3_vary_bodmas_V194",
-   "VAR_G3_vary_bodmas_V471",
-   "VAR_G3_vary_perimeter_area_V97"
-  ],
-  "daily_g3_no_real_hint": [
-   "VAR_G3_vary_perimeter_area_V152",
-   "VAR_G3_vary_perimeter_area_V333",
-   "VAR_G3_vary_bodmas_V464",
-   "VAR_G3_vary_addition_subtraction_V406",
-   "VAR_G3_vary_bodmas_V194",
-   "VAR_G3_vary_bodmas_V471",
-   "VAR_G3_vary_perimeter_area_V97",
-   "VAR_G3_vary_bodmas_V121",
-   "VAR_G3_vary_perimeter_area_V96",
-   "VAR_G3_vary_bodmas_V192"
-  ],
-  "daily_g3_no_steps": [
-   "VAR_G3_vary_perimeter_area_V152",
-   "VAR_G3_vary_perimeter_area_V333",
-   "VAR_G3_vary_bodmas_V464",
-   "VAR_G3_vary_addition_subtraction_V406",
-   "VAR_G3_vary_bodmas_V194",
-   "VAR_G3_vary_bodmas_V471",
-   "VAR_G3_vary_perimeter_area_V97",
-   "VAR_G3_vary_bodmas_V121",
-   "VAR_G3_vary_perimeter_area_V96",
-   "VAR_G3_vary_bodmas_V192"
-  ],
-  "daily_g3_filler_hint": [
-   "VAR_G3_vary_perimeter_area_V152",
-   "VAR_G3_vary_perimeter_area_V333",
-   "VAR_G3_vary_bodmas_V464",
-   "VAR_G3_vary_addition_subtraction_V406",
-   "VAR_G3_vary_bodmas_V194",
-   "VAR_G3_vary_bodmas_V471",
-   "VAR_G3_vary_perimeter_area_V97",
-   "VAR_G3_vary_bodmas_V121",
-   "VAR_G3_vary_perimeter_area_V96",
-   "VAR_G3_vary_bodmas_V192"
-  ],
-  "daily_g3_steps_lt2": [
-   "VAR_G3_vary_perimeter_area_V152",
-   "VAR_G3_vary_perimeter_area_V333",
-   "VAR_G3_vary_bodmas_V464",
-   "VAR_G3_vary_addition_subtraction_V406",
-   "VAR_G3_vary_bodmas_V194",
-   "VAR_G3_vary_bodmas_V471",
-   "VAR_G3_vary_perimeter_area_V97",
-   "VAR_G3_vary_bodmas_V121",
-   "VAR_G3_vary_perimeter_area_V96",
-   "VAR_G3_vary_bodmas_V192"
-  ],
-  "daily_g3_telegraphic": [
-   "VAR_G3_vary_addition_subtraction_V486",
-   "VAR_G3_vary_addition_subtraction_V268",
-   "VAR_G3_vary_addition_subtraction_V200",
-   "VAR_G3_vary_addition_subtraction_V472",
-   "VAR_G3_vary_addition_subtraction_V100",
-   "VAR_G3_vary_addition_subtraction_V126",
-   "VAR_G3_vary_addition_subtraction_V143",
-   "VAR_G3_vary_addition_subtraction_V182",
-   "VAR_G3_vary_addition_subtraction_V494",
-   "VAR_G3_vary_addition_subtraction_V212"
+   "BOOST_EXT_G3_MF_2020_005_07",
+   "BOOST_EXT_G3_MF_2021_003_05",
+   "BOOST_EXT_G3_MF_2019_008_05",
+   "BOOST_EXT_G3_MF_2017_010_07",
+   "BOOST_EXT_G3_MF_2018_006_06",
+   "VAR2_EXT_G3_MF_2008_011_04_p2b"
   ],
   "daily_g4_no_useful_note": [
    "Q_DH_016"
@@ -3328,18 +3263,30 @@
   "daily_g4_last_step_no_answer": [
    "Q_CH09_015"
   ],
-  "daily_g5_forbidden_word": [
-   "EXT_G5_WS_B4_021",
-   "EXT_G5_WS_B3_018"
-  ],
   "daily_g5_last_step_no_answer": [
-   "EXT_G5_WS_B4_023",
-   "EXT_G5_WS_B4_025",
    "EXT_G5_WS_B4_024",
-   "EXT_G5_WS_B2_005"
+   "EXT_G5_WS_B4_025",
+   "EXT_G5_WS_B2_005",
+   "EXT_G5_WS_B4_023"
   ],
   "daily_g5_telegraphic": [
    "EXT_G5_WS_B6_022"
+  ],
+  "daily_g5_forbidden_word": [
+   "EXT_G5_WS_B3_018",
+   "EXT_G5_WS_B4_021"
+  ],
+  "daily_stored_g2_no_real_hint": [
+   "EXT_G3_MF_2015_006",
+   "EXT_G3_MF_2012_001",
+   "EXT_G3_MF_2009_008",
+   "EXT_G3_MF_2011_003",
+   "EXT_G2_PP_04_023",
+   "EXT_G2_PP_05_031",
+   "EXT_G3_MF_2023_014",
+   "EXT_G3_MF_2019_003",
+   "EXT_G3_MF_2011_012",
+   "EXT_G3_MF_2021_014"
   ],
   "daily_stored_g2_letter_only_step": [
    "EXT_G3_MF_2015_006",
@@ -3353,7 +3300,7 @@
    "EXT_G3_MF_2011_012",
    "EXT_G3_MF_2021_014"
   ],
-  "daily_stored_g2_no_real_hint": [
+  "daily_stored_g2_steps_lt2": [
    "EXT_G3_MF_2015_006",
    "EXT_G3_MF_2012_001",
    "EXT_G3_MF_2009_008",
@@ -3378,18 +3325,6 @@
    "EXT_G3_MF_2021_014"
   ],
   "daily_stored_g2_filler_hint": [
-   "EXT_G3_MF_2015_006",
-   "EXT_G3_MF_2012_001",
-   "EXT_G3_MF_2009_008",
-   "EXT_G3_MF_2011_003",
-   "EXT_G2_PP_04_023",
-   "EXT_G2_PP_05_031",
-   "EXT_G3_MF_2023_014",
-   "EXT_G3_MF_2019_003",
-   "EXT_G3_MF_2011_012",
-   "EXT_G3_MF_2021_014"
-  ],
-  "daily_stored_g2_steps_lt2": [
    "EXT_G3_MF_2015_006",
    "EXT_G3_MF_2012_001",
    "EXT_G3_MF_2009_008",
@@ -3495,10 +3430,10 @@
    "EXT_G6_FP_2024_017",
    "EXT_G6_FP_2025_026"
   ],
-  "daily_stored_g6_last_step_no_answer": [
+  "daily_stored_g6_steps_lt2": [
    "EXT_G6_FP_2023_038"
   ],
-  "daily_stored_g6_steps_lt2": [
+  "daily_stored_g6_last_step_no_answer": [
    "EXT_G6_FP_2023_038"
   ],
   "daily_stored_g7_steps_lt2": [
@@ -3537,6 +3472,15 @@
    "EXT_G7_WS_CH29_006",
    "EXT_G8_MF_2022_006"
   ],
+  "daily_stored_g7_telegraphic": [
+   "EXT_G6_FP_2020_031",
+   "EXT_G6_FP_2019_040",
+   "EXT_G6_FP_2018_023",
+   "EXT_G6_FP_2019_017",
+   "EXT_G6_FP_2016_009",
+   "EXT_G6_FP_2021_016",
+   "EXT_G6_FP_2016_022"
+  ],
   "daily_stored_g7_letter_only_step": [
    "EXT_G6_FP_2020_031",
    "EXT_G6_FP_2019_040",
@@ -3549,30 +3493,9 @@
    "EXT_G6_FP_2018_023",
    "EXT_G6_FP_2024_018"
   ],
-  "daily_stored_g7_telegraphic": [
-   "EXT_G6_FP_2020_031",
-   "EXT_G6_FP_2019_040",
-   "EXT_G6_FP_2018_023",
-   "EXT_G6_FP_2019_017",
-   "EXT_G6_FP_2016_009",
-   "EXT_G6_FP_2021_016",
-   "EXT_G6_FP_2016_022"
-  ],
   "daily_stored_g7_figure_missing": [
    "EXT_G8_MF_2021_004",
    "EXT_G8_MF_2022_008"
-  ],
-  "daily_stored_g8_filler_hint": [
-   "EXT_G7_WS_CH14_005",
-   "EXT_G9_MF_2020_008",
-   "EXT_G9_MF_2020_009",
-   "EXT_G9_MF_2020_002",
-   "EXT_G7_WS_CH14_012",
-   "EXT_G9_MF_2023_014",
-   "EXT_G6_FP_2024_035",
-   "EXT_G7_WS_CH14_010",
-   "EXT_G9_MF_2024_011",
-   "EXT_G7_WS_CH15_011"
   ],
   "daily_stored_g8_steps_lt2": [
    "EXT_G7_WS_CH14_005",
@@ -3585,6 +3508,18 @@
    "EXT_G7_WS_CH05_002",
    "EXT_G7_WS_CH14_009",
    "EXT_G7_WS_CH11_003"
+  ],
+  "daily_stored_g8_filler_hint": [
+   "EXT_G7_WS_CH14_005",
+   "EXT_G9_MF_2020_008",
+   "EXT_G9_MF_2020_009",
+   "EXT_G9_MF_2020_002",
+   "EXT_G7_WS_CH14_012",
+   "EXT_G9_MF_2023_014",
+   "EXT_G6_FP_2024_035",
+   "EXT_G7_WS_CH14_010",
+   "EXT_G9_MF_2024_011",
+   "EXT_G7_WS_CH15_011"
   ],
   "daily_stored_g8_forbidden_word": [
    "EXT_G9_MF_2020_005"
@@ -3628,18 +3563,6 @@
    "EXT_G6_FP_2019_040",
    "EXT_G6_FP_2020_031"
   ],
-  "daily_stored_g9_filler_hint": [
-   "EXT_G7_WS_CH15_011",
-   "EXT_G9_MF_2020_002",
-   "EXT_G9_MF_2024_008",
-   "EXT_G9_MF_2024_011",
-   "EXT_G9_MF_2024_010",
-   "EXT_G7_WS_CH14_005",
-   "EXT_G9_MF_2022_003",
-   "EXT_G9_MF_2022_010",
-   "EXT_G9_MF_2020_009",
-   "EXT_G7_WS_CH14_009"
-  ],
   "daily_stored_g9_steps_lt2": [
    "EXT_G7_WS_CH15_011",
    "EXT_G7_WS_CH16_004",
@@ -3651,6 +3574,18 @@
    "EXT_G7_WS_CH14_012",
    "EXT_G7_WS_CH16_001",
    "EXT_G7_WS_CH14_010"
+  ],
+  "daily_stored_g9_filler_hint": [
+   "EXT_G7_WS_CH15_011",
+   "EXT_G9_MF_2020_002",
+   "EXT_G9_MF_2024_008",
+   "EXT_G9_MF_2024_011",
+   "EXT_G9_MF_2024_010",
+   "EXT_G7_WS_CH14_005",
+   "EXT_G9_MF_2022_003",
+   "EXT_G9_MF_2022_010",
+   "EXT_G9_MF_2020_009",
+   "EXT_G7_WS_CH14_009"
   ],
   "daily_stored_g9_forbidden_word": [
    "EXT_G9_MF_2020_005"
