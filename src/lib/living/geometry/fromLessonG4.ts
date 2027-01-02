@@ -433,6 +433,9 @@ function circleFromLesson(questionId: string, beats: TeachBeat[], correctOptionT
   const ask = (ASKED.exec(stated)?.[0] ?? '?').replace(/^\w/, (ch) => ch.toUpperCase());
   if (circumference) {
     if (want === 'radius' || want === 'diameter') input = { id: questionId, kind: 'circleBack', circumference, backTo: want, ask };
+    // The area from the circumference: the scene goes back to the radius and hands back to the
+    // lesson where it writes the radius; the lesson works the area itself.
+    else if (want === 'area') { input = { id: questionId, kind: 'circleBack', circumference, backTo: 'radius', ask: '?' }; handBackOnly = true; }
   } else if (want === 'diameter' && radius) input = { id: questionId, kind: 'circleDia', radius, ask };
   else if (want === 'radius' && diameter) input = { id: questionId, kind: 'circleRad', diameter, ask };
   else if (want === 'circumference') input = { id: questionId, kind: 'circleRim', ...(radius ? { radius } : {}), ...(diameter ? { diameter } : {}), ask };
@@ -446,6 +449,13 @@ function circleFromLesson(questionId: string, beats: TeachBeat[], correctOptionT
   for (const m of scene.stage.measures) {
     if (m.unknown || m.hidden) continue;
     if (!statedNumbers.some((v) => eq(v, m.value))) return null;
+  }
+  // Back to the radius for an area: only along the lesson's own route, every line of it one the
+  // lesson writes before its answer.
+  if (circumference && want === 'area') {
+    const norm = (t: string) => t.replace(/\s+/g, ' ').trim();
+    const written = new Set(beats.slice(0, until + 1).flatMap((b) => (b.board ?? []).flatMap((o) => (o.op === 'write' ? [norm(o.text)] : []))));
+    if (scene.lines.some((ln) => ln.work?.kind === 'calc' && !written.has(norm(ln.work.text)))) return null;
   }
   const value = scene.result.value;
   const keyed = keyedNumber(correctOptionText, scene.result.family, scene.result.unit);
