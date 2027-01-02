@@ -168,13 +168,49 @@ function bruteForce(text: string): number | null {
     for (let n = 10 ** L - 1; n >= 10 ** (L - 1); n--) if (n % 2 === 1 && usesOnce(n, pool)) return n;
     return null;
   }
+  // The Easy round (G5D_COUNTING_*, scripts/authoring/g5d_counting.py), read here by walking too.
+  if ((m = t.match(/numbered from 1 to (\d+)\. Every \w+ whose number is a multiple of (\d+)/))) {
+    const k = Number(m[2]);
+    return count(1, Number(m[1]), (n) => n % k === 0);
+  }
+  if ((m = t.match(/row of (\d+) \w+ is numbered from 1\. \w+ checks \w+ number (\d+) and then every \2th/))) {
+    const k = Number(m[2]);
+    return count(1, Number(m[1]), (n) => n % k === 0);
+  }
+  if ((m = t.match(/ (\d+) m long, one every (\d+) m, (?:with a post at both ends|starting at one end .* finishing at the other)/))) {
+    // Every metre mark from one end (0) to the other (the length) that a post or sapling stands on.
+    const g = Number(m[2]);
+    return count(0, Number(m[1]), (n) => n % g === 0);
+  }
+  if ((m = t.match(/each of the (\d+) \w+ (?:shakes hands once with|plays exactly one game against) every other/))) {
+    const people = Number(m[1]);
+    let pairs = 0;
+    for (let a = 1; a <= people; a++) for (let b = a + 1; b <= people; b++) pairs++;
+    return pairs;
+  }
+  if ((m = t.match(/(\d+) kinds of [\w ]+?, (\d+) kinds of [\w ]+? and (\d+) kinds of \w+/))) {
+    const [x, y, z] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    let ways = 0;
+    for (let i = 0; i < x; i++) for (let j = 0; j < y; j++) for (let k = 0; k < z; k++) ways++;
+    return ways;
+  }
+  if ((m = t.match(/number cards: ([\d, ]+)\. .* make a 2-digit number/))) {
+    const pool = (m[1].match(/\d/g) ?? []).map(Number);
+    return count(10, 99, (n) => usesOnce(n, pool));
+  }
+  if ((m = t.match(/numbered from 1 to (\d+)\. How many digits/)) || (m = t.match(/writes every number from 1 to (\d+) .*How many digits/))) {
+    let digits = 0;
+    for (let p = 1; p <= Number(m[1]); p++) digits += String(p).length;
+    return digits;
+  }
   return null;
 }
 
 describe('the independent count reads every gr5_counting question', () => {
-  it('has a brute-force answer for all 86', () => {
+  it('has a brute-force answer for all 98', () => {
     // 89 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
-    expect(BANK).toHaveLength(86);
+    // 86 until 3 Jan 2027: the Easy round added 12 (G5D_COUNTING_*, scripts/authoring/build_g5_easy.py).
+    expect(BANK).toHaveLength(98);
     for (const q of BANK) expect(bruteForce(q.questionText), q.id).not.toBeNull();
   });
   it('agrees with the keyed answer (the greatest-number pair: the number the key is built from)', () => {
@@ -236,7 +272,9 @@ describe('counting board: every gr5_counting bank question', () => {
   it('coverage floor', () => {
     console.log('counting coverage', JSON.stringify({ ...COVERAGE, refused: COVERAGE.refused }));
     // 89 and 89 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
-    expect(COVERAGE.lessons).toBe(86);
+    // Lessons 86 until 3 Jan 2027: the Easy round added 12 (G5D_COUNTING_*), which the board does not serve
+    // (their lessons' question lines are not shapes it reads), so the served floor stays 86.
+    expect(COVERAGE.lessons).toBe(98);
     expect(COVERAGE.served).toBeGreaterThanOrEqual(86);
     // range 60 and slots 17 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
     expect(COVERAGE.shapes.range ?? 0).toBeGreaterThanOrEqual(59);

@@ -283,10 +283,11 @@ describe('gr5_squares coverage', () => {
     for (const [shape, floor] of Object.entries(SHAPE_FLOORS)) expect(by[shape] ?? 0, shape).toBeGreaterThanOrEqual(floor);
   });
 
-  it('serves 114 of the 154, five of them handing back to the lesson', () => {
+  it('serves 118 of the 166, five of them handing back to the lesson', () => {
     // 170 and 130 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
-    expect(ROWS.length).toBe(154);
-    expect(ROWS.filter((r) => r.served).length).toBeGreaterThanOrEqual(114);
+    // 154 and 114 until 3 Jan 2027: the Easy round added 12 (G5D_SQUARES_*, scripts/authoring/build_g5_easy.py), 4 served.
+    expect(ROWS.length).toBe(166);
+    expect(ROWS.filter((r) => r.served).length).toBeGreaterThanOrEqual(118);
     expect(ROWS.filter((r) => r.handBack).map((r) => r.id).sort()).toEqual([
       'AIGEN_grade5_7a3ad5fa-f41b-4ebd-b11c-0258d8068800', // √196 = 14, then 14 × 12 = 168 still standing
       'AIGEN_grade5_c6ab10b2-4525-4d4d-a7bd-2b183f0da88f', // √576 = 24, then 24 − 5 = 19
