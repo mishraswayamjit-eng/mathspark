@@ -22,17 +22,24 @@ import type { LivingBoardProps } from '../boardViews';
 import { useStageRoom } from '../tape/room';
 import { cursorsOf } from '@/lib/living/scene';
 import {
-  BOARD_W, CARD_H, CLOCK_H, LABEL_ROW, LEDGER_ROW, NAME_W, TRACK_W, TRACK_X, journeyBoardAt, labelTop, labelWidth, ledgerLines,
+  BOARD_W, CARD_H, CLOCK_H, NAME_W, TRACK_W, TRACK_X, journeyBoardAt, ledgerLines,
   type JourneyBoardState,
 } from '@/lib/living/journey/board';
 import {
-  LANE_H, LEGEND_ROW, closeLabel, legendText, pairClockX, pairLayout, pairTokenX, positions, roadX, type PairLayout,
+  LANE_H, READ_PAIR_TYPE, closeLabel, legendText, pairClockX, pairLabelTop, pairLabelWidth, pairLayout, pairTokenX, positions, roadX,
+  type PairLayout,
 } from '@/lib/living/journey/pair';
 import type { JourneyPair, JourneyScene, MoverId } from '@/lib/living/journey/types';
 import { Brace, DONE, DRIVE_MAX_S, DRIVE_MIN_S, FILL, Label, PALE, POP_S, Ring, StageCard, StageWork, TOPIC, freshSlots, widestTexts, type Box } from './parts';
 import { journeyStageLayout } from './stageLayout';
 
 const PAIR_TOKEN = 14;
+/**
+ * Every word in the picture is drawn at reading size (15px labels, the `label` type token): the
+ * picture is laid out in READ_PAIR_TYPE, the same strips as the checked board with room for the
+ * bigger words (src/lib/living/journey/pair.ts).
+ */
+const T = READ_PAIR_TYPE;
 /** The back run is drawn darker, over the way out. */
 const BACK: Record<'a' | 'b', string> = {
   a: 'color-mix(in srgb, var(--color-action) 62%, var(--color-card))',
@@ -56,9 +63,9 @@ function gapAt(pair: JourneyPair, done: number): { x: number; w: number } | null
 
 function slotBoxes(layout: PairLayout): Map<string, Box> {
   const out = new Map<string, Box>();
-  for (const p of layout.aLabels) out.set(p.slot, { x: p.x, y: labelTop(layout.aRowY, p.level, layout.aLevels, true), w: p.w, h: LABEL_ROW - 2 });
-  for (const p of layout.bLabels) out.set(p.slot, { x: p.x, y: labelTop(layout.bRowY, p.level, 2, false), w: p.w, h: LABEL_ROW - 2 });
-  for (const p of layout.timeLabels) out.set(p.slot, { x: p.x, y: labelTop(layout.timeRowY, p.level, 2, false), w: p.w, h: LABEL_ROW - 2 });
+  for (const p of layout.aLabels) out.set(p.slot, { x: p.x, y: pairLabelTop(layout.aRowY, p.level, layout.aLevels, true, T), w: p.w, h: T.labelRow - 2 });
+  for (const p of layout.bLabels) out.set(p.slot, { x: p.x, y: pairLabelTop(layout.bRowY, p.level, 2, false, T), w: p.w, h: T.labelRow - 2 });
+  for (const p of layout.timeLabels) out.set(p.slot, { x: p.x, y: pairLabelTop(layout.timeRowY, p.level, 2, false, T), w: p.w, h: T.labelRow - 2 });
   return out;
 }
 
@@ -70,7 +77,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
   const lastKeyRef = useRef<number | null>(null);
   const [scale, setScale] = useState(1);
 
-  const layout = useMemo(() => pairLayout(scene), [scene]);
+  const layout = useMemo(() => pairLayout(scene, T), [scene]);
   const ledger = useMemo(() => ledgerLines(scene), [scene]);
   const boxes = useMemo(() => slotBoxes(layout), [layout]);
   const state = useMemo(() => journeyBoardAt(scene, cursor), [scene, cursor]);
@@ -82,7 +89,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
     if (!room) return null;
     const picH = layout.cardY !== null ? layout.cardY - 4 : layout.ledgerY - 6;
     const cards = layout.cardY !== null ? [`${closeLabel(pair)} ${widestTexts(scene).get('close') ?? '?'}`] : [];
-    return journeyStageLayout(picH, cards, cards.length, ledger, room);
+    return journeyStageLayout(picH, cards, cards.length, ledger, room, T.px);
   }, [room, layout, scene, ledger, pair]);
   const stKey = st ? `${st.mode}:${st.k}:${st.pic.x}:${st.pic.y}` : room === undefined ? 'unmeasured' : 'phone';
 
@@ -232,13 +239,13 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
   const closeText = state.text.get('close');
   const label = closeLabel(pair);
   const legend = (who: MoverId) => legendText(scene, who, (slot) => state.text.get(slot));
-  const legendW = (who: MoverId) => labelWidth(legend(who)) + 18;
+  const legendW = (who: MoverId) => pairLabelWidth(legend(who), T) + 18;
   const legendPos = (who: MoverId) => (who === 'A' || layout.legendRows === 2
-    ? { x: 4, y: layout.legendY + (who === 'B' ? LEGEND_ROW : 0) }
+    ? { x: 4, y: layout.legendY + (who === 'B' ? T.legendRow : 0) }
     : { x: 4 + legendW('A') + 12, y: layout.legendY });
   const pos = positions(pair);
   const fresh = st ? freshSlots(state) : new Set<string>();
-  const unitName = st ? `absolute text-center text-[12px] font-extrabold ${TOPIC.textDeep}` : 'absolute text-center text-[12px] font-extrabold text-ink-muted';
+  const unitName = st ? `absolute text-center font-extrabold ${TOPIC.textDeep}` : 'absolute text-center font-extrabold text-ink-muted';
 
   const picture = (
         <div style={{ visibility: state.shown ? 'visible' : 'hidden' }}>
@@ -247,7 +254,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
             {pair.movers.map((m) => {
               const p = legendPos(m.id);
               return (
-                <div key={m.id} className="absolute flex items-center gap-[6px] text-[12px] font-extrabold whitespace-nowrap" style={{ left: p.x, top: p.y, height: LEGEND_ROW }}>
+                <div key={m.id} className="absolute flex items-center gap-[6px] font-extrabold whitespace-nowrap" style={{ left: p.x, top: p.y, height: T.legendRow, fontSize: T.px }}>
                   <span aria-hidden="true" className="inline-block rounded-full border-2 border-card" style={{ width: 12, height: 12, background: FILL[m.tone] }} />
                   <span data-label={`speed:${m.id}`} className={fresh.has(`speed:${m.id}`) ? 'hlw mint' : undefined}>{legend(m.id)}</span>
                 </div>
@@ -259,7 +266,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
           <div data-strip="" className="absolute inset-0">
             <div
               className={unitName}
-              style={{ left: 0, top: layout.roadY, width: NAME_W, height: 2 * LANE_H, lineHeight: `${2 * LANE_H}px` }}
+              style={{ left: 0, top: layout.roadY, width: NAME_W, height: 2 * LANE_H, lineHeight: `${2 * LANE_H}px`, fontSize: T.px }}
               aria-hidden="true"
             >
               {scene.units.dist}
@@ -321,13 +328,13 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
               />
             ))}
             {layout.aLabels.map((p) => (
-              <Label key={p.slot} p={p} rowY={layout.aRowY} levels={layout.aLevels} above text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} />
+              <Label key={p.slot} p={p} rowY={layout.aRowY} levels={layout.aLevels} above text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} t={T} />
             ))}
             {layout.bLabels.map((p) => (
-              <Label key={p.slot} p={p} rowY={layout.bRowY} levels={2} above={false} text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} />
+              <Label key={p.slot} p={p} rowY={layout.bRowY} levels={2} above={false} text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} t={T} />
             ))}
             {layout.roadBraceY !== null && (
-              <Brace x={TRACK_X} w={TRACK_W} y={layout.roadBraceY} text={state.text.get('total:dist')} under={false} ringed={ring === 'total:dist'} fresh={fresh.has('total:dist')} />
+              <Brace x={TRACK_X} w={TRACK_W} y={layout.roadBraceY} text={state.text.get('total:dist')} under={false} ringed={ring === 'total:dist'} fresh={fresh.has('total:dist')} t={T} />
             )}
           </div>
 
@@ -335,7 +342,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
           <div data-strip="" className="absolute inset-0">
             <div
               className={unitName}
-              style={{ left: 0, top: layout.clockY, width: NAME_W, height: CLOCK_H, lineHeight: `${CLOCK_H}px` }}
+              style={{ left: 0, top: layout.clockY, width: NAME_W, height: CLOCK_H, lineHeight: `${CLOCK_H}px`, fontSize: T.px }}
               aria-hidden="true"
             >
               {scene.units.time}
@@ -362,19 +369,19 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
               style={{ left: TRACK_X - 2, top: layout.clockY - 7, width: 4, height: CLOCK_H + 10, background: 'var(--color-action-dark)' }}
             />
             {layout.timeLabels.map((p) => (
-              <Label key={p.slot} p={p} rowY={layout.timeRowY} levels={2} above={false} text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} />
+              <Label key={p.slot} p={p} rowY={layout.timeRowY} levels={2} above={false} text={state.text.get(p.slot)} fresh={fresh.has(p.slot)} t={T} />
             ))}
             {layout.clockBraceY !== null && (
-              <Brace x={TRACK_X} w={TRACK_W} y={layout.clockBraceY} text={state.text.get('total:time')} under ringed={ring === 'total:time'} fresh={fresh.has('total:time')} />
+              <Brace x={TRACK_X} w={TRACK_W} y={layout.clockBraceY} text={state.text.get('total:time')} under ringed={ring === 'total:time'} fresh={fresh.has('total:time')} t={T} />
             )}
             {!st && layout.cardY !== null && (
               <div
                 data-label="close"
-                className="absolute left-1/2 -translate-x-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] text-[14px] font-extrabold whitespace-nowrap"
-                style={{ top: layout.cardY, height: CARD_H - 6, lineHeight: `${CARD_H - 10}px`, visibility: closeText ? 'visible' : 'hidden', color: closeText === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)' }}
+                className="absolute left-1/2 -translate-x-1/2 rounded-[12px] border-2 border-ink bg-card px-[12px] font-extrabold whitespace-nowrap"
+                style={{ top: layout.cardY, height: CARD_H - 6, lineHeight: `${CARD_H - 10}px`, fontSize: T.cardPx, visibility: closeText ? 'visible' : 'hidden', color: closeText === '?' ? 'var(--color-ink-muted)' : 'var(--color-ink)' }}
               >
                 {label} {closeText ?? ''}
-                {ring === 'close' && <Ring box={{ x: 6, y: 2, w: labelWidth(`${label} ${closeText ?? ''}`) + 14, h: CARD_H - 14 }} />}
+                {ring === 'close' && <Ring box={{ x: 6, y: 2, w: pairLabelWidth(`${label} ${closeText ?? ''}`, T) + 14, h: CARD_H - 14 }} />}
               </div>
             )}
           </div>
@@ -423,11 +430,12 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
             <div
               key={i}
               data-ledger={i}
-              className="absolute flex items-center gap-1 text-[13px] font-bold leading-none whitespace-nowrap"
+              className="absolute flex items-center gap-1 font-bold leading-none whitespace-nowrap"
               style={{
                 left: (i % layout.ledgerCols) * colW + 6,
-                top: layout.ledgerY + Math.floor(i / layout.ledgerCols) * LEDGER_ROW,
-                height: LEDGER_ROW - 4,
+                top: layout.ledgerY + Math.floor(i / layout.ledgerCols) * T.ledgerRow,
+                height: T.ledgerRow - 4,
+                fontSize: T.ledgerPx,
                 visibility: shown ? 'visible' : 'hidden',
                 opacity: shown ? (latest || state.tick === i ? 1 : 0.6) : 0,
                 color: state.tick === i ? 'var(--color-success)' : 'var(--color-ink)',
@@ -435,7 +443,7 @@ export default function PairBoard({ scene, cursor, cursorKey, animate, reducedMo
               }}
             >
               <span>{line}</span>
-              {state.tick === i && <span data-tick="" aria-hidden="true" className="text-[16px] font-extrabold">✓</span>}
+              {state.tick === i && <span data-tick="" aria-hidden="true" className="font-extrabold" style={{ fontSize: T.ledgerPx + 2 }}>✓</span>}
             </div>
           );
         })}

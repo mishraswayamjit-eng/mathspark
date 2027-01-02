@@ -30,7 +30,7 @@ import Tape from '../tape/Tape';
 import { ledgerBlock, useStageRoom } from '../tape/room';
 import type { LivingBoardProps } from '../boardViews';
 import { PAD, barStageLayout, type BarStageLayout, type WorkType } from './stageLayout';
-import { barPhoneLayout, type BarPhone } from './phoneLayout';
+import { barPhoneLayout, flyerBox, noteSlotBasis, type BarPhone } from './phoneLayout';
 import type { TapeBar, TapeTone } from '@/lib/living/tape/layout';
 import * as R from '@/lib/living/build/rational';
 import { cursorsOf } from '@/lib/living/scene';
@@ -292,24 +292,32 @@ export default function BarBoard({ scene, cursor, cursorKey, animate, reducedMot
       if (ref.startsWith('chip:')) return q<HTMLElement>(`[data-chip="${ref.slice(5)}"]`);
       return null;
     };
+    const hostW = host.clientWidth / div;
     const ghost = (el: HTMLElement, text?: string): HTMLElement => {
       const b = boxOf(el);
       const g = document.createElement('div');
       g.textContent = text ?? el.textContent ?? '';
       Object.assign(g.style, {
-        position: 'absolute', left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px',
+        position: 'absolute', left: '0px', top: b.y + 'px', height: b.h + 'px',
         display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap',
         fontSize: st ? Math.round((T ? T.label : 13) * st.k) + 'px' : (ph ? ph.t.label : 20) + 'px', fontWeight: '800', color: 'var(--color-action-dark)',
       } as Partial<CSSStyleDeclaration>);
       overlay.appendChild(g);
+      // Measured at its words' own width first. A copy is at least as wide as its words and stays on
+      // the board (a value written in a narrow part, or a note wrapped in its slot, would otherwise
+      // spill its copy past the edge).
+      const fit = flyerBox(b, g.offsetWidth, hostW);
+      Object.assign(g.style, { left: fit.x + 'px', width: fit.w + 'px' } as Partial<CSSStyleDeclaration>);
       return g;
     };
     const fly = (from: HTMLElement, to: HTMLElement, delay: number, text?: string) => {
       const g = ghost(from, text);
       const a = boxOf(g);
       const b = boxOf(to);
+      // It lands centred on the target, still inside the board.
+      const land = flyerBox({ x: b.x + (b.w - a.w) / 2, w: a.w }, a.w, hostW);
       track(gsap.to(g, {
-        x: b.x + b.w / 2 - (a.x + a.w / 2), y: b.y + b.h / 2 - (a.y + a.h / 2),
+        x: land.x - a.x, y: b.y + b.h / 2 - (a.y + a.h / 2),
         scale: 0.8, opacity: 0, duration: MOVE_S * 0.75, delay, ease: 'power2.inOut', onComplete: () => g.remove(),
       }));
     };
@@ -699,6 +707,8 @@ function Working({ w, scene, state, ledger, noteSlotRef, flow = false }: {
             style={{
               minHeight: hasNote ? Math.round(w.noteType.px * 1.3 + 12) : 0,
               ...(side ? { width: '100%' } : {}),
+              // On a phone the row wraps: a note too wide to sit beside the card takes a row of its own.
+              ...(flow && hasNote ? { flexBasis: noteSlotBasis(scene, w.noteType.px) } : {}),
             }}
           />
         </div>

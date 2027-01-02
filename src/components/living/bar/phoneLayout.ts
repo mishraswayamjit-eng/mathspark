@@ -21,6 +21,7 @@ import {
   type BarGeom, type BarLayout, type BarType, type BraceGeom,
 } from '@/lib/living/bar/board';
 import type { BarScene } from '@/lib/living/bar/types';
+import { workWidth } from '../tape/room';
 
 export interface BarPhone {
   /** The picture's width, px (the box's). */
@@ -138,4 +139,28 @@ export function barPhoneLayout(scene: BarScene, W: number): BarPhone {
     ...(L.chips ? { chips: L.chips.map((c) => ({ ...c, y: mapY(c.y) })) } : {}),
   };
   return { W, x0, nameRow, namePx, t, bars, braces, layout, nameY, labelPx, height: Math.ceil(lastY + 6) };
+}
+
+/** The working note's box: its padding (px-3) and border (2px), both sides. */
+const NOTE_EDGE = 2 * 12 + 2 * 2;
+
+/**
+ * The width the working note's slot asks for on a phone: the scene's widest note on one line at
+ * `px`, in its box. The working row wraps, so when that does not fit beside the unit card the
+ * slot takes a row of its own, rather than being squeezed beside the card until a sum breaks
+ * over two lines ("21500 ÷" / "100") and its flying copy spills off the board.
+ */
+export function noteSlotBasis(scene: BarScene, px: number): number {
+  const notes = framesOf(scene).flatMap((f) => (f.note ? [f.note.text] : []));
+  return notes.length ? Math.max(...notes.map((t) => workWidth(t, px))) + NOTE_EDGE : 0;
+}
+
+/**
+ * Where a flying copy of a value is drawn: at least as wide as its text (`textW`), centred on the
+ * box it starts from (or lands on), and never past either edge of the board (`hostW`).
+ */
+export function flyerBox(from: { x: number; w: number }, textW: number, hostW: number): { x: number; w: number } {
+  const w = Math.min(hostW, Math.max(from.w, textW));
+  const x = Math.max(0, Math.min(hostW - w, from.x + from.w / 2 - w / 2));
+  return { x, w };
 }

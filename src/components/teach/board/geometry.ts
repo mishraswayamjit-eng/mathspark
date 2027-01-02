@@ -15,6 +15,17 @@ export function clamp(value: number, low: number, high: number): number {
 }
 
 /**
+ * The least size of small writing on the board (a note under a line, a strike's note, a label
+ * under a bar or a group), px: the `label` type token (design/tokens.json typography.label).
+ */
+export const SMALL_MIN_PX = 15;
+
+/** The size of small writing on a board whose base font is `base`, px. */
+export function smallPx(base: number): number {
+  return Math.max(SMALL_MIN_PX, Math.round(base * 0.6));
+}
+
+/**
  * Where the ink of a piece of text is, inside its measured box. A text box is
  * as tall as the font's ascent plus descent; capitals and digits fill roughly
  * the band from 20% to 80% of it.

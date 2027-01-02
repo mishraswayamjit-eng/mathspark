@@ -7,7 +7,8 @@ import { buildGeoScene } from '@/lib/living/geometry/build';
 import { geometryFromLesson } from '@/lib/living/geometry/fromLesson';
 import { itemById } from '@/lib/living/geometry/state';
 import type { GeoScene, Pt } from '@/lib/living/geometry/types';
-import { LABEL_PX, labelRect, layoutLabels, sketchNote, textWidth, type Rect } from '@/components/living/geometry/draw';
+import { LABEL_PX, fitFigure, labelRect, layoutLabels, sketchNote, textWidth, type Rect } from '@/components/living/geometry/draw';
+import { MAX_SCALE, ROW_EM, ROW_PAD_EM, checkHeadH, phoneLayout, stageLayout } from '@/components/living/geometry/boardLayout';
 
 /** How the geometry board lays out its stage: labels clear of each other, figures big enough to read. */
 
@@ -136,6 +137,51 @@ describe('geometry stage layout', () => {
         const drawn = (Math.acos((d1[0] * d2[0] + d1[1] * d2[1]) / (Math.hypot(d1[0], d1[1]) * Math.hypot(d2[0], d2[1]))) * 180) / Math.PI;
         expect(Math.abs(drawn - m.value.n / m.value.d), scene.id + ' ' + id).toBeLessThan(0.05);
       });
+    }
+  });
+});
+
+describe('geometry board: the working has room for what it writes', () => {
+  const scenes = allScenes();
+  const checked = scenes.filter((s) => s.lines.some((ln) => ln.work?.kind === 'check'));
+
+  it('a row is ROW_EM of its type: its line height and its padding', () => {
+    // The board sets line-height ROW_EM - ROW_PAD_EM on the working and py-[0.12em] on each row.
+    expect(ROW_PAD_EM).toBeCloseTo(2 * 0.12, 9);
+    expect(ROW_EM - ROW_PAD_EM).toBeGreaterThanOrEqual(1.2);
+  });
+
+  it('with a check, the working has room for whole rows and the check heading, on a phone and on the stage', () => {
+    expect(checked.length).toBeGreaterThan(0);
+    expect(checked.some((s) => s.id.endsWith('G5C_TRIANGLES_013'))).toBe(true);
+    for (const scene of checked) {
+      const rows = scene.lines.filter((ln) => ln.work).length;
+      if (rows < 2) continue;
+      // Phone boxes (the column player and a taller phone stage) and the wide stage.
+      for (const [w, h] of [[342, 288], [342, 340], [342, 384], [358, 420], [358, 520]]) {
+        const L = phoneLayout(w, h, rows, true);
+        // Whole rows, and the heading's room on top of them.
+        const n = (L.workH - 12 - checkHeadH(L.font)) / (ROW_EM * L.font);
+        expect(Math.abs(n - Math.round(n)), `${scene.id} at ${w}x${h}`).toBeLessThan(0.05);
+        expect(Math.round(n), `${scene.id} at ${w}x${h}`).toBeGreaterThanOrEqual(1);
+        expect(L.figH, `${scene.id} at ${w}x${h}`).toBeGreaterThanOrEqual(90);
+      }
+      for (const [w, h] of [[700, 480], [1100, 640]]) {
+        const S = stageLayout(w, h, scene.stage.w, scene.stage.h, rows, true);
+        if (S.side) continue;
+        expect(S.workH - 16, `${scene.id} stage ${w}x${h}`).toBeGreaterThanOrEqual(ROW_EM * S.font + checkHeadH(S.font) - 0.5);
+      }
+    }
+  });
+
+  it('G5C_TRIANGLES_013 on a phone: the last move shows the check and the ringed answer in full, and the shape still fits its labels', () => {
+    const scene = checked.find((s) => s.id.endsWith('G5C_TRIANGLES_013'))!;
+    const rows = scene.lines.filter((ln) => ln.work).length;
+    for (const [w, h] of [[342, 340], [342, 384]]) {
+      const L = phoneLayout(w, h, rows, true);
+      expect(L.workH - 12, `${w}x${h}`).toBeGreaterThanOrEqual(2 * ROW_EM * L.font + checkHeadH(L.font) - 0.5);
+      const v = fitFigure(scene, (id) => itemById(scene, id), L.figW - 8, L.figH - 6, (t) => textWidth(t, LABEL_PX), 21, MAX_SCALE);
+      expect(v.fits, `${w}x${h}`).toBe(true);
     }
   });
 });

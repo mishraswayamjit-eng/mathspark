@@ -2,10 +2,11 @@
  * The journey boards' stage layout (one trip and two movers): how the board is drawn when the
  * lesson stage gives it a wide box (src/components/living/tape/room.ts). Pure.
  *
- * The picture (the road, the clock strip, their labels and braces) is the phone board's own
- * geometry (src/lib/living/journey/board.ts and pair.ts, the numbers the truth rules check), in
- * its own units, enlarged as a whole by `k` with CSS zoom: every move is already in those units,
- * so it lands in the right place at any size. The written working (the change-of-unit card, the
+ * The two-mover picture (the road, the clock strip, their labels and braces) is the phone
+ * board's geometry (src/lib/living/journey/pair.ts, the strips the truth rules check, laid out in
+ * READ_PAIR_TYPE so every word is at least 15px), in its own units, enlarged as a whole by `k`
+ * with CSS zoom: every move is already in those units, so it lands in the right place at any
+ * size. The written working (the change-of-unit card, the
  * average or gap card, and the ladder of finished sums) is not zoomed: it sits in a band under
  * the picture, or in a column beside it when that lets the picture be bigger, in the board
  * type steps.
@@ -15,8 +16,6 @@ import { BOARD_W } from '@/lib/living/journey/board';
 import type { StageRoom } from '../tape/room';
 import { WORK_TYPE, fitType, ledgerBlock, workWidth } from '../tape/room';
 
-/** Labels are 12px in the picture's units: at most about text-stage (30px) once enlarged. */
-export const K_MAX = 30 / 12;
 export const PAD = 16;
 const GAP = 14;
 const SIDE_FROM = 820;
@@ -44,9 +43,12 @@ function widest(texts: string[]): string {
 
 /**
  * `cards`: every row of text the cards under the picture will show (their longest forms);
- * `cardRows`: how many rows they take stacked. `ledger`: the ladder's lines.
+ * `cardRows`: how many rows they take stacked. `ledger`: the ladder's lines. `labelPx`: the
+ * picture's label size in its own units (the two-mover picture draws 15px labels), so it is
+ * enlarged to at most about text-stage (30px).
  */
-export function journeyStageLayout(picH: number, cards: string[], cardRows: number, ledger: string[], room: StageRoom): JourneyStage {
+export function journeyStageLayout(picH: number, cards: string[], cardRows: number, ledger: string[], room: StageRoom, labelPx = 12): JourneyStage {
+  const kMax = 30 / labelPx;
   const innerW = room.w - 2 * PAD;
   const innerH = room.h - 2 * PAD;
   const longest = widest(ledger);
@@ -62,8 +64,8 @@ export function journeyStageLayout(picH: number, cards: string[], cardRows: numb
     const cardsH = cardRows > 0 ? cardRows * Math.round(cardType.px * 1.375) + 12 + Math.round(f.px * 0.5) : 0;
     const bandH = Math.ceil(14 + cardsH + ledgerH);
     const kW = innerW / BOARD_W;
-    const k = room.capped ? Math.min(K_MAX, kW, (innerH - bandH - GAP) / picH) : Math.min(K_MAX, kW);
-    const score = Math.min(12 * k, f.px);
+    const k = room.capped ? Math.min(kMax, kW, (innerH - bandH - GAP) / picH) : Math.min(kMax, kW);
+    const score = Math.min(labelPx * k, f.px);
     if (!band || score > band.score + 0.01 || (Math.abs(score - band.score) <= 0.01 && k > band.k)) band = { k, f, cols, spans, bandH, cardType, score };
   }
   const b = band as Try;
@@ -77,8 +79,8 @@ export function journeyStageLayout(picH: number, cards: string[], cardRows: numb
     const cardType = fitType(card, colIn - 30, f.px);
     const cardsH = cardRows > 0 ? cardRows * Math.round(cardType.px * 1.375) + 12 + Math.round(f.px * 0.5) : 0;
     const colH = cardsH + lineRows * Math.round(f.px * 1.5);
-    const k = Math.min(K_MAX, (room.w - colW - 3 * PAD) / BOARD_W, innerH / picH);
-    if (colH <= innerH) side = { k, f, cols: 1, spans: new Set<number>(), bandH: colH, cardType, score: Math.min(12 * k, f.px), colW };
+    const k = Math.min(kMax, (room.w - colW - 3 * PAD) / BOARD_W, innerH / picH);
+    if (colH <= innerH) side = { k, f, cols: 1, spans: new Set<number>(), bandH: colH, cardType, score: Math.min(labelPx * k, f.px), colW };
   }
 
   if (side && side.score > b.score + 1) {
