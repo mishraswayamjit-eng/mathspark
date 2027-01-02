@@ -16,8 +16,12 @@
 //    questions the topic has.
 //  - Only the FIRST answer to each question counts, and only answers the caller
 //    passes in (the picker passes the last LADDER_WINDOW_DAYS days).
-//  - A step is finished after LADDER_NEEDED right answers at that step. They
-//    need not be in a row: a slip does not wipe out what the child has shown.
+//  - A step is finished after its number of right answers at that step
+//    (`ladderStepNeeded`): LADDER_WARMUP_NEEDED (2) on Warm-up, LADDER_NEEDED
+//    (3) on every later step. So a child whose first two answers are right is
+//    through Warm-up at once (owner decision, Jan 2027: "a faster Mixed
+//    ladder"; it used to take three). They need not be in a row: a slip
+//    does not wipe out what the child has shown.
 //    A right answer on a question from a HIGHER step also counts (it is at
 //    least as good as one at this step), which keeps the ladder moving when a
 //    step has run out of fresh questions and the picker has moved on.
@@ -27,13 +31,20 @@
 //    to go back to, so the child simply stays.
 //  - A child who is already doing well (`startHigher`) starts on the step after
 //    Warm-up. Nobody starts higher than that: the later steps are always earned.
+//    The evidence (read by the picker, judged here by `isStrongStart` and the
+//    app's one mastery rule): at least STRONG_START_MIN_ANSWERS of the child's
+//    last 10 counted first tries in the grade with STRONG_START_RATIO of them
+//    right, or this topic's mastery word already "Practicing" or better.
 //  - Once every step is finished the topic stays complete for as long as those
 //    answers are inside the window.
 
 import type { LadderInfo, LadderStep, LadderStepId } from './ladderTypes';
+import { masteryLevelFrom } from '../masteryRule';
 
-/** Right answers needed to finish a step. */
+/** Right answers needed to finish Build, Challenge or the Exam step. */
 export const LADDER_NEEDED = 3;
+/** Right answers needed to finish Warm-up (the easiest step goes quicker). */
+export const LADDER_WARMUP_NEEDED = 2;
 /** Right answers needed on the refresher after stepping back. */
 export const LADDER_REFRESH_NEEDED = 2;
 /** Answers in a row at the current step that are not right before stepping back. */
@@ -42,10 +53,15 @@ export const LADDER_MISSES_TO_STEP_BACK = 3;
 export const LADDER_WINDOW_DAYS = 30;
 /** Fewer real paper questions than this and the last step is "Exam-style". */
 export const EXAM_REAL_MIN = 3;
-/** "Already doing well": at least this many recent answers... */
-export const STRONG_START_MIN_ANSWERS = 5;
+/** "Already doing well": at least this many recent counted first tries... */
+export const STRONG_START_MIN_ANSWERS = 3;
 /** ...of which at least this share were right (the app's "Mastered" bar). */
 export const STRONG_START_RATIO = 0.8;
+/**
+ * How many of the child's latest answers in the grade the picker reads for the
+ * strong-start evidence (the last 10 counted first tries are taken from these).
+ */
+export const STRONG_START_READ = 30;
 
 export const EXAM_LABEL_REAL = 'Real exam';
 export const EXAM_LABEL_LIKE = 'Exam-style';
@@ -110,15 +126,35 @@ export function stepOfQuestion(q: LadderQuestionMeta): LadderStepId {
   return STEP_IDS[stepRank(q)];
 }
 
+/** Right answers needed to finish the step at `step` (0 Warm-up ... 3 Exam). */
+export function ladderStepNeeded(step: number): number {
+  return step === 0 ? LADDER_WARMUP_NEEDED : LADDER_NEEDED;
+}
+
 /**
- * "Already doing well", from the child's most recent answers before they began
- * this topic (newest first or oldest first, the order does not matter).
+ * "Already doing well", from the child's most recent counted first tries before
+ * they began this topic (newest first or oldest first, the order does not matter).
  */
 export function isStrongStart(recentCorrect: boolean[]): boolean {
   if (recentCorrect.length < STRONG_START_MIN_ANSWERS) return false;
   let right = 0;
   for (let i = 0; i < recentCorrect.length; i++) if (recentCorrect[i]) right++;
   return right / recentCorrect.length >= STRONG_START_RATIO;
+}
+
+/**
+ * Whether the child starts on the step after Warm-up. Both lists are counted
+ * first tries from before the child began this topic (the picker takes them
+ * with `lastTenFirstTries`): `gradeCorrect` the last 10 in the whole grade,
+ * `topicCorrect` the last 10 of those on this topic. Either is enough: the grade
+ * passes `isStrongStart`, or this topic's mastery word (the app's one rule,
+ * `masteryLevelFrom`) is already "Practicing" or "Mastered".
+ */
+export function startsAboveWarmup(gradeCorrect: boolean[], topicCorrect: boolean[]): boolean {
+  if (isStrongStart(gradeCorrect)) return true;
+  let right = 0;
+  for (let i = 0; i < topicCorrect.length; i++) if (topicCorrect[i]) right++;
+  return masteryLevelFrom(right, topicCorrect.length) !== 'NotStarted';
 }
 
 /**
@@ -163,7 +199,7 @@ export function computeLadder(input: LadderInput): LadderPlan | null {
   }
 
   let got = 0;
-  let needed = LADDER_NEEDED;
+  let needed = ladderStepNeeded(cur);
   let misses = 0;
   let complete = false;
 
@@ -186,7 +222,7 @@ export function computeLadder(input: LadderInput): LadderPlan | null {
         } else {
           cur = next;
           got = 0;
-          needed = LADDER_NEEDED;
+          needed = ladderStepNeeded(next);
         }
       }
     } else if (here) {
@@ -294,7 +330,7 @@ export function ladderAfterAnswer(info: LadderInfo, wasCorrect: boolean): Ladder
   if (next === -1) {
     return { ...info, steps: steps.map((s) => ({ id: s.id, label: s.label, done: true })), got: info.needed, complete: true };
   }
-  return { ...info, steps: steps, current: next, got: 0, needed: LADDER_NEEDED };
+  return { ...info, steps: steps, current: next, got: 0, needed: ladderStepNeeded(next) };
 }
 
 // ── Questions whose topic is only in their id ────────────────────────────────

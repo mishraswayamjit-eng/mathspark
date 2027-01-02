@@ -134,6 +134,7 @@ export default function LivingLesson({ lesson, topicName, practiceHref, next, in
       lead={question}
       aside={after}
       initial={initial}
+      screenNote={{ lessonTitle: `Living Maths: ${lesson.title}`, topicName: topicName || undefined }}
     />
   );
 }

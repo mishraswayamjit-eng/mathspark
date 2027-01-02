@@ -96,8 +96,9 @@ describe('Grades 4 and 5 (numbers reported with the change)', () => {
   });
 
   it('pins the session counts so a change to the bank or the rule is seen', () => {
-    expect(count(4)).toEqual({ sessions: 27, questions: 270 });
-    expect(count(5)).toEqual({ sessions: 55, questions: 550 });
+    // Before the help rule (src/lib/drillHelp.ts, Jan 2027): 27 and 55 sessions.
+    expect(count(4)).toEqual({ sessions: 19, questions: 190 });
+    expect(count(5)).toEqual({ sessions: 44, questions: 440 });
   });
 
   it('leaves a level where every question can be given exactly as the bank has it', () => {

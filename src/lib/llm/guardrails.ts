@@ -61,6 +61,12 @@ export interface ChatScreenContext {
   /** The choice the child picked, and how it was marked ('right' | 'not yet'). */
   chosen?: string;
   outcome?: string;
+  /** The chapter the screen is about. */
+  chapterName?: string;
+  /** The lesson on screen, what it shows now, and the lines of working already shown. */
+  lessonTitle?: string;
+  stepText?: string;
+  shownLines?: string[];
 }
 
 // The conversational tutor's own prompt lives in ./tutorPrompt.ts.

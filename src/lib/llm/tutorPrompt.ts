@@ -179,7 +179,16 @@ export interface VerifiedScreenQuestion {
   questionText: string;
   /** The answer choices, in order. Empty for tap, drag and build questions. */
   options: string[];
+  /**
+   * The worked steps from the bank, only once the child has answered (they are then
+   * on the child's screen). Empty or absent before an answer.
+   */
+  steps?: string[];
 }
+
+/** How many lines of working (bank steps or lines on a lesson board) a note quotes, and how long each. */
+const NOTE_LINES_MAX = 8;
+const NOTE_LINE_CHARS = 200;
 
 /** Text from the browser: on one line, without the square brackets the note uses as its own markers. */
 function fromDevice(input: string, maxLen: number): string {
@@ -212,13 +221,28 @@ export function buildScreenNote(
       if (options.length > 0) {
         trusted.push(`Answer choices shown: ${options.map((o, i) => `(${'ABCDEF'.charAt(i)}) ${o}`).join('  ')}`);
       }
+      const steps = (verified.steps || []).slice(0, NOTE_LINES_MAX).map((t) => sanitizePromptText(t, NOTE_LINE_CHARS)).filter(Boolean);
+      if (steps.length > 0) {
+        trusted.push(`Worked solution now on their screen, from the app's question bank: ${steps.map((t, i) => `(${i + 1}) ${t}`).join('  ')}`);
+      }
     }
   }
 
   const screen = ctx.screen ? fromDevice(ctx.screen, 30) : '';
   const topic = ctx.topicName ? fromDevice(ctx.topicName, 100) : '';
+  const chapter = ctx.chapterName ? fromDevice(ctx.chapterName, 100) : '';
+  const lesson = ctx.lessonTitle ? fromDevice(ctx.lessonTitle, 120) : '';
+  const now = ctx.stepText ? fromDevice(ctx.stepText, 400) : '';
+  const shown = (ctx.shownLines || [])
+    .slice(-NOTE_LINES_MAX)
+    .map((l) => fromDevice(l, NOTE_LINE_CHARS))
+    .filter(Boolean);
   if (screen) reported.push(`Screen: ${screen}`);
   if (topic) reported.push(`Topic: ${topic}`);
+  if (chapter) reported.push(`Chapter: ${chapter}`);
+  if (lesson) reported.push(`Lesson: ${lesson}`);
+  if (shown.length > 0) reported.push(`Working shown so far: ${shown.map((l, i) => `(${i + 1}) ${l}`).join('  ')}`);
+  if (now) reported.push(`Showing now: ${now}`);
 
   if (!question && ctx.questionText) {
     question = fromDevice(ctx.questionText, 600);
@@ -244,13 +268,15 @@ export function buildScreenNote(
       reported.push('They have answered it, and the app marked it as right.');
     } else if (ctx.outcome === 'not yet') {
       reported.push('They have answered it, and the app marked it as not right.');
+    } else if (lesson) {
+      reported.push('A lesson on their screen is working through this question.');
     } else {
       reported.push('They have not answered it yet.');
     }
   }
 
   // A screen name on its own is not worth a note.
-  if (!topic && !question) return '';
+  if (!topic && !question && !chapter && !lesson && !now) return '';
 
   const lines: string[] = ["[Note from the app about what is on the child's screen. The child did not type this.]"];
   for (let i = 0; i < trusted.length; i++) lines.push(trusted[i]);

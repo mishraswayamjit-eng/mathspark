@@ -6,6 +6,7 @@ vi.mock('../db', () => import('../__mocks__/db'));
 
 import { getNextQuestionWithLadder } from '../adaptive';
 import { prisma } from '../__mocks__/db';
+import { STRONG_START_READ } from '../practice/ladder';
 import { chapterById, chapterFor, type Chapter } from '../chapters';
 
 // "Pick a chapter": the chapter limits the topic's pool before the picker decides
@@ -67,7 +68,7 @@ function answer(r: Row, isCorrect: boolean): Answer {
   return { questionId: r.id, isCorrect, question: { subTopic: r.subTopic, difficulty: r.difficulty, source: r.source, nodeId: r.nodeId } };
 }
 
-/** Ladder reads: light pool, the child's answers on the topic, the last 10 answers (`take: 10`), the chosen row. */
+/** Ladder reads: light pool, the child's answers on the topic, the earlier answers in the grade (`take: STRONG_START_READ`), the chosen row. */
 function mockReads(rows: Row[], answers: Answer[] = []) {
   // The full-row read asks for ids (`id: { in: [...] }`): answer it as the database would.
   prisma.question.findMany.mockImplementation((args?: { where?: { id?: { in?: string[] } } }) => {
@@ -78,7 +79,7 @@ function mockReads(rows: Row[], answers: Answer[] = []) {
     Promise.resolve(rows.filter((r) => r.id === args.where.id)[0] ?? null),
   );
   prisma.attempt.findMany.mockImplementation((args?: { take?: number; where?: { misconceptionType?: unknown } }) => {
-    if (args && args.take === 10) return Promise.resolve([]);
+    if (args && args.take === STRONG_START_READ) return Promise.resolve([]);
     if (args && args.where && args.where.misconceptionType) return Promise.resolve([]);
     return Promise.resolve(answers);
   });

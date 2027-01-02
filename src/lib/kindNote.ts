@@ -26,13 +26,27 @@ const THIRD_PERSON = /\b(?:students?|learners?|pupils?)\b|\b(?:the|a|this|that)\
 const DRAFTING =
   /\bwait\b|\blet me\b|\brecalculat\w*|\bactually\b|\bmore likely\b|\bhmm+\b|\btodo\b|\?\?|\bcheck this\b/i;
 
+/**
+ * A note that is only a placeholder ("Not quite!", "Try again", "Correct!"): it
+ * teaches nothing, so it is never shown as a "common mistake".
+ */
+const PLACEHOLDER =
+  /^(?:not quite|not quite\s*[—–-]\s*(?:try again|keep going)|try again|keep trying|good try|correct|right|well done|well done!?\s*correct|nice try|almost)[.!\s]*$/i;
+
 /** Words that state or confirm the right answer. */
 const GIVES_AWAY = /\b(?:correct\w*|right answer|the answer|answer is|answer was|answer should|answer would)\b/i;
 
 /** Numbers as written in notes and options: 400, 1,200, 12.5, 3/4. */
 const NUMBER = /\d+(?:[.,/]\d+)*/g;
 
-export type KindNoteRule = 'empty' | 'tooLong' | 'forbiddenWord' | 'thirdPerson' | 'drafting' | 'givesAnswer';
+export type KindNoteRule =
+  | 'empty'
+  | 'placeholder'
+  | 'tooLong'
+  | 'forbiddenWord'
+  | 'thirdPerson'
+  | 'drafting'
+  | 'givesAnswer';
 
 export type KindNoteOptions =
   /** The right answer is already on screen (after "Show me", a results page): the answer rule is off. */
@@ -71,6 +85,7 @@ function revealsAnswer(note: string, answerText: string): boolean {
 export function kindNoteRule(text: string | null | undefined, opts: KindNoteOptions): KindNoteRule | null {
   const note = typeof text === 'string' ? text.trim() : '';
   if (!note) return 'empty';
+  if (PLACEHOLDER.test(note)) return 'placeholder';
   if (note.length > KIND_NOTE_MAX) return 'tooLong';
   if (FORBIDDEN.test(note)) return 'forbiddenWord';
   if (THIRD_PERSON.test(note)) return 'thirdPerson';

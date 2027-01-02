@@ -4,6 +4,7 @@ vi.mock('../db', () => import('../__mocks__/db'));
 
 import { getNextQuestionWithLadder } from '../adaptive';
 import { prisma } from '../__mocks__/db';
+import { STRONG_START_READ } from '../practice/ladder';
 import { chapterById, chaptersForNode, type Chapter } from '../chapters';
 
 // "Pick a level": with a level the picker serves only that difficulty, inside the same
@@ -53,7 +54,7 @@ function mockReads(rows: Row[], answers: Answer[] = []) {
     Promise.resolve(rows.filter((r) => r.id === args.where.id)[0] ?? null),
   );
   prisma.attempt.findMany.mockImplementation((args?: { take?: number; where?: { misconceptionType?: unknown } }) => {
-    if (args && args.take === 10) return Promise.resolve([]);
+    if (args && args.take === STRONG_START_READ) return Promise.resolve([]);
     if (args && args.where && args.where.misconceptionType) return Promise.resolve([]);
     return Promise.resolve(answers);
   });

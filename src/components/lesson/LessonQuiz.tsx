@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
+import { quizScreenContext } from '@/lib/screenNotes';
 import KatexRenderer from '@/components/KatexRenderer';
 import Card from '@/components/ui/Card';
 import Button, { buttonClass } from '@/components/ui/Button';
@@ -14,6 +16,8 @@ import { answerFormatHint, isQuizAnswerRight } from './quizAnswer';
 interface LessonQuizProps {
   questions: QuizQuestion[];
   onComplete: (score: number, total: number) => void;
+  /** The lesson level's name, for Sparky's screen note. */
+  title?: string;
 }
 
 function hasLatex(text: string): boolean {
@@ -27,7 +31,7 @@ const MISS_LINES = [
   'Almost! Have a look at this one.',
 ];
 
-export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
+export default function LessonQuiz({ questions, onComplete, title }: LessonQuizProps) {
   const [qIndex, setQIndex] = useState(0);
   const [input, setInput] = useState('');
   const [score, setScore] = useState(0);
@@ -45,6 +49,13 @@ export default function LessonQuiz({ questions, onComplete }: LessonQuizProps) {
   const q = questions[qIndex];
   const isLast = qIndex === questions.length - 1;
   const formatHint = answerFormatHint(q.answer);
+
+  // Tell Sparky the quiz question on screen and, once answered, how it was marked.
+  // SAFETY: never the answer.
+  useEffect(() => {
+    publishScreenContext(quizScreenContext(title, q.question, feedback));
+  }, [title, q.question, feedback]);
+  useEffect(() => () => clearScreenContext(), []);
 
   // Focus input on new question
   useEffect(() => {

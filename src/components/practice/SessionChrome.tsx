@@ -5,6 +5,7 @@ import Sparky, { type SparkyMood } from '@/components/Sparky';
 import IconButton from '@/components/ui/IconButton';
 import Icon from '@/components/ui/Icon';
 import TopicSticker from '@/components/ui/TopicSticker';
+import { LEVEL_LABEL, MIXED_LABEL, PRACTICE_LEVELS, levelForPractice, type PracticeLevel } from '@/lib/practice/level';
 
 // The frame around a practice question (practice.html), shared by the session
 // screen and the developer story page so both draw exactly the same thing.
@@ -36,7 +37,10 @@ export function SessionTopBar({
   subtitle,
   chapterName,
   levelName,
+  level,
+  onPickLevel,
   progress,
+  help,
   right,
 }: {
   onBack: () => void;
@@ -50,13 +54,25 @@ export function SessionTopBar({
   chapterName?: string;
   /** The level the session keeps to, when the child picked one ("Pick a level"), e.g. "Hard". */
   levelName?: string;
+  /**
+   * With `onPickLevel`, the chip becomes a control beside the progress: the child can
+   * change the level (or go back to Mixed) without leaving the session. `level` is the
+   * level now (null or absent is Mixed).
+   */
+  level?: PracticeLevel | null;
+  onPickLevel?: (level: PracticeLevel | null) => void;
   progress: ReactNode;
+  /**
+   * A help control (Ask Sparky) at the end of the progress row, after the level control:
+   * on a phone the first row is full (back, title, XP, voice), the second has room.
+   */
+  help?: ReactNode;
   right?: ReactNode;
 }) {
   return (
-    <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-4 tab:grid-cols-[auto_minmax(0,auto)_minmax(0,1fr)_auto] tab:gap-x-4 tab:mb-5">
+    <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-4 lap:grid-cols-[auto_minmax(0,auto)_minmax(0,1fr)_auto] tab:gap-x-4 tab:mb-5">
       <IconButton label={backLabel} icon="back" onClick={onBack} />
-      <div className="min-w-0 flex items-center gap-3 tab:max-w-[320px]">
+      <div className="min-w-0 flex items-center gap-3 lap:max-w-[320px]">
         <span className="hidden tab:block flex-shrink-0">
           <TopicSticker topic={topic} size="sm" />
         </span>
@@ -64,7 +80,7 @@ export function SessionTopBar({
           {/* The screen's one top-level heading (where the child is), and a quiet chip for a picked level. */}
           <div className="min-w-0 flex items-center gap-2">
             <h1 className="min-w-0 font-display text-title text-ink leading-tight truncate" title={title}>{title}</h1>
-            {levelName ? (
+            {levelName && !onPickLevel ? (
               <span className="flex-shrink-0 rounded-full border-2 border-line-strong bg-soft px-2 text-caption font-extrabold text-ink whitespace-nowrap" data-testid="practice-level">
                 {levelName}
               </span>
@@ -79,10 +95,25 @@ export function SessionTopBar({
           ) : null}
         </div>
       </div>
-      <div className="col-span-3 row-start-2 min-w-0 tab:col-span-1 tab:row-start-1 tab:col-start-3">
-        {progress}
+      <div className="col-span-3 row-start-2 min-w-0 flex items-center gap-3 lap:col-span-1 lap:row-start-1 lap:col-start-3">
+        <div className="min-w-0 flex-1">{progress}</div>
+        {onPickLevel ? (
+          <select
+            aria-label="Level"
+            data-testid="practice-level-pick"
+            value={level ?? 'mixed'}
+            onChange={(e) => onPickLevel(levelForPractice(e.target.value))}
+            className="flex-shrink-0 min-h-[48px] rounded-full border-outline border-line-strong bg-card pl-3 pr-2 text-label font-extrabold text-ink"
+          >
+            <option value="mixed">{MIXED_LABEL}</option>
+            {PRACTICE_LEVELS.map((l) => (
+              <option key={l} value={l}>{LEVEL_LABEL[l]}</option>
+            ))}
+          </select>
+        ) : null}
+        {help}
       </div>
-      <div className="col-start-3 row-start-1 flex items-center gap-2 tab:col-start-4">
+      <div className="col-start-3 row-start-1 flex items-center gap-2 lap:col-start-4">
         {right}
       </div>
     </header>

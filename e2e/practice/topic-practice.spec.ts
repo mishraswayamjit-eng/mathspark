@@ -1,6 +1,6 @@
 import type { Locator, Page, Request } from '@playwright/test';
 import { test, expect } from '../fixtures/auth';
-import { waitForDataLoad } from '../helpers/wait';
+import { waitForDataLoad, tapUntilVisible } from '../helpers/wait';
 
 // ─── Practise hub ───────────────────────────────────────────────────────────
 // Three clear choices (Smart Practice, By topic, Tests), then one quieter
@@ -195,6 +195,23 @@ test.describe('Practice session — the screen', () => {
 
     await expect(page.getByText(/❤|♥|💔/)).toHaveCount(0);
     await expect(page.getByText(/\bhearts?\b/i)).toHaveCount(0);
+  });
+
+  test('the top bar has the level control and Ask Sparky, and fits the phone', async ({ authenticatedPage: page }) => {
+    await openSession(page);
+
+    expect(page.viewportSize()!.width).toBeLessThan(700);
+    const bar = page.locator('header').filter({ has: page.getByRole('button', { name: 'Back to practice' }) });
+    await expect(bar.getByTestId('practice-level-pick')).toBeVisible();
+    // Icon only on a phone; its label is its spoken name. It opens the chat.
+    const ask = bar.getByRole('button', { name: 'Ask Sparky' });
+    await expect(ask).toBeVisible();
+    const overflow = await page.evaluate(() => {
+      const el = document.scrollingElement ?? document.documentElement;
+      return el.scrollWidth - el.clientWidth;
+    });
+    expect(overflow, `the session scrolls sideways by ${overflow}px`).toBeLessThanOrEqual(0);
+    await tapUntilVisible(ask, page.getByRole('dialog', { name: 'Sparky chat' }), 60_000);
   });
 
   test('the back arrow returns to the Practise hub', async ({ authenticatedPage: page }) => {

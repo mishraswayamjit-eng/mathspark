@@ -18,7 +18,9 @@ import { PHOTO_NOTE } from '@/lib/chatPhotoNote';
 import { storeWithScreenNote, withoutNoteMarkers } from '@/lib/chatScreenNote';
 import { buildChatHistory, storedNoteQuestionIds } from '@/lib/llm/chatHistory';
 import { withFixes } from '@/lib/questionFixes';
+import { parseUnknownArray } from '@/lib/jsonFields';
 import { isQuestionInOpenTest, openTestQuestionIds } from '@/lib/openTest';
+import { SCREEN_LINES_MAX } from '@/lib/screenLinesMax';
 
 export const dynamic = 'force-dynamic';
 // NOTE: maxDuration is ignored on Vercel Hobby (10s hard limit). Only effective on Pro+.
@@ -59,7 +61,7 @@ interface ScreenQuestionLookup {
  * part of a mock test the child is still sitting (`inOpenTest`: then nothing
  * about it goes to the model).
  */
-async function loadScreenQuestion(studentId: string, questionId: string): Promise<ScreenQuestionLookup> {
+async function loadScreenQuestion(studentId: string, questionId: string, answered: boolean): Promise<ScreenQuestionLookup> {
   const [inOpenTest, row] = await Promise.all([
     isQuestionInOpenTest(studentId, questionId),
     prisma.question.findUnique({
@@ -67,16 +69,36 @@ async function loadScreenQuestion(studentId: string, questionId: string): Promis
       select: {
         id: true, questionText: true, interactionType: true,
         option1: true, option2: true, option3: true, option4: true,
+        stepByStep: true,
       },
     }),
   ]);
   if (inOpenTest) return { verified: null, inOpenTest: true };
   if (!row) return { verified: null, inOpenTest: false };
-  const fixed = withFixes(row, { withSolution: false });
+  // Once the child has answered, the worked steps are on their screen: Sparky gets
+  // the bank's steps (with corrections), never the browser's copy. Before, no steps.
+  const { stepByStep, ...rest } = row;
+  const parsed = answered ? parseUnknownArray(stepByStep) : [];
+  const fixed = withFixes({ ...rest, stepByStep: parsed }, { withSolution: answered });
   const options = fixed.interactionType
     ? []
     : [fixed.option1, fixed.option2, fixed.option3, fixed.option4].filter((o) => typeof o === 'string' && o.trim() !== '');
-  return { verified: { questionText: fixed.questionText, options }, inOpenTest: false };
+  const steps = answered ? stepTexts(fixed.stepByStep) : [];
+  return { verified: { questionText: fixed.questionText, options, steps }, inOpenTest: false };
+}
+
+/** The words (and maths) of each worked step, as plain lines. */
+function stepTexts(steps: unknown): string[] {
+  if (!Array.isArray(steps)) return [];
+  const out: string[] = [];
+  for (const s of steps) {
+    if (!s || typeof s !== 'object') continue;
+    const text = typeof (s as { text?: unknown }).text === 'string' ? (s as { text: string }).text.trim() : '';
+    const latex = typeof (s as { latex?: unknown }).latex === 'string' ? (s as { latex: string }).latex.trim() : '';
+    const line = [text, latex].filter(Boolean).join('  ');
+    if (line) out.push(line);
+  }
+  return out;
 }
 
 // ── POST /api/chat ────────────────────────────────────────────────────────────
@@ -136,6 +158,12 @@ export async function POST(req: Request) {
           : undefined,
         chosen:       typeof c.chosen === 'string' ? c.chosen : undefined,
         outcome:      c.outcome === 'right' || c.outcome === 'not yet' ? c.outcome : undefined,
+        chapterName:  typeof c.chapterName === 'string' ? c.chapterName : undefined,
+        lessonTitle:  typeof c.lessonTitle === 'string' ? c.lessonTitle : undefined,
+        stepText:     typeof c.stepText === 'string' ? c.stepText : undefined,
+        shownLines:   Array.isArray(c.shownLines)
+          ? c.shownLines.filter((l): l is string => typeof l === 'string').slice(-SCREEN_LINES_MAX)
+          : undefined,
       };
     }
   } catch (err) {
@@ -191,7 +219,7 @@ export async function POST(req: Request) {
       take: 20,
     }),
     screenQuestionId
-      ? loadScreenQuestion(studentId, screenQuestionId)
+      ? loadScreenQuestion(studentId, screenQuestionId, !!(screenContext && screenContext.outcome))
       : Promise.resolve<ScreenQuestionLookup>({ verified: null, inOpenTest: false }),
   ]);
 

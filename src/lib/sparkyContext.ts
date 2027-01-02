@@ -38,7 +38,21 @@ export interface ScreenContext {
   chosen?: string;
   /** How their answer was marked, once they have answered. Never the correct answer itself. */
   outcome?: 'right' | 'not yet';
+  /** The chapter the screen is about (a topic page, a session kept to one chapter). */
+  chapterName?: string;
+  /** The lesson on screen: a lesson level, a concept lesson, a hands-on or Living Maths lesson. */
+  lessonTitle?: string;
+  /** What the lesson is showing right now (the slide, the step, the line of working). */
+  stepText?: string;
+  /**
+   * Lines of verified working already on screen, in order (a Living Maths board's
+   * lines so far). Only what the child can already see; at most SCREEN_LINES_MAX.
+   */
+  shownLines?: string[];
 }
+
+/** The most `shownLines` a screen sends (the chat route keeps the same limit). */
+export { SCREEN_LINES_MAX } from '@/lib/screenLinesMax';
 
 let current: ScreenContext | null = null;
 const listeners = new Set<() => void>();
