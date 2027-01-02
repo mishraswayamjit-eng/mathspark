@@ -2126,63 +2126,58 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "It starts at 14 and goes up by 3 each time. What is it at row 12?",
+    "say": "There are 830 litres at the start, and 27 litres go every day. How much is left after 4 days?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Start 14, add 3 each time: row 12 = ?",
+      "text": "Start 830, take away 27 each day: after 4 days = ?",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "14, 17, 20, …",
+      "text": "830, 803, 776, …",
       "label": true
      }
     ]
    },
    {
-    "say": "How many jumps of 3 are there from row 1 to row 12?",
+    "say": "How many times is 27 taken away by the end of 4 days?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "11",
-      "12",
-      "13"
+      "4",
+      "3",
+      "5"
      ],
      "answer": 0,
-     "ifNot": "Row 1 already has its 14. Each step after it is one jump, so there are 12 minus 1 jumps."
+     "ifNot": "One lot of 27 goes each day, so after 4 days it has gone 4 times."
     }
    },
    {
-    "say": "So there are 11 jumps. 11 jumps of 3 make 33.",
+    "say": "So 4 lots of 27 go: 4 times 27 is 108.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "12 − 1 = 11"
-     },
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "11 × 3 = 33"
+      "text": "4 × 27 = 108"
      }
     ]
    },
    {
-    "say": "Add them to the start: 14 plus 33 is 47.",
+    "say": "Take that from the start: 830 minus 108 is 722.",
     "board": [
      {
       "op": "write",
-      "id": "s3",
-      "text": "14 + 33 = 47"
+      "id": "s2",
+      "text": "830 − 108 = 722"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Row 12 = 47",
+      "text": "Left = 722 litres",
       "label": true,
       "tone": "answer"
      },
@@ -2190,29 +2185,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "47"
+       "text": "722"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check backwards: 47 take away 14 is 33, and 33 divided by 3 is 11 jumps.",
+    "say": "Check: put back what went, 722 plus 108, and we are at the start, 830.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "47 − 14 = 33"
-     },
-     {
-      "op": "write",
-      "id": "c2",
-      "text": "33 ÷ 3 = 11"
+      "text": "722 + 108 = 830"
      }
     ]
    },
    {
-    "say": "So row 12 has 47 chairs. The first term needs no jump, so use one jump fewer than the position."
+    "say": "So 722 litres are left in the tank. Count the days, multiply, then take away."
    }
   ]
  },
@@ -2220,63 +2210,58 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "It starts at 24 and goes up by 5 each time. What is it at week 9?",
+    "say": "There are 630 kilograms at the start, and 54 kilograms go every day. How much is left after 4 days?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Start 24, add 5 each time: week 9 = ?",
+      "text": "Start 630, take away 54 each day: after 4 days = ?",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "24, 29, 34, …",
+      "text": "630, 576, 522, …",
       "label": true
      }
     ]
    },
    {
-    "say": "How many jumps of 5 are there from week 1 to week 9?",
+    "say": "How many times is 54 taken away by the end of 4 days?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "9",
-      "10",
-      "8"
+      "3",
+      "5",
+      "4"
      ],
      "answer": 2,
-     "ifNot": "Week 1 already has its 24. Each step after it is one jump, so there are 9 minus 1 jumps."
+     "ifNot": "One lot of 54 goes each day, so after 4 days it has gone 4 times."
     }
    },
    {
-    "say": "So there are 8 jumps. 8 jumps of 5 make 40.",
+    "say": "So 4 lots of 54 go: 4 times 54 is 216.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "9 − 1 = 8"
-     },
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "8 × 5 = 40"
+      "text": "4 × 54 = 216"
      }
     ]
    },
    {
-    "say": "Add them to the start: 24 plus 40 is 64.",
+    "say": "Take that from the start: 630 minus 216 is 414.",
     "board": [
      {
       "op": "write",
-      "id": "s3",
-      "text": "24 + 40 = 64"
+      "id": "s2",
+      "text": "630 − 216 = 414"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Week 9 = 64",
+      "text": "Left = 414 kg",
       "label": true,
       "tone": "answer"
      },
@@ -2284,29 +2269,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "64"
+       "text": "414"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check backwards: 64 take away 24 is 40, and 40 divided by 5 is 8 jumps.",
+    "say": "Check: put back what went, 414 plus 216, and we are at the start, 630.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "64 − 24 = 40"
-     },
-     {
-      "op": "write",
-      "id": "c2",
-      "text": "40 ÷ 5 = 8"
+      "text": "414 + 216 = 630"
      }
     ]
    },
    {
-    "say": "So week 9 has 64 rupees. The first term needs no jump, so use one jump fewer than the position."
+    "say": "So 414 kilograms of rice is left. Count the days, multiply, then take away."
    }
   ]
  },
@@ -2314,68 +2294,64 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "The numbers start at 4 and go up by 7 each time. Where does 151 come?",
+    "say": "Here is the pattern: 6, 18, 54, 162. What comes next?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Start 4, add 7 each time; where is 151?",
+      "text": "6, 18, 54, 162, ?",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Position = ?",
+      "text": "Next = ?",
       "label": true
      }
     ]
    },
    {
-    "say": "First, how far is it from 4 up to 151? 151 take away 4 is 147.",
+    "say": "Look at the gaps: 12, 36 and 108. They are not equal, so this is not adding the same amount.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "151 − 4 = 147"
+      "text": "Gaps: 12, 36, 108",
+      "label": true
      }
     ]
    },
    {
-    "say": "Each jump is 7, so that is 147 divided by 7, which is 21 jumps.",
+    "say": "How does each number compare with the one before?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3 times it",
+      "3 more than it",
+      "2 times it"
+     ],
+     "answer": 0,
+     "ifNot": "6 times 3 is 18, and 18 times 3 is 54, so each number is 3 times the one before."
+    }
+   },
+   {
+    "say": "Yes: 54 times 3 is 162. So the next is 162 times 3, which is 486.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "147 ÷ 7 = 21"
-     }
-    ]
-   },
-   {
-    "say": "Is the position the same as the number of jumps?",
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "no, it is 1 more",
-      "yes, the same",
-      "no, it is 1 less"
-     ],
-     "answer": 0,
-     "ifNot": "The first term is already there before any jump, so the position is one more than the jumps."
-    }
-   },
-   {
-    "say": "So the position is 21 plus 1, which is 22.",
-    "board": [
+      "text": "54 × 3 = 162"
+     },
      {
       "op": "write",
       "id": "s3",
-      "text": "21 + 1 = 22"
+      "text": "162 × 3 = 486"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Position = 22",
+      "text": "Next = 486",
       "label": true,
       "tone": "answer"
      },
@@ -2383,24 +2359,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "22"
+       "text": "486"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check: start at 4 and add 21 jumps of 7. 4 plus 21 times 7 is 151.",
+    "say": "Check: 486 divided by 3 gives 162 back.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "4 + 21 × 7 = 151"
+      "text": "486 ÷ 3 = 162"
      }
     ]
    },
    {
-    "say": "So 151 is at position 22. Jumps plus 1 gives the position."
+    "say": "So the next number is 486. When the gaps are not equal, try multiplying."
    }
   ]
  },
@@ -2408,68 +2384,64 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "The numbers start at 6 and go up by 9 each time. Where does 213 come?",
+    "say": "Here is the pattern: 13, 26, 52, 104. What comes next?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Start 6, add 9 each time; where is 213?",
+      "text": "13, 26, 52, 104, ?",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Position = ?",
+      "text": "Next = ?",
       "label": true
      }
     ]
    },
    {
-    "say": "First, how far is it from 6 up to 213? 213 take away 6 is 207.",
+    "say": "Look at the gaps: 13, 26 and 52. They are not equal, so this is not adding the same amount.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "213 − 6 = 207"
+      "text": "Gaps: 13, 26, 52",
+      "label": true
      }
     ]
    },
    {
-    "say": "Each jump is 9, so that is 207 divided by 9, which is 23 jumps.",
+    "say": "How does each number compare with the one before?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2 more than it",
+      "3 times it",
+      "2 times it"
+     ],
+     "answer": 2,
+     "ifNot": "13 times 2 is 26, and 26 times 2 is 52, so each number is 2 times the one before."
+    }
+   },
+   {
+    "say": "Yes: 52 times 2 is 104. So the next is 104 times 2, which is 208.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "207 ÷ 9 = 23"
-     }
-    ]
-   },
-   {
-    "say": "Is the position the same as the number of jumps?",
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "yes, the same",
-      "no, it is 1 less",
-      "no, it is 1 more"
-     ],
-     "answer": 2,
-     "ifNot": "The first day is already there before any jump, so the position is one more than the jumps."
-    }
-   },
-   {
-    "say": "So the position is 23 plus 1, which is 24.",
-    "board": [
+      "text": "52 × 2 = 104"
+     },
      {
       "op": "write",
       "id": "s3",
-      "text": "23 + 1 = 24"
+      "text": "104 × 2 = 208"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Position = 24",
+      "text": "Next = 208",
       "label": true,
       "tone": "answer"
      },
@@ -2477,24 +2449,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "24"
+       "text": "208"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check: start at 6 and add 23 jumps of 9. 6 plus 23 times 9 is 213.",
+    "say": "Check: 208 divided by 2 gives 104 back.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "6 + 23 × 9 = 213"
+      "text": "208 ÷ 2 = 104"
      }
     ]
    },
    {
-    "say": "So 213 is at position 24. Jumps plus 1 gives the position."
+    "say": "So 208 children will know it on Friday. When the gaps are not equal, try multiplying."
    }
   ]
  },
@@ -2507,7 +2479,7 @@
      {
       "op": "write",
       "id": "q",
-      "text": "480, 451, ?, 393, 364",
+      "text": "213, 191, ?, 147, 125",
       "label": true,
       "tone": "given"
      },
@@ -2520,12 +2492,12 @@
     ]
    },
    {
-    "say": "First find the jump from the first two numbers: it is 29.",
+    "say": "First find the jump from the first two numbers: it is 22.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "480 − 451 = 29"
+      "text": "213 − 191 = 22"
      }
     ]
    },
@@ -2535,34 +2507,34 @@
      {
       "op": "write",
       "id": "s2",
-      "text": "393 − 364 = 29"
+      "text": "147 − 125 = 22"
      }
     ]
    },
    {
-    "say": "The missing number comes straight after 451. What do we do to 451?",
+    "say": "The missing number comes straight after 191. What do we do to 191?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "take away 29",
-      "add 29"
+      "take away 22",
+      "add 22"
      ],
      "answer": 0,
-     "ifNot": "The numbers go down, so the next one is 29 less."
+     "ifNot": "The numbers go down, so the next one is 22 less."
     }
    },
    {
-    "say": "451 minus 29 is 422.",
+    "say": "191 minus 22 is 169.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "451 − 29 = 422"
+      "text": "191 − 22 = 169"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Missing number = 422",
+      "text": "Missing number = 169",
       "label": true,
       "tone": "answer"
      },
@@ -2570,24 +2542,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "422"
+       "text": "169"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check: one more jump from 422 should land on 393.",
+    "say": "Check: one more jump from 169 should land on 147.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "422 − 29 = 393"
+      "text": "169 − 22 = 147"
      }
     ]
    },
    {
-    "say": "So the missing number is 422. Find the jump, then step from the number before the gap."
+    "say": "So the missing number is 169. Find the jump, then step from the number before the gap."
    }
   ]
  },
@@ -2600,7 +2572,7 @@
      {
       "op": "write",
       "id": "q",
-      "text": "433, 462, ?, 520, 549",
+      "text": "730, 755, ?, 805, 830",
       "label": true,
       "tone": "given"
      },
@@ -2613,12 +2585,12 @@
     ]
    },
    {
-    "say": "First find the jump from the first two numbers: it is 29.",
+    "say": "First find the jump from the first two numbers: it is 25.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "462 − 433 = 29"
+      "text": "755 − 730 = 25"
      }
     ]
    },
@@ -2628,34 +2600,34 @@
      {
       "op": "write",
       "id": "s2",
-      "text": "549 − 520 = 29"
+      "text": "830 − 805 = 25"
      }
     ]
    },
    {
-    "say": "The missing number comes straight after 462. What do we do to 462?",
+    "say": "The missing number comes straight after 755. What do we do to 755?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "take away 29",
-      "add 29"
+      "take away 25",
+      "add 25"
      ],
      "answer": 1,
-     "ifNot": "The numbers go up, so the next one is 29 more."
+     "ifNot": "The numbers go up, so the next one is 25 more."
     }
    },
    {
-    "say": "462 plus 29 is 491.",
+    "say": "755 plus 25 is 780.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "462 + 29 = 491"
+      "text": "755 + 25 = 780"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Missing number = 491",
+      "text": "Missing number = 780",
       "label": true,
       "tone": "answer"
      },
@@ -2663,24 +2635,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "491"
+       "text": "780"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check: one more jump from 491 should land on 520.",
+    "say": "Check: one more jump from 780 should land on 805.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "491 + 29 = 520"
+      "text": "780 + 25 = 805"
      }
     ]
    },
    {
-    "say": "So the missing number is 491. Find the jump, then step from the number before the gap."
+    "say": "So the missing number is 780. Find the jump, then step from the number before the gap."
    }
   ]
  },
@@ -2688,12 +2660,107 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "Here is the pattern: 9, 13, 19, 27, 37. What comes next?",
+    "say": "Here is the pattern: 7, 10, 15, 22, 31. What comes next?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "9, 13, 19, 27, 37, ?",
+      "text": "7, 10, 15, 22, 31, ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Next = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the gaps between neighbours. They are 3, 5, 7 and 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "Gaps: 3, 5, 7, 9",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How do the gaps change?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "they grow by 2",
+      "they stay the same",
+      "they grow by 3"
+     ],
+     "answer": 0,
+     "ifNot": "Each gap is 2 more than the one before it."
+    }
+   },
+   {
+    "say": "So the next gap is 9 plus 2, which is 11.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "9 + 2 = 11"
+     }
+    ]
+   },
+   {
+    "say": "Add it to the last number: 31 plus 11 is 42.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "31 + 11 = 42"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Next = 42",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "42"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the gaps are now 3, 5, 7, 9 and 11, still growing by 2 each time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "42 − 31 = 11"
+     }
+    ]
+   },
+   {
+    "say": "So the next number is 42. When the gaps grow, find the next gap first."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_008": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Here is the pattern: 6, 10, 16, 24, 34. What comes next?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "6, 10, 16, 24, 34, ?",
       "label": true,
       "tone": "given"
      },
@@ -2721,11 +2788,11 @@
     "ask": {
      "kind": "choose",
      "choices": [
-      "they grow by 2",
       "they stay the same",
-      "they grow by 3"
+      "they grow by 3",
+      "they grow by 2"
      ],
-     "answer": 0,
+     "answer": 2,
      "ifNot": "Each gap is 2 more than the one before it."
     }
    },
@@ -2740,17 +2807,17 @@
     ]
    },
    {
-    "say": "Add it to the last number: 37 plus 12 is 49.",
+    "say": "Add it to the last number: 34 plus 12 is 46.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "37 + 12 = 49"
+      "text": "34 + 12 = 46"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Next = 49",
+      "text": "Next = 46",
       "label": true,
       "tone": "answer"
      },
@@ -2758,7 +2825,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "49"
+       "text": "46"
       },
       "shape": "circle"
      }
@@ -2770,25 +2837,25 @@
      {
       "op": "write",
       "id": "c1",
-      "text": "49 − 37 = 12"
+      "text": "46 − 34 = 12"
      }
     ]
    },
    {
-    "say": "So the next number is 49. When the gaps grow, find the next gap first."
+    "say": "So the next tower is 46. When the gaps grow, find the next gap first."
    }
   ]
  },
- "G5D_SEQUENCES_008": {
+ "G5D_SEQUENCES_009": {
   "origin": "authored",
   "beats": [
    {
-    "say": "Here is the pattern: 14, 15, 18, 23, 30. What comes next?",
+    "say": "The numbers go up and down in turns. What comes next?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "14, 15, 18, 23, 30, ?",
+      "text": "317, 339, 322, 344, 327, ?",
       "label": true,
       "tone": "given"
      },
@@ -2801,150 +2868,60 @@
     ]
    },
    {
-    "say": "Look at the gaps between neighbours. They are 1, 3, 5 and 7.",
+    "say": "Look at the first two steps: from 317 up to 339 is 22, and from 339 down to 322 is 17.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "Gaps: 1, 3, 5, 7",
-      "label": true
-     }
-    ]
-   },
-   {
-    "say": "How do the gaps change?",
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "they stay the same",
-      "they grow by 3",
-      "they grow by 2"
-     ],
-     "answer": 2,
-     "ifNot": "Each gap is 2 more than the one before it."
-    }
-   },
-   {
-    "say": "So the next gap is 7 plus 2, which is 9.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "7 + 2 = 9"
-     }
-    ]
-   },
-   {
-    "say": "Add it to the last number: 30 plus 9 is 39.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s3",
-      "text": "30 + 9 = 39"
-     },
-     {
-      "op": "write",
-      "id": "ans",
-      "text": "Next = 39",
-      "label": true,
-      "tone": "answer"
-     },
-     {
-      "op": "mark",
-      "line": "ans",
-      "target": {
-       "text": "39"
-      },
-      "shape": "circle"
-     }
-    ]
-   },
-   {
-    "say": "Check: the gaps are now 1, 3, 5, 7 and 9, still growing by 2 each time.",
-    "board": [
-     {
-      "op": "write",
-      "id": "c1",
-      "text": "39 − 30 = 9"
-     }
-    ]
-   },
-   {
-    "say": "So the next tower is 39. When the gaps grow, find the next gap first."
-   }
-  ]
- },
- "G5D_SEQUENCES_009": {
-  "origin": "authored",
-  "beats": [
-   {
-    "say": "One rupee on day 1, two on day 2, and so on up to day 36. How much in all?",
-    "board": [
-     {
-      "op": "write",
-      "id": "q",
-      "text": "1 + 2 + 3 + … + 36",
-      "label": true,
-      "tone": "given"
-     },
-     {
-      "op": "write",
-      "id": "q2",
-      "text": "Total = ?",
-      "label": true
-     }
-    ]
-   },
-   {
-    "say": "Write the days forwards, then backwards underneath: 1 under 36, 2 under 35, and so on.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s1",
-      "text": "1 + 36 = 37"
+      "text": "339 − 317 = 22"
      },
      {
       "op": "write",
       "id": "s2",
-      "text": "2 + 35 = 37"
+      "text": "339 − 322 = 17"
      }
     ]
    },
    {
-    "say": "What does every pair add up to?",
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "37",
-      "36",
-      "35"
-     ],
-     "answer": 0,
-     "ifNot": "1 and 36 make 37, and every other pair does too."
-    }
-   },
-   {
-    "say": "There are 36 pairs of 37: 36 times 37 is 1332. But that is the sum written twice.",
+    "say": "The next two steps are the same: up 22, then down 17.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "36 × 37 = 1332"
-     }
-    ]
-   },
-   {
-    "say": "So halve it: 1332 divided by 2 is 666.",
-    "board": [
+      "text": "344 − 322 = 22"
+     },
      {
       "op": "write",
       "id": "s4",
-      "text": "1332 ÷ 2 = 666"
+      "text": "344 − 327 = 17"
+     }
+    ]
+   },
+   {
+    "say": "The last step went down. What is the next step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "up 22",
+      "down 17",
+      "up 17"
+     ],
+     "answer": 0,
+     "ifNot": "The steps take turns: after a step down comes a step up, and the up steps are 22."
+    }
+   },
+   {
+    "say": "So 327 plus 22 is 349.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s5",
+      "text": "327 + 22 = 349"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Total = ₹666",
+      "text": "Next = 349",
       "label": true,
       "tone": "answer"
      },
@@ -2952,24 +2929,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "666"
+       "text": "349"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check: the average day is halfway between 1 and 36, and 36 days at that make 666.",
+    "say": "Check: the step after that would go down by 17 again, to 332.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "(1 + 36) ÷ 2 × 36 = 666"
+      "text": "349 − 17 = 332"
      }
     ]
    },
    {
-    "say": "So he has saved 666 rupees. Pair the first and the last, then halve."
+    "say": "So the next number is 349. When steps take turns, look at the last step."
    }
   ]
  },
@@ -2977,74 +2954,78 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "20 rows of cups: 2, then 4, then 6, and so on. How many cups in all?",
+    "say": "The numbers go up and down in turns. What comes next?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "2 + 4 + 6 + … for 20 rows",
+      "text": "239, 267, 252, 280, 265, ?",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Cups = ?",
+      "text": "Next = ?",
       "label": true
      }
     ]
    },
    {
-    "say": "How many cups are in the bottom row, row 20?",
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "20",
-      "22",
-      "40"
-     ],
-     "answer": 2,
-     "ifNot": "Row 1 has 2 and each row adds 2, so row 20 has 2 times 20."
-    }
-   },
-   {
-    "say": "Row 20 has 2 times 20 cups. Each row is 2 times its row number, so the total is twice 1 plus 2 plus and so on up to 20.",
+    "say": "Look at the first two steps: from 239 up to 267 is 28, and from 267 down to 252 is 15.",
     "board": [
-     {
-      "op": "write",
-      "id": "s0",
-      "text": "2 × 20 = 40"
-     },
      {
       "op": "write",
       "id": "s1",
-      "text": "Cups = 2 × (1 + 2 + … + 20)",
-      "label": true
-     }
-    ]
-   },
-   {
-    "say": "1 up to 20 adds to 20 times 21 divided by 2, which is 210.",
-    "board": [
+      "text": "267 − 239 = 28"
+     },
      {
       "op": "write",
       "id": "s2",
-      "text": "20 × 21 ÷ 2 = 210"
+      "text": "267 − 252 = 15"
      }
     ]
    },
    {
-    "say": "Double it: 2 times 210 is 420.",
+    "say": "The next two steps are the same: up 28, then down 15.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "2 × 210 = 420"
+      "text": "280 − 252 = 28"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "280 − 265 = 15"
+     }
+    ]
+   },
+   {
+    "say": "The last step went down. What is the next step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "down 15",
+      "up 15",
+      "up 28"
+     ],
+     "answer": 2,
+     "ifNot": "The steps take turns: after a step down comes a step up, and the up steps are 28."
+    }
+   },
+   {
+    "say": "So 265 plus 28 is 293.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s5",
+      "text": "265 + 28 = 293"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Cups = 420",
+      "text": "Next = 293",
       "label": true,
       "tone": "answer"
      },
@@ -3052,24 +3033,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "420"
+       "text": "293"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check by pairing: top and bottom rows make 2 plus 40, and there are 20 such pairs counted twice.",
+    "say": "Check: the step after that would go down by 15 again, to 278.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "(2 + 40) × 20 ÷ 2 = 420"
+      "text": "293 − 15 = 278"
      }
     ]
    },
    {
-    "say": "So there are 420 cups. Twice 1 up to 20 is the same as 2 up to 40."
+    "say": "So the next score will be 293. When steps take turns, look at the last step."
    }
   ]
  },
@@ -3077,73 +3058,73 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "We add the odd numbers 1, 3, 5 and so on, up to 55. What is the total?",
+    "say": "Here are the numbers, each the same jump more than the one before. What comes next?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "1 + 3 + 5 + … + 55",
+      "text": "5.7, 6.4, 7.1, 7.8, ?",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Sum = ?",
+      "text": "Next = ?",
       "label": true
      }
     ]
    },
    {
-    "say": "Look at the first few: 1 plus 3 is 4, and 1 plus 3 plus 5 is 9.",
+    "say": "First find the jump: 6.4 minus 5.7 is 0.7.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "1 + 3 = 4"
-     },
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "1 + 3 + 5 = 9"
+      "text": "6.4 − 5.7 = 0.7"
      }
     ]
    },
    {
-    "say": "What kind of numbers are 4 and 9?",
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "square numbers",
-      "odd numbers",
-      "multiples of 3"
-     ],
-     "answer": 0,
-     "ifNot": "4 is 2 times 2 and 9 is 3 times 3: two odd numbers make 2 squared, three make 3 squared."
-    }
-   },
-   {
-    "say": "So count the odd numbers. From 1 to 55 there are 55 plus 1, halved, which is 28.",
+    "say": "The other jumps are the same.",
     "board": [
      {
       "op": "write",
+      "id": "s2",
+      "text": "7.1 − 6.4 = 0.7"
+     },
+     {
+      "op": "write",
       "id": "s3",
-      "text": "(55 + 1) ÷ 2 = 28"
+      "text": "7.8 − 7.1 = 0.7"
      }
     ]
    },
    {
-    "say": "28 odd numbers add up to 28 times 28, which is 784.",
+    "say": "When we add 0.7, which place does the 7 go in?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the tenths",
+      "the ones",
+      "the hundredths"
+     ],
+     "answer": 0,
+     "ifNot": "0.7 is 7 tenths, so the 7 is added to the tenths digit."
+    }
+   },
+   {
+    "say": "So 7.8 plus 0.7 is 8.5.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "28 × 28 = 784"
+      "text": "7.8 + 0.7 = 8.5"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Sum = 784",
+      "text": "Next = 8.5",
       "label": true,
       "tone": "answer"
      },
@@ -3151,29 +3132,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "784"
+       "text": "8.5"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check by pairing: 1 and 55 make 56, and half of 28 pairs of 56 is 784.",
+    "say": "Check: 8.5 minus 0.7 gives 7.8 back.",
     "board": [
      {
       "op": "write",
-      "id": "c0",
-      "text": "1 + 55 = 56"
-     },
-     {
-      "op": "write",
       "id": "c1",
-      "text": "56 × 28 ÷ 2 = 784"
+      "text": "8.5 − 0.7 = 7.8"
      }
     ]
    },
    {
-    "say": "So he uses 784 tiles. Count the odd numbers, then square the count."
+    "say": "So the next number is 8.5. Find the jump, then add it, tenths to tenths."
    }
   ]
  },
@@ -3181,73 +3157,73 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "We add the odd numbers 1, 3, 5 and so on, up to 25. What is the total?",
+    "say": "Here are the numbers, each the same jump more than the one before. What comes next?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "1 + 3 + 5 + … + 25",
+      "text": "3.1, 3.8, 4.5, 5.2, ?",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Sum = ?",
+      "text": "Next = ?",
       "label": true
      }
     ]
    },
    {
-    "say": "Look at the first few: 1 plus 3 is 4, and 1 plus 3 plus 5 is 9.",
+    "say": "First find the jump: 3.8 minus 3.1 is 0.7.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "1 + 3 = 4"
-     },
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "1 + 3 + 5 = 9"
+      "text": "3.8 − 3.1 = 0.7"
      }
     ]
    },
    {
-    "say": "What kind of numbers are 4 and 9?",
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "odd numbers",
-      "multiples of 3",
-      "square numbers"
-     ],
-     "answer": 2,
-     "ifNot": "4 is 2 times 2 and 9 is 3 times 3: two odd numbers make 2 squared, three make 3 squared."
-    }
-   },
-   {
-    "say": "So count the odd numbers. From 1 to 25 there are 25 plus 1, halved, which is 13.",
+    "say": "The other jumps are the same.",
     "board": [
      {
       "op": "write",
+      "id": "s2",
+      "text": "4.5 − 3.8 = 0.7"
+     },
+     {
+      "op": "write",
       "id": "s3",
-      "text": "(25 + 1) ÷ 2 = 13"
+      "text": "5.2 − 4.5 = 0.7"
      }
     ]
    },
    {
-    "say": "13 odd numbers add up to 13 times 13, which is 169.",
+    "say": "When we add 0.7, which place does the 7 go in?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the ones",
+      "the hundredths",
+      "the tenths"
+     ],
+     "answer": 2,
+     "ifNot": "0.7 is 7 tenths, so the 7 is added to the tenths digit."
+    }
+   },
+   {
+    "say": "So 5.2 plus 0.7 is 5.9.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "13 × 13 = 169"
+      "text": "5.2 + 0.7 = 5.9"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Sum = 169",
+      "text": "Next = 5.9 m",
       "label": true,
       "tone": "answer"
      },
@@ -3255,29 +3231,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "169"
+       "text": "5.9"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check by pairing: 1 and 25 make 26, and half of 13 pairs of 26 is 169.",
+    "say": "Check: 5.9 minus 0.7 gives 5.2 back.",
     "board": [
      {
       "op": "write",
-      "id": "c0",
-      "text": "1 + 25 = 26"
-     },
-     {
-      "op": "write",
       "id": "c1",
-      "text": "26 × 13 ÷ 2 = 169"
+      "text": "5.9 − 0.7 = 5.2"
      }
     ]
    },
    {
-    "say": "So the sum is 169. Count the odd numbers, then square the count."
+    "say": "So it will be 5.9 metres tall on the next day. Find the jump, then add it, tenths to tenths."
    }
   ]
  },
@@ -3285,12 +3256,12 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A square garden covers 2,704 square metres. How long is one side?",
+    "say": "A square garden covers 676 square metres. How long is one side?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Square, area 2,704 sq m",
+      "text": "Square, area 676 sq m",
       "label": true,
       "tone": "given"
      },
@@ -3316,43 +3287,43 @@
     }
    },
    {
-    "say": "So we want the number that times itself makes 2,704. Try round numbers first.",
+    "say": "So we want the number that times itself makes 676. Try round numbers first.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "50 × 50 = 2500"
+      "text": "20 × 20 = 400"
      },
      {
       "op": "write",
       "id": "s2",
-      "text": "60 × 60 = 3600"
+      "text": "30 × 30 = 900"
      }
     ]
    },
    {
-    "say": "2,704 is between them, so the side is between 50 and 60. It ends in 4, so the side ends in 2 or 8.",
+    "say": "676 is between them, so the side is between 20 and 30. It ends in 6, so the side ends in 4 or 6.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "Side ends in 2 or 8",
+      "text": "Side ends in 4 or 6",
       "label": true
      }
     ]
    },
    {
-    "say": "Try 52: 52 times 52 is 2,704.",
+    "say": "Try 26: 26 times 26 is 676.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "52 × 52 = 2704"
+      "text": "26 × 26 = 676"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Side = 52 m",
+      "text": "Side = 26 m",
       "label": true,
       "tone": "answer"
      },
@@ -3360,24 +3331,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "52"
+       "text": "26"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check the other choice: 58 times 58 is not 2,704, so 52 is the one.",
+    "say": "Check the other choice: 24 times 24 is not 676, so 26 is the one.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "58 × 58 ≠ 2704"
+      "text": "24 × 24 ≠ 676"
      }
     ]
    },
    {
-    "say": "So each side of the garden is 52 metres. The side of a square is the square root of its area."
+    "say": "So each side of the garden is 26 metres. The side of a square is the square root of its area."
    }
   ]
  },
@@ -3385,12 +3356,12 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A square hall covers 3,364 square metres. How long is one side?",
+    "say": "A square hall covers 784 square metres. How long is one side?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Square, area 3,364 sq m",
+      "text": "Square, area 784 sq m",
       "label": true,
       "tone": "given"
      },
@@ -3416,22 +3387,22 @@
     }
    },
    {
-    "say": "So we want the number that times itself makes 3,364. Try round numbers first.",
+    "say": "So we want the number that times itself makes 784. Try round numbers first.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "50 × 50 = 2500"
+      "text": "20 × 20 = 400"
      },
      {
       "op": "write",
       "id": "s2",
-      "text": "60 × 60 = 3600"
+      "text": "30 × 30 = 900"
      }
     ]
    },
    {
-    "say": "3,364 is between them, so the side is between 50 and 60. It ends in 4, so the side ends in 2 or 8.",
+    "say": "784 is between them, so the side is between 20 and 30. It ends in 4, so the side ends in 2 or 8.",
     "board": [
      {
       "op": "write",
@@ -3442,17 +3413,17 @@
     ]
    },
    {
-    "say": "Try 58: 58 times 58 is 3,364.",
+    "say": "Try 28: 28 times 28 is 784.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "58 × 58 = 3364"
+      "text": "28 × 28 = 784"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Side = 58 m",
+      "text": "Side = 28 m",
       "label": true,
       "tone": "answer"
      },
@@ -3460,24 +3431,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "58"
+       "text": "28"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check the other choice: 52 times 52 is not 3,364, so 58 is the one.",
+    "say": "Check the other choice: 22 times 22 is not 784, so 28 is the one.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "52 × 52 ≠ 3364"
+      "text": "22 × 22 ≠ 784"
      }
     ]
    },
    {
-    "say": "So each side of the hall is 58 metres. The side of a square is the square root of its area."
+    "say": "So each side of the hall is 28 metres. The side of a square is the square root of its area."
    }
   ]
  },
@@ -3485,73 +3456,58 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "The area left is the courtyard's area take away the pond's: 53 squared take away 51 squared.",
+    "say": "The way round the square park is 140 metres. What is its area?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "53² − 51²",
+      "text": "Square, perimeter 140 m",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Value = ?",
+      "text": "Area = ?",
       "label": true
      }
     ]
    },
    {
-    "say": "A difference of two squares can be written another way. Which?",
+    "say": "A square has 4 equal sides. How do we get one side from the perimeter?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "(53 + 51) × (53 − 51)",
-      "(53 − 51) × (53 − 51)",
-      "(53 + 51) × (53 + 51)"
+      "divide by 4",
+      "divide by 2",
+      "take away 4"
      ],
      "answer": 0,
-     "ifNot": "The difference of two squares is the sum of the two numbers times their difference."
+     "ifNot": "The perimeter is the 4 equal sides added up, so one side is the perimeter divided by 4."
     }
    },
    {
-    "say": "So it is 53 plus 51, times 53 minus 51.",
+    "say": "140 divided by 4 is 35, so each side is 35 metres.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "53² − 51² = (53 + 51) × (53 − 51)"
+      "text": "140 ÷ 4 = 35"
      }
     ]
    },
    {
-    "say": "53 plus 51 is 104, and 53 minus 51 is 2.",
+    "say": "The area is side times side: 35 times 35 is 1,225.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "53 + 51 = 104"
-     },
-     {
-      "op": "write",
-      "id": "s3",
-      "text": "53 − 51 = 2"
-     }
-    ]
-   },
-   {
-    "say": "104 times 2 is 208.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s4",
-      "text": "104 × 2 = 208"
+      "text": "35 × 35 = 1225"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Value = 208",
+      "text": "Area = 1,225 sq m",
       "label": true,
       "tone": "answer"
      },
@@ -3559,34 +3515,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "208"
+       "text": "1,225"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check the long way: 53 squared is 2,809 and 51 squared is 2,601; the gap is 208.",
+    "say": "Check: 4 sides of 35 make 140, the perimeter we were given.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "53 × 53 = 2809"
-     },
-     {
-      "op": "write",
-      "id": "c2",
-      "text": "51 × 51 = 2601"
-     },
-     {
-      "op": "write",
-      "id": "c3",
-      "text": "2809 − 2601 = 208"
+      "text": "4 × 35 = 140"
      }
     ]
    },
    {
-    "say": "So the area left is 208 square metres. Sum times difference saves two long squares."
+    "say": "So the area of the park is 1,225 square metres. Perimeter to side, then side times side."
    }
   ]
  },
@@ -3594,73 +3540,58 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "We want 78 squared take away 74 squared, without squaring either one.",
+    "say": "The way round the square field is 96 metres. What is its area?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "78² − 74²",
+      "text": "Square, perimeter 96 m",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Value = ?",
+      "text": "Area = ?",
       "label": true
      }
     ]
    },
    {
-    "say": "A difference of two squares can be written another way. Which?",
+    "say": "A square has 4 equal sides. How do we get one side from the perimeter?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "(78 − 74) × (78 − 74)",
-      "(78 + 74) × (78 + 74)",
-      "(78 + 74) × (78 − 74)"
+      "divide by 2",
+      "take away 4",
+      "divide by 4"
      ],
      "answer": 2,
-     "ifNot": "The difference of two squares is the sum of the two numbers times their difference."
+     "ifNot": "The perimeter is the 4 equal sides added up, so one side is the perimeter divided by 4."
     }
    },
    {
-    "say": "So it is 78 plus 74, times 78 minus 74.",
+    "say": "96 divided by 4 is 24, so each side is 24 metres.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "78² − 74² = (78 + 74) × (78 − 74)"
+      "text": "96 ÷ 4 = 24"
      }
     ]
    },
    {
-    "say": "78 plus 74 is 152, and 78 minus 74 is 4.",
+    "say": "The area is side times side: 24 times 24 is 576.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "78 + 74 = 152"
-     },
-     {
-      "op": "write",
-      "id": "s3",
-      "text": "78 − 74 = 4"
-     }
-    ]
-   },
-   {
-    "say": "152 times 4 is 608.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s4",
-      "text": "152 × 4 = 608"
+      "text": "24 × 24 = 576"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Value = 608",
+      "text": "Area = 576 sq m",
       "label": true,
       "tone": "answer"
      },
@@ -3668,34 +3599,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "608"
+       "text": "576"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check the long way: 78 squared is 6,084 and 74 squared is 5,476; the gap is 608.",
+    "say": "Check: 4 sides of 24 make 96, the perimeter we were given.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "78 × 78 = 6084"
-     },
-     {
-      "op": "write",
-      "id": "c2",
-      "text": "74 × 74 = 5476"
-     },
-     {
-      "op": "write",
-      "id": "c3",
-      "text": "6084 − 5476 = 608"
+      "text": "4 × 24 = 96"
      }
     ]
    },
    {
-    "say": "So 78 squared minus 74 squared is 608. Sum times difference saves two long squares."
+    "say": "So the area of the field is 576 square metres. Perimeter to side, then side times side."
    }
   ]
  },
@@ -3703,70 +3624,68 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "We count the whole numbers between 27 squared and 28 squared, leaving out both squares.",
+    "say": "Two squares, with sides of 11 and 16 centimetres. What is their total area?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Between 27² and 28²",
+      "text": "Squares of side 11 cm and 16 cm",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "How many = ?",
+      "text": "Total area = ?",
       "label": true
      }
     ]
    },
    {
-    "say": "First the squares: 27 times 27 is 729, and 28 times 28 is 784.",
+    "say": "How do we find the area of one square?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "side times side",
+      "4 times the side",
+      "side plus side"
+     ],
+     "answer": 0,
+     "ifNot": "A square's area is its side multiplied by itself."
+    }
+   },
+   {
+    "say": "The first square: 11 times 11 is 121.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "27 × 27 = 729"
-     },
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "28 × 28 = 784"
+      "text": "11 × 11 = 121"
      }
     ]
    },
    {
-    "say": "The gap from 729 to 784 is 55. Does that count the numbers between them?",
+    "say": "The second square: 16 times 16 is 256.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "16 × 16 = 256"
+     }
+    ]
+   },
+   {
+    "say": "Add the two areas: 121 plus 256 is 377.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "784 − 729 = 55"
-     }
-    ],
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "no, it is one too many",
-      "yes, exactly",
-      "no, it is one too few"
-     ],
-     "answer": 0,
-     "ifNot": "Counting up from 729 to 784 lands on 784 itself, which is not between, so take 1 away."
-    }
-   },
-   {
-    "say": "So take 1 away: 55 minus 1 is 54.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s4",
-      "text": "55 − 1 = 54"
+      "text": "121 + 256 = 377"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "How many = 54",
+      "text": "Total area = 377 sq cm",
       "label": true,
       "tone": "answer"
      },
@@ -3774,24 +3693,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "54"
+       "text": "377"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check: the numbers run from 730 up to 783, and 783 minus 730 plus 1 is 54.",
+    "say": "Check: 377 take away 256 gives 121 back.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "783 − 730 + 1 = 54"
+      "text": "377 − 256 = 121"
      }
     ]
    },
    {
-    "say": "So there are 54 whole numbers between the two squares. The gap counts one end, so take 1 away."
+    "say": "So the two tiles cover 377 square centimetres. Square each side, then add."
    }
   ]
  },
@@ -3799,70 +3718,68 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "We count the whole numbers between 19 squared and 21 squared, leaving out both squares.",
+    "say": "Two squares, with sides of 7 and 12 metres. What is their total area?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Between 19² and 21²",
+      "text": "Squares of side 7 m and 12 m",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "How many = ?",
+      "text": "Total area = ?",
       "label": true
      }
     ]
    },
    {
-    "say": "First the squares: 19 times 19 is 361, and 21 times 21 is 441.",
+    "say": "How do we find the area of one square?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 times the side",
+      "side plus side",
+      "side times side"
+     ],
+     "answer": 2,
+     "ifNot": "A square's area is its side multiplied by itself."
+    }
+   },
+   {
+    "say": "The first square: 7 times 7 is 49.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "19 × 19 = 361"
-     },
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "21 × 21 = 441"
+      "text": "7 × 7 = 49"
      }
     ]
    },
    {
-    "say": "The gap from 361 to 441 is 80. Does that count the numbers between them?",
+    "say": "The second square: 12 times 12 is 144.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "12 × 12 = 144"
+     }
+    ]
+   },
+   {
+    "say": "Add the two areas: 49 plus 144 is 193.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "441 − 361 = 80"
-     }
-    ],
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "yes, exactly",
-      "no, it is one too few",
-      "no, it is one too many"
-     ],
-     "answer": 2,
-     "ifNot": "Counting up from 361 to 441 lands on 441 itself, which is not between, so take 1 away."
-    }
-   },
-   {
-    "say": "So take 1 away: 80 minus 1 is 79.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s4",
-      "text": "80 − 1 = 79"
+      "text": "49 + 144 = 193"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "How many = 79",
+      "text": "Total area = 193 sq m",
       "label": true,
       "tone": "answer"
      },
@@ -3870,24 +3787,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "79"
+       "text": "193"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check: the numbers run from 362 up to 440, and 440 minus 362 plus 1 is 79.",
+    "say": "Check: 193 take away 144 gives 49 back.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "440 − 362 + 1 = 79"
+      "text": "193 − 144 = 49"
      }
     ]
    },
    {
-    "say": "So there are 79 whole numbers between the two squares. The gap counts one end, so take 1 away."
+    "say": "So the two beds cover 193 square metres. Square each side, then add."
    }
   ]
  },
@@ -3895,12 +3812,12 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "We want 95 times 95. 95 is close to a hundred, so we can use that.",
+    "say": "We want 91 times 91. 91 is close to a hundred, so we can use that.",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "95 × 95",
+      "text": "91 × 91",
       "label": true,
       "tone": "given"
      },
@@ -3913,30 +3830,30 @@
     ]
    },
    {
-    "say": "How can we write 95 using 100?",
+    "say": "How can we write 91 using 100?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "100 − 5",
-      "100 + 5",
-      "10 × 5"
+      "100 − 9",
+      "100 + 9",
+      "10 × 9"
      ],
      "answer": 0,
-     "ifNot": "95 is 5 less than 100, so it is 100 minus 5."
+     "ifNot": "91 is 9 less than 100, so it is 100 minus 9."
     }
    },
    {
-    "say": "Then 95 times 95 is 100 times 100, minus 2 times 100 times 5, plus 5 times 5.",
+    "say": "Then 91 times 91 is 100 times 100, minus 2 times 100 times 9, plus 9 times 9.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "95 × 95 = 100 × 100 − 2 × 100 × 5 + 5 × 5"
+      "text": "91 × 91 = 100 × 100 − 2 × 100 × 9 + 9 × 9"
      }
     ]
    },
    {
-    "say": "The three parts are 10,000, then 1,000, then 25.",
+    "say": "The three parts are 10,000, then 1,800, then 81.",
     "board": [
      {
       "op": "write",
@@ -3946,27 +3863,27 @@
      {
       "op": "write",
       "id": "s3",
-      "text": "2 × 100 × 5 = 1,000"
+      "text": "2 × 100 × 9 = 1,800"
      },
      {
       "op": "write",
       "id": "s4",
-      "text": "5 × 5 = 25"
+      "text": "9 × 9 = 81"
      }
     ]
    },
    {
-    "say": "Put them together: 10,000 minus 1,000 plus 25 is 9,025.",
+    "say": "Put them together: 10,000 minus 1,800 plus 81 is 8,281.",
     "board": [
      {
       "op": "write",
       "id": "s5",
-      "text": "10,000 − 1,000 + 25 = 9,025"
+      "text": "10,000 − 1,800 + 81 = 8,281"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Value = 9,025",
+      "text": "Value = 8,281",
       "label": true,
       "tone": "answer"
      },
@@ -3974,24 +3891,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "9,025"
+       "text": "8,281"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check: 95 times 95, worked the long way, is 9,025 too.",
+    "say": "Check: 91 times 91, worked the long way, is 8,281 too.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "95 × 95 = 9,025"
+      "text": "91 × 91 = 8,281"
      }
     ]
    },
    {
-    "say": "So 9,025 tiles cover the floor. Near 100, use 100 and fix up the difference."
+    "say": "So 8,281 tiles cover the floor. Near 100, use 100 and fix up the difference."
    }
   ]
  },
@@ -4103,12 +4020,12 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A square floor 8 metres long on each side is covered with square tiles 20 centimetres wide. How many?",
+    "say": "A square floor 6 metres long on each side is covered with square tiles 50 centimetres wide. How many?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Square floor 8 m; tiles 20 cm",
+      "text": "Square floor 6 m; tiles 50 cm",
       "label": true,
       "tone": "given"
      },
@@ -4116,99 +4033,6 @@
       "op": "write",
       "id": "q2",
       "text": "Tiles = ?",
-      "label": true
-     }
-    ]
-   },
-   {
-    "say": "The two lengths use different units. 8 metres is 8 times 100, which is 800 centimetres.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s1",
-      "text": "8 × 100 = 800"
-     }
-    ]
-   },
-   {
-    "say": "Along one side, 800 divided by 20 is 40 tiles.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s2",
-      "text": "800 ÷ 20 = 40"
-     }
-    ]
-   },
-   {
-    "say": "The floor has 40 rows with 40 tiles in each. What do we do with the two numbers?",
-    "ask": {
-     "kind": "choose",
-     "choices": [
-      "multiply them",
-      "add them"
-     ],
-     "answer": 0,
-     "ifNot": "Rows of equal length: the number of rows times the number in each row."
-    }
-   },
-   {
-    "say": "40 times 40 is 1,600.",
-    "board": [
-     {
-      "op": "write",
-      "id": "s3",
-      "text": "40 × 40 = 1,600"
-     },
-     {
-      "op": "write",
-      "id": "ans",
-      "text": "Tiles = 1,600",
-      "label": true,
-      "tone": "answer"
-     },
-     {
-      "op": "mark",
-      "line": "ans",
-      "target": {
-       "text": "1,600"
-      },
-      "shape": "circle"
-     }
-    ]
-   },
-   {
-    "say": "Check with areas: the floor is 800 times 800 square centimetres, and each piece is 20 times 20. Dividing gives 1,600 too.",
-    "board": [
-     {
-      "op": "write",
-      "id": "c1",
-      "text": "(800 × 800) ÷ (20 × 20) = 1,600"
-     }
-    ]
-   },
-   {
-    "say": "So 1,600 tiles are needed. Same units first, then rows times columns."
-   }
-  ]
- },
- "G5D_SQUARES_010": {
-  "origin": "authored",
-  "beats": [
-   {
-    "say": "A square courtyard 6 metres long on each side is covered with square stones 50 centimetres wide. How many?",
-    "board": [
-     {
-      "op": "write",
-      "id": "q",
-      "text": "Square courtyard 6 m; stones 50 cm",
-      "label": true,
-      "tone": "given"
-     },
-     {
-      "op": "write",
-      "id": "q2",
-      "text": "Stones = ?",
       "label": true
      }
     ]
@@ -4224,7 +4048,7 @@
     ]
    },
    {
-    "say": "Along one side, 600 divided by 50 is 12 stones.",
+    "say": "Along one side, 600 divided by 50 is 12 tiles.",
     "board": [
      {
       "op": "write",
@@ -4234,14 +4058,14 @@
     ]
    },
    {
-    "say": "The courtyard has 12 rows with 12 stones in each. What do we do with the two numbers?",
+    "say": "The floor has 12 rows with 12 tiles in each. What do we do with the two numbers?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "add them",
-      "multiply them"
+      "multiply them",
+      "add them"
      ],
-     "answer": 1,
+     "answer": 0,
      "ifNot": "Rows of equal length: the number of rows times the number in each row."
     }
    },
@@ -4256,7 +4080,7 @@
      {
       "op": "write",
       "id": "ans",
-      "text": "Stones = 144",
+      "text": "Tiles = 144",
       "label": true,
       "tone": "answer"
      },
@@ -4271,7 +4095,7 @@
     ]
    },
    {
-    "say": "Check with areas: the courtyard is 600 times 600 square centimetres, and each piece is 50 times 50. Dividing gives 144 too.",
+    "say": "Check with areas: the floor is 600 times 600 square centimetres, and each piece is 50 times 50. Dividing gives 144 too.",
     "board": [
      {
       "op": "write",
@@ -4281,7 +4105,100 @@
     ]
    },
    {
-    "say": "So 144 stones are needed. Same units first, then rows times columns."
+    "say": "So 144 tiles are needed. Same units first, then rows times columns."
+   }
+  ]
+ },
+ "G5D_SQUARES_010": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A square courtyard 7 metres long on each side is covered with square stones 20 centimetres wide. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Square courtyard 7 m; stones 20 cm",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Stones = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The two lengths use different units. 7 metres is 7 times 100, which is 700 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "7 × 100 = 700"
+     }
+    ]
+   },
+   {
+    "say": "Along one side, 700 divided by 20 is 35 stones.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "700 ÷ 20 = 35"
+     }
+    ]
+   },
+   {
+    "say": "The courtyard has 35 rows with 35 stones in each. What do we do with the two numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add them",
+      "multiply them"
+     ],
+     "answer": 1,
+     "ifNot": "Rows of equal length: the number of rows times the number in each row."
+    }
+   },
+   {
+    "say": "35 times 35 is 1,225.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "35 × 35 = 1,225"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Stones = 1,225",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "1,225"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with areas: the courtyard is 700 times 700 square centimetres, and each piece is 20 times 20. Dividing gives 1,225 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "(700 × 700) ÷ (20 × 20) = 1,225"
+     }
+    ]
+   },
+   {
+    "say": "So 1,225 stones are needed. Same units first, then rows times columns."
    }
   ]
  },
@@ -4289,12 +4206,12 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A square tile has sides of 0.6 metres. What is its area?",
+    "say": "A square tile has sides of 0.9 metres. What is its area?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Square, side 0.6 m",
+      "text": "Square, side 0.9 m",
       "label": true,
       "tone": "given"
      },
@@ -4320,12 +4237,12 @@
     }
    },
    {
-    "say": "So we want 0.6 times 0.6. First multiply without the decimal points: 6 times 6 is 36.",
+    "say": "So we want 0.9 times 0.9. First multiply without the decimal points: 9 times 9 is 81.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "6 × 6 = 36"
+      "text": "9 × 9 = 81"
      }
     ]
    },
@@ -4339,21 +4256,21 @@
       "two, one from each"
      ],
      "answer": 2,
-     "ifNot": "Each 0.6 has one decimal place, and the two together make two."
+     "ifNot": "Each 0.9 has one decimal place, and the two together make two."
     }
    },
    {
-    "say": "So 36 becomes 0.36.",
+    "say": "So 81 becomes 0.81.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "0.6 × 0.6 = 0.36"
+      "text": "0.9 × 0.9 = 0.81"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Area = 0.36 sq m",
+      "text": "Area = 0.81 sq m",
       "label": true,
       "tone": "answer"
      },
@@ -4361,24 +4278,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "0.36"
+       "text": "0.81"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check with fractions: 0.6 is 6 tenths, and 6 tenths times 6 tenths is 36 hundredths.",
+    "say": "Check with fractions: 0.9 is 9 tenths, and 9 tenths times 9 tenths is 81 hundredths.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "36 ÷ 100 = 0.36"
+      "text": "81 ÷ 100 = 0.81"
      }
     ]
    },
    {
-    "say": "So the area of the tile is 0.36 square metres. Multiply, then count the decimal places."
+    "say": "So the area of the tile is 0.81 square metres. Multiply, then count the decimal places."
    }
   ]
  },
@@ -4386,12 +4303,12 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A square carpet has sides of 1.7 metres. What is its area?",
+    "say": "A square carpet has sides of 1.6 metres. What is its area?",
     "board": [
      {
       "op": "write",
       "id": "q",
-      "text": "Square, side 1.7 m",
+      "text": "Square, side 1.6 m",
       "label": true,
       "tone": "given"
      },
@@ -4417,12 +4334,12 @@
     }
    },
    {
-    "say": "So we want 1.7 times 1.7. First multiply without the decimal points: 17 times 17 is 289.",
+    "say": "So we want 1.6 times 1.6. First multiply without the decimal points: 16 times 16 is 256.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "17 × 17 = 289"
+      "text": "16 × 16 = 256"
      }
     ]
    },
@@ -4436,21 +4353,21 @@
       "one"
      ],
      "answer": 1,
-     "ifNot": "Each 1.7 has one decimal place, and the two together make two."
+     "ifNot": "Each 1.6 has one decimal place, and the two together make two."
     }
    },
    {
-    "say": "So 289 becomes 2.89.",
+    "say": "So 256 becomes 2.56.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "1.7 × 1.7 = 2.89"
+      "text": "1.6 × 1.6 = 2.56"
      },
      {
       "op": "write",
       "id": "ans",
-      "text": "Area = 2.89 sq m",
+      "text": "Area = 2.56 sq m",
       "label": true,
       "tone": "answer"
      },
@@ -4458,24 +4375,24 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "2.89"
+       "text": "2.56"
       },
       "shape": "circle"
      }
     ]
    },
    {
-    "say": "Check with fractions: 1.7 is 17 tenths, and 17 tenths times 17 tenths is 289 hundredths.",
+    "say": "Check with fractions: 1.6 is 16 tenths, and 16 tenths times 16 tenths is 256 hundredths.",
     "board": [
      {
       "op": "write",
       "id": "c1",
-      "text": "289 ÷ 100 = 2.89"
+      "text": "256 ÷ 100 = 2.56"
      }
     ]
    },
    {
-    "say": "So the area of the carpet is 2.89 square metres. Multiply, then count the decimal places."
+    "say": "So the area of the carpet is 2.56 square metres. Multiply, then count the decimal places."
    }
   ]
  }

@@ -4988,132 +4988,152 @@
   ]
  },
  "G5D_SEQUENCES_001": {
-  "q": "In a school hall, the first row has 14 chairs, the second row has 17, the third row has 20, and so on, with 3 more chairs in each row than in the row before. How many chairs are there in row 12?",
+  "q": "A water tank holds 830 litres. Every day 27 litres of water are used from it and none is added. How many litres are left in the tank after 4 days?",
   "options": [
-   "50",
-   "36",
-   "47",
-   "33"
+   "108 litres",
+   "803 litres",
+   "749 litres",
+   "722 litres"
   ],
   "hints": [
-   "From row 1 to row 12 the amount goes up by 3 at every step.",
-   "Count the jumps from row 1 to row 12: there are 12 minus 1 of them. Add them to the starting 14.",
-   "A similar one: 5, 8, 11, … goes up by 3, so the 10th number is 5 plus 9 times 3 equals 32."
+   "The same amount goes every day, so the amount left goes down by 27 each time.",
+   "Work out how much goes in 4 days, then take that away from the 830 at the start.",
+   "A similar one: 300 kilograms with 40 kilograms going each day leaves 300 minus 3 times 40 equals 180 kilograms after 3 days."
   ],
   "steps": [
-   "Row 1 has 14, and each step adds 3.",
-   "From row 1 to row 12 there are 12 minus 1 equals 11 jumps: 11 times 3 equals 33.",
-   "For row 12: 14 plus 33 equals 47.",
-   "So row 12 has 47 chairs."
+   "Each day 27 litres go, so the amount left goes down by 27 every day.",
+   "In 4 days: 4 times 27 equals 108 litres go.",
+   "Left equals 830 minus 108 equals 722.",
+   "So 722 litres are left in the tank."
   ]
  },
  "G5D_SEQUENCES_002": {
-  "q": "Neha saves 24 rupees in the first week. Every week after that, she saves 5 rupees more than in the week before. How much does she save in week 9?",
+  "q": "A shopkeeper has 630 kilograms of rice. He sells 54 kilograms of it every day. How much rice is left after 4 days?",
   "options": [
-   "69 rupees",
-   "45 rupees",
-   "40 rupees",
-   "64 rupees"
+   "216 kilograms",
+   "414 kilograms",
+   "576 kilograms",
+   "468 kilograms"
   ],
   "hints": [
-   "From week 1 to week 9 the amount goes up by 5 at every step.",
-   "Count the jumps from week 1 to week 9: there are 9 minus 1 of them. Add them to the starting 24.",
-   "A similar one: 5, 8, 11, … goes up by 3, so the 10th number is 5 plus 9 times 3 equals 32."
+   "The same amount goes every day, so the amount left goes down by 54 each time.",
+   "Work out how much goes in 4 days, then take that away from the 630 at the start.",
+   "A similar one: 300 kilograms with 40 kilograms going each day leaves 300 minus 3 times 40 equals 180 kilograms after 3 days."
   ],
   "steps": [
-   "Week 1 has 24, and each step adds 5.",
-   "From week 1 to week 9 there are 9 minus 1 equals 8 jumps: 8 times 5 equals 40.",
-   "For week 9: 24 plus 40 equals 64.",
-   "So she saves 64 rupees in week 9."
+   "Each day 54 kilograms go, so the amount left goes down by 54 every day.",
+   "In 4 days: 4 times 54 equals 216 kilograms go.",
+   "Left equals 630 minus 216 equals 414.",
+   "So 414 kilograms of rice is left."
   ]
  },
  "G5D_SEQUENCES_003": {
-  "q": "In the sequence 4, 11, 18, 25, … each number is the same amount more than the one before. Which term of the sequence is 151?",
+  "q": "Each number in the sequence 6, 18, 54, 162, … is made from the one before it by the same rule. Which number comes next?",
   "options": [
-   "21st term",
-   "22nd term",
-   "20th term",
-   "147th term"
+   "270",
+   "324",
+   "486",
+   "165"
   ],
   "hints": [
-   "Each term is 7 more than the one before, starting from 4.",
-   "Find how many jumps of 7 take 4 up to 151. The first term comes before any jump.",
-   "A similar one: in 4, 7, 10, …, 31 equals 4 plus 9 times 3, so 31 is 9 jumps after the 1st term: the 10th term."
+   "Look at the gaps first. If they are not equal, see how each number compares with the one before.",
+   "Divide each number by the one before it: 18 divided by 6, then 54 divided by 18.",
+   "A similar one: in 2, 10, 50, 250, each number is 5 times the one before, so the next number is 1,250."
   ],
   "steps": [
-   "From 4 up to 151 is 151 minus 4 equals 147.",
-   "That is 147 divided by 7 equals 21 jumps of 7.",
-   "The 1st term has no jump before it, so 151 comes at term 21 plus 1 equals 22.",
-   "So 151 is the 22nd term."
+   "The gaps are 12, 36 and 108: not equal, so the numbers do not go up by adding the same amount.",
+   "6 times 3 equals 18, 18 times 3 equals 54 and 54 times 3 equals 162: each number is 3 times the one before.",
+   "Next equals 162 times 3 equals 486.",
+   "So the next number is 486."
   ]
  },
  "G5D_SEQUENCES_004": {
-  "q": "Yash puts 6 rupees in a piggy bank on day 1 and then 9 rupees more every day, so it holds 15 rupees after day 2 and 24 rupees after day 3. After which day does it hold 213 rupees?",
+  "q": "A story spreads round a school. 13 children know it on Monday, 26 on Tuesday, 52 on Wednesday and 104 on Thursday, and the pattern carries on in the same way. How many children will know it on Friday?",
   "options": [
-   "Day 24",
-   "Day 23",
-   "Day 22",
-   "Day 207"
+   "208",
+   "156",
+   "106",
+   "416"
   ],
   "hints": [
-   "Each day adds 9, rupees starting from 6 rupees on day 1.",
-   "Find how many jumps of 9 take 6 up to 213. The first day comes before any jump.",
-   "A similar one: in 4, 7, 10, …, 31 equals 4 plus 9 times 3, so 31 is 9 jumps after the 1st term: the 10th term."
+   "Look at the gaps first. If they are not equal, see how each number compares with the one before.",
+   "Divide each number by the one before it: 26 divided by 13, then 52 divided by 26.",
+   "A similar one: in 2, 10, 50, 250, each number is 5 times the one before, so the next number is 1,250."
   ],
   "steps": [
-   "From 6 up to 213 is 213 minus 6 equals 207.",
-   "That is 207 divided by 9 equals 23 jumps of 9.",
-   "The 1st day has no jump before it, so 213 comes at day 23 plus 1 equals 24.",
-   "So it holds 213 rupees after day 24."
+   "The gaps are 13, 26 and 52: not equal, so the numbers do not go up by adding the same amount.",
+   "13 times 2 equals 26, 26 times 2 equals 52 and 52 times 2 equals 104: each number is 2 times the one before.",
+   "Next equals 104 times 2 equals 208.",
+   "So 208 children will know it on Friday."
   ]
  },
  "G5D_SEQUENCES_005": {
-  "q": "One number is missing from this sequence, in which each number is the same amount less than the one before: 480, 451,?, 393, 364. What is the missing number?",
+  "q": "One number is missing from this sequence, in which each number is the same amount less than the one before: 213, 191,?, 147, 125. What is the missing number?",
   "options": [
-   "432",
-   "364",
-   "422",
-   "29"
+   "169",
+   "179",
+   "125",
+   "22"
   ],
   "hints": [
    "Find the jump from one number to the next using two numbers that sit side by side.",
-   "The jump from 480 to 451 tells you how much to take away each time.",
-   "A similar one: in 700, 675,?, 625, the jump is 25 less each time, so the missing number is 650."
+   "The jump from 213 to 191 tells you how much to take away each time.",
+   "A similar one: in 700, 675,?, 625, 600, each number is 25 less than the one before, so the missing number is 650."
   ],
   "steps": [
-   "The jump is 480 minus 451 equals 29.",
-   "The numbers after the gap agree: 393 minus 364 equals 29.",
-   "Missing number equals 451 minus 29 equals 422.",
-   "So the missing number is 422."
+   "The jump is 213 minus 191 equals 22.",
+   "The numbers after the gap agree: 147 minus 125 equals 22.",
+   "Missing number equals 191 minus 22 equals 169.",
+   "So the missing number is 169."
   ]
  },
  "G5D_SEQUENCES_006": {
-  "q": "The numbers 433, 462,?, 520, 549 go up by the same amount each time, and one of them is missing. What is the missing number?",
+  "q": "The numbers 730, 755,?, 805, 830 go up by the same amount each time, and one of them is missing. What is the missing number?",
   "options": [
-   "491",
-   "481",
-   "549",
-   "29"
+   "770",
+   "780",
+   "830",
+   "25"
   ],
   "hints": [
    "Find the jump from one number to the next using two numbers that sit side by side.",
-   "The jump from 433 to 462 tells you how much to add each time.",
-   "A similar one: in 700, 675,?, 625, the jump is 25 less each time, so the missing number is 650."
+   "The jump from 730 to 755 tells you how much to add each time.",
+   "A similar one: in 310, 345,?, 415, 450, each number is 35 more than the one before, so the missing number is 380."
   ],
   "steps": [
-   "The jump is 462 minus 433 equals 29.",
-   "The numbers after the gap agree: 549 minus 520 equals 29.",
-   "Missing number equals 462 plus 29 equals 491.",
-   "So the missing number is 491."
+   "The jump is 755 minus 730 equals 25.",
+   "The numbers after the gap agree: 830 minus 805 equals 25.",
+   "Missing number equals 755 plus 25 equals 780.",
+   "So the missing number is 780."
   ]
  },
  "G5D_SEQUENCES_007": {
-  "q": "Look at how the gaps between the numbers change in the pattern 9, 13, 19, 27, 37, … and find the number that comes next.",
+  "q": "Look at how the gaps between the numbers change in the pattern 7, 10, 15, 22, 31, … and find the number that comes next.",
   "options": [
-   "47",
-   "49",
-   "39",
-   "41"
+   "40",
+   "33",
+   "34",
+   "42"
+  ],
+  "hints": [
+   "Write down the gaps between neighbouring numbers and look at how they change.",
+   "The gaps are 3, 5, 7 and 9. What will the next gap be?",
+   "A similar one: 1, 2, 4, 7, 11 has gaps 1, 2, 3, 4, so the next gap is 5 and the next number is 16."
+  ],
+  "steps": [
+   "The gaps are 3, 5, 7 and 9.",
+   "They grow by 2 each time, so the next gap is 9 plus 2 equals 11.",
+   "Next number equals 31 plus 11 equals 42.",
+   "So the next number is 42."
+  ]
+ },
+ "G5D_SEQUENCES_008": {
+  "q": "Tanvi builds towers of blocks. The towers have 6, 10, 16, 24 and 34 blocks, and the pattern carries on in the same way. How many blocks will the next tower have?",
+  "options": [
+   "44",
+   "36",
+   "46",
+   "38"
   ],
   "hints": [
    "Write down the gaps between neighbouring numbers and look at how they change.",
@@ -5123,248 +5143,228 @@
   "steps": [
    "The gaps are 4, 6, 8 and 10.",
    "They grow by 2 each time, so the next gap is 10 plus 2 equals 12.",
-   "Next number equals 37 plus 12 equals 49.",
-   "So the next number is 49."
-  ]
- },
- "G5D_SEQUENCES_008": {
-  "q": "Zoya builds towers of blocks. The towers have 14, 15, 18, 23 and 30 blocks, and the pattern carries on in the same way. How many blocks will the next tower have?",
-  "options": [
-   "37",
-   "32",
-   "31",
-   "39"
-  ],
-  "hints": [
-   "Write down the gaps between neighbouring numbers and look at how they change.",
-   "The gaps are 1, 3, 5 and 7. What will the next gap be?",
-   "A similar one: 1, 2, 4, 7, 11 has gaps 1, 2, 3, 4, so the next gap is 5 and the next number is 16."
-  ],
-  "steps": [
-   "The gaps are 1, 3, 5 and 7.",
-   "They grow by 2 each time, so the next gap is 7 plus 2 equals 9.",
-   "Next number equals 30 plus 9 equals 39.",
-   "So the next tower has 39 blocks."
+   "Next number equals 34 plus 12 equals 46.",
+   "So the next tower has 46 blocks."
   ]
  },
  "G5D_SEQUENCES_009": {
-  "q": "Imran saves 1 rupees on the 1st day of a month, 2 rupees on the 2nd day, 3 rupees on the 3rd day, and so on, saving one rupee more each day. How much has he saved in all after 36 days?",
+  "q": "In the pattern 317, 339, 322, 344, 327, … the numbers go up, then down, then up again, in the same way each time. What is the next number?",
   "options": [
-   "666 rupees",
-   "1,296 rupees",
-   "1,332 rupees",
-   "630 rupees"
+   "349",
+   "310",
+   "332",
+   "344"
   ],
   "hints": [
-   "The savings are 1 plus 2 plus 3 plus … up to 36 rupees.",
-   "Write the sum forwards and backwards: each pair of days makes 36 plus 1. Then halve.",
-   "A similar one: 1 plus 2 plus … plus 10 equals 10 times 11 divided by 2 equals 55."
+   "Work out each step from one number to the next: some go up and some go down.",
+   "The steps take turns. Look at the last step, from 344 to 327, to see which comes next.",
+   "A similar one: 50, 58, 55, 63, 60 goes up 8, down 3 in turns, so the next number is 68."
   ],
   "steps": [
-   "The savings are 1 plus 2 plus 3 plus … up to 36 rupees.",
-   "Written forwards and backwards, each pair makes 36 plus 1 equals 37, and there are 36 pairs.",
-   "Total equals 36 times 37 divided by 2 equals 666.",
-   "So he has saved 666 rupees."
+   "The steps are up 22, down 17, up 22, down 17: they take turns.",
+   "The last step, from 344 to 327, went down, so the next step goes up by 22.",
+   "Next equals 327 plus 22 equals 349.",
+   "So the next number is 349."
   ]
  },
  "G5D_SEQUENCES_010": {
-  "q": "A shop stacks cups in 20 rows. The top row has 2 cups, the next row has 4, the next has 6, and so on, with 2 more cups in each row. How many cups are there in all?",
+  "q": "Sameer's score in a game changes in turns: it goes up, then down, then up, and so on, by the same amounts each time. His scores, in order, are 239, 267, 252, 280, 265. What will the next score be?",
   "options": [
-   "40",
-   "210",
-   "420",
-   "800"
+   "250",
+   "278",
+   "280",
+   "293"
   ],
   "hints": [
-   "The rows hold 2, 4, 6, … cups: twice 1, 2, 3, and so on.",
-   "Add 1 plus 2 plus … up to 20 first, then double it.",
-   "A similar one: 2 plus 4 plus … plus 20 is twice 1 plus 2 plus … plus 10, so 2 times 55 equals 110."
+   "Work out each step from one number to the next: some go up and some go down.",
+   "The steps take turns. Look at the last step, from 280 to 265, to see which comes next.",
+   "A similar one: 50, 58, 55, 63, 60 goes up 8, down 3 in turns, so the next number is 68."
   ],
   "steps": [
-   "The rows hold 2 plus 4 plus 6 plus … up to 40 cups, which is twice 1 plus 2 plus … up to 20.",
-   "The sum of 1 to 20 is 20 times 21 divided by 2 equals 210.",
-   "Cups equals 2 times 210 equals 420.",
-   "So there are 420 cups in all."
+   "The steps are up 28, down 15, up 28, down 15: they take turns.",
+   "The last step, from 280 to 265, went down, so the next step goes up by 28.",
+   "Next equals 265 plus 28 equals 293.",
+   "So the next score will be 293."
   ]
  },
  "G5D_SEQUENCES_011": {
-  "q": "Aarav makes a pattern with tiles: 1 tile in the first row, 3 in the second row, 5 in the third row, and so on, 2 more in each row, until the last row has 55 tiles. How many tiles does he use in all?",
+  "q": "The numbers 5.7, 6.4, 7.1, 7.8, … go up by the same amount each time. Which number comes next?",
   "options": [
-   "28",
-   "784",
-   "729",
-   "1,540"
+   "14.8",
+   "8.5",
+   "9.2",
+   "0.7"
   ],
   "hints": [
-   "Adding odd numbers from 1 always makes a square: 1 plus 3 equals 4 and 1 plus 3 plus 5 equals 9.",
-   "First count the odd numbers from 1 to 55.",
-   "A similar one: 1 plus 3 plus 5 plus 7 plus 9 adds 5 odd numbers, so it is 5 times 5 equals 25."
+   "Find the jump between two numbers that sit side by side.",
+   "The jump is the same each time. Add it to the last number, 7.8, taking care with the tenths.",
+   "A similar one: 1.6, 2.5, 3.4, … goes up by 0.9 each time, so the next number is 4.3."
   ],
   "steps": [
-   "From 1 up to 55 in steps of 2 there are 55 plus 1 divided by 2 equals 28 odd numbers.",
-   "Adding odd numbers from 1 makes a square: 1 plus 3 equals 4, 1 plus 3 plus 5 equals 9.",
-   "Sum equals 28 times 28 equals 784.",
-   "So he uses 784 tiles."
+   "The jump is 6.4 minus 5.7 equals 0.7.",
+   "The other jumps agree: 7.1 minus 6.4 equals 0.7 and 7.8 minus 7.1 equals 0.7.",
+   "Next equals 7.8 plus 0.7 equals 8.5.",
+   "So the next number is 8.5."
   ]
  },
  "G5D_SEQUENCES_012": {
-  "q": "What is the sum of all the odd numbers from 1 to 25, that is, 1 plus 3 plus 5 plus … plus 25?",
+  "q": "A bamboo shoot is measured at the same time each day: 3.1 metres, 3.8 metres, 4.5 metres, 5.2 metres. It grows by the same amount every day. How tall will it be on the next day?",
   "options": [
-   "13",
-   "144",
-   "325",
-   "169"
+   "12.2 metres",
+   "6.6 metres",
+   "5.9 metres",
+   "0.7 metres"
   ],
   "hints": [
-   "Adding odd numbers from 1 always makes a square: 1 plus 3 equals 4 and 1 plus 3 plus 5 equals 9.",
-   "First count the odd numbers from 1 to 25.",
-   "A similar one: 1 plus 3 plus 5 plus 7 plus 9 adds 5 odd numbers, so it is 5 times 5 equals 25."
+   "Find the jump between two numbers that sit side by side.",
+   "The jump is the same each time. Add it to the last number, 5.2, taking care with the tenths.",
+   "A similar one: 1.6, 2.5, 3.4, … goes up by 0.9 each time, so the next number is 4.3."
   ],
   "steps": [
-   "From 1 up to 25 in steps of 2 there are 25 plus 1 divided by 2 equals 13 odd numbers.",
-   "Adding odd numbers from 1 makes a square: 1 plus 3 equals 4, 1 plus 3 plus 5 equals 9.",
-   "Sum equals 13 times 13 equals 169.",
-   "So the sum is 169."
+   "The jump is 3.8 minus 3.1 equals 0.7.",
+   "The other jumps agree: 4.5 minus 3.8 equals 0.7 and 5.2 minus 4.5 equals 0.7.",
+   "Next equals 5.2 plus 0.7 equals 5.9.",
+   "So it will be 5.9 metres tall on the next day."
   ]
  },
  "G5D_SQUARES_001": {
-  "q": "A square garden has an area of 2,704 square metres. How long is each side of the garden?",
+  "q": "A square garden has an area of 676 square metres. How long is each side of the garden?",
   "options": [
-   "676 metres",
-   "52 metres",
-   "1,352 metres",
-   "208 metres"
+   "169 metres",
+   "26 metres",
+   "338 metres",
+   "104 metres"
   ],
   "hints": [
-   "The area of a square is side times side, so look for the number that times itself makes 2,704.",
-   "2,704 lies between 50 times 50 equals 2,500 and 60 times 60 equals 3,600. Its last digit tells you how the side ends.",
-   "A similar one: an area of 324 square metres gives a side of 18 metres, because 18 times 18 equals 324."
+   "The area of a square is side times side, so look for the number that times itself makes 676.",
+   "676 lies between 20 times 20 equals 400 and 30 times 30 equals 900. Its last digit tells you how the side ends.",
+   "A similar one: an area of 2,500 square metres gives a side of 50 metres, because 50 times 50 equals 2,500."
   ],
   "steps": [
-   "Area of a square equals side times side, so side times side equals 2,704.",
-   "50 times 50 equals 2,500 and 60 times 60 equals 3,600, so the side is between 50 and 60.",
-   "2,704 ends in 4, so the side ends in 2 or 8: 52 times 52 equals 2,704.",
-   "So each side is 52 metres."
+   "Area of a square equals side times side, so side times side equals 676.",
+   "20 times 20 equals 400 and 30 times 30 equals 900, so the side is between 20 and 30.",
+   "676 ends in 6, so the side ends in 4 or 6: 26 times 26 equals 676.",
+   "So each side is 26 metres."
   ]
  },
  "G5D_SQUARES_002": {
-  "q": "The floor of a square hall has an area of 3,364 square metres. What is the length of one side of the hall?",
+  "q": "The floor of a square hall has an area of 784 square metres. What is the length of one side of the hall?",
   "options": [
-   "58 metres",
-   "841 metres",
-   "1,682 metres",
-   "232 metres"
+   "28 metres",
+   "196 metres",
+   "392 metres",
+   "112 metres"
   ],
   "hints": [
-   "The area of a square is side times side, so look for the number that times itself makes 3,364.",
-   "3,364 lies between 50 times 50 equals 2,500 and 60 times 60 equals 3,600. Its last digit tells you how the side ends.",
-   "A similar one: an area of 324 square metres gives a side of 18 metres, because 18 times 18 equals 324."
+   "The area of a square is side times side, so look for the number that times itself makes 784.",
+   "784 lies between 20 times 20 equals 400 and 30 times 30 equals 900. Its last digit tells you how the side ends.",
+   "A similar one: an area of 2,500 square metres gives a side of 50 metres, because 50 times 50 equals 2,500."
   ],
   "steps": [
-   "Area of a square equals side times side, so side times side equals 3,364.",
-   "50 times 50 equals 2,500 and 60 times 60 equals 3,600, so the side is between 50 and 60.",
-   "3,364 ends in 4, so the side ends in 2 or 8: 58 times 58 equals 3,364.",
-   "So each side is 58 metres."
+   "Area of a square equals side times side, so side times side equals 784.",
+   "20 times 20 equals 400 and 30 times 30 equals 900, so the side is between 20 and 30.",
+   "784 ends in 4, so the side ends in 2 or 8: 28 times 28 equals 784.",
+   "So each side is 28 metres."
   ]
  },
  "G5D_SQUARES_003": {
-  "q": "A square courtyard has sides of 53 metres. In the middle of it is a square pond with sides of 51 metres. What area of the courtyard is left around the pond?",
+  "q": "A square park has a perimeter of 140 metres. What is the area of the park?",
   "options": [
-   "4 square metres",
-   "104 square metres",
-   "2,758 square metres",
-   "208 square metres"
+   "35 square metres",
+   "70 square metres",
+   "4,900 square metres",
+   "1,225 square metres"
   ],
   "hints": [
-   "A difference of two squares splits into a sum times a difference.",
-   "53 squared minus 51 squared equals 53 plus 51 times 53 minus 51.",
-   "A similar one: 25 squared minus 23 squared equals 25 plus 23 times 25 minus 23 equals 48 times 2 equals 96."
+   "A square has 4 equal sides, so its perimeter is 4 times side.",
+   "Find one side from the perimeter first, then multiply the side by itself.",
+   "A similar one: a square with a perimeter of 200 metres has sides of 50 metres, so its area is 50 times 50 equals 2,500 square metres."
   ],
   "steps": [
-   "53 squared minus 51 squared equals 53 plus 51 times 53 minus 51.",
-   "53 plus 51 equals 104 and 53 minus 51 equals 2.",
-   "104 times 2 equals 208.",
-   "So the area left is 208 square metres."
+   "A square has 4 equal sides, so perimeter equals 4 times side.",
+   "Side equals 140 divided by 4 equals 35 metres.",
+   "Area equals side times side equals 35 times 35 equals 1,225.",
+   "So the area of the park is 1,225 square metres."
   ]
  },
  "G5D_SQUARES_004": {
-  "q": "Without working out either square on its own, use the difference of two squares to find the value of 78 squared minus 74 squared.",
+  "q": "Aditya walks once all the way round the edge of a square field and covers 96 metres. What is the area of the field?",
   "options": [
-   "16",
-   "152",
-   "608",
-   "6,010"
+   "24 square metres",
+   "48 square metres",
+   "576 square metres",
+   "2,304 square metres"
   ],
   "hints": [
-   "A difference of two squares splits into a sum times a difference.",
-   "78 squared minus 74 squared equals 78 plus 74 times 78 minus 74.",
-   "A similar one: 25 squared minus 23 squared equals 25 plus 23 times 25 minus 23 equals 48 times 2 equals 96."
+   "A square has 4 equal sides, so its perimeter is 4 times side.",
+   "Find one side from the perimeter first, then multiply the side by itself.",
+   "A similar one: a square with a perimeter of 200 metres has sides of 50 metres, so its area is 50 times 50 equals 2,500 square metres."
   ],
   "steps": [
-   "78 squared minus 74 squared equals 78 plus 74 times 78 minus 74.",
-   "78 plus 74 equals 152 and 78 minus 74 equals 4.",
-   "152 times 4 equals 608.",
-   "So 78 squared minus 74 squared equals 608."
+   "A square has 4 equal sides, so perimeter equals 4 times side.",
+   "Side equals 96 divided by 4 equals 24 metres.",
+   "Area equals side times side equals 24 times 24 equals 576.",
+   "So the area of the field is 576 square metres."
   ]
  },
  "G5D_SQUARES_005": {
-  "q": "Rahul writes down every whole number that is bigger than 27 squared and smaller than 28 squared. How many numbers does he write?",
+  "q": "Two square tiles have sides of 11 centimetres and 16 centimetres. What is the total area of the two tiles?",
   "options": [
-   "54",
-   "55",
-   "53",
-   "56"
+   "729 square centimetres",
+   "377 square centimetres",
+   "54 square centimetres",
+   "135 square centimetres"
   ],
   "hints": [
-   "Work out the two squares first, then count the whole numbers strictly between them.",
-   "27 squared equals 27 times 27 and 28 squared equals 28 times 28. Neither square itself is counted.",
-   "A similar one: between 5 squared equals 25 and 6 squared equals 36 lie 26 to 35, which is 36 minus 25 minus 1 equals 10 numbers."
+   "Find the area of each square on its own first.",
+   "The area of a square is side times side: work out 11 times 11 and 16 times 16, then add.",
+   "A similar one: squares with sides of 3 centimetres and 4 centimetres have areas 9 and 16, so 25 square centimetres in all."
   ],
   "steps": [
-   "The squares are 27 times 27 equals 729 and 28 times 28 equals 784.",
-   "The numbers between them run from 730 up to 783.",
-   "How many equals 784 minus 729 minus 1 equals 55 minus 1 equals 54.",
-   "So there are 54 whole numbers."
+   "Area of the first square equals 11 times 11 equals 121 square centimetres.",
+   "Area of the second square equals 16 times 16 equals 256 square centimetres.",
+   "Total equals 121 plus 256 equals 377.",
+   "So the total area of the two tiles is 377 square centimetres."
   ]
  },
  "G5D_SQUARES_006": {
-  "q": "How many whole numbers are there that are greater than 19 squared but less than 21 squared?",
+  "q": "Aditya has two square vegetable beds, one with sides of 7 metres and the other with sides of 12 metres. What is the total area of the two beds?",
   "options": [
-   "80",
-   "79",
-   "78",
-   "81"
+   "361 square metres",
+   "38 square metres",
+   "193 square metres",
+   "95 square metres"
   ],
   "hints": [
-   "Work out the two squares first, then count the whole numbers strictly between them.",
-   "19 squared equals 19 times 19 and 21 squared equals 21 times 21. Neither square itself is counted.",
-   "A similar one: between 5 squared equals 25 and 6 squared equals 36 lie 26 to 35, which is 36 minus 25 minus 1 equals 10 numbers."
+   "Find the area of each square on its own first.",
+   "The area of a square is side times side: work out 7 times 7 and 12 times 12, then add.",
+   "A similar one: squares with sides of 3 centimetres and 4 centimetres have areas 9 and 16, so 25 square centimetres in all."
   ],
   "steps": [
-   "The squares are 19 times 19 equals 361 and 21 times 21 equals 441.",
-   "The numbers between them run from 362 up to 440.",
-   "How many equals 441 minus 361 minus 1 equals 80 minus 1 equals 79.",
-   "So there are 79 whole numbers."
+   "Area of the first square equals 7 times 7 equals 49 square metres.",
+   "Area of the second square equals 12 times 12 equals 144 square metres.",
+   "Total equals 49 plus 144 equals 193.",
+   "So the total area of the two beds is 193 square metres."
   ]
  },
  "G5D_SQUARES_007": {
-  "q": "A square floor is covered with 95 rows of tiles, with 95 tiles in each row. How many tiles cover the floor?",
+  "q": "A square floor is covered with 91 rows of tiles, with 91 tiles in each row. How many tiles cover the floor?",
   "options": [
-   "9,000",
-   "9,525",
-   "9,025",
-   "9,975"
+   "8,281",
+   "8,200",
+   "9,181",
+   "9,919"
   ],
   "hints": [
-   "Write 95 as 100 minus 5: squaring numbers near 100 is easier that way.",
-   "100 minus 5 times 100 minus 5 equals 100 times 100 minus 2 times 100 times 5 plus 5 times 5.",
+   "Write 91 as 100 minus 9: squaring numbers near 100 is easier that way.",
+   "100 minus 9 times 100 minus 9 equals 100 times 100 minus 2 times 100 times 9 plus 9 times 9.",
    "A similar one: 99 times 99 equals 10,000 minus 200 plus 1 equals 9,801."
   ],
   "steps": [
-   "95 equals 100 minus 5, so 95 times 95 equals 100 times 100 minus 2 times 100 times 5 plus 5 times 5.",
-   "100 times 100 equals 10,000; 2 times 100 times 5 equals 1,000; 5 times 5 equals 25.",
-   "95 times 95 equals 10,000 minus 1,000 plus 25 equals 9,025.",
-   "So 9,025 tiles cover the floor."
+   "91 equals 100 minus 9, so 91 times 91 equals 100 times 100 minus 2 times 100 times 9 plus 9 times 9.",
+   "100 times 100 equals 10,000; 2 times 100 times 9 equals 1,800; 9 times 9 equals 81.",
+   "91 times 91 equals 10,000 minus 1,800 plus 81 equals 8,281.",
+   "So 8,281 tiles cover the floor."
   ]
  },
  "G5D_SQUARES_008": {
@@ -5388,12 +5388,12 @@
   ]
  },
  "G5D_SQUARES_009": {
-  "q": "A square room is 8 metres long on each side. Its floor is covered with square tiles of side 20 centimetres, with no gaps and no cutting. How many tiles are needed?",
+  "q": "A square room is 6 metres long on each side. Its floor is covered with square tiles of side 50 centimetres, with no gaps and no cutting. How many tiles are needed?",
   "options": [
-   "1,600",
-   "40",
-   "80",
-   "160"
+   "12",
+   "144",
+   "24",
+   "48"
   ],
   "hints": [
    "Change the side to centimetres first, so both lengths are in the same unit.",
@@ -5401,19 +5401,19 @@
    "A similar one: a 2 metres square floor with 50 centimetres tiles has 200 divided by 50 equals 4 tiles a side, so 4 times 4 equals 16 tiles."
   ],
   "steps": [
-   "Change metres to centimetres: 8 times 100 equals 800 centimetres.",
-   "Tiles along one side equals 800 divided by 20 equals 40.",
-   "Tiles equals 40 times 40 equals 1,600.",
-   "So 1,600 tiles are needed."
+   "Change metres to centimetres: 6 times 100 equals 600 centimetres.",
+   "Tiles along one side equals 600 divided by 50 equals 12.",
+   "Tiles equals 12 times 12 equals 144.",
+   "So 144 tiles are needed."
   ]
  },
  "G5D_SQUARES_010": {
-  "q": "A square courtyard with sides of 6 metres is paved with square stones of side 50 centimetres, with no gaps. How many stones are used?",
+  "q": "A square courtyard with sides of 7 metres is paved with square stones of side 20 centimetres, with no gaps. How many stones are used?",
   "options": [
-   "12",
-   "24",
-   "48",
-   "144"
+   "1,225",
+   "35",
+   "70",
+   "140"
   ],
   "hints": [
    "Change the side to centimetres first, so both lengths are in the same unit.",
@@ -5421,50 +5421,50 @@
    "A similar one: a 2 metres square floor with 50 centimetres tiles has 200 divided by 50 equals 4 tiles a side, so 4 times 4 equals 16 tiles."
   ],
   "steps": [
-   "Change metres to centimetres: 6 times 100 equals 600 centimetres.",
-   "Stones along one side equals 600 divided by 50 equals 12.",
-   "Stones equals 12 times 12 equals 144.",
-   "So 144 stones are needed."
+   "Change metres to centimetres: 7 times 100 equals 700 centimetres.",
+   "Stones along one side equals 700 divided by 20 equals 35.",
+   "Stones equals 35 times 35 equals 1,225.",
+   "So 1,225 stones are needed."
   ]
  },
  "G5D_SQUARES_011": {
-  "q": "A square tile has sides of 0.6 metres. What is the area of the tile, in square metres?",
+  "q": "A square tile has sides of 0.9 metres. What is the area of the tile, in square metres?",
   "options": [
-   "1.2 square metres",
-   "0.36 square metres",
-   "3.6 square metres",
-   "2.4 square metres"
+   "1.8 square metres",
+   "8.1 square metres",
+   "0.81 square metres",
+   "3.6 square metres"
   ],
   "hints": [
    "The area of a square is side times side.",
-   "Multiply 6 times 6 first, then place the decimal point: each 0.6 has one decimal place.",
+   "Multiply 9 times 9 first, then place the decimal point: each 0.9 has one decimal place.",
    "A similar one: 0.4 times 0.4 equals 0.16, because 4 times 4 equals 16 and the answer needs two decimal places."
   ],
   "steps": [
-   "Area of a square equals side times side equals 0.6 times 0.6.",
-   "Without the decimal points, 6 times 6 equals 36.",
-   "Each 0.6 has one decimal place, so the answer has two: 0.6 times 0.6 equals 0.36.",
-   "So the area is 0.36 square metres."
+   "Area of a square equals side times side equals 0.9 times 0.9.",
+   "Without the decimal points, 9 times 9 equals 81.",
+   "Each 0.9 has one decimal place, so the answer has two: 0.9 times 0.9 equals 0.81.",
+   "So the area is 0.81 square metres."
   ]
  },
  "G5D_SQUARES_012": {
-  "q": "Ishita's room has a square carpet with sides of 1.7 metres. What is the area of the carpet, in square metres?",
+  "q": "Arjun's room has a square carpet with sides of 1.6 metres. What is the area of the carpet, in square metres?",
   "options": [
-   "3.4 square metres",
-   "28.9 square metres",
-   "2.89 square metres",
-   "6.8 square metres"
+   "3.2 square metres",
+   "25.6 square metres",
+   "6.4 square metres",
+   "2.56 square metres"
   ],
   "hints": [
    "The area of a square is side times side.",
-   "Multiply 17 times 17 first, then place the decimal point: each 1.7 has one decimal place.",
+   "Multiply 16 times 16 first, then place the decimal point: each 1.6 has one decimal place.",
    "A similar one: 0.4 times 0.4 equals 0.16, because 4 times 4 equals 16 and the answer needs two decimal places."
   ],
   "steps": [
-   "Area of a square equals side times side equals 1.7 times 1.7.",
-   "Without the decimal points, 17 times 17 equals 289.",
-   "Each 1.7 has one decimal place, so the answer has two: 1.7 times 1.7 equals 2.89.",
-   "So the area is 2.89 square metres."
+   "Area of a square equals side times side equals 1.6 times 1.6.",
+   "Without the decimal points, 16 times 16 equals 256.",
+   "Each 1.6 has one decimal place, so the answer has two: 1.6 times 1.6 equals 2.56.",
+   "So the area is 2.56 square metres."
   ]
  }
 }
