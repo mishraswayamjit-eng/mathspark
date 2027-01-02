@@ -13,9 +13,14 @@
  *   "Speed 108 km/hr, crosses a pole in 28 seconds" + "Length of train = ? m"
  *   "6 km/hr for 3 minutes" + "Distance = ? metres"
  *   "30 m/s = ? km/hr" (only the unit changes: the board follows it for one hour)
+ *   "90 km/hr = ? m/s" (only the unit changes: followed for one hour, 60 × 60 = 3600 seconds, and
+ *     the hour's metres shared out over them)
  *   "Leaves 6:45 pm, arrives 9:15 pm" + "Speed 32.5 m/s. Distance = ? km", only when the lesson
  *     has already written the journey time ("Journey time = 2 hours 30 minutes"): the board never
- *     does clock arithmetic itself.
+ *     does clock arithmetic itself. A speed already in km/hr ("Speed 54 km/hr") is a plain trip.
+ *   "Train 280 m long, speed 72 km/hr" + "Crosses a 260 m bridge in ? seconds" (own length plus
+ *     the bridge's), or "... | Crosses the tunnel in 34 seconds. Length = ?" (the scene finds how
+ *     far the train moves; the lesson takes the train's own length away)
  */
 
 import * as R from '../build/rational';
@@ -147,6 +152,25 @@ export function parseConverted(storyLines: string[], labels: string[]): Trip | n
     return finish(unitsOf('m', 's'), { dist: du as DistUnit, time: tuOf(tu) }, q(v), { dist: q(len), time: null, timeGiven: false },
       { train: { length: q(len), past: (past1 || past2) as 'pole' | 'man' } });
   }
+  // A train crossing a platform, bridge or tunnel: it travels its own length plus the other.
+  if ((m = new RegExp(`^train ${N} m long, speed ${SPEED} \\| crosses a ${N} m (platform|bridge|tunnel) in \\? (?:s|seconds)$`).exec(text))) {
+    const [, len, v, du, tu, other, what] = m;
+    const D = R.add(q(len), q(other));
+    const t = finish(unitsOf('m', 's'), { dist: du as DistUnit, time: tuOf(tu) }, q(v), { dist: D, time: null, timeGiven: false },
+      { cross: { length: q(len), other: q(other), what: what as 'platform' | 'bridge' | 'tunnel' } });
+    // The distance is worked out (the two lengths added), not given.
+    if (t) t.legs[0].distFrom = 'computed';
+    return t;
+  }
+  // The same, with the other length asked: how far the train moves in the time, less its own length.
+  if ((m = new RegExp(`^train ${N} m long, speed ${SPEED} \\| crosses the (platform|bridge|tunnel) in ${N} s\\. length = \\?$`).exec(text))) {
+    const [, len, v, du, tu, what, secs] = m;
+    const t = finish(unitsOf('m', 's'), { dist: du as DistUnit, time: tuOf(tu) }, q(v), { dist: null, time: q(secs), timeGiven: true });
+    if (!t) return null;
+    const other = R.sub(t.legs[0].dist as Q, q(len));
+    if (R.sign(other) <= 0) return null;
+    return { ...t, cross: { length: q(len), other, what: what as 'platform' | 'bridge' | 'tunnel', find: 'other' } };
+  }
   if ((m = new RegExp(`^speed ${SPEED}, crosses a (pole|man) in ${N} s \\| length of (?:the )?train = \\? m$`).exec(text))) {
     const [, v, du, tu, past, secs] = m;
     const t = finishTrain(finish(unitsOf('m', 's'), { dist: du as DistUnit, time: tuOf(tu) }, q(v), { dist: null, time: q(secs), timeGiven: true }), past);
@@ -161,8 +185,14 @@ export function parseConverted(storyLines: string[], labels: string[]): Trip | n
   if ((m = new RegExp(`^${SPEED} = \\? (km|m|cm)/(hr|h|min|s)$`).exec(text))) {
     const [, v, du, tu, toDist, toTime] = m;
     const to = { dist: toDist as DistUnit, time: tuOf(toTime) };
-    if (to.time !== 'h') return null;
-    return finish(unitsOf(to.dist, 'h'), { dist: du as DistUnit, time: tuOf(tu) }, q(v), { dist: null, time: R.ONE, timeGiven: true }, { pure: true });
+    const from = { dist: du as DistUnit, time: tuOf(tu) };
+    if (to.time === 'h') {
+      return finish(unitsOf(to.dist, 'h'), from, q(v), { dist: null, time: R.ONE, timeGiven: true }, { pure: true });
+    }
+    // Per hour into per second (or minute): follow it for one whole hour, written in the smaller
+    // time unit (3600 s), then share that hour's distance out over it ("90 km/hr = ? m/s").
+    if (from.time !== 'h' || to.time !== 's') return null;
+    return finish(unitsOf(to.dist, to.time), from, q(v), { dist: null, time: R.div(SECONDS.h, SECONDS[to.time]), timeGiven: true }, { pure: true });
   }
   // A clock-to-clock trip, when the lesson has already written the journey time.
   if (/^leaves \d{1,2}:\d{2} ?[ap]\.?m\.?, arrives \d{1,2}:\d{2} ?[ap]\.?m\.? \| /.test(raw)
@@ -170,7 +200,16 @@ export function parseConverted(storyLines: string[], labels: string[]): Trip | n
     const [, v, du, tu, askDist] = m;
     const time = journeyTime(labels);
     if (!time) return null;
-    return finish(unitsOf(askDist as DistUnit, 'h'), { dist: du as DistUnit, time: tuOf(tu) }, q(v), { dist: null, time, timeGiven: true });
+    const from = { dist: du as DistUnit, time: tuOf(tu) };
+    if (from.dist === askDist && from.time === 'h') {
+      // The speed is already in the units asked for: an ordinary trip of one leg, its time the lesson's.
+      const speed = q(v);
+      return {
+        units: unitsOf(from.dist, 'h'), total: null, base: null, asks: 'dist',
+        legs: [{ ...leg({ dist: null, time, speed, timeGiven: true }), dist: R.mul(speed, time), speedGiven: true }],
+      };
+    }
+    return finish(unitsOf(askDist as DistUnit, 'h'), from, q(v), { dist: null, time, timeGiven: true });
   }
   return null;
 }

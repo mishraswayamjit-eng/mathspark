@@ -77,9 +77,22 @@ def m_kmh_to_ms(rng, k):
         B("So %d metres are spread over 3600 seconds. Which sum gives the metres in one second?" % (v * 1000),
           ask=ASK(["%d ÷ 3600" % (v * 1000), "%d × 3600" % (v * 1000), "%d ÷ 60" % (v * 1000)], 0,
                   "The metres are spread evenly over all 3600 seconds of the hour. One second's share is the total divided by 3600.", rot=k + 1)),
-        B("%d divided by 3600 is %s. So the %s goes %s metres every second." % (v * 1000, n(x), veh, n(x)),
-          W("c4", "%d ÷ 3600 = %s" % (v * 1000, n(x))), W("ans", "%d km/hr = %s m/s" % (v, n(x)), "answer", True),
-          MARK("ans", "%s m/s" % n(x))),
+    ]
+    if tpl == "a":
+        beats += [
+            B("%d divided by 3600 is %s. So the %s goes %s metres every second." % (v * 1000, n(x), veh, n(x)),
+              W("c4", "%d ÷ 3600 = %s" % (v * 1000, n(x))), W("ans", "%d km/hr = %s m/s" % (v, n(x)), "answer", True),
+              MARK("ans", "%s m/s" % n(x))),
+        ]
+    else:
+        # Metres in one second: the speed in m/s first, then what it means (Living Maths hands back here).
+        beats += [
+            B("%d divided by 3600 is %s. So its speed is %s metres per second." % (v * 1000, n(x), n(x)),
+              W("c4", "%d ÷ 3600 = %s" % (v * 1000, n(x)))),
+            B("Metres per second means the metres it covers in each second. So the %s covers %s metres in one second." % (veh, n(x)),
+              W("ans", "Distance in 1 second = %s m" % n(x), "answer", True), MARK("ans", "%s m" % n(x))),
+        ]
+    beats += [
         B("A quick check: every 18 kilometres per hour is 5 metres per second. %d is %d lots of 18, and %d lots of 5 is %s." % (v, v // 18, v // 18, n(x)),
           W("k1", "%d ÷ 18 = %d" % (v, v // 18)), W("k2", "%d × 5 = %s" % (v // 18, n(x)))),
         B("So to change kilometres per hour into metres per second, find the metres in one hour, then share them over 3600 seconds."),
@@ -578,18 +591,27 @@ def m_clock_journey(rng, k):
             beats.append(B("The bus goes %d kilometres in every hour, for %d hours. %d times %d is %s." % (v, H, v, H, n(dist)),
                            W("d1", "%d × %d = %s" % (v, H, n(dist)))))
         else:
+            # The whole time at once (the journey board plays this step), then a check in two parts.
             fr = F(M, 60)
-            beats.append(B("In the whole hours the bus goes %d times %d, which is %d kilometres." % (v, H, v * H),
-                           W("d1", "%d × %d = %d" % (v, H, v * H))))
-            beats.append(B("%d minutes is %d out of 60 minutes of an hour, so the bus goes that part of %d kilometres: %s." % (M, M, v, n(F(v * M, 60))),
-                           W("d2", "%d × %d ÷ 60 = %s" % (v, M, n(F(v * M, 60))))))
-            beats.append(B("%d plus %s is %s kilometres." % (v * H, n(F(v * M, 60)), n(dist)),
-                           W("d3", "%d + %s = %s" % (v * H, n(F(v * M, 60)), n(dist)))))
+            beats.append(B("%d minutes is %d out of the 60 minutes in an hour, so %s is %s hours. Distance is speed times time: %d times %s is %s kilometres." % (
+                M, M, hm(D), n(F(D, 60)), v, n(F(D, 60)), n(dist)),
+                           W("d0a", "1 hour = 60 minutes", label=True),
+                           W("d0", "%s = %s hours" % (hm(D), n(F(D, 60))), label=True),
+                           W("d1", "%d × %s = %s" % (v, n(F(D, 60)), n(dist)))))
         beats += [
             B("So the two towns are %s kilometres apart." % n(dist),
               W("ans", "Distance = %s km" % n(dist), "answer", True), MARK("ans", "%s km" % n(dist))),
-            B("Check with the whole time at once. %s hours times %d is %s. It matches." % (n(F(D, 60)), v, n(dist)),
-              W("chk", "%s × %d = %s" % (n(F(D, 60)), v, n(dist)))),
+        ]
+        if M == 0:
+            beats.append(B("Check with the whole time at once. %s hours times %d is %s. It matches." % (n(F(D, 60)), v, n(dist)),
+                           W("chk", "%s × %d = %s" % (n(F(D, 60)), v, n(dist)))))
+        else:
+            beats.append(B("Check it in two parts. In the %d whole hours the bus goes %d times %d, which is %d kilometres. In %d minutes it goes %s. Together that is %s." % (
+                H, v, H, v * H, M, n(F(v * M, 60)), n(dist)),
+                           W("k1", "%d × %d = %d" % (v, H, v * H)),
+                           W("k2", "%d × %d ÷ 60 = %s" % (v, M, n(F(v * M, 60)))),
+                           W("k3", "%d + %s = %s" % (v * H, n(F(v * M, 60)), n(dist)))))
+        beats += [
             B("So count on to find the time first. Then distance is speed times time."),
         ]
         note = "Yes! The journey takes %s, and %d km/hr for that long is %s km." % (hm(D), v, n(dist))
@@ -1254,9 +1276,9 @@ def h_catch_up(rng, k):
     else:
         steps.append("%s goes %d × %s = %s km in that time. %s" % (name, b, n(t), n(b * t), last))
     beats = [
-        B("A truck at %d kilometres per hour has a start of %d hour%s. %s follows at %d kilometres per hour. We want where or when %s catches up." % (a, h, "" if h == 1 else "s", name, b, he),
-          W("q1", "Truck %d km/hr, %d hour start" % (a, h), "given", True),
-          W("q2", "%s %d km/hr, same road" % (name, b), "given", True)),
+        B("A truck at %d kilometres per hour has a start of %d hour%s. %s follows the same way at %d kilometres per hour. We want where or when %s catches up." % (a, h, "" if h == 1 else "s", name, b, he),
+          W("q1", "Truck %d km/hr." % a, "given", True),
+          W("q2", "%s starts %d hour%s later at %d km/hr." % (name, h, "" if h == 1 else "s", b), "given", True)),
         B("When %s sets off, how far ahead is the truck?" % name,
           ask=ASK(["%d km" % head, "%d km" % a, "%d km" % (b - a)], 0,
                   "The truck has been going for %d hour%s at %d kilometres per hour." % (h, "" if h == 1 else "s", a), rot=k)),

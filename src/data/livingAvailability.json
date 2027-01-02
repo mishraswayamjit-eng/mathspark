@@ -546,22 +546,22 @@
         "textbook": 0
       },
       "served": {
-        "real": 54,
+        "real": 102,
         "ai": 40,
         "textbook": 0
       },
       "boards": {
-        "ledger": 66,
-        "bar": 28
+        "ledger": 78,
+        "bar": 64
       },
       "chapters": {
         "gr5_profitloss.basics": {
-          "real": 13,
+          "real": 21,
           "ai": 26,
           "textbook": 0
         },
         "gr5_profitloss.percent": {
-          "real": 41,
+          "real": 81,
           "ai": 14,
           "textbook": 0
         }
@@ -574,27 +574,27 @@
         "textbook": 0
       },
       "served": {
-        "real": 94,
-        "ai": 37,
+        "real": 116,
+        "ai": 39,
         "textbook": 0
       },
       "boards": {
-        "bar": 131
+        "bar": 155
       },
       "chapters": {
         "gr5_interest.find": {
-          "real": 69,
+          "real": 76,
           "ai": 0,
           "textbook": 0
         },
         "gr5_interest.missing": {
-          "real": 11,
+          "real": 23,
           "ai": 0,
           "textbook": 0
         },
         "gr5_interest.word": {
-          "real": 14,
-          "ai": 37,
+          "real": 17,
+          "ai": 39,
           "textbook": 0
         }
       }
@@ -606,26 +606,26 @@
         "textbook": 0
       },
       "served": {
-        "real": 59,
+        "real": 106,
         "ai": 30,
         "textbook": 0
       },
       "boards": {
-        "journey": 89
+        "journey": 136
       },
       "chapters": {
         "gr5_speed.basics": {
-          "real": 32,
+          "real": 50,
           "ai": 0,
           "textbook": 0
         },
         "gr5_speed.units": {
-          "real": 19,
+          "real": 28,
           "ai": 2,
           "textbook": 0
         },
         "gr5_speed.journeys": {
-          "real": 8,
+          "real": 28,
           "ai": 28,
           "textbook": 0
         }

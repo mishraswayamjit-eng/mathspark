@@ -7,6 +7,7 @@ Grade 5 paper asks (sum from the amount, time to grow, rate, months, interest pe
 two amounts, two parts, interest as a part of the sum), never on their wording or numbers.
 """
 from fractions import Fraction as F
+from math import gcd
 
 from examlib import ASK, B, NOTE, MARK, W, item, n, need, person, retry_unless, rs
 
@@ -96,10 +97,27 @@ def h_principal(rng, k):
                   "Amount means everything at the end: the starting sum and the interest together.", rot=k + 1)),
         B("So %d rupees is 100 per cent plus %d per cent, which is %d per cent of the starting sum." % (A, rt, 100 + rt),
           W("s2", "100%% + %d%% = %d%%" % (rt, 100 + rt))),
-        B("%d per cent is %d rupees, so 1 per cent is %d divided by %d, which is %s." % (100 + rt, A, A, 100 + rt, n(one)),
-          W("s3", "%d ÷ %d = %s" % (A, 100 + rt, n(one))), NOTE("s3", "= %s" % n(one), "1%")),
-        B("The starting sum is 100 per cent: 100 times %s is %d." % (n(one), P), W("s4", "100 × %s = %d" % (n(one), P))),
     ]
+    # Equal pieces when they are few (the bar board draws them): 140% is 7 pieces of 20%.
+    g = gcd(100, rt)
+    pieces_sum, pieces_amt = 100 // g, (100 + rt) // g
+    if tpl == "a" and 2 <= pieces_sum <= 12 and pieces_amt <= 12:
+        piece = F(A, pieces_amt)
+        need(piece * pieces_sum == P, "principal by pieces")
+        beats += [
+            B("Cut the starting sum into %d equal pieces of %d per cent each. Then %d per cent is %d of those pieces." % (pieces_sum, g, 100 + rt, pieces_amt),
+              W("pc", "100%%: %d pieces of %d%%. %d%%: %d pieces." % (pieces_sum, g, 100 + rt, pieces_amt), label=True)),
+            B("%d pieces are %d rupees. One piece is %d divided by %d, which is %s." % (pieces_amt, A, A, pieces_amt, n(piece)),
+              W("s3", "%d ÷ %d = %s" % (A, pieces_amt, n(piece))), NOTE("s3", "= %s" % n(piece), "%d%%" % g)),
+            B("The starting sum is %d pieces: %d times %s is %d." % (pieces_sum, pieces_sum, n(piece), P),
+              W("s4", "%d × %s = %d" % (pieces_sum, n(piece), P))),
+        ]
+    else:
+        beats += [
+            B("%d per cent is %d rupees, so 1 per cent is %d divided by %d, which is %s." % (100 + rt, A, A, 100 + rt, n(one)),
+              W("s3", "%d ÷ %d = %s" % (A, 100 + rt, n(one))), NOTE("s3", "= %s" % n(one), "1%")),
+            B("The starting sum is 100 per cent: 100 times %s is %d." % (n(one), P), W("s4", "100 × %s = %d" % (n(one), P))),
+        ]
     if tpl == "a":
         beats += [
             B("So %d rupees was put in at the start." % P, W("ans", "Sum at the start = %s" % ans, "answer", True), MARK("ans", ans)),
@@ -575,7 +593,7 @@ def h_two_amounts(rng, k):
     steps.append(last)
     beats = [
         B("The money grows to %d rupees after %d years, and to %d rupees after %d years. %s" % (A1, t1, A2, t2, "We want the sum put in." if tpl == "a" else "We want the rate."),
-          W("q", "₹%d after %d years, ₹%d after %d years" % (A1, t1, A2, t2), "given", True), W("q2", "Sum = ?" if tpl == "a" else "Rate = ? % per annum", label=True)),
+          W("q", "After %d years: ₹%d. After %d years: ₹%d." % (t1, A1, t2, A2), "given", True), W("q2", "Sum = ?" if tpl == "a" else "Rate = ? % per annum", label=True)),
         B("The sum stays the same. So what makes the second amount bigger?",
           ask=ASK(["the interest for the extra years", "a bigger sum", "a higher rate"], 0,
                   "Simple interest adds the same amount every year. The later amount has only had more years of interest.", rot=k)),
@@ -697,7 +715,27 @@ def h_two_parts(rng, k):
         ]
         one = F(I, r2 * t2)
         retry_unless(clean(one))
+        # One year of the matching interest, then the hundreds that earn it (the bar board's deposit shape).
+        per_year = F(I, t2)
+        hundreds = per_year / r2
+        by_year = per_year.denominator == 1 and hundreds.denominator == 1 and hundreds * 100 == Y
         beats = [
+            B("%d rupees at %d per cent for %d years earns some interest. What sum earns the same at %d per cent for %d years?" % (X, r1, t1, r2, t2),
+              W("q", "₹%d at %d%% for %d years" % (X, r1, t1), "given", True), W("q1", "Same interest at %d%% for %d years" % (r2, t2), "given", True),
+              W("q2", "Sum = ?", label=True)),
+            B("First the interest we must match. Principal times rate times time, divided by 100.",
+              W("f", "Simple interest = Principal × Rate × Time ÷ 100", label=True), W("s1", "%d × %d × %d ÷ 100 = %d" % (X, r1, t1, I)), NOTE("s1", "= %d" % I, "interest")),
+            B("The new sum must earn %d rupees in %d years. Simple interest is the same every year. What is one year's share?" % (I, t2),
+              ask=ASK(["%d ÷ %d" % (I, t2), "%d × %d" % (I, t2), "%d − %d" % (I, t2)], 0,
+                      "The same amount comes every year, so share %d equally over the %d years." % (I, t2), rot=k)),
+            B("%d divided by %d is %s rupees a year." % (I, t2, n(per_year)),
+              W("s2", "%d ÷ %d = %s" % (I, t2, n(per_year))), NOTE("s2", "= %s" % n(per_year), "1 year")),
+            B("At %d per cent, each 100 rupees earns %d rupees a year. So %s divided by %d is the number of hundreds: %s." % (r2, r2, n(per_year), r2, n(hundreds)),
+              W("s3", "%s ÷ %d = %s" % (n(per_year), r2, n(hundreds)))),
+            B("%s hundreds is %d rupees." % (n(hundreds), Y), W("s4", "%s × 100 = %d" % (n(hundreds), Y)), W("ans", "Sum = %s" % ans, "answer", True), MARK("ans", ans)),
+            B("Check: %d times %d times %d, divided by 100, is %d, the same interest." % (Y, r2, t2, I), W("c1", "%d × %d × %d ÷ 100 = %d" % (Y, r2, t2, I))),
+            B("So to match an interest, work it out first, then find one year's share and the hundreds that earn it at the new rate."),
+        ] if by_year else [
             B("%d rupees at %d per cent for %d years earns some interest. What sum earns the same at %d per cent for %d years?" % (X, r1, t1, r2, t2),
               W("q", "₹%d at %d%% for %d years" % (X, r1, t1), "given", True), W("q1", "Same interest at %d%% for %d years" % (r2, t2), "given", True),
               W("q2", "Sum = ?", label=True)),

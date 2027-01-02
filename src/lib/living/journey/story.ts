@@ -30,6 +30,8 @@ export interface TripLeg {
   givenMinutes?: Q;
   /** A stop the question leaves out of the time ("not counted"). */
   excluded?: boolean;
+  /** "Back: 18 km/hr slower": this leg's speed is the leg before's speed plus this (negative when slower). */
+  speedDelta?: Q;
 }
 
 export interface Trip {
@@ -47,6 +49,10 @@ export interface Trip {
   pure?: boolean;
   /** A train passing a pole or a man. */
   train?: { length: Q; past: 'pole' | 'man' };
+  /** A train crossing a platform, bridge or tunnel (convert.ts): its own length plus the other. */
+  cross?: { length: Q; other: Q; what: 'platform' | 'bridge' | 'tunnel'; find?: 'other' };
+  /** "32 m in 4 min", then "distance in 25 min = ?": the one leg is the asked time at the sample's speed. */
+  sample?: { dist: Q; time: Q; hours?: Q };
   /** Another mover: the whole distance in the same whole time at one steady speed (set by fromLesson.ts). */
   twin?: { name: string; dist: Q };
 }
@@ -147,6 +153,10 @@ interface RawLeg {
   bareSpeed: Q | null;
   time: Time | null;
   excluded?: boolean;
+  /** "18 km/hr slower" (negative) or "faster": a change from the leg before's speed. */
+  delta?: Speed & { sign: 1 | -1 };
+  /** The speed is worked out from the story's sample distance and time (not given). */
+  sampled?: boolean;
 }
 
 /** Tags a clause may start with ("Out: 6 km/hr for 20 minutes"). A person's name means two movers: refused. */
@@ -164,6 +174,7 @@ export function parseTrip(storyLines: string[]): Trip | null {
   let total: Dist | null = null;
   let base: Dist | null = null;
   let asks: Trip['asks'] = null;
+  let askTime: Time | null = null;
   const move = (p: Partial<RawLeg>): RawLeg => ({ kind: 'move', dist: null, distFrom: 'given', speed: null, bareSpeed: null, time: null, ...p });
   const speedOf = (m: RegExpExecArray, at: number): Speed => ({
     v: q(m[at]), du: m[at + 1] as DistUnit, tu: (m[at + 2] === 'hr' || m[at + 2] === 'h' ? 'h' : m[at + 2]) as TimeUnit,
@@ -188,7 +199,14 @@ export function parseTrip(storyLines: string[]): Trip | null {
         last.dist = { v: q(m[1]), du: m[2] as DistUnit };
         asks = 'time';
       } else if (/^(?:time|how long|time = |time in min)/.test(c) || c === 'time') asks = 'time';
-      else if (/^(?:how far|distance)/.test(c)) asks = 'dist';
+      // "Arrives at = ?": a clock time, which the lesson itself reaches from the trip's time.
+      else if (/^(?:arrives|arrival|reaches)(?: at)?(?: =)?$/.test(c)) asks = 'time';
+      // "Distance in 25 minutes = ?" after "32 m in 4 minutes": the same speed for another time.
+      else if ((m = re(`(?:distance|how far) in ${TIME}(?: = (?:km|m|cm|miles))?`).exec(c))) {
+        if (askTime) return null;
+        askTime = timeOf(m, 1);
+        asks = 'dist';
+      } else if (/^(?:how far|distance)/.test(c)) asks = 'dist';
       else if (/^(?:speed|(?:km|m|cm)\/(?:hr|s|min))\b/.test(c)) asks = 'speed';
       else if (re(`(?:km|m|cm) in 1 ${TU}`).test(c)) asks = 'piece';
       else return null;
@@ -253,6 +271,11 @@ export function parseTrip(storyLines: string[]): Trip | null {
       legs.push(move({ distFrom: 'base', speed: speedOf(m, 1) }));
       continue;
     }
+    // "Back: 18 km/hr slower": the same road back, at the first speed changed by this much.
+    if ((tag === 'back' || tag === 'return') && (m = re(`${SPEED} (slower|faster)`).exec(c))) {
+      legs.push(move({ distFrom: 'previous', delta: { ...speedOf(m, 1), sign: m[4] === 'slower' ? -1 : 1 } }));
+      continue;
+    }
     if ((m = re(`(?:[a-z]+ )?back at ${SPEED}`).exec(c)) || ((tag === 'back' || tag === 'return') && (m = re(SPEED).exec(c)))
       || (sameRoute && (tag === 'upstream' || tag === 'downstream') && legs.some((l) => l.kind === 'move') && (m = re(SPEED).exec(c)))) {
       legs.push(move({ distFrom: 'previous', speed: speedOf(m, 1) }));
@@ -270,7 +293,20 @@ export function parseTrip(storyLines: string[]): Trip | null {
     }
     return null;
   }
-  return resolve(legs, total, base, asks);
+  // The asked time at the same speed as the story's one sample: "32 m in 4 min" is the speed, not a leg.
+  // Any other story with a time in its question is read as before (the question's time plays no part).
+  const s = legs[0];
+  const sampleShaped = !!askTime && legs.length === 1 && !total && !base && s.kind === 'move' && !!s.dist && !!s.time
+    && !s.speed && !s.bareSpeed && s.distFrom === 'given' && R.sign(s.dist.v) > 0 && R.sign(s.time.v) > 0;
+  if (!askTime || !sampleShaped || !s.dist || !s.time) return resolve(legs, total, base, asks);
+  // An hour-based question on a minutes sample ("in 1 hour" after "in 6 minutes") keeps its hours for the ladder.
+  const sample = { dist: s.dist.v, time: s.time.v, ...(askTime.tu === 'h' && s.time.tu === 'min' ? { hours: askTime.v } : {}) };
+  const speed: Speed = { v: R.div(s.dist.v, s.time.v), du: s.dist.du, tu: s.time.tu };
+  const trip = resolve([move({ speed, time: askTime, sampled: true })], null, null, asks);
+  // The trip is measured in the sample's own units (its speed's), so the sample needs no change.
+  if (!trip || trip.units.time !== s.time.tu || trip.units.dist !== s.dist.du) return null;
+  trip.sample = sample;
+  return trip;
 }
 
 // ── Working it out ───────────────────────────────────────────────────────────
@@ -282,14 +318,16 @@ function resolve(raw: RawLeg[], total: Dist | null, base: Dist | null, asks: Tri
   if (raw.some((l, i) => i > 0 && l.kind === 'stop' && raw[i - 1].kind === 'stop')) return null;
 
   // One distance unit and one speed unit for the whole trip.
-  const speeds = moves.map((l) => l.speed).filter((s): s is Speed => !!s);
+  const speeds = moves.flatMap((l) => [l.speed, l.delta ?? null]).filter((s): s is Speed => !!s);
   const dists = [...moves.map((l) => l.dist), total, base].filter((d): d is Dist => !!d);
   const du = speeds[0]?.du ?? dists[0]?.du;
   if (!du) return null;
   if (speeds.some((s) => s.du !== du || s.tu !== speeds[0].tu) || dists.some((d) => d.du !== du)) return null;
   const times = raw.map((l) => l.time).filter((t): t is Time => !!t);
   let tu: TimeUnit;
-  if (speeds.length > 0) tu = speeds[0].tu;
+  // A change of speed says nothing about the trip's time unit on its own.
+  const realSpeeds = moves.map((l) => l.speed).filter((s): s is Speed => !!s);
+  if (realSpeeds.length > 0) tu = realSpeeds[0].tu;
   else if (moves.some((l) => l.bareSpeed)) tu = 'h';
   else if (times.length > 0 && times.every((t) => t.tu === times[0].tu)) tu = times[0].tu;
   else return null;
@@ -304,10 +342,17 @@ function resolve(raw: RawLeg[], total: Dist | null, base: Dist | null, asks: Tri
     speed: l.speed ? l.speed.v : l.bareSpeed,
     distFrom: l.kind === 'stop' ? 'given' : l.dist ? 'given' : l.distFrom,
     timeGiven: !!l.time,
-    speedGiven: !!(l.speed || l.bareSpeed),
+    speedGiven: !!(l.speed || l.bareSpeed) && !l.sampled,
     givenMinutes: l.time && tu === 'h' && l.time.minutes && !(l.time.tu === 'h' && l.time.v.d === 1) ? l.time.minutes : undefined,
     excluded: l.kind === 'stop' && l.excluded ? true : undefined,
+    ...(l.delta ? { speedDelta: R.mul(l.delta.v, R.q(l.delta.sign)) } : {}),
   }));
+  // A change of speed needs a trip measured in the change's own time unit, and a leg before it that moves.
+  for (let i = 0; i < raw.length; i++) {
+    const d = raw[i].delta;
+    if (!d) continue;
+    if (d.tu !== tu || i === 0 || raw[i - 1].kind !== 'move') return null;
+  }
   if (legs.some((l) => l.kind === 'stop' && (!l.time || R.sign(l.time) <= 0))) return null;
 
   // Halves and one-way distances need the one-way distance.
@@ -333,6 +378,16 @@ function resolve(raw: RawLeg[], total: Dist | null, base: Dist | null, asks: Tri
       if (!l.dist && l.distFrom === 'previous') {
         const prev = [...legs.slice(0, i)].reverse().find((x) => x.kind === 'move');
         if (prev?.dist) l.dist = prev.dist;
+      }
+      if (l.speedDelta && !l.speed) {
+        // The leg before's speed (given, or its distance over its time), changed by the story's amount.
+        const prev = legs[i - 1];
+        const ps = prev.speed ?? (prev.dist && prev.time ? R.div(prev.dist, prev.time) : null);
+        if (ps) {
+          const v = R.add(ps, l.speedDelta);
+          if (R.sign(v) <= 0) return;
+          l.speed = v;
+        }
       }
       if (!l.dist && l.speed && l.time) {
         l.dist = R.mul(l.speed, l.time);
@@ -360,6 +415,7 @@ function resolve(raw: RawLeg[], total: Dist | null, base: Dist | null, asks: Tri
     }
     if (l.speed && l.dist && l.time && !R.eq(R.mul(l.speed, l.time), l.dist)) return null;
     if (l.distFrom === 'previous' && l.speed && R.eq(l.dist as Q, R.ZERO)) return null;
+    if (l.speedDelta && !l.speed) return null;
   }
   // The story's total must be what the legs cover.
   const sum = legs.reduce((s, l) => R.add(s, l.dist as Q), R.ZERO);

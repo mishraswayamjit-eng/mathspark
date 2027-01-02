@@ -135,7 +135,9 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
     if (!tl[i].timeGiven) return 'time';
     if (tl[i].distFrom === 'computed') return 'dist';
     const wantSpeed = (target.kind === 'leg-speed' || target.kind === 'piece') && target.leg === i;
-    return wantSpeed && !tl[i].speedGiven ? 'speed' : null;
+    // The next leg's speed is this one's changed ("back 18 km/hr slower"): this one's speed first.
+    const changedNext = tl[i + 1]?.speedDelta !== undefined;
+    return (wantSpeed || changedNext) && !tl[i].speedGiven ? 'speed' : null;
   });
   // A stop the question leaves out is not part of the time (only in an average).
   const counted = legs.filter((l) => !l.excluded);
@@ -163,6 +165,10 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
   const frames: JourneyFrame[] = [];
   let asks = 0;
 
+  // A change per hour into per second: the hour it is followed for is 3600 seconds.
+  const hourInSeconds = !!(trip.pure && conv && u.time === 's');
+  if (hourInSeconds && !R.eq(L0.time, R.q(3600))) return null;
+
   // ── The road and clock appear ──────────────────────────────────────────────
   const show: JourneyWrite[] = [];
   legs.forEach((l, i) => {
@@ -173,8 +179,9 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
     const known = tl[i].distFrom === 'given' || tl[i].distFrom === 'base';
     show.push(known ? { at: `dist:${l.id}`, value: l.dist, text: dT(l.dist) as string } : { at: `dist:${l.id}`, value: null, text: '?' });
     if (tl[i].speedGiven) show.push({ at: `speed:${l.id}`, value: l.speed, text: sT(l.speed as Q) as string });
-    else if (computes[i] === 'speed' || conv) show.push({ at: `speed:${l.id}`, value: null, text: '?' });
-    show.push(tl[i].timeGiven ? { at: `time:${l.id}`, value: l.time, text: tT(l.time) as string } : { at: `time:${l.id}`, value: null, text: '?' });
+    else if (computes[i] === 'speed' || conv || trip.sample) show.push({ at: `speed:${l.id}`, value: null, text: '?' });
+    // An hour followed in seconds is worked out on the ladder first (60 × 60 = 3600).
+    show.push(tl[i].timeGiven && !hourInSeconds && !trip.sample?.hours ? { at: `time:${l.id}`, value: l.time, text: tT(l.time) as string } : { at: `time:${l.id}`, value: null, text: '?' });
   });
   if (!single) {
     if (trip.total) show.push({ at: 'total:dist', value: D, text: dT(D) as string });
@@ -191,12 +198,16 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
     if (!steps || num(conv.from) === null) return null;
     show.push({ at: 'conv:from', value: conv.from, text: `${num(conv.from)} ${speedUnitText(conv.unit)}` });
     if (steps.length === 2) show.push({ at: 'conv:mid', value: null, text: '?' });
-    showSay = trip.train
+    showSay = trip.cross
+      ? say(`To cross the ${trip.cross.what}, the front of the train goes from one end of it to the other, and then the back of the train must clear it too.${trip.cross.find ? ' First, how far does the train move?' : ''}`)
+      : trip.train
       ? tl[0].distFrom === 'given'
         ? say(`The front of the train is at the ${trip.train.past}. To pass it, the back of the train must travel the train's whole length, ${dT(trip.train.length)}.`)
         : say(`The front of the train is at the ${trip.train.past}. To pass it, the back of the train must travel the train's whole length: that is how far it goes in ${tT(L0.time)}.`)
       : trip.pure
-        ? say(`${cap(spoken(u.speed, u))} means how far it goes in one hour. So let us follow it for one whole hour.`)
+        ? u.time === 'h'
+          ? say(`${cap(spoken(u.speed, u))} means how far it goes in one hour. So let us follow it for one whole hour.`)
+          : say(`${cap(spoken(speedUnitText(conv.unit), u))} means how far it goes in one hour. So let us follow it for one whole hour, and then share that out over its seconds.`)
         : `${showSay} The speed is in different units, so we change it first.`;
   }
   frames.push({ show: true, write: show, say: showSay });
@@ -209,6 +220,22 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
     const DIST_ONE: Record<string, string> = { km: 'kilometre', m: 'metre', cm: 'centimetre' };
     const TIME_ONE: Record<string, string> = { h: 'hour', min: 'minute', s: 'second' };
     let prev = conv.from;
+    if (trip.cross && !trip.cross.find) {
+      const c = trip.cross;
+      if (!R.eq(R.add(c.length, c.other), L0.dist)) return null;
+      frames.push({
+        ledger: `${n(c.length)} + ${n(c.other)} = ${n(L0.dist)}`,
+        write: [{ at: `dist:${L0.id}`, value: L0.dist, text: dT(L0.dist) as string }],
+        say: say(`So the train moves its own ${dT(c.length)} and the ${c.what}'s ${dT(c.other)}: ${dT(L0.dist)} in all.`),
+      });
+    }
+    if (hourInSeconds) {
+      frames.push({
+        ledger: '60 × 60 = 3600',
+        write: [{ at: `time:${L0.id}`, value: L0.time, text: tT(L0.time) as string }],
+        say: 'One hour is 60 minutes, and each minute is 60 seconds: 60 times 60 is 3600 seconds.',
+      });
+    }
     for (let k = 0; k < steps.length; k++) {
       const st = steps[k];
       const last = k === steps.length - 1;
@@ -216,6 +243,11 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
         ? [{ at: `speed:${L0.id}`, value: L0.speed, text: sT(L0.speed as Q) as string }]
         : [{ at: 'conv:mid', value: st.value, text: midText(st.value, mid) as string }];
       if (!last && writes[0].text === null) return null;
+      // Followed for one hour in seconds: the halfway value is the hour's road, in the trip's own unit.
+      if (hourInSeconds && !last && st.kind === 'dist') {
+        if (!R.eq(st.value, L0.dist)) return null;
+        writes.push({ at: `dist:${L0.id}`, value: L0.dist, text: dT(L0.dist) as string });
+      }
       // The bigger unit is the halfway unit's time, or the distance unit being left (or reached).
       const big = st.kind === 'dist' ? (st.op === '×' ? from.dist : u.dist) : mid.time;
       const small = st.kind === 'dist' ? mid.dist : st.op === '×' ? from.time : u.time;
@@ -243,9 +275,11 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
       }
       if (last && trip.pure) {
         // Followed for one hour: the road is the distance in that hour.
-        writes.push({ at: `dist:${L0.id}`, value: L0.dist, text: dT(L0.dist) as string });
+        if (!hourInSeconds) writes.push({ at: `dist:${L0.id}`, value: L0.dist, text: dT(L0.dist) as string });
         f.drive = [L0.id];
         if (target.kind === 'leg-speed') f.ring = `speed:${L0.id}`;
+        // "How far in one hour?": the hour's road is the distance asked for.
+        else if (target.kind === 'leg-dist' && u.time === 'h' && R.eq(L0.time, R.ONE)) f.ring = `dist:${L0.id}`;
       }
       frames.push(f);
       prev = st.value;
@@ -299,6 +333,50 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
         ledger: `${n(trip.total)} − ${others.map((x) => n(x.dist)).join(' − ')} = ${n(l.dist)}`,
         write: [{ at: `dist:${l.id}`, value: l.dist, text: dT(l.dist) as string }],
         say: say(`${cap(ord)} is the road that is left of the ${dT(trip.total)}.`),
+      });
+    }
+    const sample = trip.sample;
+    if (sample && single) {
+      // The same speed as the story's sample: its distance shared out over its time.
+      const s = l.speed as Q;
+      if (!R.eq(R.div(sample.dist, sample.time), s) || fail(dT(sample.dist), tT(sample.time))) return;
+      const f: JourneyFrame = {
+        ledger: `${n(sample.dist)} ÷ ${operand(sample.time, true)} = ${n(s)}`,
+        write: [{ at: `speed:${l.id}`, value: s, text: sT(s) as string }],
+        say: say(`It goes ${dT(sample.dist)} in ${tT(sample.time)}, and the speed stays the same. So in each ${one} it goes ${n(sample.dist)} divided by ${n(sample.time)}: ${sT(s)}.`),
+      };
+      if (asks < 1) {
+        f.ask = {
+          prompt: `How far in one ${one}?`,
+          ...choose(id, 's', `${n(sample.dist)} ÷ ${operand(sample.time, true)}`, `${n(sample.dist)} × ${operand(sample.time, false)}`, `${n(sample.dist)} + ${n(sample.time)}`),
+          ifNot: `Not quite. The ${dT(sample.dist)} is shared out equally over the ${one}s, so we divide.`,
+        };
+        asks++;
+      }
+      frames.push(f);
+      if (sample.hours) {
+        // The question's hours, in the trip's minutes.
+        if (u.time !== 'min' || !R.eq(R.mul(sample.hours, R.q(60)), l.time)) return;
+        const h = sample.hours;
+        frames.push({
+          ledger: `${n(h)} × 60 = ${n(l.time)}`,
+          write: [{ at: `time:${l.id}`, value: l.time, text: tT(l.time) as string }],
+          say: R.isOne(h) ? 'One hour is 60 minutes.' : `Each hour is 60 minutes, so ${n(h)} hours is ${n(h)} times 60: ${n(l.time)} minutes.`,
+        });
+      }
+    }
+    const delta = tl[i].speedDelta;
+    if (delta) {
+      // The changed speed, from the speed just worked out and the story's change.
+      const prev = legs[i - 1];
+      if (!prev?.speed || !R.eq(R.add(prev.speed, delta), l.speed as Q)) return;
+      const by = R.abs(delta);
+      const slower = R.sign(delta) < 0;
+      frames.push({
+        ledger: `${n(prev.speed)} ${slower ? '−' : '+'} ${n(by)} = ${n(l.speed as Q)}`,
+        write: [{ at: `speed:${l.id}`, value: l.speed, text: sT(l.speed as Q) as string }],
+        // A changed speed is read only on a leg back along the same road (story.ts).
+        say: say(`The way back is ${sT(by)} ${slower ? 'slower' : 'faster'}: ${n(prev.speed)} ${slower ? 'minus' : 'plus'} ${n(by)} is ${sT(l.speed as Q)}.`),
       });
     }
     if (tl[i].distFrom === 'previous') writes.push({ at: `dist:${l.id}`, value: l.dist, text: dT(l.dist) as string });
@@ -489,11 +567,13 @@ function buildOnce(input: BuildInput, allowSteps: boolean): JourneyScene | null 
   const scene: JourneyScene = {
     board: 'journey',
     id,
-    title: trip.train ? `A train passes a ${trip.train.past}` : trip.pure ? 'Follow it for one hour' : single ? 'One steady trip' : `A trip in ${moves.length} parts`,
+    title: trip.cross ? `A train crosses a ${trip.cross.what}` : trip.train ? `A train passes a ${trip.train.past}` : trip.pure ? 'Follow it for one hour' : trip.sample ? (R.cmp(trip.sample.time, L0.time) < 0 ? 'The same speed for longer' : 'The same speed') : single ? 'One steady trip' : `A trip in ${moves.length} parts`,
     units: u,
     legs,
     ...(conv ? { convert: { from: conv.from, unit: conv.unit, ...(trip.pure ? { pure: true } : {}) } } : {}),
     ...(trip.train ? { train: trip.train } : {}),
+    ...(trip.cross ? { cross: trip.cross } : {}),
+    ...(trip.sample ? { sample: trip.sample } : {}),
     ...(trip.twin ? { twin: trip.twin } : {}),
     givens,
     answer,

@@ -165,6 +165,22 @@ export interface JourneyScene extends SceneBase {
   /** A train passing a pole or a man: the leg's distance is the train's own length. */
   train?: { length: Q; past: 'pole' | 'man' };
   /**
+   * A train crossing a platform, bridge or tunnel: the leg's distance is the train's own length
+   * plus the other length (the front goes across, then the back must clear it). Drawn as an
+   * ordinary one-leg trip; the sum of the two lengths is worked out on the ladder. With `find`,
+   * the other length is what is asked: the scene ends on the whole distance moved, and the
+   * lesson's own ending takes the train's length away.
+   */
+  cross?: { length: Q; other: Q; what: 'platform' | 'bridge' | 'tunnel'; find?: 'other' };
+  /**
+   * "32 m in 4 minutes; at the same speed, how far in 25 minutes?": the story gives a sample
+   * distance and time, and the one leg is the asked time at that same speed. The speed is the
+   * sample's distance over its time, worked out on the ladder; the leg's distance follows from it.
+   * `hours`: the asked time as the story wrote it, in hours, for a trip measured in minutes
+   * ("in 1 hour" is 60 minutes, changed on the ladder first).
+   */
+  sample?: { dist: Q; time: Q; hours?: Q };
+  /**
    * Another mover who covers the trip's whole distance in the same whole time at one steady
    * speed (a bus beside a train, a friend who cycles there and back): its speed is the trip's
    * average speed, which the scene rings.

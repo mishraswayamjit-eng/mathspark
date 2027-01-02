@@ -44,9 +44,13 @@ const FLOORS: Record<string, number> = {
   // 56 until Jan 2027; raised by re-measuring after the G5B exam-level questions were added.
   // Area, angles, decimals, triangles, integers, interest, percentage and operations1 raised by
   // re-measuring after the G5C exam-level questions (round two, Jan 2027).
-  gr5_profitloss: 94,
-  gr5_interest: 131,
-  gr5_speed: 89,
+  // Profit & loss, interest and speed raised again on 2 Jan 2027 by the Living Maths depth round
+  // (r41c-lm-g5-depth: reshaped exam lessons, the bar board's profit reader and interest round four,
+  // the journey board's unit changes, crossings, return trips, samples, meetings), re-measured on
+  // the merged tree with the G5C questions: profit & loss 94 -> 142, interest 131 -> 155, speed 89 -> 136.
+  gr5_profitloss: 142,
+  gr5_interest: 155,
+  gr5_speed: 136,
   gr5_angles: 154,
   gr5_triangles: 63,
   gr5_area: 217,

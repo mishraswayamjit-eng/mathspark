@@ -4954,13 +4954,18 @@
     }
    },
    {
-    "say": "540 divided by 9 is 60. So Account B holds 60 hundreds, which is 6000 rupees.",
+    "say": "540 divided by 9 is 60. So Account B holds 60 hundreds.",
     "board": [
      {
       "op": "write",
       "id": "d",
       "text": "540 ÷ 9 = 60"
-     },
+     }
+    ]
+   },
+   {
+    "say": "60 hundreds is 6000 rupees. That is the money in Account B.",
+    "board": [
      {
       "op": "write",
       "id": "a",
@@ -6127,13 +6132,18 @@
     }
    },
    {
-    "say": "960 divided by 12 is 80. So Bank A holds 80 hundreds, which is 8000 rupees.",
+    "say": "960 divided by 12 is 80. So Bank A holds 80 hundreds.",
     "board": [
      {
       "op": "write",
       "id": "d",
       "text": "960 ÷ 12 = 80"
-     },
+     }
+    ]
+   },
+   {
+    "say": "80 hundreds is 8000 rupees. That is the money in Bank A.",
+    "board": [
      {
       "op": "write",
       "id": "a",

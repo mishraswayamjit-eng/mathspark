@@ -37,6 +37,11 @@ function correctText(q: BankQuestion): string {
 /** Which newer recipe made a scene, from what the scene claims; null for the first recipes' scenes. */
 function recipeOf(s: BarScene): string | null {
   const f = s.facts;
+  // Number round four (recipesInterest4.ts): the interest as a per cent of the sum, the interest
+  // for some months, and a sum split between two rates.
+  if (f?.percent?.scale === 'pct' && s.scales?.some((g) => g.id === 'yr')) return 'interestPct';
+  if (f?.interest && s.bars.some((b) => b.id === 'M' && b.scale === 'mo')) return 'interestMonths';
+  if (f?.interest && s.bars.some((b) => b.id === 'G' && b.scale === 'gap')) return 'interestSplit';
   if (f?.interest && f.combine) return 'interestTwo';
   // Number round three (number-round3.md): two accounts read together.
   if (f?.interest && f.pair) return 'interestPair';
@@ -121,6 +126,20 @@ function recompute(s: BarScene): number | null {
     }
     case 'interestAmount': {
       return brace('amt');
+    }
+    case 'interestPct': {
+      // Years: the interest per cent over the rate (a year block). Rate: over the years drawn.
+      const p = brace('int');
+      const rate = R.toNumber(s.scales!.find((g) => g.id === 'yr')!.perUnit);
+      const years = s.bars.find((b) => b.id === 'I')!.parts.reduce((t, x) => t + R.toNumber(x.units), 0);
+      if (p === null) return null;
+      return s.answer.brace === 'chip:n' ? p / rate : p / years;
+    }
+    case 'interestMonths': {
+      // A year's interest on the deposit, shared by 12, times the months braced.
+      const a = f!.interest![0];
+      const months = s.braces.find((b) => b.id === 'want')!.parts.length;
+      return ((R.toNumber(a.deposit) * R.toNumber(a.rate)) / 100 / 12) * months;
     }
     default:
       return null;

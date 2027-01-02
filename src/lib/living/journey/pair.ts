@@ -93,7 +93,8 @@ export function parsePair(storyLines: string[], opening: string): PairTrip | nul
   }
 
   // Towards each other: "600 m track: neha 5 m/s, kavitha 3 m/s; neha back at 4 m/s"
-  if ((m = new RegExp(`^${N} (km|m) (?:straight )?track: ([a-z]+) ${SPEED}, ([a-z]+) ${SPEED}(?:; ([a-z]+) back at ${SPEED})?$`).exec(text))) {
+  // (Also "425 km apart: car 60 km/hr, bus 40 km/hr, towards each other": two starts that far apart on one road.)
+  if ((m = new RegExp(`^${N} (km|m) (?:(?:straight )?track|apart): ([a-z]+) ${SPEED}, ([a-z]+) ${SPEED}(?:; ([a-z]+) back at ${SPEED}|, towards each other)?$`).exec(text))) {
     if (!/\btowards each other\b/.test(say)) return null;
     const [, len, du, a, va, da, ta, b, vb, db, tb, who, vc, dc, tc] = m;
     if (da !== du || db !== du || tuOf(ta) !== tuOf(tb) || a === b) return null;
@@ -213,6 +214,20 @@ export type PairTarget = { kind: 'meet-time' } | { kind: 'total-time' } | { kind
 
 const MAX_LEDGER_CHARS = 38;
 
+/** Movers named by what they are (a car, a bus, a truck): said with "the". */
+const VEHICLE_NAMES = new Set(['Car', 'Bus', 'Truck', 'Train', 'Van', 'Auto', 'Boat', 'Taxi', 'Cart', 'Scooter', 'Cycle']);
+
+/** "Car starts …, and Bus …" → "The car starts …, and the bus …"; a person's name stays as it is. */
+export function withThe(text: string, names: readonly string[]): string {
+  let out = text;
+  for (const name of names) {
+    if (!VEHICLE_NAMES.has(name)) continue;
+    const low = name.toLowerCase();
+    out = out.replace(new RegExp(`(^|[.!?]\\s+)${name}\\b`, 'g'), `$1The ${low}`).replace(new RegExp(`\\b${name}\\b`, 'g'), `the ${low}`);
+  }
+  return out;
+}
+
 export function buildPair(id: string, trip: PairTrip, target: PairTarget, givens: number[]): JourneyScene | null {
   const pair = pairOf(trip);
   if (!pair) return null;
@@ -221,7 +236,7 @@ export function buildPair(id: string, trip: PairTrip, target: PairTarget, givens
   const [sa, sb] = trip.speeds;
   const one = UNIT_ONE[u.time];
   const n = (v: Q) => num(v);
-  const say = (text: string) => spoken(text, u);
+  const say = (text: string) => withThe(spoken(text, u), trip.names);
   const meet = pair.phases.find((p) => p.id === pair.meet) as PairPhase;
   const t = meet.time;
   const close = closingOf(pair) as Q;
@@ -272,7 +287,7 @@ export function buildPair(id: string, trip: PairTrip, target: PairTarget, givens
       const h = heard(head);
       f.say = say(`${n(trip.headMinutes)} minutes is ${h ?? n(head)} of an ${one}. In that time ${A} goes ${h ?? n(head)} of ${n(sa)}, which is ${distText(gap, u)}: a head start.`);
       f.ask = {
-        prompt: `How far ahead is ${A}?`,
+        prompt: withThe(`How far ahead is ${A}?`, trip.names),
         ...choose(id, 'h', `${n(sa)} × ${operand(head, false)}`, `${n(sa)} × ${n(trip.headMinutes)}`, `${n(sa)} + ${n(head)}`),
         ifNot: `Not quite. The speed is for a whole ${one}, so we use the time in ${one}s, not minutes.`,
       };
@@ -296,7 +311,7 @@ export function buildPair(id: string, trip: PairTrip, target: PairTarget, givens
     };
     if (asks < 2 && (trip.kind === 'chase' || R.cmp(sa, sb) !== 0)) {
       f.ask = {
-        prompt: trip.kind === 'towards' ? `By how much does the gap close each ${one}?` : `By how much does ${B} catch up each ${one}?`,
+        prompt: withThe(trip.kind === 'towards' ? `By how much does the gap close each ${one}?` : `By how much does ${B} catch up each ${one}?`, trip.names),
         ...choose(id, 'c', right, trip.kind === 'towards' && R.cmp(sa, sb) < 0 ? `${n(sb)} − ${n(sa)}` : other, ''),
         ifNot: trip.kind === 'towards'
           ? 'Not quite. They run towards each other, so both eat into the gap: we add the speeds.'
@@ -388,7 +403,7 @@ export function buildPair(id: string, trip: PairTrip, target: PairTarget, givens
   return {
     board: 'journey',
     id,
-    title: trip.kind === 'towards' ? `${A} and ${B} run towards each other` : `${B} catches up with ${A}`,
+    title: withThe(trip.kind === 'towards' ? `${A} and ${B} run towards each other` : `${B} catches up with ${A}`, trip.names),
     units: u,
     legs: [],
     pair,

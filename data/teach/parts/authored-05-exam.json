@@ -4066,31 +4066,42 @@
     ]
    },
    {
-    "say": "140 per cent is 16240 rupees, so 1 per cent is 16240 divided by 140, which is 116.",
+    "say": "Cut the starting sum into 5 equal pieces of 20 per cent each. Then 140 per cent is 7 of those pieces.",
+    "board": [
+     {
+      "op": "write",
+      "id": "pc",
+      "text": "100%: 5 pieces of 20%. 140%: 7 pieces.",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "7 pieces are 16240 rupees. One piece is 16240 divided by 7, which is 2320.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "16240 ÷ 140 = 116"
+      "text": "16240 ÷ 7 = 2320"
      },
      {
       "op": "note",
       "line": "s3",
       "target": {
-       "text": "= 116"
+       "text": "= 2320"
       },
-      "text": "1%",
+      "text": "20%",
       "place": "below"
      }
     ]
    },
    {
-    "say": "The starting sum is 100 per cent: 100 times 116 is 11600.",
+    "say": "The starting sum is 5 pieces: 5 times 2320 is 11600.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "100 × 116 = 11600"
+      "text": "5 × 2320 = 11600"
      }
     ]
    },
@@ -4365,31 +4376,42 @@
     ]
    },
    {
-    "say": "150 per cent is 29550 rupees, so 1 per cent is 29550 divided by 150, which is 197.",
+    "say": "Cut the starting sum into 2 equal pieces of 50 per cent each. Then 150 per cent is 3 of those pieces.",
+    "board": [
+     {
+      "op": "write",
+      "id": "pc",
+      "text": "100%: 2 pieces of 50%. 150%: 3 pieces.",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "3 pieces are 29550 rupees. One piece is 29550 divided by 3, which is 9850.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "29550 ÷ 150 = 197"
+      "text": "29550 ÷ 3 = 9850"
      },
      {
       "op": "note",
       "line": "s3",
       "target": {
-       "text": "= 197"
+       "text": "= 9850"
       },
-      "text": "1%",
+      "text": "50%",
       "place": "below"
      }
     ]
    },
    {
-    "say": "The starting sum is 100 per cent: 100 times 197 is 19700.",
+    "say": "The starting sum is 2 pieces: 2 times 9850 is 19700.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "100 × 197 = 19700"
+      "text": "2 × 9850 = 19700"
      }
     ]
    },
@@ -5871,7 +5893,7 @@
      {
       "op": "write",
       "id": "q",
-      "text": "₹17284 after 2 years, ₹22052 after 6 years",
+      "text": "After 2 years: ₹17284. After 6 years: ₹22052.",
       "label": true,
       "tone": "given"
      },
@@ -6008,7 +6030,7 @@
      {
       "op": "write",
       "id": "q",
-      "text": "₹3960 after 4 years, ₹4455 after 7 years",
+      "text": "After 4 years: ₹3960. After 7 years: ₹4455.",
       "label": true,
       "tone": "given"
      },
@@ -6145,7 +6167,7 @@
      {
       "op": "write",
       "id": "q",
-      "text": "₹19668 after 4 years, ₹23244 after 7 years",
+      "text": "After 4 years: ₹19668. After 7 years: ₹23244.",
       "label": true,
       "tone": "given"
      },
@@ -6453,45 +6475,54 @@
     ]
    },
    {
-    "say": "Now the new sum. At 4 per cent for 6 years, what per cent of itself does it earn?",
+    "say": "The new sum must earn 6768 rupees in 6 years. Simple interest is the same every year. What is one year's share?",
     "ask": {
      "kind": "choose",
      "choices": [
-      "4%",
-      "10%",
-      "24%"
+      "6768 × 6",
+      "6768 − 6",
+      "6768 ÷ 6"
      ],
      "answer": 2,
-     "ifNot": "Simple interest earns the same each year: 4 per cent, 6 times over."
+     "ifNot": "The same amount comes every year, so share 6768 equally over the 6 years."
     }
    },
    {
-    "say": "6 times 4 is 24 per cent.",
+    "say": "6768 divided by 6 is 1128 rupees a year.",
     "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "6 × 4% = 24%"
+      "text": "6768 ÷ 6 = 1128"
+     },
+     {
+      "op": "note",
+      "line": "s2",
+      "target": {
+       "text": "= 1128"
+      },
+      "text": "1 year",
+      "place": "below"
      }
     ]
    },
    {
-    "say": "So 24 per cent of the new sum is 6768 rupees. 1 per cent is 6768 divided by 24, which is 282.",
+    "say": "At 4 per cent, each 100 rupees earns 4 rupees a year. So 1128 divided by 4 is the number of hundreds: 282.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "6768 ÷ 24 = 282"
+      "text": "1128 ÷ 4 = 282"
      }
     ]
    },
    {
-    "say": "The sum is 100 per cent: 100 times 282 is 28200.",
+    "say": "282 hundreds is 28200 rupees.",
     "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "100 × 282 = 28200"
+      "text": "282 × 100 = 28200"
      },
      {
       "op": "write",
@@ -6521,7 +6552,7 @@
     ]
    },
    {
-    "say": "So to match an interest, work it out first, then see what sum earns it at the new rate and time."
+    "say": "So to match an interest, work it out first, then find one year's share and the hundreds that earn it at the new rate."
    }
   ]
  },
@@ -7970,21 +8001,16 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 1700 is 17 hundreds. So 15 per cent of it is 15 times 17, which is 255. That is the profit.",
+    "say": "Per cent means out of every hundred, and 1700 is 17 hundreds. So 15 per cent of it is 17 times 15, which is 255. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "1700 ÷ 100 = 17"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "15 × 17 = 255"
+      "text": "15% of 1700 = 17 × 15 = 255"
      },
      {
       "op": "note",
-      "line": "pb",
+      "line": "pa",
       "target": {
        "text": "= 255"
       },
@@ -8082,21 +8108,16 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 1800 is 18 hundreds. So 20 per cent of it is 20 times 18, which is 360. That is the loss.",
+    "say": "Per cent means out of every hundred, and 1800 is 18 hundreds. So 20 per cent of it is 18 times 20, which is 360. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "1800 ÷ 100 = 18"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "20 × 18 = 360"
+      "text": "20% of 1800 = 18 × 20 = 360"
      },
      {
       "op": "note",
-      "line": "pb",
+      "line": "pa",
       "target": {
        "text": "= 360"
       },
@@ -8194,21 +8215,16 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 2700 is 27 hundreds. So 30 per cent of it is 30 times 27, which is 810. That is the profit.",
+    "say": "Per cent means out of every hundred, and 2700 is 27 hundreds. So 30 per cent of it is 27 times 30, which is 810. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "2700 ÷ 100 = 27"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "30 × 27 = 810"
+      "text": "30% of 2700 = 27 × 30 = 810"
      },
      {
       "op": "note",
-      "line": "pb",
+      "line": "pa",
       "target": {
        "text": "= 810"
       },
@@ -8306,21 +8322,16 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 1300 is 13 hundreds. So 25 per cent of it is 25 times 13, which is 325. That is the loss.",
+    "say": "Per cent means out of every hundred, and 1300 is 13 hundreds. So 25 per cent of it is 13 times 25, which is 325. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "1300 ÷ 100 = 13"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "25 × 13 = 325"
+      "text": "25% of 1300 = 13 × 25 = 325"
      },
      {
       "op": "note",
-      "line": "pb",
+      "line": "pa",
       "target": {
        "text": "= 325"
       },
@@ -8418,21 +8429,16 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 1700 is 17 hundreds. So 30 per cent of it is 30 times 17, which is 510. That is the profit.",
+    "say": "Per cent means out of every hundred, and 1700 is 17 hundreds. So 30 per cent of it is 17 times 30, which is 510. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "1700 ÷ 100 = 17"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "30 × 17 = 510"
+      "text": "30% of 1700 = 17 × 30 = 510"
      },
      {
       "op": "note",
-      "line": "pb",
+      "line": "pa",
       "target": {
        "text": "= 510"
       },
@@ -8530,21 +8536,16 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 300 is 3 hundreds. So 15 per cent of it is 15 times 3, which is 45. That is the loss.",
+    "say": "Per cent means out of every hundred, and 300 is 3 hundreds. So 15 per cent of it is 3 times 15, which is 45. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "300 ÷ 100 = 3"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "15 × 3 = 45"
+      "text": "15% of 300 = 3 × 15 = 45"
      },
      {
       "op": "note",
-      "line": "pb",
+      "line": "pa",
       "target": {
        "text": "= 45"
       },
@@ -8642,21 +8643,16 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 2200 is 22 hundreds. So 10 per cent of it is 10 times 22, which is 220. That is the profit.",
+    "say": "Per cent means out of every hundred, and 2200 is 22 hundreds. So 10 per cent of it is 22 times 10, which is 220. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "2200 ÷ 100 = 22"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "10 × 22 = 220"
+      "text": "10% of 2200 = 22 × 10 = 220"
      },
      {
       "op": "note",
-      "line": "pb",
+      "line": "pa",
       "target": {
        "text": "= 220"
       },
@@ -8754,21 +8750,16 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 900 is 9 hundreds. So 20 per cent of it is 20 times 9, which is 180. That is the loss.",
+    "say": "Per cent means out of every hundred, and 900 is 9 hundreds. So 20 per cent of it is 9 times 20, which is 180. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "900 ÷ 100 = 9"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "20 × 9 = 180"
+      "text": "20% of 900 = 9 × 20 = 180"
      },
      {
       "op": "note",
-      "line": "pb",
+      "line": "pa",
       "target": {
        "text": "= 180"
       },
@@ -9693,6 +9684,12 @@
      },
      {
       "op": "write",
+      "id": "f",
+      "text": "1 dozen = 12",
+      "label": true
+     },
+     {
+      "op": "write",
       "id": "q2",
       "text": "Profit = ?",
       "label": true
@@ -9726,14 +9723,6 @@
    },
    {
     "say": "Now money in. The price is for one egg, so how many eggs are there?",
-    "board": [
-     {
-      "op": "write",
-      "id": "f",
-      "text": "1 dozen = 12",
-      "label": true
-     }
-    ],
     "ask": {
      "kind": "choose",
      "choices": [
@@ -9969,6 +9958,12 @@
      },
      {
       "op": "write",
+      "id": "f",
+      "text": "1 dozen = 12",
+      "label": true
+     },
+     {
+      "op": "write",
       "id": "q2",
       "text": "Profit = ?",
       "label": true
@@ -10002,14 +9997,6 @@
    },
    {
     "say": "Now money in. The price is for one egg, so how many eggs are there?",
-    "board": [
-     {
-      "op": "write",
-      "id": "f",
-      "text": "1 dozen = 12",
-      "label": true
-     }
-    ],
     "ask": {
      "kind": "choose",
      "choices": [
@@ -10245,6 +10232,12 @@
      },
      {
       "op": "write",
+      "id": "f",
+      "text": "1 dozen = 12",
+      "label": true
+     },
+     {
+      "op": "write",
       "id": "q2",
       "text": "Profit = ?",
       "label": true
@@ -10278,14 +10271,6 @@
    },
    {
     "say": "Now money in. The price is for one pencil, so how many pencils are there?",
-    "board": [
-     {
-      "op": "write",
-      "id": "f",
-      "text": "1 dozen = 12",
-      "label": true
-     }
-    ],
     "ask": {
      "kind": "choose",
      "choices": [
@@ -10521,6 +10506,12 @@
      },
      {
       "op": "write",
+      "id": "f",
+      "text": "1 dozen = 12",
+      "label": true
+     },
+     {
+      "op": "write",
       "id": "q2",
       "text": "Profit = ?",
       "label": true
@@ -10554,14 +10545,6 @@
    },
    {
     "say": "Now money in. The price is for one pencil, so how many pencils are there?",
-    "board": [
-     {
-      "op": "write",
-      "id": "f",
-      "text": "1 dozen = 12",
-      "label": true
-     }
-    ],
     "ask": {
      "kind": "choose",
      "choices": [
@@ -10674,17 +10657,12 @@
     ]
    },
    {
-    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every 100, and 400 is 4 hundreds. So 10 per cent of it is 10 times 4, which is 40. That is the profit.",
+    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every hundred, and 400 is 4 hundreds. So 10 per cent of it is 4 times 10, which is 40. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "da",
-      "text": "400 ÷ 100 = 4"
-     },
-     {
-      "op": "write",
-      "id": "db",
-      "text": "10 × 4 = 40"
+      "text": "10% of 400 = 4 × 10 = 40"
      }
     ]
    },
@@ -10712,17 +10690,12 @@
     ]
    },
    {
-    "say": "Now the second one. Per cent means out of every 100, and 400 is 4 hundreds. So 15 per cent of it is 15 times 4, which is 60. That is the loss.",
+    "say": "Now the second one. Per cent means out of every hundred, and 400 is 4 hundreds. So 15 per cent of it is 4 times 15, which is 60. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "ca",
-      "text": "400 ÷ 100 = 4"
-     },
-     {
-      "op": "write",
-      "id": "cb",
-      "text": "15 × 4 = 60"
+      "text": "15% of 400 = 4 × 15 = 60"
      }
     ]
    },
@@ -10803,17 +10776,12 @@
     ]
    },
    {
-    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every 100, and 2200 is 22 hundreds. So 15 per cent of it is 15 times 22, which is 330. That is the profit.",
+    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every hundred, and 2200 is 22 hundreds. So 15 per cent of it is 22 times 15, which is 330. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "da",
-      "text": "2200 ÷ 100 = 22"
-     },
-     {
-      "op": "write",
-      "id": "db",
-      "text": "15 × 22 = 330"
+      "text": "15% of 2200 = 22 × 15 = 330"
      }
     ]
    },
@@ -10841,17 +10809,12 @@
     ]
    },
    {
-    "say": "Now the second one. Per cent means out of every 100, and 2200 is 22 hundreds. So 10 per cent of it is 10 times 22, which is 220. That is the loss.",
+    "say": "Now the second one. Per cent means out of every hundred, and 2200 is 22 hundreds. So 10 per cent of it is 22 times 10, which is 220. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "ca",
-      "text": "2200 ÷ 100 = 22"
-     },
-     {
-      "op": "write",
-      "id": "cb",
-      "text": "10 × 22 = 220"
+      "text": "10% of 2200 = 22 × 10 = 220"
      }
     ]
    },
@@ -10945,17 +10908,12 @@
     ]
    },
    {
-    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every 100, and 1200 is 12 hundreds. So 10 per cent of it is 10 times 12, which is 120. That is the profit.",
+    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every hundred, and 1200 is 12 hundreds. So 10 per cent of it is 12 times 10, which is 120. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "da",
-      "text": "1200 ÷ 100 = 12"
-     },
-     {
-      "op": "write",
-      "id": "db",
-      "text": "10 × 12 = 120"
+      "text": "10% of 1200 = 12 × 10 = 120"
      }
     ]
    },
@@ -10983,17 +10941,12 @@
     ]
    },
    {
-    "say": "Now the second one. Per cent means out of every 100, and 1200 is 12 hundreds. So 5 per cent of it is 5 times 12, which is 60. That is the loss.",
+    "say": "Now the second one. Per cent means out of every hundred, and 1200 is 12 hundreds. So 5 per cent of it is 12 times 5, which is 60. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "ca",
-      "text": "1200 ÷ 100 = 12"
-     },
-     {
-      "op": "write",
-      "id": "cb",
-      "text": "5 × 12 = 60"
+      "text": "5% of 1200 = 12 × 5 = 60"
      }
     ]
    },
@@ -11074,17 +11027,12 @@
     ]
    },
    {
-    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every 100, and 800 is 8 hundreds. So 25 per cent of it is 25 times 8, which is 200. That is the profit.",
+    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every hundred, and 800 is 8 hundreds. So 25 per cent of it is 8 times 25, which is 200. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "da",
-      "text": "800 ÷ 100 = 8"
-     },
-     {
-      "op": "write",
-      "id": "db",
-      "text": "25 × 8 = 200"
+      "text": "25% of 800 = 8 × 25 = 200"
      }
     ]
    },
@@ -11112,17 +11060,12 @@
     ]
    },
    {
-    "say": "Now the second one. Per cent means out of every 100, and 800 is 8 hundreds. So 5 per cent of it is 5 times 8, which is 40. That is the loss.",
+    "say": "Now the second one. Per cent means out of every hundred, and 800 is 8 hundreds. So 5 per cent of it is 8 times 5, which is 40. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "ca",
-      "text": "800 ÷ 100 = 8"
-     },
-     {
-      "op": "write",
-      "id": "cb",
-      "text": "5 × 8 = 40"
+      "text": "5% of 800 = 8 × 5 = 40"
      }
     ]
    },
@@ -11216,17 +11159,12 @@
     ]
    },
    {
-    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every 100, and 900 is 9 hundreds. So 25 per cent of it is 25 times 9, which is 225. That is the profit.",
+    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every hundred, and 900 is 9 hundreds. So 25 per cent of it is 9 times 25, which is 225. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "da",
-      "text": "900 ÷ 100 = 9"
-     },
-     {
-      "op": "write",
-      "id": "db",
-      "text": "25 × 9 = 225"
+      "text": "25% of 900 = 9 × 25 = 225"
      }
     ]
    },
@@ -11254,17 +11192,12 @@
     ]
    },
    {
-    "say": "Now the second one. Per cent means out of every 100, and 900 is 9 hundreds. So 5 per cent of it is 5 times 9, which is 45. That is the loss.",
+    "say": "Now the second one. Per cent means out of every hundred, and 900 is 9 hundreds. So 5 per cent of it is 9 times 5, which is 45. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "ca",
-      "text": "900 ÷ 100 = 9"
-     },
-     {
-      "op": "write",
-      "id": "cb",
-      "text": "5 × 9 = 45"
+      "text": "5% of 900 = 9 × 5 = 45"
      }
     ]
    },
@@ -11345,17 +11278,12 @@
     ]
    },
    {
-    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every 100, and 1300 is 13 hundreds. So 10 per cent of it is 10 times 13, which is 130. That is the profit.",
+    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every hundred, and 1300 is 13 hundreds. So 10 per cent of it is 13 times 10, which is 130. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "da",
-      "text": "1300 ÷ 100 = 13"
-     },
-     {
-      "op": "write",
-      "id": "db",
-      "text": "10 × 13 = 130"
+      "text": "10% of 1300 = 13 × 10 = 130"
      }
     ]
    },
@@ -11383,17 +11311,12 @@
     ]
    },
    {
-    "say": "Now the second one. Per cent means out of every 100, and 1300 is 13 hundreds. So 20 per cent of it is 20 times 13, which is 260. That is the loss.",
+    "say": "Now the second one. Per cent means out of every hundred, and 1300 is 13 hundreds. So 20 per cent of it is 13 times 20, which is 260. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "ca",
-      "text": "1300 ÷ 100 = 13"
-     },
-     {
-      "op": "write",
-      "id": "cb",
-      "text": "20 × 13 = 260"
+      "text": "20% of 1300 = 13 × 20 = 260"
      }
     ]
    },
@@ -11487,17 +11410,12 @@
     ]
    },
    {
-    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every 100, and 600 is 6 hundreds. So 30 per cent of it is 30 times 6, which is 180. That is the profit.",
+    "say": "Two things, so two little sums. Start with the first one. Per cent means out of every hundred, and 600 is 6 hundreds. So 30 per cent of it is 6 times 30, which is 180. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "da",
-      "text": "600 ÷ 100 = 6"
-     },
-     {
-      "op": "write",
-      "id": "db",
-      "text": "30 × 6 = 180"
+      "text": "30% of 600 = 6 × 30 = 180"
      }
     ]
    },
@@ -11525,17 +11443,12 @@
     ]
    },
    {
-    "say": "Now the second one. Per cent means out of every 100, and 600 is 6 hundreds. So 25 per cent of it is 25 times 6, which is 150. That is the loss.",
+    "say": "Now the second one. Per cent means out of every hundred, and 600 is 6 hundreds. So 25 per cent of it is 6 times 25, which is 150. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "ca",
-      "text": "600 ÷ 100 = 6"
-     },
-     {
-      "op": "write",
-      "id": "cb",
-      "text": "25 × 6 = 150"
+      "text": "25% of 600 = 6 × 25 = 150"
      }
     ]
    },
@@ -11629,17 +11542,12 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 400 is 4 hundreds. So 5 per cent of it is 5 times 4, which is 20. That is the discount.",
+    "say": "Per cent means out of every hundred, and 400 is 4 hundreds. So 5 per cent of it is 4 times 5, which is 20. That is the discount.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "400 ÷ 100 = 4"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "5 × 4 = 20"
+      "text": "5% of 400 = 4 × 5 = 20"
      },
      {
       "op": "mark",
@@ -11842,17 +11750,12 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 1200 is 12 hundreds. So 20 per cent of it is 20 times 12, which is 240. That is the discount.",
+    "say": "Per cent means out of every hundred, and 1200 is 12 hundreds. So 20 per cent of it is 12 times 20, which is 240. That is the discount.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "1200 ÷ 100 = 12"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "20 × 12 = 240"
+      "text": "20% of 1200 = 12 × 20 = 240"
      },
      {
       "op": "mark",
@@ -12055,17 +11958,12 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 1500 is 15 hundreds. So 25 per cent of it is 25 times 15, which is 375. That is the discount.",
+    "say": "Per cent means out of every hundred, and 1500 is 15 hundreds. So 25 per cent of it is 15 times 25, which is 375. That is the discount.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "1500 ÷ 100 = 15"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "25 × 15 = 375"
+      "text": "25% of 1500 = 15 × 25 = 375"
      },
      {
       "op": "mark",
@@ -12268,17 +12166,12 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 4100 is 41 hundreds. So 10 per cent of it is 10 times 41, which is 410. That is the discount.",
+    "say": "Per cent means out of every hundred, and 4100 is 41 hundreds. So 10 per cent of it is 41 times 10, which is 410. That is the discount.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "4100 ÷ 100 = 41"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "10 × 41 = 410"
+      "text": "10% of 4100 = 41 × 10 = 410"
      },
      {
       "op": "mark",
@@ -12519,17 +12412,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 7800 is 78 hundreds. Share 1950 over the 78 hundreds: 25 for each hundred.",
+    "say": "As a per cent of the cost price: 1950 out of 7800. That is one quarter, and one quarter is 25 out of 100.",
     "board": [
      {
       "op": "write",
-      "id": "ha",
-      "text": "7800 ÷ 100 = 78"
-     },
-     {
-      "op": "write",
-      "id": "hb",
-      "text": "1950 ÷ 78 = 25"
+      "id": "h",
+      "text": "1950/7800 = 1/4 = 25/100"
      }
     ]
    },
@@ -12627,17 +12515,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 7800 is 78 hundreds. So 40 per cent of it is 40 times 78, which is 3120. That is the profit.",
+    "say": "Per cent means out of every hundred, and 7800 is 78 hundreds. So 40 per cent of it is 78 times 40, which is 3120. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "7800 ÷ 100 = 78"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "40 × 78 = 3120"
+      "text": "40% of 7800 = 78 × 40 = 3120"
      }
     ]
    },
@@ -12747,17 +12630,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 5100 is 51 hundreds. Share 1275 over the 51 hundreds: 25 for each hundred.",
+    "say": "As a per cent of the cost price: 1275 out of 5100. That is one quarter, and one quarter is 25 out of 100.",
     "board": [
      {
       "op": "write",
-      "id": "ha",
-      "text": "5100 ÷ 100 = 51"
-     },
-     {
-      "op": "write",
-      "id": "hb",
-      "text": "1275 ÷ 51 = 25"
+      "id": "h",
+      "text": "1275/5100 = 1/4 = 25/100"
      }
     ]
    },
@@ -12855,17 +12733,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 7100 is 71 hundreds. So 5 per cent of it is 5 times 71, which is 355. That is the profit.",
+    "say": "Per cent means out of every hundred, and 7100 is 71 hundreds. So 5 per cent of it is 71 times 5, which is 355. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "7100 ÷ 100 = 71"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "5 × 71 = 355"
+      "text": "5% of 7100 = 71 × 5 = 355"
      }
     ]
    },
@@ -12975,17 +12848,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 6300 is 63 hundreds. Share 630 over the 63 hundreds: 10 for each hundred.",
+    "say": "As a per cent of the cost price: 630 out of 6300. That is one tenth, and one tenth is 10 out of 100.",
     "board": [
      {
       "op": "write",
-      "id": "ha",
-      "text": "6300 ÷ 100 = 63"
-     },
-     {
-      "op": "write",
-      "id": "hb",
-      "text": "630 ÷ 63 = 10"
+      "id": "h",
+      "text": "630/6300 = 1/10 = 10/100"
      }
     ]
    },
@@ -13083,17 +12951,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 5800 is 58 hundreds. So 5 per cent of it is 5 times 58, which is 290. That is the profit.",
+    "say": "Per cent means out of every hundred, and 5800 is 58 hundreds. So 5 per cent of it is 58 times 5, which is 290. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "5800 ÷ 100 = 58"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "5 × 58 = 290"
+      "text": "5% of 5800 = 58 × 5 = 290"
      }
     ]
    },
@@ -13203,17 +13066,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 6600 is 66 hundreds. Share 1650 over the 66 hundreds: 25 for each hundred.",
+    "say": "As a per cent of the cost price: 1650 out of 6600. That is one quarter, and one quarter is 25 out of 100.",
     "board": [
      {
       "op": "write",
-      "id": "ha",
-      "text": "6600 ÷ 100 = 66"
-     },
-     {
-      "op": "write",
-      "id": "hb",
-      "text": "1650 ÷ 66 = 25"
+      "id": "h",
+      "text": "1650/6600 = 1/4 = 25/100"
      }
     ]
    },
@@ -13478,7 +13336,7 @@
     ]
    },
    {
-    "say": "Money in is more than money out. 144 minus 120 is 24.",
+    "say": "Money in is more than money out, so it is a profit. 144 minus 120 is 24.",
     "board": [
      {
       "op": "write",
@@ -13743,7 +13601,7 @@
     ]
    },
    {
-    "say": "Money in is more than money out. 240 minus 150 is 90.",
+    "say": "Money in is more than money out, so it is a profit. 240 minus 150 is 90.",
     "board": [
      {
       "op": "write",
@@ -14008,7 +13866,7 @@
     ]
    },
    {
-    "say": "Money in is more than money out. 720 minus 600 is 120.",
+    "say": "Money in is more than money out, so it is a profit. 720 minus 600 is 120.",
     "board": [
      {
       "op": "write",
@@ -14273,7 +14131,7 @@
     ]
    },
    {
-    "say": "Money in is more than money out. 720 minus 600 is 120.",
+    "say": "Money in is more than money out, so it is a profit. 720 minus 600 is 120.",
     "board": [
      {
       "op": "write",
@@ -14396,17 +14254,12 @@
     ]
    },
    {
-    "say": "Now the new gain, on the cost price. Per cent means out of every 100, and 2900 is 29 hundreds. So 10 per cent of it is 10 times 29, which is 290. That is the gain.",
+    "say": "Now the new gain, on the cost price. Per cent means out of every hundred, and 2900 is 29 hundreds. So 10 per cent of it is 29 times 10, which is 290. That is the gain.",
     "board": [
      {
       "op": "write",
       "id": "ga",
-      "text": "2900 ÷ 100 = 29"
-     },
-     {
-      "op": "write",
-      "id": "gb",
-      "text": "10 × 29 = 290"
+      "text": "10% of 2900 = 29 × 10 = 290"
      }
     ]
    },
@@ -14648,17 +14501,12 @@
     ]
    },
    {
-    "say": "Now the new gain, on the cost price. Per cent means out of every 100, and 1900 is 19 hundreds. So 25 per cent of it is 25 times 19, which is 475. That is the gain.",
+    "say": "Now the new gain, on the cost price. Per cent means out of every hundred, and 1900 is 19 hundreds. So 25 per cent of it is 19 times 25, which is 475. That is the gain.",
     "board": [
      {
       "op": "write",
       "id": "ga",
-      "text": "1900 ÷ 100 = 19"
-     },
-     {
-      "op": "write",
-      "id": "gb",
-      "text": "25 × 19 = 475"
+      "text": "25% of 1900 = 19 × 25 = 475"
      }
     ]
    },
@@ -15701,17 +15549,12 @@
     ]
    },
    {
-    "say": "First sale. Per cent means out of every 100, and 600 is 6 hundreds. So 20 per cent of it is 20 times 6, which is 120. That is the profit.",
+    "say": "First sale. Per cent means out of every hundred, and 600 is 6 hundreds. So 20 per cent of it is 6 times 20, which is 120. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "600 ÷ 100 = 6"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "20 × 6 = 120"
+      "text": "20% of 600 = 6 × 20 = 120"
      }
     ]
    },
@@ -15925,17 +15768,12 @@
     ]
    },
    {
-    "say": "First sale. Per cent means out of every 100, and 3500 is 35 hundreds. So 20 per cent of it is 20 times 35, which is 700. That is the profit.",
+    "say": "First sale. Per cent means out of every hundred, and 3500 is 35 hundreds. So 20 per cent of it is 35 times 20, which is 700. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "pa",
-      "text": "3500 ÷ 100 = 35"
-     },
-     {
-      "op": "write",
-      "id": "pb",
-      "text": "20 × 35 = 700"
+      "text": "20% of 3500 = 35 × 20 = 700"
      }
     ]
    },
@@ -15963,17 +15801,12 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 4200 is 42 hundreds. So 10 per cent of it is 10 times 42, which is 420. That is the loss.",
+    "say": "Per cent means out of every hundred, and 4200 is 42 hundreds. So 10 per cent of it is 42 times 10, which is 420. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "la",
-      "text": "4200 ÷ 100 = 42"
-     },
-     {
-      "op": "write",
-      "id": "lb",
-      "text": "10 × 42 = 420"
+      "text": "10% of 4200 = 42 × 10 = 420"
      }
     ]
    },
@@ -16147,17 +15980,12 @@
     ]
    },
    {
-    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every 100, and 4000 is 40 hundreds. So 40 per cent of it is 40 times 40, which is 1600. That is the mark-up.",
+    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every hundred, and 4000 is 40 hundreds. So 40 per cent of it is 40 times 40, which is 1600. That is the mark-up.",
     "board": [
      {
       "op": "write",
       "id": "ma",
-      "text": "4000 ÷ 100 = 40"
-     },
-     {
-      "op": "write",
-      "id": "mb",
-      "text": "40 × 40 = 1600"
+      "text": "40% of 4000 = 40 × 40 = 1600"
      }
     ]
    },
@@ -16194,17 +16022,12 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 5600 is 56 hundreds. So 10 per cent of it is 10 times 56, which is 560. That is the discount.",
+    "say": "Per cent means out of every hundred, and 5600 is 56 hundreds. So 10 per cent of it is 56 times 10, which is 560. That is the discount.",
     "board": [
      {
       "op": "write",
       "id": "da",
-      "text": "5600 ÷ 100 = 56"
-     },
-     {
-      "op": "write",
-      "id": "db",
-      "text": "10 × 56 = 560"
+      "text": "10% of 5600 = 56 × 10 = 560"
      }
     ]
    },
@@ -16303,17 +16126,12 @@
     ]
    },
    {
-    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every 100, and 5300 is 53 hundreds. So 20 per cent of it is 20 times 53, which is 1060. That is the mark-up.",
+    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every hundred, and 5300 is 53 hundreds. So 20 per cent of it is 53 times 20, which is 1060. That is the mark-up.",
     "board": [
      {
       "op": "write",
       "id": "ma",
-      "text": "5300 ÷ 100 = 53"
-     },
-     {
-      "op": "write",
-      "id": "mb",
-      "text": "20 × 53 = 1060"
+      "text": "20% of 5300 = 53 × 20 = 1060"
      }
     ]
    },
@@ -16428,17 +16246,12 @@
     ]
    },
    {
-    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every 100, and 3500 is 35 hundreds. So 20 per cent of it is 20 times 35, which is 700. That is the mark-up.",
+    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every hundred, and 3500 is 35 hundreds. So 20 per cent of it is 35 times 20, which is 700. That is the mark-up.",
     "board": [
      {
       "op": "write",
       "id": "ma",
-      "text": "3500 ÷ 100 = 35"
-     },
-     {
-      "op": "write",
-      "id": "mb",
-      "text": "20 × 35 = 700"
+      "text": "20% of 3500 = 35 × 20 = 700"
      }
     ]
    },
@@ -16475,17 +16288,12 @@
     }
    },
    {
-    "say": "Per cent means out of every 100, and 4200 is 42 hundreds. So 10 per cent of it is 10 times 42, which is 420. That is the discount.",
+    "say": "Per cent means out of every hundred, and 4200 is 42 hundreds. So 10 per cent of it is 42 times 10, which is 420. That is the discount.",
     "board": [
      {
       "op": "write",
       "id": "da",
-      "text": "4200 ÷ 100 = 42"
-     },
-     {
-      "op": "write",
-      "id": "db",
-      "text": "10 × 42 = 420"
+      "text": "10% of 4200 = 42 × 10 = 420"
      }
     ]
    },
@@ -16584,17 +16392,12 @@
     ]
    },
    {
-    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every 100, and 2600 is 26 hundreds. So 30 per cent of it is 30 times 26, which is 780. That is the mark-up.",
+    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every hundred, and 2600 is 26 hundreds. So 30 per cent of it is 26 times 30, which is 780. That is the mark-up.",
     "board": [
      {
       "op": "write",
       "id": "ma",
-      "text": "2600 ÷ 100 = 26"
-     },
-     {
-      "op": "write",
-      "id": "mb",
-      "text": "30 × 26 = 780"
+      "text": "30% of 2600 = 26 × 30 = 780"
      }
     ]
    },
@@ -16714,17 +16517,12 @@
     ]
    },
    {
-    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every 100, and 3300 is 33 hundreds. So 30 per cent of it is 30 times 33, which is 990. That is the mark-up.",
+    "say": "Step one, the marked price. The mark-up is a per cent of the cost price. Per cent means out of every hundred, and 3300 is 33 hundreds. So 30 per cent of it is 33 times 30, which is 990. That is the mark-up.",
     "board": [
      {
       "op": "write",
       "id": "ma",
-      "text": "3300 ÷ 100 = 33"
-     },
-     {
-      "op": "write",
-      "id": "mb",
-      "text": "30 × 33 = 990"
+      "text": "30% of 3300 = 33 × 30 = 990"
      }
     ]
    },
@@ -16885,17 +16683,12 @@
     }
    },
    {
-    "say": "One at a time, then. Per cent means out of every 100, and 2200 is 22 hundreds. So 30 per cent of it is 30 times 22, which is 660. That is the first discount.",
+    "say": "One at a time, then. Per cent means out of every hundred, and 2200 is 22 hundreds. So 30 per cent of it is 22 times 30, which is 660. That is the first discount.",
     "board": [
      {
       "op": "write",
       "id": "aa",
-      "text": "2200 ÷ 100 = 22"
-     },
-     {
-      "op": "write",
-      "id": "ab",
-      "text": "30 × 22 = 660"
+      "text": "30% of 2200 = 22 × 30 = 660"
      }
     ]
    },
@@ -17118,17 +16911,12 @@
     }
    },
    {
-    "say": "One at a time, then. Per cent means out of every 100, and 4700 is 47 hundreds. So 20 per cent of it is 20 times 47, which is 940. That is the first discount.",
+    "say": "One at a time, then. Per cent means out of every hundred, and 4700 is 47 hundreds. So 20 per cent of it is 47 times 20, which is 940. That is the first discount.",
     "board": [
      {
       "op": "write",
       "id": "aa",
-      "text": "4700 ÷ 100 = 47"
-     },
-     {
-      "op": "write",
-      "id": "ab",
-      "text": "20 × 47 = 940"
+      "text": "20% of 4700 = 47 × 20 = 940"
      }
     ]
    },
@@ -17351,17 +17139,12 @@
     }
    },
    {
-    "say": "One at a time, then. Per cent means out of every 100, and 1200 is 12 hundreds. So 40 per cent of it is 40 times 12, which is 480. That is the first discount.",
+    "say": "One at a time, then. Per cent means out of every hundred, and 1200 is 12 hundreds. So 40 per cent of it is 12 times 40, which is 480. That is the first discount.",
     "board": [
      {
       "op": "write",
       "id": "aa",
-      "text": "1200 ÷ 100 = 12"
-     },
-     {
-      "op": "write",
-      "id": "ab",
-      "text": "40 × 12 = 480"
+      "text": "40% of 1200 = 12 × 40 = 480"
      }
     ]
    },
@@ -17484,17 +17267,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 2700 is 27 hundreds. So 10 per cent of it is 10 times 27, which is 270. That is the profit.",
+    "say": "Per cent means out of every hundred, and 2700 is 27 hundreds. So 10 per cent of it is 27 times 10, which is 270. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "aa",
-      "text": "2700 ÷ 100 = 27"
-     },
-     {
-      "op": "write",
-      "id": "ab",
-      "text": "10 × 27 = 270"
+      "text": "10% of 2700 = 27 × 10 = 270"
      }
     ]
    },
@@ -17514,17 +17292,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 5400 is 54 hundreds. So 10 per cent of it is 10 times 54, which is 540. That is the loss.",
+    "say": "Per cent means out of every hundred, and 5400 is 54 hundreds. So 10 per cent of it is 54 times 10, which is 540. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "ba",
-      "text": "5400 ÷ 100 = 54"
-     },
-     {
-      "op": "write",
-      "id": "bb",
-      "text": "10 × 54 = 540"
+      "text": "10% of 5400 = 54 × 10 = 540"
      }
     ]
    },
@@ -17613,17 +17386,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 500 is 5 hundreds. So 10 per cent of it is 10 times 5, which is 50. That is the profit.",
+    "say": "Per cent means out of every hundred, and 500 is 5 hundreds. So 10 per cent of it is 5 times 10, which is 50. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "aa",
-      "text": "500 ÷ 100 = 5"
-     },
-     {
-      "op": "write",
-      "id": "ab",
-      "text": "10 × 5 = 50"
+      "text": "10% of 500 = 5 × 10 = 50"
      }
     ]
    },
@@ -17643,17 +17411,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 2000 is 20 hundreds. So 5 per cent of it is 5 times 20, which is 100. That is the profit.",
+    "say": "Per cent means out of every hundred, and 2000 is 20 hundreds. So 5 per cent of it is 20 times 5, which is 100. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "ba",
-      "text": "2000 ÷ 100 = 20"
-     },
-     {
-      "op": "write",
-      "id": "bb",
-      "text": "5 × 20 = 100"
+      "text": "5% of 2000 = 20 × 5 = 100"
      }
     ]
    },
@@ -17752,17 +17515,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 27000 is 270 hundreds. So 40 per cent of it is 40 times 270, which is 10800. That is the profit.",
+    "say": "Per cent means out of every hundred, and 27000 is 270 hundreds. So 40 per cent of it is 270 times 40, which is 10800. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "aa",
-      "text": "27000 ÷ 100 = 270"
-     },
-     {
-      "op": "write",
-      "id": "ab",
-      "text": "40 × 270 = 10800"
+      "text": "40% of 27000 = 270 × 40 = 10800"
      }
     ]
    },
@@ -17782,17 +17540,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 22500 is 225 hundreds. So 5 per cent of it is 5 times 225, which is 1125. That is the loss.",
+    "say": "Per cent means out of every hundred, and 22500 is 225 hundreds. So 5 per cent of it is 225 times 5, which is 1125. That is the loss.",
     "board": [
      {
       "op": "write",
       "id": "ba",
-      "text": "22500 ÷ 100 = 225"
-     },
-     {
-      "op": "write",
-      "id": "bb",
-      "text": "5 × 225 = 1125"
+      "text": "5% of 22500 = 225 × 5 = 1125"
      }
     ]
    },
@@ -17881,17 +17634,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 2100 is 21 hundreds. So 10 per cent of it is 10 times 21, which is 210. That is the profit.",
+    "say": "Per cent means out of every hundred, and 2100 is 21 hundreds. So 10 per cent of it is 21 times 10, which is 210. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "aa",
-      "text": "2100 ÷ 100 = 21"
-     },
-     {
-      "op": "write",
-      "id": "ab",
-      "text": "10 × 21 = 210"
+      "text": "10% of 2100 = 21 × 10 = 210"
      }
     ]
    },
@@ -17911,17 +17659,12 @@
     ]
    },
    {
-    "say": "Per cent means out of every 100, and 39900 is 399 hundreds. So 20 per cent of it is 20 times 399, which is 7980. That is the profit.",
+    "say": "Per cent means out of every hundred, and 39900 is 399 hundreds. So 20 per cent of it is 399 times 20, which is 7980. That is the profit.",
     "board": [
      {
       "op": "write",
       "id": "ba",
-      "text": "39900 ÷ 100 = 399"
-     },
-     {
-      "op": "write",
-      "id": "bb",
-      "text": "20 × 399 = 7980"
+      "text": "20% of 39900 = 399 × 20 = 7980"
      }
     ]
    },
@@ -18134,17 +17877,41 @@
     }
    },
    {
-    "say": "The first: 4740 rupees is 120 per cent of its cost price. One per cent is 4740 divided by 120.",
+    "say": "Call each cost price 100 per cent, and cut it into 5 equal pieces of 20 per cent.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w",
+      "text": "5 × 20% = 100%"
+     }
+    ]
+   },
+   {
+    "say": "The first was sold at a gain, so 4740 rupees is one piece more than its cost price: 6 pieces. One piece is 4740 divided by 6, which is 790.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "4740 ÷ 120 = 39.5"
+      "text": "4740 ÷ 6 = 790"
      },
+     {
+      "op": "note",
+      "line": "s1",
+      "target": {
+       "text": "= 790"
+      },
+      "text": "one piece: 20%",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 5 pieces. 5 times 790 is 3950.",
+    "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "39.5 × 100 = 3950"
+      "text": "5 × 790 = 3950"
      },
      {
       "op": "note",
@@ -18158,17 +17925,22 @@
     ]
    },
    {
-    "say": "The second: 4740 rupees is only 80 per cent of its cost price. One per cent is 4740 divided by 80.",
+    "say": "The second was sold at a loss, so 4740 rupees is one piece less than its cost price: 4 pieces. One piece is 4740 divided by 4, which is 1185.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "4740 ÷ 80 = 59.25"
-     },
+      "text": "4740 ÷ 4 = 1185"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 5 pieces. 5 times 1185 is 5925.",
+    "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "59.25 × 100 = 5925"
+      "text": "5 × 1185 = 5925"
      },
      {
       "op": "note",
@@ -18264,17 +18036,41 @@
     }
    },
    {
-    "say": "The first: 2880 rupees is 125 per cent of its cost price. One per cent is 2880 divided by 125.",
+    "say": "Call each cost price 100 per cent, and cut it into 4 equal pieces of 25 per cent.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w",
+      "text": "4 × 25% = 100%"
+     }
+    ]
+   },
+   {
+    "say": "The first was sold at a gain, so 2880 rupees is one piece more than its cost price: 5 pieces. One piece is 2880 divided by 5, which is 576.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "2880 ÷ 125 = 23.04"
+      "text": "2880 ÷ 5 = 576"
      },
+     {
+      "op": "note",
+      "line": "s1",
+      "target": {
+       "text": "= 576"
+      },
+      "text": "one piece: 25%",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 4 pieces. 4 times 576 is 2304.",
+    "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "23.04 × 100 = 2304"
+      "text": "4 × 576 = 2304"
      },
      {
       "op": "note",
@@ -18288,17 +18084,22 @@
     ]
    },
    {
-    "say": "The second: 2880 rupees is only 75 per cent of its cost price. One per cent is 2880 divided by 75.",
+    "say": "The second was sold at a loss, so 2880 rupees is one piece less than its cost price: 3 pieces. One piece is 2880 divided by 3, which is 960.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "2880 ÷ 75 = 38.4"
-     },
+      "text": "2880 ÷ 3 = 960"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 4 pieces. 4 times 960 is 3840.",
+    "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "38.4 × 100 = 3840"
+      "text": "4 × 960 = 3840"
      },
      {
       "op": "note",
@@ -18396,17 +18197,41 @@
     }
    },
    {
-    "say": "The first: 1200 rupees is 125 per cent of its cost price. One per cent is 1200 divided by 125.",
+    "say": "Call each cost price 100 per cent, and cut it into 4 equal pieces of 25 per cent.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w",
+      "text": "4 × 25% = 100%"
+     }
+    ]
+   },
+   {
+    "say": "The first was sold at a gain, so 1200 rupees is one piece more than its cost price: 5 pieces. One piece is 1200 divided by 5, which is 240.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "1200 ÷ 125 = 9.6"
+      "text": "1200 ÷ 5 = 240"
      },
+     {
+      "op": "note",
+      "line": "s1",
+      "target": {
+       "text": "= 240"
+      },
+      "text": "one piece: 25%",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 4 pieces. 4 times 240 is 960.",
+    "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "9.6 × 100 = 960"
+      "text": "4 × 240 = 960"
      },
      {
       "op": "note",
@@ -18420,17 +18245,22 @@
     ]
    },
    {
-    "say": "The second: 1200 rupees is only 75 per cent of its cost price. One per cent is 1200 divided by 75.",
+    "say": "The second was sold at a loss, so 1200 rupees is one piece less than its cost price: 3 pieces. One piece is 1200 divided by 3, which is 400.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "1200 ÷ 75 = 16"
-     },
+      "text": "1200 ÷ 3 = 400"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 4 pieces. 4 times 400 is 1600.",
+    "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "16 × 100 = 1600"
+      "text": "4 × 400 = 1600"
      },
      {
       "op": "note",
@@ -18526,17 +18356,41 @@
     }
    },
    {
-    "say": "The first: 5760 rupees is 120 per cent of its cost price. One per cent is 5760 divided by 120.",
+    "say": "Call each cost price 100 per cent, and cut it into 5 equal pieces of 20 per cent.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w",
+      "text": "5 × 20% = 100%"
+     }
+    ]
+   },
+   {
+    "say": "The first was sold at a gain, so 5760 rupees is one piece more than its cost price: 6 pieces. One piece is 5760 divided by 6, which is 960.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "5760 ÷ 120 = 48"
+      "text": "5760 ÷ 6 = 960"
      },
+     {
+      "op": "note",
+      "line": "s1",
+      "target": {
+       "text": "= 960"
+      },
+      "text": "one piece: 20%",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 5 pieces. 5 times 960 is 4800.",
+    "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "48 × 100 = 4800"
+      "text": "5 × 960 = 4800"
      },
      {
       "op": "note",
@@ -18550,17 +18404,22 @@
     ]
    },
    {
-    "say": "The second: 5760 rupees is only 80 per cent of its cost price. One per cent is 5760 divided by 80.",
+    "say": "The second was sold at a loss, so 5760 rupees is one piece less than its cost price: 4 pieces. One piece is 5760 divided by 4, which is 1440.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "5760 ÷ 80 = 72"
-     },
+      "text": "5760 ÷ 4 = 1440"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 5 pieces. 5 times 1440 is 7200.",
+    "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "72 × 100 = 7200"
+      "text": "5 × 1440 = 7200"
      },
      {
       "op": "note",
@@ -18658,17 +18517,41 @@
     }
    },
    {
-    "say": "The first: 5160 rupees is 125 per cent of its cost price. One per cent is 5160 divided by 125.",
+    "say": "Call each cost price 100 per cent, and cut it into 4 equal pieces of 25 per cent.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w",
+      "text": "4 × 25% = 100%"
+     }
+    ]
+   },
+   {
+    "say": "The first was sold at a gain, so 5160 rupees is one piece more than its cost price: 5 pieces. One piece is 5160 divided by 5, which is 1032.",
     "board": [
      {
       "op": "write",
       "id": "s1",
-      "text": "5160 ÷ 125 = 41.28"
+      "text": "5160 ÷ 5 = 1032"
      },
+     {
+      "op": "note",
+      "line": "s1",
+      "target": {
+       "text": "= 1032"
+      },
+      "text": "one piece: 25%",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 4 pieces. 4 times 1032 is 4128.",
+    "board": [
      {
       "op": "write",
       "id": "s2",
-      "text": "41.28 × 100 = 4128"
+      "text": "4 × 1032 = 4128"
      },
      {
       "op": "note",
@@ -18682,17 +18565,22 @@
     ]
    },
    {
-    "say": "The second: 5160 rupees is only 75 per cent of its cost price. One per cent is 5160 divided by 75.",
+    "say": "The second was sold at a loss, so 5160 rupees is one piece less than its cost price: 3 pieces. One piece is 5160 divided by 3, which is 1720.",
     "board": [
      {
       "op": "write",
       "id": "s3",
-      "text": "5160 ÷ 75 = 68.8"
-     },
+      "text": "5160 ÷ 3 = 1720"
+     }
+    ]
+   },
+   {
+    "say": "Its cost price is 4 pieces. 4 times 1720 is 6880.",
+    "board": [
      {
       "op": "write",
       "id": "s4",
-      "text": "68.8 × 100 = 6880"
+      "text": "4 × 1720 = 6880"
      },
      {
       "op": "note",
@@ -19469,17 +19357,22 @@
     }
    },
    {
-    "say": "144000 divided by 3600 is 40. So the truck goes 40 metres every second.",
+    "say": "144000 divided by 3600 is 40. So its speed is 40 metres per second.",
     "board": [
      {
       "op": "write",
       "id": "c4",
       "text": "144000 ÷ 3600 = 40"
-     },
+     }
+    ]
+   },
+   {
+    "say": "Metres per second means the metres it covers in each second. So the truck covers 40 metres in one second.",
+    "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "144 km/hr = 40 m/s",
+      "text": "Distance in 1 second = 40 m",
       "label": true,
       "tone": "answer"
      },
@@ -19487,7 +19380,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "40 m/s"
+       "text": "40 m"
       },
       "shape": "circle"
      }
@@ -19709,17 +19602,22 @@
     }
    },
    {
-    "say": "126000 divided by 3600 is 35. So the jeep goes 35 metres every second.",
+    "say": "126000 divided by 3600 is 35. So its speed is 35 metres per second.",
     "board": [
      {
       "op": "write",
       "id": "c4",
       "text": "126000 ÷ 3600 = 35"
-     },
+     }
+    ]
+   },
+   {
+    "say": "Metres per second means the metres it covers in each second. So the jeep covers 35 metres in one second.",
+    "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "126 km/hr = 35 m/s",
+      "text": "Distance in 1 second = 35 m",
       "label": true,
       "tone": "answer"
      },
@@ -19727,7 +19625,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "35 m/s"
+       "text": "35 m"
       },
       "shape": "circle"
      }
@@ -19949,17 +19847,22 @@
     }
    },
    {
-    "say": "90000 divided by 3600 is 25. So the car goes 25 metres every second.",
+    "say": "90000 divided by 3600 is 25. So its speed is 25 metres per second.",
     "board": [
      {
       "op": "write",
       "id": "c4",
       "text": "90000 ÷ 3600 = 25"
-     },
+     }
+    ]
+   },
+   {
+    "say": "Metres per second means the metres it covers in each second. So the car covers 25 metres in one second.",
+    "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "90 km/hr = 25 m/s",
+      "text": "Distance in 1 second = 25 m",
       "label": true,
       "tone": "answer"
      },
@@ -19967,7 +19870,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "25 m/s"
+       "text": "25 m"
       },
       "shape": "circle"
      }
@@ -20189,17 +20092,22 @@
     }
    },
    {
-    "say": "54000 divided by 3600 is 15. So the motorcycle goes 15 metres every second.",
+    "say": "54000 divided by 3600 is 15. So its speed is 15 metres per second.",
     "board": [
      {
       "op": "write",
       "id": "c4",
       "text": "54000 ÷ 3600 = 15"
-     },
+     }
+    ]
+   },
+   {
+    "say": "Metres per second means the metres it covers in each second. So the motorcycle covers 15 metres in one second.",
+    "board": [
      {
       "op": "write",
       "id": "ans",
-      "text": "54 km/hr = 15 m/s",
+      "text": "Distance in 1 second = 15 m",
       "label": true,
       "tone": "answer"
      },
@@ -20207,7 +20115,7 @@
       "op": "mark",
       "line": "ans",
       "target": {
-       "text": "15 m/s"
+       "text": "15 m"
       },
       "shape": "circle"
      }
@@ -25466,32 +25374,24 @@
     ]
    },
    {
-    "say": "In the whole hours the bus goes 54 times 4, which is 216 kilometres.",
+    "say": "30 minutes is 30 out of the 60 minutes in an hour, so 4 hours 30 minutes is 4.5 hours. Distance is speed times time: 54 times 4.5 is 243 kilometres.",
     "board": [
+     {
+      "op": "write",
+      "id": "d0a",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d0",
+      "text": "4 hours 30 minutes = 4.5 hours",
+      "label": true
+     },
      {
       "op": "write",
       "id": "d1",
-      "text": "54 × 4 = 216"
-     }
-    ]
-   },
-   {
-    "say": "30 minutes is 30 out of 60 minutes of an hour, so the bus goes that part of 54 kilometres: 27.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d2",
-      "text": "54 × 30 ÷ 60 = 27"
-     }
-    ]
-   },
-   {
-    "say": "216 plus 27 is 243 kilometres.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d3",
-      "text": "216 + 27 = 243"
+      "text": "54 × 4.5 = 243"
      }
     ]
    },
@@ -25516,12 +25416,22 @@
     ]
    },
    {
-    "say": "Check with the whole time at once. 4.5 hours times 54 is 243. It matches.",
+    "say": "Check it in two parts. In the 4 whole hours the bus goes 54 times 4, which is 216 kilometres. In 30 minutes it goes 27. Together that is 243.",
     "board": [
      {
       "op": "write",
-      "id": "chk",
-      "text": "4.5 × 54 = 243"
+      "id": "k1",
+      "text": "54 × 4 = 216"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "54 × 30 ÷ 60 = 27"
+     },
+     {
+      "op": "write",
+      "id": "k3",
+      "text": "216 + 27 = 243"
      }
     ]
    },
@@ -25694,32 +25604,24 @@
     ]
    },
    {
-    "say": "In the whole hours the bus goes 64 times 1, which is 64 kilometres.",
+    "say": "30 minutes is 30 out of the 60 minutes in an hour, so 1 hour 30 minutes is 1.5 hours. Distance is speed times time: 64 times 1.5 is 96 kilometres.",
     "board": [
+     {
+      "op": "write",
+      "id": "d0a",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d0",
+      "text": "1 hour 30 minutes = 1.5 hours",
+      "label": true
+     },
      {
       "op": "write",
       "id": "d1",
-      "text": "64 × 1 = 64"
-     }
-    ]
-   },
-   {
-    "say": "30 minutes is 30 out of 60 minutes of an hour, so the bus goes that part of 64 kilometres: 32.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d2",
-      "text": "64 × 30 ÷ 60 = 32"
-     }
-    ]
-   },
-   {
-    "say": "64 plus 32 is 96 kilometres.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d3",
-      "text": "64 + 32 = 96"
+      "text": "64 × 1.5 = 96"
      }
     ]
    },
@@ -25744,12 +25646,22 @@
     ]
    },
    {
-    "say": "Check with the whole time at once. 1.5 hours times 64 is 96. It matches.",
+    "say": "Check it in two parts. In the 1 whole hours the bus goes 64 times 1, which is 64 kilometres. In 30 minutes it goes 32. Together that is 96.",
     "board": [
      {
       "op": "write",
-      "id": "chk",
-      "text": "1.5 × 64 = 96"
+      "id": "k1",
+      "text": "64 × 1 = 64"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "64 × 30 ÷ 60 = 32"
+     },
+     {
+      "op": "write",
+      "id": "k3",
+      "text": "64 + 32 = 96"
      }
     ]
    },
@@ -25905,32 +25817,24 @@
     ]
    },
    {
-    "say": "In the whole hours the bus goes 48 times 3, which is 144 kilometres.",
+    "say": "30 minutes is 30 out of the 60 minutes in an hour, so 3 hours 30 minutes is 3.5 hours. Distance is speed times time: 48 times 3.5 is 168 kilometres.",
     "board": [
+     {
+      "op": "write",
+      "id": "d0a",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d0",
+      "text": "3 hours 30 minutes = 3.5 hours",
+      "label": true
+     },
      {
       "op": "write",
       "id": "d1",
-      "text": "48 × 3 = 144"
-     }
-    ]
-   },
-   {
-    "say": "30 minutes is 30 out of 60 minutes of an hour, so the bus goes that part of 48 kilometres: 24.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d2",
-      "text": "48 × 30 ÷ 60 = 24"
-     }
-    ]
-   },
-   {
-    "say": "144 plus 24 is 168 kilometres.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d3",
-      "text": "144 + 24 = 168"
+      "text": "48 × 3.5 = 168"
      }
     ]
    },
@@ -25955,12 +25859,22 @@
     ]
    },
    {
-    "say": "Check with the whole time at once. 3.5 hours times 48 is 168. It matches.",
+    "say": "Check it in two parts. In the 3 whole hours the bus goes 48 times 3, which is 144 kilometres. In 30 minutes it goes 24. Together that is 168.",
     "board": [
      {
       "op": "write",
-      "id": "chk",
-      "text": "3.5 × 48 = 168"
+      "id": "k1",
+      "text": "48 × 3 = 144"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "48 × 30 ÷ 60 = 24"
+     },
+     {
+      "op": "write",
+      "id": "k3",
+      "text": "144 + 24 = 168"
      }
     ]
    },
@@ -26116,32 +26030,24 @@
     ]
    },
    {
-    "say": "In the whole hours the bus goes 48 times 2, which is 96 kilometres.",
+    "say": "45 minutes is 45 out of the 60 minutes in an hour, so 2 hours 45 minutes is 2.75 hours. Distance is speed times time: 48 times 2.75 is 132 kilometres.",
     "board": [
+     {
+      "op": "write",
+      "id": "d0a",
+      "text": "1 hour = 60 minutes",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "d0",
+      "text": "2 hours 45 minutes = 2.75 hours",
+      "label": true
+     },
      {
       "op": "write",
       "id": "d1",
-      "text": "48 × 2 = 96"
-     }
-    ]
-   },
-   {
-    "say": "45 minutes is 45 out of 60 minutes of an hour, so the bus goes that part of 48 kilometres: 36.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d2",
-      "text": "48 × 45 ÷ 60 = 36"
-     }
-    ]
-   },
-   {
-    "say": "96 plus 36 is 132 kilometres.",
-    "board": [
-     {
-      "op": "write",
-      "id": "d3",
-      "text": "96 + 36 = 132"
+      "text": "48 × 2.75 = 132"
      }
     ]
    },
@@ -26166,12 +26072,22 @@
     ]
    },
    {
-    "say": "Check with the whole time at once. 2.75 hours times 48 is 132. It matches.",
+    "say": "Check it in two parts. In the 2 whole hours the bus goes 48 times 2, which is 96 kilometres. In 45 minutes it goes 36. Together that is 132.",
     "board": [
      {
       "op": "write",
-      "id": "chk",
-      "text": "2.75 × 48 = 132"
+      "id": "k1",
+      "text": "48 × 2 = 96"
+     },
+     {
+      "op": "write",
+      "id": "k2",
+      "text": "48 × 45 ÷ 60 = 36"
+     },
+     {
+      "op": "write",
+      "id": "k3",
+      "text": "96 + 36 = 132"
      }
     ]
    },
@@ -29929,19 +29845,19 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A truck at 48 kilometres per hour has a start of 3 hours. Harsh follows at 72 kilometres per hour. We want where or when he catches up.",
+    "say": "A truck at 48 kilometres per hour has a start of 3 hours. Harsh follows the same way at 72 kilometres per hour. We want where or when he catches up.",
     "board": [
      {
       "op": "write",
       "id": "q1",
-      "text": "Truck 48 km/hr, 3 hour start",
+      "text": "Truck 48 km/hr.",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Harsh 72 km/hr, same road",
+      "text": "Harsh starts 3 hours later at 72 km/hr.",
       "label": true,
       "tone": "given"
      }
@@ -30040,19 +29956,19 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A truck at 30 kilometres per hour has a start of 2 hours. Ishita follows at 54 kilometres per hour. We want where or when she catches up.",
+    "say": "A truck at 30 kilometres per hour has a start of 2 hours. Ishita follows the same way at 54 kilometres per hour. We want where or when she catches up.",
     "board": [
      {
       "op": "write",
       "id": "q1",
-      "text": "Truck 30 km/hr, 2 hour start",
+      "text": "Truck 30 km/hr.",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Ishita 54 km/hr, same road",
+      "text": "Ishita starts 2 hours later at 54 km/hr.",
       "label": true,
       "tone": "given"
      }
@@ -30150,19 +30066,19 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A truck at 36 kilometres per hour has a start of 2 hours. Fatima follows at 54 kilometres per hour. We want where or when she catches up.",
+    "say": "A truck at 36 kilometres per hour has a start of 2 hours. Fatima follows the same way at 54 kilometres per hour. We want where or when she catches up.",
     "board": [
      {
       "op": "write",
       "id": "q1",
-      "text": "Truck 36 km/hr, 2 hour start",
+      "text": "Truck 36 km/hr.",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Fatima 54 km/hr, same road",
+      "text": "Fatima starts 2 hours later at 54 km/hr.",
       "label": true,
       "tone": "given"
      }
@@ -30261,19 +30177,19 @@
   "origin": "authored",
   "beats": [
    {
-    "say": "A truck at 30 kilometres per hour has a start of 3 hours. Imran follows at 45 kilometres per hour. We want where or when he catches up.",
+    "say": "A truck at 30 kilometres per hour has a start of 3 hours. Imran follows the same way at 45 kilometres per hour. We want where or when he catches up.",
     "board": [
      {
       "op": "write",
       "id": "q1",
-      "text": "Truck 30 km/hr, 3 hour start",
+      "text": "Truck 30 km/hr.",
       "label": true,
       "tone": "given"
      },
      {
       "op": "write",
       "id": "q2",
-      "text": "Imran 45 km/hr, same road",
+      "text": "Imran starts 3 hours later at 45 km/hr.",
       "label": true,
       "tone": "given"
      }

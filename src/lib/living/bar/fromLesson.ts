@@ -34,6 +34,8 @@ import { MORE_RECIPES } from './fromLessonMore';
 import { MIXED_RECIPES } from './fromLessonMixed';
 import { MIXED3_RECIPES } from './fromLessonMixed3';
 import { INTEREST3_RECIPES } from './fromLessonInterest3';
+import { INTEREST4_RECIPES } from './fromLessonInterest4';
+import { PROFIT_RECIPES } from './fromLessonProfit';
 import { G4_MEASUREMENT_RECIPES, G4_MIXED_RECIPES } from './fromLessonG4';
 import { buildBags, buildInterest, buildPercent, buildProportion, buildRatio, buildUnitCost, COUNT, RUPEES } from './recipes';
 import type { BarScene, BarUnit } from './types';
@@ -268,7 +270,10 @@ function recipesFor(node: string | undefined): Recipe[] {
   if (node === 'gr5_mixed') return [...MORE_RECIPES, ...MIXED_RECIPES, ...MIXED3_RECIPES, ...G4_MIXED_RECIPES];
   if (node === 'gr5_measurement') return [...RECIPES, ...MORE_RECIPES, ...G4_MEASUREMENT_RECIPES];
   // Round three of the number chapters (fromLessonInterest3.ts): gr5_interest only, after the rest.
-  if (node === 'gr5_interest') return [...RECIPES, ...MORE_RECIPES, ...INTEREST3_RECIPES];
+  // Round four (fromLessonInterest4.ts): gr5_interest only, after round three.
+  if (node === 'gr5_interest') return [...RECIPES, ...MORE_RECIPES, ...INTEREST3_RECIPES, ...INTEREST4_RECIPES];
+  // The profit-and-loss round (fromLessonProfit.ts): gr5_profitloss only, after the rest.
+  if (node === 'gr5_profitloss') return [...RECIPES, ...MORE_RECIPES, ...PROFIT_RECIPES];
   return node !== undefined && !FIRST_NODES.has(node) ? MORE_RECIPES : [...RECIPES, ...MORE_RECIPES];
 }
 
@@ -304,7 +309,16 @@ function attempt(
       // A lesson that writes its answer before this working: the working is a side note.
       if (answered >= 0 && answered < m.line.beat) { why(`${name}: the lesson answers first`); continue; }
       let lesson: LivingLesson<BarScene>;
-      if (keyedIs(correctOptionText, R.toNumber(m.value))) {
+      // The keyed number can turn up earlier by chance (10% of 2700 is 270, and so is the overall
+      // loss): when the lesson still works out other values after the scene's value before it writes
+      // its answer, the scene's value is a step, so the lesson's own ending must carry on from it. (A
+      // line that comes to the same value again, a second way, is not more working.)
+      const moreWork = answered > m.reached.beat && lines.some((x) => {
+        if (x.beat <= m.reached.beat || x.beat > answered || !x.text.includes('=')) return false;
+        const got = numbersIn(x.text.slice(x.text.lastIndexOf('=') + 1));
+        return got.length !== 1 || !close(got[0], R.toNumber(m.value));
+      });
+      if (keyedIs(correctOptionText, R.toNumber(m.value)) && !moreWork) {
         lesson = assembleLesson(beats, m.scene, start);
       } else {
         // The lesson takes it from the scene's value to the keyed answer itself.

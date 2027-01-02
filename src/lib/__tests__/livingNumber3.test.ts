@@ -459,11 +459,19 @@ describe('mutation: each new rule catches a broken scene', () => {
 describe('refusals', () => {
   it('keeps the interest lessons whose route the board does not draw', () => {
     for (const id of [
-      'AIGEN_grade5_13ec64a9-af2a-471b-88ae-9949ae5230a8', // a mixture of two rates: the lesson balances them (alligation)
       'AIGEN_grade5_5a0113bc-f00c-4b37-a9fe-7517b24f372e', // the gap per year gives the time, not one account's strip
       'AIGEN_grade5_98c88c51-0e75-4858-a7fa-e778105f4461', // decimal rupees
       'AIGEN_grade5_e15d0d87-8f02-4c13-aebf-ef1157e00ef6', // the lesson multiplies in a step the picture would skip
     ]) expect(serve('gr5_interest', id).living, id).toBeNull();
+  });
+  it('a sum split between two rates is drawn the lesson\'s own way: pretend it is all at one rate (round four)', () => {
+    // Its lesson pretends every rupee is at 5%, and the gap in pieces of (8 − 5) × 3 gives Account B's hundreds:
+    // exactly the picture of src/lib/living/bar/recipesInterest4.ts, which hands back to the lesson's own 60 × 100 = 6000.
+    const { living } = serve('gr5_interest', 'AIGEN_grade5_13ec64a9-af2a-471b-88ae-9949ae5230a8');
+    expect(living).not.toBeNull();
+    expect(living?.scene.board).toBe('bar');
+    expect((living?.scene as BarScene | undefined)?.answer.value).toEqual({ n: 60, d: 1 });
+    expect(living?.after.length).toBeGreaterThan(0);
   });
 });
 

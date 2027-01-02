@@ -37,8 +37,10 @@ def pct_work(p, C, lid, what=None):
     tail = (" That is the %s." % what) if what else ""
     if C % 100 == 0:
         k = C // 100
-        ops = [W(lid + "a", "%d ÷ 100 = %d" % (C, k)), W(lid + "b", "%s × %d = %s" % (n(p), k, n(x)))]
-        say = "Per cent means out of every 100, and %d is %d hundreds. So %s per cent of it is %s times %d, which is %s.%s" % (C, k, n(p), n(p), k, n(x), tail)
+        # One line, "p% of C = k × p = x": the per cent as a share of the amount, which the
+        # Living Maths boards read (the bar board's per cent bar, the ledger's note).
+        ops = [W(lid + "a", "%s%% of %d = %d × %s = %s" % (n(p), C, k, n(p), n(x)))]
+        say = "Per cent means out of every hundred, and %d is %d hundreds. So %s per cent of it is %d times %s, which is %s.%s" % (C, k, n(p), k, n(p), n(x), tail)
     elif p % 10 == 0 and C % 10 == 0:
         t = C // 10
         if p == 10:
@@ -59,6 +61,17 @@ def pct_work(p, C, lid, what=None):
         ops = [W(lid + "a", "%s%% of %d = %s" % (n(p), C, n(x)))]
         say = "%s per cent of %d means %s out of every hundred of it, which is %s.%s" % (n(p), C, n(p), n(x), tail)
     return say, ops, x
+
+
+def frac_words(x):
+    """A simple fraction in words: 1/4 'one quarter', 3/10 '3 tenths'."""
+    one = {2: "one half", 4: "one quarter", 5: "one fifth", 10: "one tenth", 20: "one twentieth"}
+    many = {4: "quarters", 5: "fifths", 10: "tenths", 20: "twentieths"}
+    x = F(x)
+    if x.numerator == 1 and x.denominator in one:
+        return one[x.denominator]
+    need(x.denominator in many, "fraction words for %s" % x)
+    return "%d %s" % (x.numerator, many[x.denominator])
 
 
 def per_hundred(gap, C, lid):
@@ -288,12 +301,11 @@ def m_dozens(rng, k):
         ]
         beats = [
             B("%s buys %d dozen %s at %d rupees a dozen, and sells each one for %d rupees. What is the profit?" % (name, N, goods, x, y),
-              W("q", "%d dozen at ₹%d per dozen. Sold at ₹%d each." % (N, x, y), "given", True), W("q2", "Profit = ?", label=True),
-              W("r", "Profit = money in − money out", label=True)),
+              W("q", "%d dozen at ₹%d per dozen. Sold at ₹%d each." % (N, x, y), "given", True), W("f", "1 dozen = 12", label=True),
+              W("q2", "Profit = ?", label=True), W("r", "Profit = money in − money out", label=True)),
             B("Money out first. %d dozen at %d rupees a dozen: %d times %d is %d." % (N, x, N, x, cost),
               W("s1", "%d × %d = %d" % (N, x, cost)), NOTE("s1", "= %d" % cost, "cost price")),
             B("Now money in. The price is for one %s, so how many %s are there?" % (one_word, goods),
-              W("f", "1 dozen = 12", label=True),
               ask=ASK(["%d" % (N * 12), "%d" % N, "%d" % (N * 10)], 0, "A dozen is 12. So %d dozen is %d lots of 12." % (N, N), rot=k)),
             B("%d times 12 is %d %s." % (N, N * 12, goods), W("s2", "%d × 12 = %d" % (N, N * 12))),
             B("Each sells for %d rupees. %d times %d is %d rupees coming in." % (y, N * 12, y, sales),
@@ -578,7 +590,10 @@ def m_overheads(rng, k):
               W("s1", "%d + %d = %d" % (C, R, total)), NOTE("s1", "= %d" % total, "cost price")),
             B("The profit is %d minus %d, which is %d rupees." % (S, total, prof),
               W("s2", "%d − %d = %d" % (S, total, prof)), NOTE("s2", "= %d" % prof, "profit")),
-            B(sayh, *opsh),
+            B(sayh, *opsh) if F(p, 100).denominator > 12 else
+            B("As a per cent of the cost price: %d out of %d. That is %s, and %s is %d out of 100." % (
+                prof, total, frac_words(F(p, 100)), frac_words(F(p, 100)), p),
+              W("h", "%d/%d = %d/%d = %d/100" % (prof, total, F(p, 100).numerator, F(p, 100).denominator, p))),
             B("%d out of every 100. So the profit is %d per cent." % (p, p), W("ans", "Profit = %s" % ans, "answer", True), MARK("ans", ans)),
             B("Check: %d per cent of %d is %d times %d, which is %d. And %d plus %d is %d, the selling price." % (p, total, total // 100, p, prof, total, prof, S),
               W("c1", "%d%% of %d = %d × %d = %d" % (p, total, total // 100, p, prof)), W("c2", "%d + %d = %d" % (total, prof, S))),
@@ -714,7 +729,7 @@ def m_rate_groups(rng, k):
               W("s1", "%d ÷ %d = %d" % (N, a, N // a)), W("s2", "%d × %d = %s" % (N // a, pa, n(cost))), NOTE("s2", "= %s" % n(cost), "cost price")),
             B("Money in. They are sold in groups of %d. %d divided by %d is %d groups, at %d rupees: %d times %d is %s." % (b, N, b, N // b, pb, N // b, pb, n(sales)),
               W("s3", "%d ÷ %d = %d" % (N, b, N // b)), W("s4", "%d × %d = %s" % (N // b, pb, n(sales))), NOTE("s4", "= %s" % n(sales), "selling price")),
-            B("Money in is more than money out. %s minus %s is %s." % (n(sales), n(cost), n(prof)),
+            B("Money in is more than money out, so it is a profit. %s minus %s is %s." % (n(sales), n(cost), n(prof)),
               W("s5", "%s − %s = %s" % (n(sales), n(cost), n(prof))), W("ans", "Profit = %s" % ans, "answer", True), MARK("ans", ans)),
             B("Check it for one. Each costs %d divided by %d, which is %s, and sells for %d divided by %d, which is %s." % (pa, a, n(cpe), pb, b, n(spe)),
               W("k1", "%d ÷ %d = %s" % (pa, a, n(cpe))), W("k2", "%d ÷ %d = %s" % (pb, b, n(spe)))),
@@ -1303,12 +1318,33 @@ def h_same_sp(rng, k):
         B("Do the gain and the loss cancel out?",
           ask=ASK(["no: they are of different cost prices", "yes: both are %d per cent" % p, "yes: both sold for ₹%d" % S], 0,
                   "Each per cent is of that thing's own cost price, and the two cost prices are different. So we must find each one.", rot=k)),
-        B("The first: %d rupees is %d per cent of its cost price. One per cent is %d divided by %d." % (S, up, S, up),
-          W("s1", "%d ÷ %d = %s" % (S, up, n(F(S, up)))), W("s2", "%s × 100 = %d" % (n(F(S, up)), c1)), NOTE("s2", "= %d" % c1, "cost price")),
-        B("The second: %d rupees is only %d per cent of its cost price. One per cent is %d divided by %d." % (S, down, S, down),
-          W("s3", "%d ÷ %d = %s" % (S, down, n(F(S, down)))), W("s4", "%s × 100 = %d" % (n(F(S, down)), c2)), NOTE("s4", "= %d" % c2, "cost price")),
-        B("Together they cost %d plus %d, which is %d." % (c1, c2, c1 + c2), W("s5", "%d + %d = %d" % (c1, c2, c1 + c2))),
     ]
+    # Equal pieces of the per cent when the pieces come out whole (the bar board draws them): at 20%,
+    # the cost price is 5 pieces, the gain makes 6 and the loss 4. Else one per cent first.
+    kp = PIECES[p]
+    one1, one2 = F(S, kp + 1), F(S, kp - 1)
+    if one1.denominator == 1 and one2.denominator == 1:
+        need(kp * one1 == c1 and kp * one2 == c2, "same selling price by pieces")
+        beats += [
+            B("Call each cost price 100 per cent, and cut it into %d equal pieces of %d per cent." % (kp, p),
+              W("w", "%d × %d%% = 100%%" % (kp, p))),
+            B("The first was sold at a gain, so %d rupees is one piece more than its cost price: %d pieces. One piece is %d divided by %d, which is %s." % (S, kp + 1, S, kp + 1, n(one1)),
+              W("s1", "%d ÷ %d = %s" % (S, kp + 1, n(one1))), NOTE("s1", "= %s" % n(one1), "one piece: %d%%" % p)),
+            B("Its cost price is %d pieces. %d times %s is %d." % (kp, kp, n(one1), c1),
+              W("s2", "%d × %s = %d" % (kp, n(one1), c1)), NOTE("s2", "= %d" % c1, "cost price")),
+            B("The second was sold at a loss, so %d rupees is one piece less than its cost price: %d pieces. One piece is %d divided by %d, which is %s." % (S, kp - 1, S, kp - 1, n(one2)),
+              W("s3", "%d ÷ %d = %s" % (S, kp - 1, n(one2)))),
+            B("Its cost price is %d pieces. %d times %s is %d." % (kp, kp, n(one2), c2),
+              W("s4", "%d × %s = %d" % (kp, n(one2), c2)), NOTE("s4", "= %d" % c2, "cost price")),
+        ]
+    else:
+        beats += [
+            B("The first: %d rupees is %d per cent of its cost price. One per cent is %d divided by %d." % (S, up, S, up),
+              W("s1", "%d ÷ %d = %s" % (S, up, n(F(S, up)))), W("s2", "%s × 100 = %d" % (n(F(S, up)), c1)), NOTE("s2", "= %d" % c1, "cost price")),
+            B("The second: %d rupees is only %d per cent of its cost price. One per cent is %d divided by %d." % (S, down, S, down),
+              W("s3", "%d ÷ %d = %s" % (S, down, n(F(S, down)))), W("s4", "%s × 100 = %d" % (n(F(S, down)), c2)), NOTE("s4", "= %d" % c2, "cost price")),
+        ]
+    beats.append(B("Together they cost %d plus %d, which is %d." % (c1, c2, c1 + c2), W("s5", "%d + %d = %d" % (c1, c2, c1 + c2))))
     if tpl == "a":
         beats += [
             B("They were sold for %d plus %d, which is %d. That is less than they cost, so it is a loss of %d minus %d, which is %d." % (S, S, 2 * S, c1 + c2, 2 * S, loss),

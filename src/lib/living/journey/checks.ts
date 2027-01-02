@@ -88,9 +88,30 @@ export function journeyProblems(scene: JourneyScene): string[] {
     const f = speedFactor(cv.unit, { dist: u.dist, time: u.time });
     if (legs.length !== 1 || !f || R.eq(f, R.ONE)) out.push('a change of unit belongs to one leg, between two different units');
     else if (!legs[0].speed || !R.eq(legs[0].speed, R.mul(cv.from, f))) out.push('the changed speed is not the given speed in the trip\'s units');
-    if (cv.pure && (u.time !== 'h' || !R.eq(legs[0]?.time ?? R.ZERO, R.ONE))) out.push('changing the unit alone follows the speed for exactly one hour');
+    // Exactly one hour, in the trip's own time unit (1 h, or 3600 s when the speed is wanted per second).
+    const HOUR: Record<string, number> = { h: 1, min: 60, s: 3600 };
+    if (cv.pure && (!(u.time in HOUR) || !R.eq(legs[0]?.time ?? R.ZERO, R.q(HOUR[u.time])))) out.push('changing the unit alone follows the speed for exactly one hour');
   }
   // A train passing a pole or a man travels its own length.
+  // A train crossing a platform, bridge or tunnel travels its own length plus the other.
+  const cr = scene.cross;
+  if (cr && (legs.length !== 1 || legs[0].kind !== 'move' || !R.eq(legs[0].dist, R.add(cr.length, cr.other)) || R.sign(cr.other) <= 0 || scene.train)) {
+    out.push('a train crossing a platform, bridge or tunnel travels its own length plus the other');
+  }
+  // When the other length is asked, the scene stops at the whole distance: it never writes the answer itself.
+  if (cr?.find && scene.answer.at !== 'dist:L1') out.push('a crossing whose other length is asked rings the whole distance moved');
+  // The same speed as a sample the story gives: one leg whose speed is the sample's distance over its time,
+  // and the sample's numbers are ones the lesson told the child.
+  const sm = scene.sample;
+  if (sm) {
+    const l0 = legs[0];
+    if (legs.length !== 1 || l0.kind !== 'move' || !l0.speed || R.sign(sm.dist) <= 0 || R.sign(sm.time) <= 0
+      || !R.eq(l0.speed, R.div(sm.dist, sm.time)) || scene.convert || scene.train || scene.cross) {
+      out.push('a trip at the speed of a sample has one leg whose speed is the sample\'s distance over its time');
+    }
+    if (sm.hours && (u.time !== 'min' || !R.eq(legs[0]?.time ?? R.ZERO, R.mul(sm.hours, R.q(60))))) out.push('the asked hours are not the leg\'s minutes');
+    if (![sm.dist, sm.time].every((v) => scene.givens.some((g) => Math.abs(g - R.toNumber(v)) < 1e-9))) out.push('the sample\'s distance and time are not ones the lesson gave');
+  }
   if (scene.train && (legs.length !== 1 || legs[0].kind !== 'move' || !R.eq(legs[0].dist, scene.train.length))) {
     out.push('a train passing a pole or a man travels exactly its own length');
   }
