@@ -318,6 +318,8 @@ export default function DigitBoard({ scene, cursor, cursorKey, animate, reducedM
     ? `Finding the last digit of a product, to make ${scene.divisor} divide it`
     : scene.mode === 'pairs'
     ? `Finding the factors of ${scene.divisor} in pairs`
+    : scene.mode === 'rule'
+    ? `Finding the other number from the HCF, the LCM and ${scene.divisor}`
     : scene.mode === 'solve'
     ? `Working out the hidden digits so that ${scene.divisor} divides the number`
     : `Finding the hidden digit so that ${scene.divisor} divides the number`;

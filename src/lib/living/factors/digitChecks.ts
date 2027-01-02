@@ -24,13 +24,15 @@
  *   - every number comes from something really on the board; every row is written once;
  *   - at most two turns, each with one right choice; nothing said uses symbols or words a
  *     child must never hear from us.
- * The 'solve' and 'pairs' scenes get the same walk, then their own rules (digitSolveChecks.ts).
+ * The 'solve' and 'pairs' scenes get the same walk, then their own rules (digitSolveChecks.ts);
+ * so does the Grade 4 'rule' scene (digitRuleChecks.ts).
  */
 
 import { cursorsOf } from '../scene';
 import type { RowToken } from './types';
 import { digitBoardAt } from './digitState';
 import { parseTileKey, parseTokenKey, STAR, type DigitFrame, type DigitRow, type DigitScene } from './digitTypes';
+import { ruleChecks } from './digitRuleChecks';
 import { pairsChecks, solveChecks } from './digitSolveChecks';
 
 const FORBIDDEN = /\b(wrong|incorrect|failed|error)\b/i;
@@ -97,7 +99,7 @@ function expectedTests(D: number, digits: number[]): { rows: Expect[]; pass: boo
 function check(scene: DigitScene, bad: (msg: string) => void): void {
   if (scene.board !== 'factors' || scene.goal !== 'digits') bad('not a digit-test scene');
   const D = scene.divisor;
-  const own = scene.mode === 'solve' || scene.mode === 'pairs';
+  const own = scene.mode === 'solve' || scene.mode === 'pairs' || scene.mode === 'rule';
   if (!own && (scene.mode === 'nudge' ? D !== 5 && D !== 10 : !DIVISORS.has(D))) { bad(`no digit rule for ${D}`); return; }
   /** A hidden digit in a number: a star, or (solve) one of the scene's letters. */
   const hidden = (c: string) => c === STAR || (scene.mode === 'solve' && (scene.holes ?? []).some((h) => h.name === c));
@@ -295,6 +297,7 @@ function check(scene: DigitScene, bad: (msg: string) => void): void {
       tokenAt,
     };
     if (scene.mode === 'solve') solveChecks(scene, seen, bad);
+    else if (scene.mode === 'rule') ruleChecks(scene, seen, bad);
     else pairsChecks(scene, seen, bad);
     return;
   }

@@ -48,33 +48,42 @@ import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
  * Raised 2 Jan 2027 (Release 4.1b) after 169 below-grade Grade 5 questions moved to Grade 4
  * (scripts/fixes/g5_below_grade.py; they keep their ids, src/lib/living/movedToGrade4.ts): 157 of
  * them served, through the same gate and truth checks, and nothing served before was lost: 1,884.
+ * Raised 2 Jan 2027 (r43-lm-g4): a board with several ways of teaching may pass over one the
+ * Grade 4 gate refuses and offer its next (LessonAccept in src/lib/living/registry.ts; Grade 4 only):
+ * +6 (squares from their perimeter on the geometry board): 1,890.
+ * Then board extensions for Grade 4 lessons, each tried only for Grade 4 questions after every
+ * existing reader (geometry: the lesson's own next lines after the stage, sides back from a perimeter or
+ * an area; unit ladder: joins, splits, two rungs; factors: HCF × LCM, factor pairs; squares: a root from
+ * a sum of squares; place: chains of written sums; expressions: sign boxes, options with values, the
+ * lesson's steps joined; counting: pairs; bar: a missing part) and gr4_equations borrowing
+ * gr5_algebra: 2,074 (map 2,056 of 3,143). Nothing served before was lost or changed.
  * Raise a floor when it grows; lower one only with a gate change like that one, said here.
  */
 const FLOORS: Record<string, number> = {
-  gr4_numbers: 139,
-  gr4_factors: 157,
+  gr4_numbers: 142,
+  gr4_factors: 169,
   gr4_fractions: 132,
-  gr4_operations: 207,
-  gr4_decimals: 60,
-  gr4_units: 53,
-  gr4_algebra: 98,
-  gr4_equations: 138,
+  gr4_operations: 232,
+  gr4_decimals: 76,
+  gr4_units: 81,
+  gr4_algebra: 103,
+  gr4_equations: 143,
   gr4_puzzles: 70,
   gr4_sequences: 107,
-  gr4_time: 89,
-  gr4_angles: 113,
-  gr4_triangles: 97,
-  gr4_quads: 118,
-  gr4_circle: 57,
-  gr4_data: 23,
-  gr4_squares: 72,
+  gr4_time: 90,
+  gr4_angles: 126,
+  gr4_triangles: 103,
+  gr4_quads: 156,
+  gr4_circle: 64,
+  gr4_data: 34,
+  gr4_squares: 75,
   gr4_ratio: 56,
-  gr4_ages: 54,
-  gr4_counting: 44,
+  gr4_ages: 55,
+  gr4_counting: 60,
 };
 
 /** Grade 4 served with Grade 4 open (1 Jan 2027, with the Grade 4 gate; 977 before the authored questions, 1,646 before the time board, 1,727 before the moved Grade 5 questions). */
-const TOTAL_FLOOR = 1884;
+const TOTAL_FLOOR = 2074;
 
 const OPEN = [4, 5] as const;
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G4-CENSUS.md');

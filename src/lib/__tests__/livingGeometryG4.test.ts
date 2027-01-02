@@ -95,8 +95,10 @@ describe('every Grade 4 question of Angles, Triangles, Quadrilaterals and Circle
       } else if (!g5Readers(row.id, lesson.beats, keyedText(row))) {
         // A scene this round added hands back where the lesson itself writes the scene's value, just
         // before the part that plays after. (Scenes the Grade 5 readers made keep their own rules.)
-        const at = beatReaching(lesson.beats, 0, scene.result.value);
-        if (at < 0 || lesson.beats[at + 1] !== living.after[0]) offenders.push(`${row.id}: hands back where the lesson does not write ${scene.result.value.n}`);
+        // A scene that goes on past its stage (src/lib/living/geometry/thenRows.ts) ends on its last row's value.
+        const ends = scene.then ? scene.then.value : scene.result.value;
+        const at = beatReaching(lesson.beats, 0, ends);
+        if (at < 0 || lesson.beats[at + 1] !== living.after[0]) offenders.push(`${row.id}: hands back where the lesson does not write ${ends.n}`);
       }
     }
   }

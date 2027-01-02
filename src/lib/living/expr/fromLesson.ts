@@ -38,12 +38,13 @@
 import type { TeachBeat } from '@/lib/teach/types';
 import * as R from '../build/rational';
 import type { Q } from '../build/rational';
-import { answeredAt, assembleLesson, beatWriting, writesOf, type LivingLesson, type Written } from '../lessonParts';
+import { answeredAt, assembleLesson, beatWriting, numbersIn, writesOf, type LivingLesson, type Written } from '../lessonParts';
 import type { ExprScene, ExprToken } from './types';
 import { buildCompareScene, buildExpressionScene, buildGapScene, type ExprSceneInput } from './build';
 import { exprProblems } from './checks';
 import { apply, evaluate, evaluateText, lineText, numText, numValue, readExpression } from './tokens';
 import { isGrade4Question } from './grade4';
+import type { LessonAccept } from '../registry';
 
 /**
  * Chapters this board serves. On ops1, ops2 and decimals it takes only lines with two or more
@@ -175,10 +176,17 @@ export function exprFromLesson(
   beats: TeachBeat[],
   correctOptionText: string,
   node?: string,
+  accept?: LessonAccept<ExprScene>,
 ): LivingLesson<ExprScene> | null {
-  const lesson = anyExprLesson(questionId, beats, correctOptionText, node);
-  if (lesson && node === 'gr5_squares' && lesson.scene.lines[0].tokens.filter((t) => t.kind === 'sq').length < 2) return null;
-  return lesson;
+  // On gr5_squares only lines with two or more squares: one square is the squares board's.
+  const fits = (l: LivingLesson<ExprScene> | null) =>
+    l && !(node === 'gr5_squares' && l.scene.lines[0].tokens.filter((t) => t.kind === 'sq').length < 2) ? l : null;
+  const lesson = fits(anyExprLesson(questionId, beats, correctOptionText, node));
+  if (!isGrade4Question(questionId)) return lesson;
+  // Grade 4 (Release 4.3): when the ways above make nothing, or make a lesson the registry would
+  // not show a Grade 4 child (`accept`, passed only for Grade 4), the Grade 4 ways are tried.
+  if (lesson && (!accept || accept(lesson))) return lesson;
+  return fits(grade4More(questionId, beats, correctOptionText, accept)) ?? lesson;
 }
 
 function anyExprLesson(
@@ -213,6 +221,23 @@ function anyExprLesson(
   // Grade 4 shapes (Phase 2, design/living-maths/G4-PLAN.md), tried last and only for Grade 4
   // questions, so no Grade 5 scene changes.
   if (isGrade4Question(questionId)) return valuesInFromLesson(questionId, beats, correctOptionText);
+  return null;
+}
+
+/**
+ * Grade 4 shapes added in Release 4.3 (tried only for Grade 4 questions, and only when every
+ * way above makes nothing or makes a lesson the registry would not show a Grade 4 child), in
+ * order: the keyed option worked out part by part with the letters' values put in; the left
+ * side of a "which sign goes in the box?" question; a run whose steps the lesson first writes
+ * without their result; and steps that come together from two parts ("11 × 12", "6 × 20", then
+ * "132 + 120").
+ */
+function grade4More(questionId: string, beats: TeachBeat[], correctOptionText: string, accept?: LessonAccept<ExprScene>): LivingLesson<ExprScene> | null {
+  const ways = [optionInParts, signBoxFromLesson, restatedRunFromLesson, partsFromLesson];
+  for (const way of ways) {
+    const lesson = way(questionId, beats, correctOptionText);
+    if (lesson && (!accept || accept(lesson))) return lesson;
+  }
   return null;
 }
 
@@ -743,8 +768,12 @@ function wrap(part: string): string | null {
  * writes the whole line somewhere ("(100 − 6 × 9) ÷ 2 = 23").
  */
 function runFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<ExprScene> | null {
+  return runOf(questionId, beats, correctOptionText, writesOf(beats));
+}
+
+/** A run read from these lines of the lesson (all of them, or a Grade 4 reading that passes some over). */
+function runOf(questionId: string, beats: TeachBeat[], correctOptionText: string, writes: Written[]): LivingLesson<ExprScene> | null {
   const answered = answeredAt(beats);
-  const writes = writesOf(beats);
   const first = writes.find((w) => !w.label);
   if (!first) return null;
   if (answered >= 0 && first.beat > answered) return null;
@@ -1260,4 +1289,301 @@ function valuesInFromLesson(questionId: string, beats: TeachBeat[], correctOptio
   });
   if (!covered) return null;
   return assembleLesson(beats, scene, { beat: atW.beat, op: atW.op });
+}
+
+// ── Grade 4, Release 4.3: options in parts, sign boxes, restated runs, parts ──
+//
+// Tried only for Grade 4 questions (grade4More), after every way above, so no scene served
+// before changes. Each scene is built by the generator and passes every truth rule (./checks.ts):
+// rule 14 for an option or a sign box, 15 for a run, 20 for parts.
+
+/** The scene's ladder: its lines (not the check) and its jobs ("6 × 5 = 30" → 30). */
+function ladderJobs(scene: ExprScene): { ladder: Set<string>; jobs: Map<string, Q> } {
+  const ladder = new Set(scene.lines.filter((l) => l.kind !== 'check').map((l) => l.text));
+  const jobs = new Map<string, Q>();
+  for (const l of scene.lines) {
+    if (l.kind === 'check') continue;
+    for (const f of l.frames) {
+      for (const n of f.notes ?? []) {
+        const made = l.tokens.find((t) => t.id === n.at);
+        if (made && made.kind === 'num') jobs.set(`${n.text} = ${made.text}`, numValue(made.text));
+      }
+    }
+  }
+  return { ladder, jobs };
+}
+
+/**
+ * How many steps of the scene's working a line of the lesson stands for: 1 for one of the
+ * ladder's jobs ("6 × 5 = 30"), k − 1 for a true chain of k parts each of which is a line of the
+ * ladder ("2 + 3 × 2 = 2 + 6"), 0 when the scene does not stand in for it.
+ */
+function stepsStoodFor(text: string, ladder: Set<string>, jobs: Map<string, Q>): number {
+  const t = boardSigns(text);
+  if (jobs.has(t)) return 1;
+  const parts = t.split('=').map((p) => p.trim());
+  if (parts.length < 2 || !trueChain(t)) return 0;
+  return parts.every((p) => { const x = tidyOrNull(p); return !!x && ladder.has(x); }) ? parts.length - 1 : 0;
+}
+
+/**
+ * Where the lesson works out the scene's line itself, in its own lines: from the first line of a
+ * beat, a block of lines the scene stands in for, every one of them (at least two steps in all),
+ * up to the end of the beat that writes "= value". Only lines before the lesson's answer beat.
+ */
+function workedInBlock(
+  beats: TeachBeat[],
+  writes: Written[],
+  scene: ExprScene,
+  value: Q,
+  answered: number,
+): { at: { beat: number; op: number }; reached: number } | null {
+  const { ladder, jobs } = ladderJobs(scene);
+  const steps = (w: Written) => (w.label ? 0 : stepsStoodFor(w.text, ladder, jobs));
+  for (let i = 0; i < writes.length; i++) {
+    const w = writes[i];
+    if (w.beat >= answered) break;
+    if (writes.findIndex((x) => x.beat === w.beat) !== i || steps(w) === 0) continue;
+    let count = 0;
+    for (let j = i; j < writes.length && writes[j].beat < answered; j++) {
+      const x = writes[j];
+      const n = steps(x);
+      if (n === 0) break;
+      count += n;
+      const endsBeat = j + 1 >= writes.length || writes[j + 1].beat !== x.beat;
+      if (endsBeat && reaches(value)(boardSigns(x.text)) && count >= 2) return { at: { beat: w.beat, op: w.op }, reached: x.beat };
+    }
+  }
+  return null;
+}
+
+/** The lesson crosses out a line before its answer: a trap lesson. */
+function struckBefore(beats: TeachBeat[], answered: number): boolean {
+  return beats.slice(0, answered + 1).some((b) => (b.board ?? []).some((op) => op.op === 'strike'));
+}
+
+/**
+ * The keyed option is an expression with letters ("5a + 3b", the one "which has the value 21 when
+ * a = 3 and b = 2"), and the lesson works it out part by part ("5 × 3 = 15", "3 × 2 = 6",
+ * "15 + 6 = 21") after trying other options. The scene puts the values in and works it out,
+ * standing in for every line of that working; the lesson's own ending says which option it is.
+ */
+function optionInParts(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<ExprScene> | null {
+  if (keyedOneNumber(correctOptionText) && !/[+−×÷*/=()-]/.test(correctOptionText.trim().replace(/^[−-]/, ''))) return null;
+  const writes = writesOf(beats);
+  const answered = answeredAt(beats);
+  if (answered < 0 || struckBefore(beats, answered)) return null;
+  const labels = writes.filter((w) => w.label && w.beat <= answered).map((w) => w.text);
+  const working = writes.filter((w) => !w.label && w.beat <= answered).map((w) => w.text);
+  const plan = claimPlan(correctOptionText, labels, working);
+  if (!plan || plan.claim.kind !== 'option' || !plan.letters || !plan.givens || plan.givens.derived.length > 0) return null;
+  const { letters, givens } = plan;
+  const make = (givenSaid: boolean) => {
+    const made = buildExpressionScene({
+      id: questionId, start: plan.start, ringSay: plan.ringSay, claim: plan.claim,
+      letters, given: givens.given, ...(givenSaid ? { givenSaid } : {}),
+    });
+    return !made || made.numberLine || exprProblems(made).length > 0 ? null : made;
+  };
+  const probe = make(false);
+  if (!probe) return null;
+  const block = workedInBlock(beats, writes, probe, numValue(probe.value), answered);
+  if (!block) return null;
+  const scene = make(valuesSaid(beats.slice(0, block.at.beat), givens.given));
+  if (!scene) return null;
+  return assembleLesson(beats, scene, block.at, block.reached);
+}
+
+/** A keyed sign for a box: "<", ">" or "=". */
+const SIGN_KEY = /^\s*([<>=])\s*$/;
+
+/**
+ * "Which sign goes in the box? 18 × 18 + 24 □ 17 × 19 + 30": the scene works out the part before
+ * the box (with the values put in for any letters), standing in for every line of the lesson's
+ * own working of it, and hands back; the lesson's own ending works out the other side and
+ * compares. The keyed sign must be true of the two parts.
+ */
+function signBoxFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<ExprScene> | null {
+  const key = SIGN_KEY.exec(correctOptionText);
+  if (!key) return null;
+  const sign = key[1] as '<' | '>' | '=';
+  const writes = writesOf(beats);
+  const answered = answeredAt(beats);
+  if (answered < 0 || struckBefore(beats, answered)) return null;
+  const template = writes.find((w) => w.beat < answered && (w.text.match(BOXES) ?? []).length === 1);
+  if (!template) return null;
+  const [leftRaw, rightRaw] = template.text.split(BOXES).map((p) => boardSigns(p));
+  const lettered = /[a-zA-Z]/.test(leftRaw + rightRaw);
+  let start: string | null;
+  let right: string | null;
+  let letters: string | null = null;
+  let given: Record<string, string> | undefined;
+  if (lettered) {
+    letters = lettersLine(leftRaw);
+    const rightLetters = lettersLine(rightRaw);
+    const before = writes.filter((w) => w.label && w.beat < answered && w !== template).map((w) => w.text);
+    const givens = givensOf(before);
+    if (!letters || !rightLetters || !givens || givens.derived.length > 0) return null;
+    given = givens.given;
+    start = substituted(letters, given);
+    right = substituted(rightLetters, given);
+  } else {
+    start = tidyOrNull(leftRaw);
+    right = tidyOrNull(rightRaw);
+  }
+  if (!start || !right || opCount(start) < 2) return null;
+  let l: Q;
+  let r: Q;
+  try {
+    l = evaluateText(start);
+    r = evaluateText(right);
+  } catch {
+    return null;
+  }
+  const c = R.cmp(l, r);
+  if ((c < 0 ? '<' : c > 0 ? '>' : '=') !== sign) return null;
+  const make = (givenSaid: boolean) => {
+    const made = buildExpressionScene({
+      id: questionId,
+      start: start as string,
+      ...(letters && given ? { letters, given, ...(givenSaid ? { givenSaid } : {}) } : {}),
+      claim: { kind: 'box', template: template.text.trim(), sign },
+      reach: true,
+      firstSay: 'Let us work out the left side first, one step at a time.',
+      ringSay: (v) => `So the left side comes to ${v}.`,
+    });
+    return !made || made.numberLine || exprProblems(made).length > 0 ? null : made;
+  };
+  const probe = make(false);
+  if (!probe) return null;
+  const block = workedInBlock(beats, writes, probe, numValue(probe.value), answered);
+  if (!block || block.reached >= beats.length - 1) return null;
+  const scene = make(!!given && valuesSaid(beats.slice(0, block.at.beat), given));
+  if (!scene) return null;
+  return assembleLesson(beats, scene, block.at, block.reached);
+}
+
+/** A step written without its result: "3912 − 2198". */
+const BARE_STEP = /^(\d+(?:\.\d+)?) ([+−×÷]) (\d+(?:\.\d+)?)$/;
+
+/**
+ * A run in which the lesson first writes a step without its result and then, as its next line,
+ * the same step with its result ("3912 − 2198", then "3912 − 2198 = 1714"): the first of the two
+ * is passed over, and the run is read as before (rule 15 checks every step).
+ */
+function restatedRunFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<ExprScene> | null {
+  const all = writesOf(beats);
+  const kept = all.filter((w, i) => {
+    const next = all[i + 1];
+    return !(!w.label && BARE_STEP.test(w.text.trim()) && next && !next.label && next.text.trim().startsWith(`${w.text.trim()} = `));
+  });
+  if (kept.length === all.length) return null;
+  return runOf(questionId, beats, correctOptionText, kept);
+}
+
+/**
+ * Steps that come together from parts: the lesson's first lines of maths are single steps, each
+ * starting from plain numbers or from the results of earlier steps, and at least one brings two
+ * results together ("11 × 12 = 132", "6 × 20 = 120", "132 + 120 = 252"). The scene writes them as
+ * one line ("11 × 12 + 6 × 20") and works it out; every line of its ladder is one of the lesson's
+ * steps, in order (rule 20). A plain run of steps is left to the run above, and steps with no
+ * times or divide to the bar and place boards.
+ */
+function partsFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<ExprScene> | null {
+  if (!keyedOneNumber(correctOptionText)) return null;
+  const answered = answeredAt(beats);
+  const writes = writesOf(beats);
+  const first = writes.find((w) => !w.label);
+  if (!first) return null;
+  if (answered >= 0 && first.beat > answered) return null;
+  if (beats.some((b) => (b.board ?? []).some((op) => op.op === 'strike'))) return null;
+
+  // Numbers the question gives (its given lines and labels before the steps).
+  const givenNums = new Set(writes.filter((w) => w.label && (w.beat < first.beat || (w.beat === first.beat && w.op < first.op)))
+    .flatMap((w) => numbersIn(w.text)));
+  const steps: string[] = [];
+  const stepBeats: number[] = [];
+  const pending: Array<{ value: Q; expr: string; rank: number }> = [];
+  const made: Q[] = [];
+  const leaves: Q[] = [];
+  let joins = 0;
+  for (let i = writes.indexOf(first); i < writes.length; i++) {
+    const w = writes[i];
+    if (w.label) break;
+    const m = STEP.exec(w.text.trim());
+    if (!m) break;
+    const [, a, op, b, c] = m;
+    let va: Q;
+    let vb: Q;
+    let vc: Q;
+    try {
+      va = R.parseDecimal(a);
+      vb = R.parseDecimal(b);
+      vc = R.parseDecimal(c);
+      if (!R.eq(apply(va, op as '+', vb), vc)) return null;
+    } catch {
+      return null;
+    }
+    // The lesson checking, going back to where it was: a step that makes again a result a step
+    // has already used, or a number it started from that the question does not give (a guess),
+    // or that uses again a result already used. The steps stop before it.
+    const isPending = (v: Q) => pending.some((p) => R.eq(p.value, v));
+    const usedResult = (v: Q) => made.some((x) => R.eq(x, v)) && !isPending(v);
+    if (usedResult(vc) || leaves.some((v) => R.eq(v, vc) && !givenNums.has(R.toNumber(v)))) break;
+    if (usedResult(va) || usedResult(vb)) break;
+    // The left side takes the earliest result with its value not yet used, the right side the
+    // latest; a number that is no earlier result is a number of the question.
+    const take = (v: Q, text: string, latest: boolean) => {
+      const order = pending.map((_, j) => j);
+      if (latest) order.reverse();
+      for (const j of order) if (R.eq(pending[j].value, v)) return pending.splice(j, 1)[0];
+      leaves.push(v);
+      return { value: v, expr: text, rank: 3 };
+    };
+    const left = take(va, a, false);
+    const right = take(vb, b, true);
+    const join = left.rank < 3 && right.rank < 3;
+    if (join) joins++;
+    const rank = RANK[op];
+    // Two parts brought together each keep their brackets ("(20 + 40) + (35 + 25)").
+    const l = left.rank < rank || (join && left.rank <= rank) ? wrap(left.expr) : left.expr;
+    const r = right.rank < 3 && right.rank <= rank ? wrap(right.expr) : right.expr;
+    if (!l || !r) return null;
+    pending.push({ value: vc, expr: `${l} ${op} ${r}`, rank });
+    made.push(vc);
+    steps.push(w.text.trim());
+    stepBeats.push(w.beat);
+    if (answered >= 0 && w.beat >= answered) break;
+  }
+  if (steps.length < 3 || joins === 0 || pending.length !== 1) return null;
+  // Only a line that mixes times or divide with plus or minus: plain sums and differences of
+  // parts are the bar and place boards' stories.
+  if (!steps.some((t) => /[×÷]/.test(t))) return null;
+  const start = tidyOrNull(pending[0].expr);
+  if (!start) return null;
+  const value = pending[0].value;
+  // Working that starts from its own answer goes round in a circle (a guess, then its check),
+  // unless that number is one the question gives.
+  if (leaves.some((v) => R.eq(v, value)) && !givenNums.has(R.toNumber(value))) return null;
+
+  const make = (reach: boolean) => {
+    const made = buildExpressionScene({
+      id: questionId, start, parts: steps, ...(reach ? { reach: true } : {}),
+      firstSay: 'Let us write these steps in one line, and work it out one step at a time.',
+    });
+    return !made || made.numberLine || exprProblems(made).length > 0 ? null : made;
+  };
+  const at = { beat: first.beat, op: first.op };
+  if (keyedExactly(correctOptionText, value)) {
+    const scene = make(false);
+    return scene ? assembleLesson(beats, scene, at) : null;
+  }
+  // Hand back to the lesson's own ending after the last step, when the steps are every line the
+  // lesson writes up to there.
+  const reached = stepBeats[stepBeats.length - 1];
+  if (reached >= beats.length - 1) return null;
+  if (answered >= 0 && answered <= reached) return null;
+  if (writes.filter((w) => (w.beat > first.beat || (w.beat === first.beat && w.op >= first.op)) && w.beat <= reached).length !== steps.length) return null;
+  const onTheWay = make(true);
+  return onTheWay ? assembleLesson(beats, onTheWay, at, reached) : null;
 }

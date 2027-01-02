@@ -518,7 +518,7 @@ export function copyCells(row: PlaceRow, candidates: PlaceRow[] | undefined, fro
 }
 
 /** The check, in a new block: the opposite operation rebuilds a number we started with. */
-function columnCheck(m: Maker, op: ColumnOp, work: ColumnWork, block: number): boolean {
+export function columnCheck(m: Maker, op: ColumnOp, work: ColumnWork, block: number): boolean {
   const { operands, result } = work;
   m.line();
   if (op === '−') {
@@ -664,7 +664,7 @@ export function buildColumnScene(job: ColumnJob): PlaceScene | null {
 }
 
 /** The check for × one digit: the number's parts times the digit add back to the answer. */
-function multiplyCheck(m: Maker, work: ColumnWork): boolean {
+export function multiplyCheck(m: Maker, work: ColumnWork): boolean {
   const [a, b] = work.operands;
   const d = Number(valueOf(b).n);
   const parts = a.cells.filter((c) => c.digit > 0).map((c) => decStr(shift(fromInt(c.digit * d), c.place)));
@@ -700,7 +700,7 @@ function slideRow(m: Maker, from: PlaceRow, by: number, role: RowRole, block: nu
   return to;
 }
 
-function slideFlights(from: PlaceRow, to: PlaceRow, by: number): { from: Record<string, string[]>; zeros: number } {
+export function slideFlights(from: PlaceRow, to: PlaceRow, by: number): { from: Record<string, string[]>; zeros: number } {
   const out: Record<string, string[]> = {};
   let zeros = 0;
   for (const c of to.cells) {

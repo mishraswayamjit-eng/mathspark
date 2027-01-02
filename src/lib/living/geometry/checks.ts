@@ -13,7 +13,8 @@
  *   - a measure that is revealed takes the value of the token it flies from; the result
  *     measure is the mystery, it is revealed, its row is ringed, and the ringed value is
  *     the scene's result;
- *   - the scene ends on a ticked check;
+ *   - the scene ends on a ticked check (Grade 4: or, after it, only rows that go on past the
+ *     stage's result, each held to ./thenChecks.ts);
  *   - every number Sparky says is on the board by the end of that move (or is a choice).
  * The picture (exact where it is the lesson, to half a degree where trigonometry draws it):
  *   - sum: the wedges lie side by side and fill the protractor exactly, each as big as
@@ -39,6 +40,7 @@ import { claimRound2, NEEDS_ROUND2, tornPartWedges } from './claimsRound2';
 import { claimRound3, NEEDS_ROUND3 } from './claimsRound3';
 import { exactCoord, numText, parseNumber } from './numbers';
 import { geoStateAt, itemById, measureById, measureKnown } from './state';
+import { firstThenLine, thenProblems, thenSourceOk } from './thenChecks';
 import type { GeoScene, Measure, Pt, StageItem, WTok } from './types';
 import { rowIsTrue, sidesOf, tokensText } from './work';
 
@@ -122,6 +124,11 @@ function check(scene: GeoScene, bad: (msg: string) => void): void {
           continue;
         }
         for (const s of sources) {
+          // A Grade 4 row that goes on (./thenChecks.ts): a number the question states, or a constant of it.
+          if (row?.kind === 'then' && (s === 'given' || s === 'rule')) {
+            if (!thenSourceOk(scene, s, tok.v)) bad(`${here}: ${numText(tok.v, scene.fractions)} does not come from ${s}`);
+            continue;
+          }
           if (s === 'rule') {
             if (!ruleOk(tok.v)) bad(`${here}: ${numText(tok.v, scene.fractions)} is not a constant of this rule`);
           } else if (s === 'parts' || s.startsWith('parts:')) {
@@ -222,9 +229,13 @@ function check(scene: GeoScene, bad: (msg: string) => void): void {
   if (asks > 2) bad('more than two turns');
   if (ringed < 0) bad('nothing is ringed');
   if (!revealedResult) bad('the result never reaches the stage');
-  const lastLine = scene.lines[scene.lines.length - 1];
+  // Grade 4 rows that go on past the stage's result come after its check (./thenChecks.ts).
+  const goesOn = scene.then !== undefined || firstThenLine(scene) >= 0;
+  if (goesOn) thenProblems(scene, bad);
+  const stageLast = goesOn && firstThenLine(scene) > 0 ? firstThenLine(scene) - 1 : scene.lines.length - 1;
+  const lastLine = scene.lines[stageLast];
   const end = geoStateAt(scene, cursors[cursors.length - 1]);
-  if (lastLine.work?.kind !== 'check' || !end.ticks.has(scene.lines.length - 1)) bad('the scene does not end on a ticked check');
+  if (lastLine.work?.kind !== 'check' || !end.ticks.has(stageLast)) bad('the scene does not end on a ticked check');
   if (ringed >= 0 && scene.lines.slice(ringed + 1).some((ln) => ln.work?.kind === 'calc')) bad('working goes on after the answer');
   for (const id of ['tri', 'rect']) if (itemById(scene, id) && !end.shown.has(id)) bad(`${id} is never shown`);
 

@@ -8,6 +8,7 @@
  *     same boxes for the greatest number
  *   - page bands (digits used to number a book)
  *   - the listing grid (the digit hunt; the check for small counts)
+ *   - dots on a ring, each joined to the ones after it (pairs: handshakes, matches)
  * Rows of working are written under the picture, down the page, as on every board.
  *
  * The board fills its box (`data-board-fit="stage"`: --board-w × --board-h). Everything the
@@ -23,11 +24,12 @@ import type { LivingBoardProps } from '../boardViews';
 import { topicFamilyClasses } from '@/data/topicColors';
 import { countBoardAt, type CountBoardState } from '@/lib/living/counting/state';
 import { tokenKey, type CountAsk, type CountMiss, type CountRow, type CountScene } from '@/lib/living/counting/types';
-import { bandsGeom, boardLayout, cardGeom, estimate, gridGeom, huntNote, slotsGeom, stripGeom, PAIR_GAP, TOKEN_GAP, type BoardLayout, type Measure } from './layout';
+import { bandsGeom, boardLayout, cardGeom, estimate, gridGeom, huntNote, pairsGeom, slotsGeom, stripGeom, PAIR_GAP, TOKEN_GAP, type BoardLayout, type Measure } from './layout';
 import RangeStrip, { FenceCard } from './RangeStrip';
 import SlotRow from './SlotRow';
 import PageBands from './PageBands';
 import ListGrid from './ListGrid';
+import PairsRing from './PairsRing';
 
 const NUMBER = topicFamilyClasses('number');
 
@@ -200,6 +202,10 @@ function Picture({ scene, state, L, measure, miss }: { scene: CountScene; state:
   if (scene.shape === 'pages') {
     const g = bandsGeom(scene, u, f, measure);
     return <PageBands scene={scene} state={state} g={g} f={f} u={u} miss={miss} />;
+  }
+  if (scene.shape === 'pairs') {
+    const g = pairsGeom(scene, L.pictureW, u, f);
+    return <PairsRing scene={scene} state={state} g={g} f={f} u={u} />;
   }
   // The digit hunt: the units band, then the tens band.
   const h = scene.hunt!;

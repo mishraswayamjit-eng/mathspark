@@ -94,6 +94,11 @@ export interface LadderFrame extends BaseFrame {
   back?: LadderBack;
   /** Tokens on one rung merge: their exact sum. */
   join?: { tokens: string[]; into: LadderToken };
+  /**
+   * Grade 4: a token splits on its rung into its whole units and the part left over (2.5 kg into
+   * 2 kg and 0.5 kg), the join the other way round. The parts' exact sum is the token.
+   */
+  split?: { token: string; into: [LadderToken, LadderToken] };
   /** The grouping strip is cut into blocks; its count label appears. */
   group?: boolean;
   /** Containers: glasses shade (how many so far), a litre opens, the leftover, the ghost glass. */
@@ -129,7 +134,11 @@ export interface LadderScene extends SceneBase {
   givens: number[];
   /** What is ringed and its value: a token, the answer card or the glasses count. */
   answer: { at: LadderRef; value: Q; unit: UnitId | 'glasses' };
-  /** 'convert' and 'containers' end on the key; 'prelude' hands back to the lesson. */
-  shape: 'convert' | 'containers' | 'prelude';
+  /**
+   * 'convert' and 'containers' end on the key; 'prelude' hands back to the lesson. Grade 4 adds
+   * 'mixed' (a mixed amount written in one unit, or a decimal amount written as a mixed one),
+   * which ends on the key.
+   */
+  shape: 'convert' | 'containers' | 'prelude' | 'mixed';
   lines: LadderStage[];
 }

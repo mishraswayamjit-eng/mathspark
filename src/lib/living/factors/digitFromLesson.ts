@@ -23,7 +23,9 @@
  *     by 9", "4P8: divisible by 6, NOT by 9" (digitSolve.ts), and asks for the digit, how many
  *     fit, or "P plus Q"; or it counts factors in pairs, writing "1 × 72 = 72" (or "180 = 1 ×
  *     180 = 2 × 90 …") and asking how many factors, how many in a range, how many are even,
- *     or the most equal groups with more than k in each (digitPairs.ts);
+ *     or the most equal groups with more than k in each (digitPairs.ts); Grade 4 only: how
+ *     many ways ("98 = ? × ?   How many ways?", answered "3 ways"), and how many factors a
+ *     square number has, counted as its lesson does ("5 × 2 − 1 = 9");
  *   - its working starts before its answer (a lesson that answers first gets no scene);
  *   - the scene's value is the keyed answer, exactly one number;
  *   - the scene passes every truth rule (digitProblems).
@@ -31,6 +33,7 @@
  */
 
 import type { TeachBeat } from '@/lib/teach/types';
+import { isGrade4Question } from '../expr/grade4';
 import { answeredAt, assembleLesson, keyedIs, writesOf, type LivingLesson } from '../lessonParts';
 import { buildDigitScene, DIGIT_DIVISORS, MISSING_DIVISORS, NUDGE_DIVISORS, type DigitSceneInput } from './digitBuild';
 import type { PairsAsk } from './digitPairs';
@@ -259,6 +262,11 @@ function solveOrPairs(questionId: string, beats: TeachBeat[], answered: number):
       if (range) ask = { kind: 'between', above: Number(range[1]), below: Number(range[2]) };
       else if (before.some((x) => /\bhow many are even\b/i.test(x) || new RegExp(`\\bhow many factors of ${N} are even\\b`, 'i').test(x))) ask = { kind: 'even' };
       else if (writesOf(upTo).some((x) => new RegExp(`^${N} has \\d+ factors$`).test(x.text.trim()))) ask = { kind: 'count' };
+      else if (
+        isGrade4Question(questionId)
+        && before.some((x) => new RegExp(`^${N} = \\? × \\?\\s+How many ways\\?$`).test(x.trim()))
+        && writesOf(upTo).some((x) => /^\d+ ways$/.test(x.text.trim()))
+      ) ask = { kind: 'ways' };
       else {
         // The most groups, each more than k: only when the lesson itself shares N out by the
         // answer ("84 ÷ 14 = 6" or "84 ÷ 6 = 14") before or where it answers.
@@ -272,7 +280,15 @@ function solveOrPairs(questionId: string, beats: TeachBeat[], answered: number):
         }
       }
       if (!ask) return null;
-      return { input: { id: questionId, mode: 'pairs', n: N, ask }, start: { beat: w.beat, op: w.op } };
+      // Grade 4 counts a square number's factors as its lesson does: the pairs, 2 each, less 1
+      // ("5 × 2 − 1 = 9"); only when the lesson writes that very line.
+      const r = Math.round(Math.sqrt(N));
+      const squareCount = isGrade4Question(questionId) && ask.kind === 'count' && r * r === N
+        && writesOf(upTo).some((x) => {
+          const m = /^(\d+) × 2 − 1 = (\d+)$/.exec(x.text.trim());
+          return !!m && Number(m[1]) * 2 - 1 === Number(m[2]);
+        });
+      return { input: { id: questionId, mode: 'pairs', n: N, ask, ...(squareCount ? { square: true } : {}) }, start: { beat: w.beat, op: w.op } };
     }
   }
   return null;

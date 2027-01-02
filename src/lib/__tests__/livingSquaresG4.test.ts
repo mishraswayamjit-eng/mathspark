@@ -108,8 +108,13 @@ describe('square and root board, Grade 4', () => {
     };
     // Two numbers in the key ("157 & 68").
     expect(read('EXT_G4_FP_2021_018').why).toMatch(/the key is not one whole number/);
-    // 8² + 15² = x²: several squares in one line.
-    expect(read('EXT_G4_FP_2020_034').why).toMatch(/several squares/);
+    // 8² + 15² = x²: several squares in one line. The Grade 5 readings still refuse it; since
+    // r43 the Grade 4 reading serves it as a number found from its square, with the question line
+    // left on the story card, and the scene passes every truth rule.
+    const sum = read('EXT_G4_FP_2020_034');
+    expect(sum.shape).toBe('grade4RootOfSum');
+    expect(squareProblems(sum.lesson!.scene)).toEqual([]);
+    expect(sum.lesson!.story).toEqual(['8² + 15² = x²']);
     // Which can be the number of men: 325 ends in 25, and the lesson never settles it.
     expect(read('PYQ_2016_Q31').lesson).toBeNull();
   });

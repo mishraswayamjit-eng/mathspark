@@ -13,7 +13,8 @@
 
 import type { TeachBeat } from '@/lib/teach/types';
 import type { LivingLesson } from '../lessonParts';
-import type { BoardLogic } from '../registry';
+import type { BoardLogic, LessonAccept } from '../registry';
+import { isGrade4Question } from '../expr/grade4';
 import { factorProblems } from './checks';
 import { digitProblems } from './digitChecks';
 import { digitsFromLesson } from './digitFromLesson';
@@ -23,16 +24,30 @@ import { isSieveScene, isStripScene } from './divTypes';
 import { FACTOR_NODES, factorsFromLesson } from './fromLesson';
 import { rowsProblems } from './rowsChecks';
 import { rowsFromLesson } from './rowsFromLesson';
+import { ruleFromLesson } from './ruleFromLesson';
 import { sieveProblems } from './sieveChecks';
 import { stripProblems } from './stripChecks';
 
 /** The Living lesson for this question: factor trees if they fit, else a digit test, else prime rows, else the multiples strip, else the sieve. */
-export function factorBoardFromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<FactorBoardScene> | null {
-  return factorsFromLesson(questionId, beats, correctOptionText)
+export function factorBoardFromLesson(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  node?: string,
+  accept?: LessonAccept<FactorBoardScene>,
+): LivingLesson<FactorBoardScene> | null {
+  void node;
+  const first = factorsFromLesson(questionId, beats, correctOptionText)
     ?? digitsFromLesson(questionId, beats, correctOptionText)
     ?? rowsFromLesson(questionId, beats, correctOptionText)
     ?? stripFromLesson(questionId, beats, correctOptionText)
     ?? sieveFromLesson(questionId, beats, correctOptionText);
+  // Grade 4 only, and only when the ways above make nothing the registry would show: the
+  // lesson shapes the board learned for Grade 4 (design/living-maths/G4-PLAN.md). Grade 5 is
+  // never asked (no `accept`, and the readers refuse any other id), so its scenes stay as they were.
+  if (!isGrade4Question(questionId) || (first && (!accept || accept(first)))) return first;
+  const g4 = ruleFromLesson(questionId, beats, correctOptionText);
+  return g4 && (!accept || accept(g4)) ? g4 : first;
 }
 
 export function factorBoardProblems(scene: FactorBoardScene): string[] {

@@ -26,11 +26,13 @@ import { cmp, eq, q, sub } from '../build/rational';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { isMovedToGrade4 } from '../movedToGrade4';
 import { buildGeoScene } from './build';
+import { buildTriPerimeter } from './buildMore';
 import { buildCircleScene, type CircleInput } from './buildG4Circle';
 import { geometryProblems } from './checks';
 import { beatReaching, firstFigure, numbersOf, workStarts } from './lessonRead';
 import { isMystery, keyedNumber, parseAngle, parseLength } from './numbers';
 import type { GeoScene } from './types';
+import type { LessonAccept } from '../registry';
 
 /** The Grade 5 readers, in their order (./fromLesson.ts passes them in, so the files do not import each other in a ring). */
 export type GeoReader = (questionId: string, beats: TeachBeat[], correctOptionText: string) => LivingLesson<GeoScene> | null;
@@ -235,22 +237,59 @@ export function g4FromLesson(
   beats: TeachBeat[],
   correctOptionText: string,
   readers: GeoReader[],
+  accept?: LessonAccept<GeoScene>,
 ): LivingLesson<GeoScene> | null {
   if (!isGrade4Reader(questionId)) return null;
+  // `accept` (Grade 4, from the registry): pass over a lesson it refuses and try the next way.
+  const ok = (l: LivingLesson<GeoScene> | null): LivingLesson<GeoScene> | null => (l && (!accept || accept(l)) ? l : null);
   const read = readFirstPolygon(beats);
   if (read) {
     for (const r of readers) {
       const lesson = r(questionId, read.beats, correctOptionText);
-      if (lesson) return restore(lesson, read.swap);
+      const back = lesson ? ok(restore(lesson, read.swap)) : null;
+      if (back) return back;
     }
   }
   const first = rectFirstStep(questionId, read ? read.beats : beats);
-  if (first) return read ? restore(first, read.swap) : first;
-  return circleFromLesson(questionId, beats, correctOptionText);
+  const firstBack = first ? ok(read ? restore(first, read.swap) : first) : null;
+  if (firstBack) return firstBack;
+  return ok(circleFromLesson(questionId, beats, correctOptionText));
+}
+
+/**
+ * Every lesson the readers above would make for this question, in the order they are tried (the
+ * Grade 5 readers on the lesson as written, then on its first figure read as the board's own, the
+ * rectangle's first step, the circle stage, the triangle's first step), each made only when asked for. ./fromLessonG4Then.ts goes
+ * on from these when the Grade 4 gate refuses them all.
+ */
+export function g4Candidates(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  readers: GeoReader[],
+): Array<() => LivingLesson<GeoScene> | null> {
+  const out: Array<() => LivingLesson<GeoScene> | null> = readers.map((r) => () => r(questionId, beats, correctOptionText));
+  let read: ReturnType<typeof readFirstPolygon> | undefined;
+  const readOnce = () => (read === undefined ? (read = readFirstPolygon(beats)) : read);
+  for (const r of readers) {
+    out.push(() => {
+      const rd = readOnce();
+      const lesson = rd ? r(questionId, rd.beats, correctOptionText) : null;
+      return lesson && rd ? restore(lesson, rd.swap) : null;
+    });
+  }
+  out.push(() => {
+    const rd = readOnce();
+    const first = rectFirstStep(questionId, rd ? rd.beats : beats);
+    return first && rd ? restore(first, rd.swap) : first;
+  });
+  out.push(() => circleFromLesson(questionId, beats, correctOptionText));
+  out.push(() => triFirstStep(questionId, beats));
+  return out;
 }
 
 /** No working before the lesson's first figure, and its answer comes after it. */
-function figureFirst(beats: TeachBeat[], fig: { beat: number; op: number }): boolean {
+export function figureFirst(beats: TeachBeat[], fig: { beat: number; op: number }): boolean {
   const answered = answeredAt(beats);
   if (answered >= 0 && answered <= fig.beat) return false;
   for (let b = 0; b <= fig.beat; b++) {
@@ -287,6 +326,52 @@ function rectFirstStep(questionId: string, beats: TeachBeat[]): LivingLesson<Geo
     if (!best || reached < best.reached) best = { scene, reached };
   }
   return best ? assembleLesson(beats, best.scene, start, best.reached) : null;
+}
+
+/**
+ * A triangle whose question goes on past its perimeter (a square with the same perimeter): the
+ * scene walks round the triangle the question draws and hands back where the lesson writes that
+ * perimeter. Every side on the stage is one the question states, the question does not state the
+ * perimeter itself, and the lesson works it out before it answers. Tried only by
+ * ./fromLessonG4Then.ts, which goes on from it or drops it.
+ */
+function triFirstStep(questionId: string, beats: TeachBeat[]): LivingLesson<GeoScene> | null {
+  const fig = firstFigure(beats);
+  const start = workStarts(beats);
+  if (!fig || !start || fig.spec.kind !== 'triangle' || !figureFirst(beats, fig)) return null;
+  const f: TriangleFigure = fig.spec;
+  if (f.angles || f.height !== undefined || !f.sides) return null;
+  const shape = f.shape === 'equilateral' || f.shape === 'isosceles' || f.shape === 'scalene' ? f.shape : null;
+  if (!shape) return null;
+  const [ab, bc, ca] = [f.sides.ab, f.sides.bc, f.sides.ca].map((s) => (s ? parseLength(s) : null));
+  if ((f.sides.ab && !ab) || (f.sides.bc && !bc) || (f.sides.ca && !ca) || !bc) return null;
+  let sides: [NonNullable<typeof bc>, NonNullable<typeof bc>, NonNullable<typeof bc>];
+  let unwritten: number[] = [];
+  if (shape === 'isosceles' && (!ab || !ca)) {
+    const e = ab ?? ca;
+    if (!e) return null;
+    sides = [e, bc, e];
+    unwritten = [ab ? 2 : 0];
+  } else {
+    if (!ab || !ca) return null;
+    sides = [ab, bc, ca];
+  }
+  if (sides.some((s) => s.unit !== sides[0].unit)) return null;
+  const given: string[] = [];
+  for (const b of beats) for (const o of b.board ?? []) if (o.op === 'write' && o.tone === 'given') given.push(o.text);
+  if (given.length === 0) return null;
+  const statedNumbers = numbersOf(given.join(' \n '));
+  const scene = buildTriPerimeter({
+    id: questionId, unit: sides[0].unit, fraction: sides.some((s) => s.fraction), shape,
+    sides: [sides[0].value, sides[1].value, sides[2].value], unwritten,
+  });
+  if (!scene || geometryProblems(scene).length > 0) return null;
+  if (statedNumbers.some((v) => eq(v, scene.result.value))) return null;
+  if (scene.stage.measures.some((m) => !m.unknown && !m.hidden && !statedNumbers.some((v) => eq(v, m.value)))) return null;
+  const answered = answeredAt(beats);
+  const reached = beatReaching(beats, fig.beat, scene.result.value);
+  if (reached < 0 || reached >= beats.length - 1 || (answered >= 0 && reached >= answered)) return null;
+  return assembleLesson(beats, scene, start, reached);
 }
 
 // ── The circle stage ──────────────────────────────────────────────────────────
@@ -348,6 +433,9 @@ function circleFromLesson(questionId: string, beats: TeachBeat[], correctOptionT
   const ask = (ASKED.exec(stated)?.[0] ?? '?').replace(/^\w/, (ch) => ch.toUpperCase());
   if (circumference) {
     if (want === 'radius' || want === 'diameter') input = { id: questionId, kind: 'circleBack', circumference, backTo: want, ask };
+    // The area from the circumference: the scene goes back to the radius and hands back to the
+    // lesson where it writes the radius; the lesson works the area itself.
+    else if (want === 'area') { input = { id: questionId, kind: 'circleBack', circumference, backTo: 'radius', ask: '?' }; handBackOnly = true; }
   } else if (want === 'diameter' && radius) input = { id: questionId, kind: 'circleDia', radius, ask };
   else if (want === 'radius' && diameter) input = { id: questionId, kind: 'circleRad', diameter, ask };
   else if (want === 'circumference') input = { id: questionId, kind: 'circleRim', ...(radius ? { radius } : {}), ...(diameter ? { diameter } : {}), ask };
@@ -361,6 +449,13 @@ function circleFromLesson(questionId: string, beats: TeachBeat[], correctOptionT
   for (const m of scene.stage.measures) {
     if (m.unknown || m.hidden) continue;
     if (!statedNumbers.some((v) => eq(v, m.value))) return null;
+  }
+  // Back to the radius for an area: only along the lesson's own route, every line of it one the
+  // lesson writes before its answer.
+  if (circumference && want === 'area') {
+    const norm = (t: string) => t.replace(/\s+/g, ' ').trim();
+    const written = new Set(beats.slice(0, until + 1).flatMap((b) => (b.board ?? []).flatMap((o) => (o.op === 'write' ? [norm(o.text)] : []))));
+    if (scene.lines.some((ln) => ln.work?.kind === 'calc' && !written.has(norm(ln.work.text)))) return null;
   }
   const value = scene.result.value;
   const keyed = keyedNumber(correctOptionText, scene.result.family, scene.result.unit);

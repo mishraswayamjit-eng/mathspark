@@ -135,6 +135,28 @@ export function ladderProblems(scene: LadderScene): string[] {
       seen.set(f.join.into.id, [{ rung: f.join.into.rung, value: f.join.into.value }]);
       addKnown(f.join.into.value);
     }
+    // Rule 5b (Grade 4): a split keeps its rung and its exact amount: whole units and less than one more.
+    let splitFrom: Q | null = null;
+    if (f.split) {
+      working = true;
+      const t = toks.get(f.split.token);
+      const [whole, part] = f.split.into;
+      if (!t) out.push(`${at}: splits a token that is not on the ladder`);
+      else {
+        splitFrom = t.value;
+        if (whole.rung !== t.rung || part.rung !== t.rung) out.push(`${at}: the split's parts are not on the token's rung`);
+        if (!R.eq(R.add(whole.value, part.value), t.value)) out.push(`${at}: the split's parts do not make the token`);
+        if (whole.value.d !== 1 || R.sign(whole.value) <= 0) out.push(`${at}: the split's first part is not whole units`);
+        if (R.sign(part.value) <= 0 || R.cmp(part.value, R.ONE) >= 0) out.push(`${at}: the split's second part is not less than one unit`);
+      }
+      toks.delete(f.split.token);
+      for (const p of f.split.into) {
+        tidy(p.value, `${at}: token ${p.id}`);
+        toks.set(p.id, { rung: p.rung, value: p.value });
+        seen.set(p.id, [{ rung: p.rung, value: p.value }]);
+        addKnown(p.value);
+      }
+    }
     // Rule 7: containers.
     if (f.fill) {
       if (!fl) out.push(`${at}: fills glasses with no containers strip`);
@@ -185,6 +207,7 @@ export function ladderProblems(scene: LadderScene): string[] {
         const board = new Set<string>();
         for (const t of Array.from(toks.values())) board.add(num(t.value) ?? '');
         if (f.back) board.add(num(f.back.value) ?? '');
+        if (splitFrom) board.add(num(splitFrom) ?? '');
         if (cardValue) board.add(num(cardValue) ?? '');
         if (countValue) board.add(num(countValue) ?? '');
         if (fl) {
