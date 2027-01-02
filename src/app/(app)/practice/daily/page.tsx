@@ -35,6 +35,11 @@ import { PRACTICE_STAGE_CLS } from '@/components/practice/SessionChrome';
 import { DAILY_XP_ALL_EARNED_LINE } from '@/lib/xpCapNote';
 import { optionNote } from '@/lib/kindNote';
 import AskSparkyButton from '@/components/shell/AskSparkyButton';
+import { TOPIC_TREE } from '@/data/topicTree';
+
+// The chip on the question names the topic. A stored question carries the topic's id
+// ("gr5_placevalue"), which is never shown to a child: show the topic's name.
+const TOPIC_NAMES = new Map(TOPIC_TREE.map((node) => [node.id, node.name]));
 
 // ── Adapt JSON question → QuestionCard's Question type ───────────────────────
 
@@ -47,7 +52,7 @@ function adaptQuestion(
   const q: Question = {
     id: cq.sourceId || `${challengeId}_Q${cq.questionNumber}`,
     topicId: cq.topicBucket ?? '',
-    subTopic: cq.topicBucket ?? '',
+    subTopic: TOPIC_NAMES.get(cq.topicBucket ?? '') ?? cq.topicBucket ?? '',
     difficulty,
     questionText: cq.questionText,
     questionLatex: cq.questionLatex ?? '',

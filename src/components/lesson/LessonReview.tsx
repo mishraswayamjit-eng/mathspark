@@ -90,7 +90,8 @@ export default function LessonReview({ lessons, from, to, look, title, onClose }
         footer={
           <ActionBar aria-label="See it again buttons" className="tab:justify-end">
             {!isFirst && (
-              <Button variant="secondary" icon="prev-step" onClick={() => setAt((i) => Math.max(0, i - 1))} className="flex-1 tab:flex-none tab:min-w-[140px]">
+              // Icon only on a phone: three labelled buttons do not fit beside the docked Ask Sparky button.
+              <Button variant="secondary" icon="prev-step" hideLabelUnder="tab" onClick={() => setAt((i) => Math.max(0, i - 1))} className="flex-none tab:min-w-[140px]">
                 Back
               </Button>
             )}
