@@ -1,17 +1,17 @@
 """Grade 5 Square Numbers & Roots: Easy questions (the Easy round, G5D), computed here.
 
-Types: the side of a square from its 4-digit area (a square root), a difference of two squares
-by (a + b) × (a − b), how many whole numbers lie between two squares, the square of a number
-just below or above 100, how many square tiles cover a square floor, and the square of a
-one-place decimal (the area of a small square). Each is one step or a simple two-step in a story
-or with a stated method, on the Grade 5 syllabus.
+Types: the side of a square from its 3-digit area (a square root), the area of a square from its
+perimeter, the total area of two squares, the square of a number just below or above 100, how
+many square tiles cover a square floor, and the square of a one-place decimal (the area of a small
+square). Each is one step or a simple two-step in a story, on the Grade 5 syllabus, for the
+Warm-up step of the Mixed ladder.
 
 Every answer is computed exactly and derived a second, independent way (a square root by
-math.isqrt and by pairing prime factors; a difference of squares by squaring both numbers; a
-count between squares by listing; a square near 100 by direct multiplication; tiles by counting
-rows and columns; a decimal square with Fraction), and need() stops the build if the two
-disagree. Each wrong choice is a slip (text, note, calc): `calc` is the slip's arithmetic with the
-question's numbers, recomputed from the string by the build (examlib.strict_problems).
+math.isqrt and by pairing prime factors; an area from a perimeter with Fraction; two areas by
+(a + b)² − 2ab; a square near 100 by direct multiplication; tiles by counting rows and columns; a
+decimal square with Fraction), and need() stops the build if the two disagree. Each wrong choice
+is a slip (text, note, calc): `calc` is the slip's arithmetic with the question's numbers,
+recomputed from the string by the build (examlib.strict_problems).
 """
 import collections
 import math
@@ -84,11 +84,11 @@ def root_by_pairs(x):
     return r
 
 
-# ── 1. The side of a square from its area (Easy) ─────────────────────────────
+# ── 1. The side of a square from its 3-digit area (Easy) ────────────────────
 
 def e_side(rng, k):
     tpl = "ab"[k % 2]
-    s = rng.randrange(24, 79, 2)
+    s = rng.randrange(12, 29, 2)
     retry_unless(s % 10 != 0)
     A = s * s
     need(math.isqrt(A) == s and root_by_pairs(A) == s, "square root two ways")
@@ -113,7 +113,7 @@ def e_side(rng, k):
         "The area of a square is side × side, so look for the number that times itself makes %s." % ic(A),
         "%s lies between %d × %d = %s and %d × %d = %s. Its last digit tells you how the side ends."
         % (ic(A), lo, lo, ic(lo * lo), hi, hi, ic(hi * hi)),
-        "A similar one: an area of 324 sq m gives a side of 18 m, because 18 × 18 = 324.",
+        "A similar one: an area of 2,500 sq m gives a side of 50 m, because 50 × 50 = 2,500.",
     ]
     steps = [
         "Area of a square = side × side, so side × side = %s." % ic(A),
@@ -143,118 +143,113 @@ def e_side(rng, k):
                      key=("side", s))
 
 
-# ── 2. A difference of two squares (Easy) ────────────────────────────────────
+# ── 2. The area of a square from its perimeter (Easy) ───────────────────────
 
-def e_diff(rng, k):
+def e_perimeter(rng, k):
     tpl = "ab"[k % 2]
-    a = rng.randrange(31, 99)
-    gap = rng.randrange(2, 7)
-    b = a - gap
-    S = a + b
-    ans = S * gap
-    need(a * a - b * b == ans, "difference of squares two ways")
+    side = rng.randrange(13, 40)
+    retry_unless(side % 10 != 0)
+    P = 4 * side
+    A = side * side
+    need(F(P, 4) ** 2 == A and F(P * P, 16) == A, "area from perimeter two ways")
     if tpl == "a":
-        q = ("A square courtyard has sides of %d m. In the middle of it is a square pond with sides of %d m. "
-             "What area of the courtyard is left around the pond?" % (a, b))
-        fmt = lambda v: "%s sq m" % ic(v)
-        close = "So the area left is %s sq m." % ic(ans)
+        q = "A square park has a perimeter of %d m. What is the area of the park?" % P
+        place = "park"
     else:
-        q = ("Without working out either square on its own, use the difference of two squares to find the value of %d² − %d²." % (a, b))
-        fmt = ic
-        close = "So %d² − %d² = %s." % (a, b, ic(ans))
-    wrong = [
-        (fmt(gap * gap), "This squares the difference of the two numbers. %d² − %d² is (%d + %d) × (%d − %d), not (%d − %d)²."
-         % (a, b, a, b, a, b, a, b), "(%d − %d) × (%d − %d)" % (a, b, a, b)),
-        (fmt(S), "This is only %d + %d. It still has to be multiplied by %d − %d." % (a, b, a, b), "%d + %d" % (a, b)),
-        (fmt(a * a - b), "This squares %d but takes away only %d, not %d × %d." % (a, b, b, b), "%d × %d − %d" % (a, a, b)),
-    ]
-    hints = [
-        "A difference of two squares splits into a sum times a difference.",
-        "%d² − %d² = (%d + %d) × (%d − %d)." % (a, b, a, b, a, b),
-        "A similar one: 25² − 23² = (25 + 23) × (25 − 23) = 48 × 2 = 96.",
-    ]
-    steps = [
-        "%d² − %d² = (%d + %d) × (%d − %d)." % (a, b, a, b, a, b),
-        "%d + %d = %d and %d − %d = %d." % (a, b, S, a, b, gap),
-        "%d × %d = %s." % (S, gap, ic(ans)),
-        close,
-    ]
-    beats = [
-        B(("The area left is the courtyard's area take away the pond's: %d squared take away %d squared." if tpl == "a" else
-           "We want %d squared take away %d squared, without squaring either one.") % (a, b),
-          W("q", "%d² − %d²" % (a, b), "given", True), W("q2", "Value = ?", label=True)),
-        B("A difference of two squares can be written another way. Which?",
-          ask=ASK(["(%d + %d) × (%d − %d)" % (a, b, a, b), "(%d − %d) × (%d − %d)" % (a, b, a, b), "(%d + %d) × (%d + %d)" % (a, b, a, b)], 0,
-                  "The difference of two squares is the sum of the two numbers times their difference.", rot=k)),
-        B("So it is %d plus %d, times %d minus %d." % (a, b, a, b), W("s1", "%d² − %d² = (%d + %d) × (%d − %d)" % (a, b, a, b, a, b))),
-        B("%d plus %d is %d, and %d minus %d is %d." % (a, b, S, a, b, gap),
-          W("s2", "%d + %d = %d" % (a, b, S)), W("s3", "%d − %d = %d" % (a, b, gap))),
-        B("%d times %d is %s." % (S, gap, ic(ans)),
-          W("s4", "%d × %d = %d" % (S, gap, ans)), W("ans", "Value = %s" % ic(ans), "answer", True), MARK("ans", ic(ans))),
-        B("Check the long way: %d squared is %s and %d squared is %s; the gap is %s."
-          % (a, ic(a * a), b, ic(b * b), ic(ans)),
-          W("c1", "%d × %d = %d" % (a, a, a * a)), W("c2", "%d × %d = %d" % (b, b, b * b)), W("c3", "%d − %d = %d" % (a * a, b * b, ans))),
-        B("%s Sum times difference saves two long squares." % close.replace("²", " squared").replace("−", "minus").replace("=", "is")
-          .replace("sq m", "square metres")),
-    ]
-    note = "Yes! (%d + %d) × (%d − %d) = %d × %d = %s." % (a, b, a, b, S, gap, ic(ans))
-    return tpl, item(q=q, ans=fmt(ans), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
-                     key=("diff", a, b))
-
-
-# ── 3. Whole numbers between two squares (Easy) ──────────────────────────────
-
-def e_between(rng, k):
-    tpl = "ab"[k % 2]
-    m0 = rng.randrange(15, 41)
-    m1 = m0 + (1 if tpl == "a" else 2)
-    N1, N2 = m0 * m0, m1 * m1
-    gap = N2 - N1
-    ans = gap - 1
-    need(len(range(N1 + 1, N2)) == ans and ans == (2 * m0 if tpl == "a" else 4 * m0 + 3), "count between squares two ways")
-    if tpl == "a":
         name, he, _his, _ = person(rng)
-        q = ("%s writes down every whole number that is bigger than %d² and smaller than %d². How many numbers does %s write?"
-             % (name, m0, m1, he))
-    else:
-        q = "How many whole numbers are there that are greater than %d² but less than %d²?" % (m0, m1)
+        q = ("%s walks once all the way round the edge of a square field and covers %d m. What is the area of the field?" % (name, P))
+        place = "field"
+    fmt = lambda v: "%s sq m" % ic(v)
+    half = P // 2
     wrong = [
-        (ic(gap), "This is the gap %s − %s. It counts %s itself; the numbers strictly between are one fewer." % (ic(N2), ic(N1), ic(N2)),
-         "%d − %d" % (N2, N1)),
-        (ic(gap - 2), "This takes away 2 for the two ends, but the gap %s − %s already leaves out %s." % (ic(N2), ic(N1), ic(N1)),
-         "%d − %d − 2" % (N2, N1)),
-        (ic(gap + 1), "This counts both %s and %s. The question wants only the numbers between them." % (ic(N1), ic(N2)),
-         "%d − %d + 1" % (N2, N1)),
+        (fmt(side), "This is the length of one side. The area is side × side.", "%d ÷ 4" % P),
+        (fmt(2 * side), "This doubles the side. The area is the side multiplied by itself, not by 2.", "%d ÷ 4 × 2" % P),
+        (fmt(half * half), "This shares the perimeter between 2 sides. A square has 4 equal sides, so divide by 4.",
+         "(%d ÷ 2) × (%d ÷ 2)" % (P, P)),
     ]
     hints = [
-        "Work out the two squares first, then count the whole numbers strictly between them.",
-        "%d² = %d × %d and %d² = %d × %d. Neither square itself is counted." % (m0, m0, m0, m1, m1, m1),
-        "A similar one: between 5² = 25 and 6² = 36 lie 26 to 35, which is 36 − 25 − 1 = 10 numbers.",
+        "A square has 4 equal sides, so its perimeter is 4 × side.",
+        "Find one side from the perimeter first, then multiply the side by itself.",
+        "A similar one: a square with a perimeter of 200 m has sides of 50 m, so its area is 50 × 50 = 2,500 sq m.",
     ]
     steps = [
-        "The squares are %d × %d = %s and %d × %d = %s." % (m0, m0, ic(N1), m1, m1, ic(N2)),
-        "The numbers between them run from %s up to %s." % (ic(N1 + 1), ic(N2 - 1)),
-        "How many = %s − %s − 1 = %d − 1 = %d." % (ic(N2), ic(N1), gap, ans),
-        "So there are %d whole numbers." % ans,
+        "A square has 4 equal sides, so perimeter = 4 × side.",
+        "Side = %d ÷ 4 = %d m." % (P, side),
+        "Area = side × side = %d × %d = %s." % (side, side, ic(A)),
+        "So the area of the %s is %s sq m." % (place, ic(A)),
     ]
     beats = [
-        B("We count the whole numbers between %d squared and %d squared, leaving out both squares." % (m0, m1),
-          W("q", "Between %d² and %d²" % (m0, m1), "given", True), W("q2", "How many = ?", label=True)),
-        B("First the squares: %d times %d is %s, and %d times %d is %s." % (m0, m0, ic(N1), m1, m1, ic(N2)),
-          W("s1", "%d × %d = %d" % (m0, m0, N1)), W("s2", "%d × %d = %d" % (m1, m1, N2))),
-        B("The gap from %s to %s is %s. Does that count the numbers between them?" % (ic(N1), ic(N2), ic(gap)),
-          W("s3", "%d − %d = %d" % (N2, N1, gap)),
-          ask=ASK(["no, it is one too many", "yes, exactly", "no, it is one too few"], 0,
-                  "Counting up from %s to %s lands on %s itself, which is not between, so take 1 away." % (ic(N1), ic(N2), ic(N2)), rot=k)),
-        B("So take 1 away: %s minus 1 is %d." % (ic(gap), ans),
-          W("s4", "%d − 1 = %d" % (gap, ans)), W("ans", "How many = %d" % ans, "answer", True), MARK("ans", "%d" % ans)),
-        B("Check: the numbers run from %s up to %s, and %s minus %s plus 1 is %d." % (ic(N1 + 1), ic(N2 - 1), ic(N2 - 1), ic(N1 + 1), ans),
-          W("c1", "%d − %d + 1 = %d" % (N2 - 1, N1 + 1, ans))),
-        B("So there are %d whole numbers between the two squares. The gap counts one end, so take 1 away." % ans),
+        B("The way round the square %s is %d metres. What is its area?" % (place, P),
+          W("q", "Square, perimeter %d m" % P, "given", True), W("q2", "Area = ?", label=True)),
+        B("A square has 4 equal sides. How do we get one side from the perimeter?",
+          ask=ASK(["divide by 4", "divide by 2", "take away 4"], 0,
+                  "The perimeter is the 4 equal sides added up, so one side is the perimeter divided by 4.", rot=k)),
+        B("%d divided by 4 is %d, so each side is %d metres." % (P, side, side), W("s1", "%d ÷ 4 = %d" % (P, side))),
+        B("The area is side times side: %d times %d is %s." % (side, side, ic(A)),
+          W("s2", "%d × %d = %d" % (side, side, A)), W("ans", "Area = %s sq m" % ic(A), "answer", True), MARK("ans", ic(A))),
+        B("Check: 4 sides of %d make %d, the perimeter we were given." % (side, P), W("c1", "4 × %d = %d" % (side, P))),
+        B("So the area of the %s is %s square metres. Perimeter to side, then side times side." % (place, ic(A))),
     ]
-    note = "Yes! %s − %s = %d, and taking away 1 for %s itself leaves %d." % (ic(N2), ic(N1), gap, ic(N2), ans)
-    return tpl, item(q=q, ans=ic(ans), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
-                     key=("between", tpl, m0))
+    note = "Yes! %d ÷ 4 = %d m a side, and %d × %d = %s." % (P, side, side, side, ic(A))
+    return tpl, item(q=q, ans=fmt(A), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
+                     key=("perimeter", side))
+
+
+# ── 3. The total area of two squares (Easy) ─────────────────────────────────
+
+def e_two(rng, k):
+    tpl = "ab"[k % 2]
+    a = rng.randrange(6, 15)
+    b = rng.randrange(a + 3, 21)
+    retry_unless(a != 10 and b != 20)
+    A1, A2 = a * a, b * b
+    ans = A1 + A2
+    need((a + b) ** 2 - 2 * a * b == ans, "two areas two ways")
+    if tpl == "a":
+        q = "Two square tiles have sides of %d cm and %d cm. What is the total area of the two tiles?" % (a, b)
+        unit, say_unit, thing = "sq cm", "square centimetres", "tiles"
+        side_unit, side_say = "cm", "centimetres"
+    else:
+        name, he, _his, _ = person(rng)
+        q = ("%s has two square vegetable beds, one with sides of %d m and the other with sides of %d m. "
+             "What is the total area of the two beds?" % (name, a, b))
+        unit, say_unit, thing = "sq m", "square metres", "beds"
+        side_unit, side_say = "m", "metres"
+    fmt = lambda v: "%s %s" % (ic(v), unit)
+    wrong = [
+        (fmt((a + b) ** 2), "This adds the sides first and squares the total. Square each side on its own, then add the two areas.",
+         "(%d + %d) × (%d + %d)" % (a, b, a, b)),
+        (fmt(2 * a + 2 * b), "This doubles each side instead of multiplying it by itself.", "%d × 2 + %d × 2" % (a, b)),
+        (fmt(A2 - A1), "This takes the smaller area away from the bigger one. The question asks for the two areas together.",
+         "%d × %d − %d × %d" % (b, b, a, a)),
+    ]
+    hints = [
+        "Find the area of each square on its own first.",
+        "The area of a square is side × side: work out %d × %d and %d × %d, then add." % (a, a, b, b),
+        "A similar one: squares with sides of 3 cm and 4 cm have areas 9 and 16, so 25 sq cm in all.",
+    ]
+    steps = [
+        "Area of the first square = %d × %d = %d %s." % (a, a, A1, unit),
+        "Area of the second square = %d × %d = %d %s." % (b, b, A2, unit),
+        "Total = %d + %d = %s." % (A1, A2, ic(ans)),
+        "So the total area of the two %s is %s %s." % (thing, ic(ans), unit),
+    ]
+    beats = [
+        B("Two squares, with sides of %d and %d %s. What is their total area?" % (a, b, side_say),
+          W("q", "Squares of side %d %s and %d %s" % (a, side_unit, b, side_unit), "given", True), W("q2", "Total area = ?", label=True)),
+        B("How do we find the area of one square?",
+          ask=ASK(["side times side", "4 times the side", "side plus side"], 0,
+                  "A square's area is its side multiplied by itself.", rot=k)),
+        B("The first square: %d times %d is %d." % (a, a, A1), W("s1", "%d × %d = %d" % (a, a, A1))),
+        B("The second square: %d times %d is %d." % (b, b, A2), W("s2", "%d × %d = %d" % (b, b, A2))),
+        B("Add the two areas: %d plus %d is %s." % (A1, A2, ic(ans)),
+          W("s3", "%d + %d = %d" % (A1, A2, ans)), W("ans", "Total area = %s %s" % (ic(ans), unit), "answer", True), MARK("ans", ic(ans))),
+        B("Check: %s take away %d gives %d back." % (ic(ans), A2, A1), W("c1", "%d − %d = %d" % (ans, A2, A1))),
+        B("So the two %s cover %s %s. Square each side, then add." % (thing, ic(ans), say_unit)),
+    ]
+    note = "Yes! %d × %d = %d and %d × %d = %d, and %d + %d = %s." % (a, a, A1, b, b, A2, A1, A2, ic(ans))
+    return tpl, item(q=q, ans=fmt(ans), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
+                     key=("two", a, b))
 
 
 # ── 4. The square of a number just below or above 100 (Easy) ─────────────────
@@ -428,8 +423,8 @@ def e_decimal(rng, k):
 
 TYPES = [
     ("side-from-area", "Easy", 2, e_side),
-    ("difference-of-two-squares", "Easy", 2, e_diff),
-    ("numbers-between-two-squares", "Easy", 2, e_between),
+    ("area-from-perimeter", "Easy", 2, e_perimeter),
+    ("total-area-of-two-squares", "Easy", 2, e_two),
     ("square-near-100", "Easy", 2, e_near100),
     ("square-tiles-on-a-floor", "Easy", 2, e_tiles),
     ("square-of-a-decimal", "Easy", 2, e_decimal),

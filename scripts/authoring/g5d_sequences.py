@@ -1,18 +1,21 @@
 """Grade 5 Sequences & Series: Easy questions (the Easy round, G5D), computed here.
 
-Types: a term a little way along a sequence that goes up by the same amount (rows of chairs,
-weekly savings), which term a given number is, a missing middle term of a 3-digit sequence,
-the next number when the gaps grow steadily, the sum 1 + 2 + ... + n (and 2 + 4 + ... + 2n) in a
-story, and the sum of the odd numbers up to a given one. Each is one step or a simple two-step.
+Types: what is left after a few equal take-aways (a tank, a sack of rice), the next number when
+each number is 2 or 3 times the one before, a missing middle term of a 3-digit sequence, the next
+number when the gaps grow steadily, the next number when the steps take turns (up, then down),
+and the next number of a one-place decimal sequence. Each is one step or a simple two-step, for
+the Warm-up step of the Mixed ladder: nothing needs a formula for the nth term or a sum.
 
-Every answer is computed with a formula and found a second time by listing the terms (or adding
-them one by one), and need() stops the build if the two disagree. Each wrong choice is a slip
+Every answer is computed with arithmetic and found a second time by stepping through the terms
+one by one, and need() stops the build if the two disagree. Each wrong choice is a slip
 (text, note, calc): `calc` is the slip's arithmetic with the question's numbers, recomputed from
 the string by the build (examlib.strict_problems).
 """
 import re
 
-from examlib import ASK, B, MARK, W, Retry, need, person, retry_unless
+from fractions import Fraction as F
+
+from examlib import ASK, B, MARK, W, Retry, n, need, person, retry_unless
 from examlib import item as _item
 
 NODE = "gr5_sequences"
@@ -63,132 +66,144 @@ def digit(x, k):
     return (x // 10 ** k) % 10
 
 
-# ── 1. A term a little way along (Easy) ──────────────────────────────────────
+# ── 1. What is left after a few equal take-aways (Easy) ─────────────────────
 
-def e_term(rng, k):
+def e_drop(rng, k):
     tpl = "ab"[k % 2]
-    a0 = rng.randrange(8, 26)
-    d = rng.randrange(2, 7)
-    m = rng.randrange(9, 16)
-    jumps = m - 1
-    jd = jumps * d
-    ans = a0 + jd
-    t = a0
-    for _ in range(m - 1):
-        t += d
-    need(t == ans, "term two ways")
     if tpl == "a":
-        q = ("In a school hall, the first row has %d chairs, the second row has %d, the third row has %d, and so on, "
-             "with %d more chairs in each row than in the row before. How many chairs are there in row %d?"
-             % (a0, a0 + d, a0 + 2 * d, d, m))
-        fmt = ic
-        start, place, unit = "row 1", "row %d" % m, "chairs"
+        V = rng.randrange(40, 91) * 10
+        d = rng.randrange(15, 49)
+        m = rng.randrange(4, 7)
     else:
-        name, he, _his, _ = person(rng)
-        q = ("%s saves ₹%d in the first week. Every week after that, %s saves ₹%d more than in the week before. "
-             "How much does %s save in week %d?" % (name, a0, he, d, he, m))
-        fmt = lambda v: "₹" + ic(v)
-        start, place, unit = "week 1", "week %d" % m, "rupees"
+        V = rng.randrange(30, 81) * 10
+        d = rng.randrange(25, 75)
+        m = rng.randrange(4, 7)
+    retry_unless(d % 5 != 0)
+    U = m * d
+    ans = V - U
+    retry_unless(ans >= d)
+    left = V
+    for _ in range(m):
+        left -= d
+    need(left == ans, "what is left two ways")
+    if tpl == "a":
+        q = ("A water tank holds %d litres. Every day %d litres of water are used from it and none is added. "
+             "How many litres are left in the tank after %d days?" % (V, d, m))
+        unit, say_unit, when = "litres", "litres", "day"
+        close = "So %d litres are left in the tank." % ans
+    else:
+        q = ("A shopkeeper has %d kg of rice. He sells %d kg of it every day. How much rice is left after %d days?" % (V, d, m))
+        unit, say_unit, when = "kg", "kilograms", "day"
+        close = "So %d kg of rice is left." % ans
+    fmt = lambda v: "%s %s" % (ic(v), unit)
     wrong = [
-        (fmt(a0 + m * d), "This adds %d jumps of %d. From %s to %s there are only %d − 1 jumps." % (m, d, start, place, m),
-         "%d + %d × %d" % (a0, m, d)),
-        (fmt(m * d), "This is %d jumps of %d with nothing to start from. Begin with the %d of %s." % (m, d, a0, start),
+        (fmt(U), "This is how much has gone in %d days, not how much is left. Take it away from the %d at the start." % (m, V),
          "%d × %d" % (m, d)),
-        (fmt(jd), "This is only the jumps. Add them to the %d of %s." % (a0, start), "(%d − 1) × %d" % (m, d)),
+        (fmt(V - d), "This takes away only one day's %d. %d days go by, so %d is taken away %d times." % (d, m, d, m),
+         "%d − %d" % (V, d)),
+        (fmt(V - (m - 1) * d), "This takes %d away one time too few. After %d days it has gone %d times, once for each day." % (d, m, m),
+         "%d − (%d − 1) × %d" % (V, m, d)),
     ]
     hints = [
-        "From %s to %s the amount goes up by %d at every step." % (start, place, d),
-        "Count the jumps from %s to %s: there are %d − 1 of them. Add them to the starting %d." % (start, place, m, a0),
-        "A similar one: 5, 8, 11, … goes up by 3, so the 10th number is 5 + 9 × 3 = 32.",
+        "The same amount goes every %s, so the amount left goes down by %d each time." % (when, d),
+        "Work out how much goes in %d days, then take that away from the %d at the start." % (m, V),
+        "A similar one: 300 kg with 40 kg going each day leaves 300 − 3 × 40 = 180 kg after 3 days.",
     ]
     steps = [
-        "%s has %d, and each step adds %d." % (start[:1].upper() + start[1:], a0, d),
-        "From %s to %s there are %d − 1 = %d jumps: %d × %d = %d." % (start, place, m, jumps, jumps, d, jd),
-        "For %s: %d + %d = %d." % (place, a0, jd, ans),
-        ("So row %d has %d chairs." % (m, ans)) if tpl == "a" else ("So %s saves %s in week %d." % (he, fmt(ans), m)),
+        "Each day %d %s go, so the amount left goes down by %d every day." % (d, unit, d),
+        "In %d days: %d × %d = %d %s go." % (m, m, d, U, unit),
+        "Left = %d − %d = %d." % (V, U, ans),
+        close,
     ]
     beats = [
-        B("It starts at %d and goes up by %d each time. What is it at %s?" % (a0, d, place),
-          W("q", "Start %d, add %d each time: %s = ?" % (a0, d, place), "given", True),
-          W("q2", "%s, %s, %s, …" % (ic(a0), ic(a0 + d), ic(a0 + 2 * d)), label=True)),
-        B("How many jumps of %d are there from %s to %s?" % (d, start, place),
-          ask=ASK(["%d" % jumps, "%d" % m, "%d" % (m + 1)], 0,
-                  "%s already has its %d. Each step after it is one jump, so there are %d minus 1 jumps." % (start[:1].upper() + start[1:], a0, m), rot=k)),
-        B("So there are %d jumps. %d jumps of %d make %d." % (jumps, jumps, d, jd),
-          W("s1", "%d − 1 = %d" % (m, jumps)), W("s2", "%d × %d = %d" % (jumps, d, jd))),
-        B("Add them to the start: %d plus %d is %d." % (a0, jd, ans),
-          W("s3", "%d + %d = %d" % (a0, jd, ans)), W("ans", "%s = %s" % (place[:1].upper() + place[1:], ic(ans)), "answer", True),
-          MARK("ans", ic(ans))),
-        B("Check backwards: %d take away %d is %d, and %d divided by %d is %d jumps." % (ans, a0, jd, jd, d, jumps),
-          W("c1", "%d − %d = %d" % (ans, a0, jd)), W("c2", "%d ÷ %d = %d" % (jd, d, jumps))),
-        B("So %s has %d %s. The first term needs no jump, so use one jump fewer than the position." % (place, ans, unit)),
+        B("There are %d %s at the start, and %d %s go every day. How much is left after %d days?" % (V, say_unit, d, say_unit, m),
+          W("q", "Start %d, take away %d each day: after %d days = ?" % (V, d, m), "given", True),
+          W("q2", "%d, %d, %d, …" % (V, V - d, V - 2 * d), label=True)),
+        B("How many times is %d taken away by the end of %d days?" % (d, m),
+          ask=ASK(["%d" % m, "%d" % (m - 1), "%d" % (m + 1)], 0,
+                  "One lot of %d goes each day, so after %d days it has gone %d times." % (d, m, m), rot=k)),
+        B("So %d lots of %d go: %d times %d is %d." % (m, d, m, d, U), W("s1", "%d × %d = %d" % (m, d, U))),
+        B("Take that from the start: %d minus %d is %d." % (V, U, ans),
+          W("s2", "%d − %d = %d" % (V, U, ans)), W("ans", "Left = %d %s" % (ans, unit), "answer", True), MARK("ans", "%d" % ans)),
+        B("Check: put back what went, %d plus %d, and we are at the start, %d." % (ans, U, V),
+          W("c1", "%d + %d = %d" % (ans, U, V))),
+        B("%s Count the days, multiply, then take away." % close.replace("kg", "kilograms")),
     ]
-    note = "Yes! %d − 1 = %d jumps of %d make %d, and %d + %d = %d." % (m, jumps, d, jd, a0, jd, ans)
+    note = "Yes! %d × %d = %d go, and %d − %d = %d." % (m, d, U, V, U, ans)
     return tpl, item(q=q, ans=fmt(ans), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
-                     key=("term", a0, d, m))
+                     key=("drop", V, d, m))
 
 
-# ── 2. Which term is it? (Easy) ──────────────────────────────────────────────
+# ── 2. The next number when each is 2 or 3 times the one before (Easy) ──────
 
-def e_which(rng, k):
+def e_times(rng, k):
     tpl = "ab"[k % 2]
-    a0 = rng.randrange(3, 20)
-    d = rng.randrange(3, 10)
-    pos = rng.randrange(11, 26)
-    retry_unless(a0 % d != 0)  # not a plain list of multiples of d, where one division gives the count
-    T = a0 + (pos - 1) * d
-    climb = T - a0
-    jumps = climb // d
-    found = next(i for i in range(1, 200) if a0 + (i - 1) * d == T)
-    need(found == pos and jumps + 1 == pos and climb % d == 0, "position two ways")
     if tpl == "a":
-        q = ("In the sequence %d, %d, %d, %d, … each number is the same amount more than the one before. "
-             "Which term of the sequence is %d?" % (a0, a0 + d, a0 + 2 * d, a0 + 3 * d, T))
-        fmt = lambda p: "%s term" % nth(p)
-        ask_word = "term"
+        r = 3
+        a0 = rng.randrange(2, 10)
     else:
-        name, he, _his, _ = person(rng)
-        q = ("%s puts ₹%d in a piggy bank on day 1 and then ₹%d more every day, so it holds ₹%d after day 2 and ₹%d after day 3. "
-             "After which day does it hold ₹%d?" % (name, a0, d, a0 + d, a0 + 2 * d, T))
-        fmt = lambda p: "Day %d" % p
-        ask_word = "day"
-    wrong = [
-        (fmt(jumps), "This counts the jumps of %d from %d to %d. The first %s comes before any jump, so add 1." % (d, a0, T, ask_word),
-         "(%d − %d) ÷ %d" % (T, a0, d)),
-        (fmt(jumps - 1), "This takes 1 away from the jumps. The first %s has no jump before it, so add 1 instead." % ask_word,
-         "(%d − %d) ÷ %d − 1" % (T, a0, d)),
-        (fmt(climb), "This is how much it grows from %d to %d. Share that into jumps of %d to find the position." % (a0, T, d),
-         "%d − %d" % (T, a0)),
-    ]
+        r = 2
+        a0 = rng.randrange(11, 41)
+    terms = [a0]
+    for _ in range(3):
+        terms.append(terms[-1] * r)
+    t1, t2, t3, t4 = terms
+    ans = t4 * r
+    need(ans == a0 * r ** 4, "next term two ways")
+    gaps = [t2 - t1, t3 - t2, t4 - t3]
+    if tpl == "a":
+        q = ("Each number in the sequence %d, %d, %d, %d, … is made from the one before it by the same rule. "
+             "Which number comes next?" % (t1, t2, t3, t4))
+        close = "So the next number is %s." % ic(ans)
+        thing = "number"
+    else:
+        q = ("A story spreads round a school. %d children know it on Monday, %d on Tuesday, %d on Wednesday and %d on Thursday, "
+             "and the pattern carries on in the same way. How many children will know it on Friday?" % (t1, t2, t3, t4))
+        close = "So %s children will know it on Friday." % ic(ans)
+        thing = "day"
+    if r == 3:
+        wrong = [
+            (ic(t4 + gaps[2]), "This adds the last gap, %d, again. The gaps are not equal: each number is 3 times the one before." % gaps[2],
+             "%d + (%d − %d)" % (t4, t4, t3)),
+            (ic(t4 * 2), "This doubles the last number. Each number is 3 times the one before, not 2 times.", "%d × 2" % t4),
+            (ic(t4 + 3), "This adds 3. The numbers are multiplied by 3, not increased by 3.", "%d + 3" % t4),
+        ]
+    else:
+        wrong = [
+            (ic(t4 + gaps[2]), "This adds the last gap, %d, again. The gaps double too: each number is 2 times the one before." % gaps[2],
+             "%d + (%d − %d)" % (t4, t4, t3)),
+            (ic(t4 + 2), "This adds 2. The numbers are multiplied by 2, not increased by 2.", "%d + 2" % t4),
+            (ic(t4 * 4), "This doubles twice. Friday comes just one day after Thursday, so double only once.", "%d × 2 × 2" % t4),
+        ]
     hints = [
-        ("Each term is %d more than the one before, starting from %d." % (d, a0)) if tpl == "a" else
-        ("Each day adds ₹%d, starting from ₹%d on day 1." % (d, a0)),
-        "Find how many jumps of %d take %d up to %d. The first %s comes before any jump." % (d, a0, T, ask_word),
-        "A similar one: in 4, 7, 10, …, 31 = 4 + 9 × 3, so 31 is 9 jumps after the 1st term: the 10th term.",
+        "Look at the gaps first. If they are not equal, see how each number compares with the one before.",
+        "Divide each number by the one before it: %d ÷ %d, then %d ÷ %d." % (t2, t1, t3, t2),
+        "A similar one: in 2, 10, 50, 250, each number is 5 times the one before, so the next number is 1,250.",
     ]
     steps = [
-        "From %d up to %d is %d − %d = %d." % (a0, T, T, a0, climb),
-        "That is %d ÷ %d = %d jumps of %d." % (climb, d, jumps, d),
-        "The 1st %s has no jump before it, so %d comes at %s %d + 1 = %d." % (ask_word, T, ask_word, jumps, pos),
-        ("So %d is the %s." % (T, fmt(pos))) if tpl == "a" else ("So it holds ₹%d after day %d." % (T, pos)),
+        "The gaps are %d, %d and %d: not equal, so the numbers do not go up by adding the same amount." % tuple(gaps),
+        "%d × %d = %d, %d × %d = %d and %d × %d = %d: each number is %d times the one before." % (t1, r, t2, t2, r, t3, t3, r, t4, r),
+        "Next = %d × %d = %s." % (t4, r, ic(ans)),
+        close,
     ]
+    choices = ["%d times it" % r, "%d more than it" % r, "%d times it" % (5 - r)]
     beats = [
-        B("The numbers start at %d and go up by %d each time. Where does %d come?" % (a0, d, T),
-          W("q", "Start %d, add %d each time; where is %d?" % (a0, d, T), "given", True), W("q2", "Position = ?", label=True)),
-        B("First, how far is it from %d up to %d? %d take away %d is %d." % (a0, T, T, a0, climb), W("s1", "%d − %d = %d" % (T, a0, climb))),
-        B("Each jump is %d, so that is %d divided by %d, which is %d jumps." % (d, climb, d, jumps), W("s2", "%d ÷ %d = %d" % (climb, d, jumps))),
-        B("Is the position the same as the number of jumps?",
-          ask=ASK(["no, it is 1 more", "yes, the same", "no, it is 1 less"], 0,
-                  "The first %s is already there before any jump, so the position is one more than the jumps." % ask_word, rot=k)),
-        B("So the position is %d plus 1, which is %d." % (jumps, pos),
-          W("s3", "%d + 1 = %d" % (jumps, pos)), W("ans", "Position = %d" % pos, "answer", True), MARK("ans", "%d" % pos)),
-        B("Check: start at %d and add %d jumps of %d. %d plus %d times %d is %d." % (a0, jumps, d, a0, jumps, d, T),
-          W("c1", "%d + %d × %d = %d" % (a0, jumps, d, T))),
-        B("So %d is at position %d. Jumps plus 1 gives the position." % (T, pos)),
+        B("Here is the pattern: %d, %d, %d, %d. What comes next?" % (t1, t2, t3, t4),
+          W("q", "%d, %d, %d, %d, ?" % (t1, t2, t3, t4), "given", True), W("q2", "Next = ?", label=True)),
+        B("Look at the gaps: %d, %d and %d. They are not equal, so this is not adding the same amount." % tuple(gaps),
+          W("s1", "Gaps: %d, %d, %d" % tuple(gaps), label=True)),
+        B("How does each number compare with the one before?",
+          ask=ASK(choices, 0, "%d times %d is %d, and %d times %d is %d, so each number is %d times the one before."
+                  % (t1, r, t2, t2, r, t3, r), rot=k)),
+        B("Yes: %d times %d is %d. So the next is %d times %d, which is %s." % (t3, r, t4, t4, r, ic(ans)),
+          W("s2", "%d × %d = %d" % (t3, r, t4)), W("s3", "%d × %d = %d" % (t4, r, ans)),
+          W("ans", "Next = %s" % ic(ans), "answer", True), MARK("ans", ic(ans))),
+        B("Check: %s divided by %d gives %d back." % (ic(ans), r, t4), W("c1", "%d ÷ %d = %d" % (ans, r, t4))),
+        B("%s When the gaps are not equal, try multiplying." % close),
     ]
-    note = "Yes! %d − %d = %d is %d jumps of %d, and %d + 1 = %d." % (T, a0, climb, jumps, d, jumps, pos)
-    return tpl, item(q=q, ans=fmt(pos), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
-                     key=("which", a0, d, pos))
+    note = "Yes! Each number is %d times the one before, and %d × %d = %s." % (r, t4, r, ic(ans))
+    return tpl, item(q=q, ans=ic(ans), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
+                     key=("times", r, a0))
 
 
 # ── 3. A missing middle term (Easy) ──────────────────────────────────────────
@@ -248,7 +263,9 @@ def e_missing(rng, k):
     hints = [
         "Find the jump from one number to the next using two numbers that sit side by side.",
         "The jump from %d to %d tells you how much to %s each time." % (seq[0], t2, "take away" if tpl == "a" else "add"),
-        "A similar one: in 700, 675, ?, 625, the jump is 25 less each time, so the missing number is 650.",
+        ("A similar one: in 700, 675, ?, 625, 600, each number is 25 less than the one before, so the missing number is 650."
+         if tpl == "a" else
+         "A similar one: in 310, 345, ?, 415, 450, each number is 35 more than the one before, so the missing number is 380."),
     ]
     steps = [
         "The jump is %s." % jump_line,
@@ -338,162 +355,136 @@ def e_growing(rng, k):
                      key=("grow", t1, g, s))
 
 
-# ── 5. 1 + 2 + ... + n, and 2 + 4 + ... + 2n, in a story (Easy) ──────────────
+# ── 5. The next number when the steps take turns (Easy) ─────────────────────
 
-def e_sum(rng, k):
+def e_alt(rng, k):
     tpl = "ab"[k % 2]
-    name, he, _his, _ = person(rng)
+    t1 = rng.randrange(100, 400)
+    up = rng.randrange(15, 41)
+    down = rng.randrange(5, up - 4)
+    retry_unless(up != 2 * down and up % 10 != 0 and down % 10 != 0)
+    terms = [t1]
+    for i in range(4):
+        terms.append(terms[-1] + (up if i % 2 == 0 else -down))
+    t5 = terms[4]
+    ans = t5 + up
+    need(ans == t1 + 3 * up - 2 * down, "next term two ways")
+    shown = ", ".join(str(x) for x in terms)
     if tpl == "a":
-        m = rng.randrange(20, 41)
-        P = m * (m + 1)
-        ans = P // 2
-        need(sum(range(1, m + 1)) == ans, "sum of 1 to n two ways")
-        q = ("%s saves ₹1 on the 1st day of a month, ₹2 on the 2nd day, ₹3 on the 3rd day, and so on, saving one rupee "
-             "more each day. How much has %s saved in all after %d days?" % (name, he, m))
-        fmt = lambda v: "₹" + ic(v)
-        wrong = [
-            (fmt(m * m), "This multiplies %d by itself. Pair the first and last days instead: each pair makes %d + 1." % (m, m),
-             "%d × %d" % (m, m)),
-            (fmt(P), "This forgets to halve. Writing the days forwards and backwards counts every rupee twice.",
-             "%d × (%d + 1)" % (m, m)),
-            (fmt(m * (m - 1) // 2), "This adds only up to day %d − 1. Day %d counts too." % (m, m),
-             "%d × (%d − 1) ÷ 2" % (m, m)),
-        ]
-        hints = [
-            "The savings are 1 + 2 + 3 + … up to %d rupees." % m,
-            "Write the sum forwards and backwards: each pair of days makes %d + 1. Then halve." % m,
-            "A similar one: 1 + 2 + … + 10 = 10 × 11 ÷ 2 = 55.",
-        ]
-        steps = [
-            "The savings are 1 + 2 + 3 + … up to %d rupees." % m,
-            "Written forwards and backwards, each pair makes %d + 1 = %d, and there are %d pairs." % (m, m + 1, m),
-            "Total = %d × %d ÷ 2 = %d." % (m, m + 1, ans),
-            "So %s has saved %s." % (he, fmt(ans)),
-        ]
-        beats = [
-            B("One rupee on day 1, two on day 2, and so on up to day %d. How much in all?" % m,
-              W("q", "1 + 2 + 3 + … + %d" % m, "given", True), W("q2", "Total = ?", label=True)),
-            B("Write the days forwards, then backwards underneath: 1 under %d, 2 under %d, and so on." % (m, m - 1),
-              W("s1", "1 + %d = %d" % (m, m + 1)), W("s2", "2 + %d = %d" % (m - 1, m + 1))),
-            B("What does every pair add up to?",
-              ask=ASK(["%d" % (m + 1), "%d" % m, "%d" % (m - 1)], 0, "1 and %d make %d, and every other pair does too." % (m, m + 1), rot=k)),
-            B("There are %d pairs of %d: %d times %d is %d. But that is the sum written twice." % (m, m + 1, m, m + 1, P),
-              W("s3", "%d × %d = %d" % (m, m + 1, P))),
-            B("So halve it: %d divided by 2 is %d." % (P, ans),
-              W("s4", "%d ÷ 2 = %d" % (P, ans)), W("ans", "Total = %s" % fmt(ans), "answer", True), MARK("ans", ic(ans))),
-            B("Check: the average day is halfway between 1 and %d, and %d days at that make %d." % (m, m, ans),
-              W("c1", "(1 + %d) ÷ 2 × %d = %d" % (m, m, ans))),
-            B("So %s has saved %d rupees. Pair the first and the last, then halve." % (he, ans)),
-        ]
-        note = "Yes! Each pair of days makes %d, and %d × %d ÷ 2 = %d." % (m + 1, m, m + 1, ans)
+        q = ("In the pattern %s, … the numbers go up, then down, then up again, in the same way each time. "
+             "What is the next number?" % shown)
+        close = "So the next number is %d." % ans
     else:
-        m = rng.randrange(10, 26)
-        half = m * (m + 1) // 2
-        ans = 2 * half
-        need(sum(range(2, 2 * m + 1, 2)) == ans and ans == m * (m + 1), "sum of even numbers two ways")
-        q = ("A shop stacks cups in %d rows. The top row has 2 cups, the next row has 4, the next has 6, and so on, "
-             "with 2 more cups in each row. How many cups are there in all?" % m)
-        fmt = ic
-        wrong = [
-            (ic(2 * m), "This is only the bottom row, which has 2 × %d cups. Every row counts." % m, "2 × %d" % m),
-            (ic(half), "This adds 1 + 2 + … up to %d. The rows hold twice as many: 2, 4, 6, and so on." % m,
-             "%d × (%d + 1) ÷ 2" % (m, m)),
-            (ic(m * 2 * m), "This gives every row as many cups as the bottom row. The rows get longer one by one.",
-             "%d × 2 × %d" % (m, m)),
-        ]
-        hints = [
-            "The rows hold 2, 4, 6, … cups: twice 1, 2, 3, and so on.",
-            "Add 1 + 2 + … up to %d first, then double it." % m,
-            "A similar one: 2 + 4 + … + 20 is twice 1 + 2 + … + 10, so 2 × 55 = 110.",
-        ]
-        steps = [
-            "The rows hold 2 + 4 + 6 + … up to %d cups, which is twice 1 + 2 + … up to %d." % (2 * m, m),
-            "The sum of 1 to %d is %d × %d ÷ 2 = %d." % (m, m, m + 1, half),
-            "Cups = 2 × %d = %d." % (half, ans),
-            "So there are %d cups in all." % ans,
-        ]
-        beats = [
-            B("%d rows of cups: 2, then 4, then 6, and so on. How many cups in all?" % m,
-              W("q", "2 + 4 + 6 + … for %d rows" % m, "given", True), W("q2", "Cups = ?", label=True)),
-            B("How many cups are in the bottom row, row %d?" % m,
-              ask=ASK(["%d" % (2 * m), "%d" % m, "%d" % (m + 2)], 0, "Row 1 has 2 and each row adds 2, so row %d has 2 times %d." % (m, m), rot=k)),
-            B("Row %d has 2 times %d cups. Each row is 2 times its row number, so the total is twice 1 plus 2 plus and so on up to %d." % (m, m, m),
-              W("s0", "2 × %d = %d" % (m, 2 * m)), W("s1", "Cups = 2 × (1 + 2 + … + %d)" % m, label=True)),
-            B("1 up to %d adds to %d times %d divided by 2, which is %d." % (m, m, m + 1, half),
-              W("s2", "%d × %d ÷ 2 = %d" % (m, m + 1, half))),
-            B("Double it: 2 times %d is %d." % (half, ans),
-              W("s3", "2 × %d = %d" % (half, ans)), W("ans", "Cups = %d" % ans, "answer", True), MARK("ans", "%d" % ans)),
-            B("Check by pairing: top and bottom rows make 2 plus %d, and there are %d such pairs counted twice." % (2 * m, m),
-              W("c1", "(2 + %d) × %d ÷ 2 = %d" % (2 * m, m, ans))),
-            B("So there are %d cups. Twice 1 up to %d is the same as 2 up to %d." % (ans, m, 2 * m)),
-        ]
-        note = "Yes! 1 + 2 + … up to %d makes %d, and 2 × %d = %d." % (m, half, half, ans)
-    return tpl, item(q=q, ans=fmt(ans), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
-                     key=("sum", tpl, m))
-
-
-# ── 6. The odd numbers up to a given one (Easy) ──────────────────────────────
-
-def e_odd(rng, k):
-    tpl = "ab"[k % 2]
-    L = rng.randrange(21, 60, 2)
-    rows = (L + 1) // 2
-    ans = rows * rows
-    need(sum(range(1, L + 1, 2)) == ans and len(range(1, L + 1, 2)) == rows, "odd sum two ways")
-    if tpl == "a":
-        name, he, _his, _ = person(rng)
-        q = ("%s makes a pattern with tiles: 1 tile in the first row, 3 in the second row, 5 in the third row, and so on, "
-             "2 more in each row, until the last row has %d tiles. How many tiles does %s use in all?" % (name, L, he))
-        what, pl = "rows", "tiles"
-        close = "So %s uses %d tiles." % (he, ans)
-    else:
-        q = "What is the sum of all the odd numbers from 1 to %d, that is, 1 + 3 + 5 + … + %d?" % (L, L)
-        what, pl = "odd numbers", "in the sum"
-        close = "So the sum is %d." % ans
+        name, _he, his, _ = person(rng)
+        q = ("%s's score in a game changes in turns: it goes up, then down, then up, and so on, by the same amounts each time. "
+             "%s scores, in order, are %s. What will the next score be?" % (name, his.capitalize(), shown))
+        close = "So the next score will be %d." % ans
     wrong = [
-        (ic(rows), "This counts how many %s there are. The question asks for the total." % what, "(%d + 1) ÷ 2" % L),
-        (ic((rows - 1) * (rows - 1)), "This counts one too few. From 1 up to %d in steps of 2 there are (%d + 1) ÷ 2 of them." % (L, L),
-         "((%d − 1) ÷ 2) × ((%d − 1) ÷ 2)" % (L, L)),
-        (ic(L * (L + 1) // 2), "This adds every number from 1 to %d, even ones included. Only odd numbers are in it." % L,
-         "%d × (%d + 1) ÷ 2" % (L, L)),
+        (ic(t5 - down), "This goes down by %d again. The steps take turns, and the last one went down, so the next goes up." % down,
+         "%d − %d" % (t5, down)),
+        (ic(t5 + up - down), "This adds the change over two steps, up %d and down %d together. Only one step comes next." % (up, down),
+         "%d + (%d − %d)" % (t5, up, down)),
+        (ic(t5 + down), "This goes up by %d. The up steps are %d; %d is the size of the down steps." % (down, up, down),
+         "%d + %d" % (t5, down)),
     ]
     hints = [
-        "Adding odd numbers from 1 always makes a square: 1 + 3 = 4 and 1 + 3 + 5 = 9.",
-        "First count the odd numbers from 1 to %d." % L,
-        "A similar one: 1 + 3 + 5 + 7 + 9 adds 5 odd numbers, so it is 5 × 5 = 25.",
+        "Work out each step from one number to the next: some go up and some go down.",
+        "The steps take turns. Look at the last step, from %d to %d, to see which comes next." % (terms[3], t5),
+        "A similar one: 50, 58, 55, 63, 60 goes up 8, down 3 in turns, so the next number is 68.",
     ]
     steps = [
-        "From 1 up to %d in steps of 2 there are (%d + 1) ÷ 2 = %d odd numbers." % (L, L, rows),
-        "Adding odd numbers from 1 makes a square: 1 + 3 = 4, 1 + 3 + 5 = 9.",
-        "Sum = %d × %d = %d." % (rows, rows, ans),
+        "The steps are up %d, down %d, up %d, down %d: they take turns." % (up, down, up, down),
+        "The last step, from %d to %d, went down, so the next step goes up by %d." % (terms[3], t5, up),
+        "Next = %d + %d = %d." % (t5, up, ans),
         close,
     ]
     beats = [
-        B("We add the odd numbers 1, 3, 5 and so on, up to %d. What is the total?" % L,
-          W("q", "1 + 3 + 5 + … + %d" % L, "given", True), W("q2", "Sum = ?", label=True)),
-        B("Look at the first few: 1 plus 3 is 4, and 1 plus 3 plus 5 is 9.",
-          W("s1", "1 + 3 = 4"), W("s2", "1 + 3 + 5 = 9")),
-        B("What kind of numbers are 4 and 9?",
-          ask=ASK(["square numbers", "odd numbers", "multiples of 3"], 0,
-                  "4 is 2 times 2 and 9 is 3 times 3: two odd numbers make 2 squared, three make 3 squared.", rot=k)),
-        B("So count the odd numbers. From 1 to %d there are %d plus 1, halved, which is %d." % (L, L, rows),
-          W("s3", "(%d + 1) ÷ 2 = %d" % (L, rows))),
-        B("%d odd numbers add up to %d times %d, which is %d." % (rows, rows, rows, ans),
-          W("s4", "%d × %d = %d" % (rows, rows, ans)), W("ans", "Sum = %d" % ans, "answer", True), MARK("ans", "%d" % ans)),
-        B("Check by pairing: 1 and %d make %d, and half of %d pairs of %d is %d." % (L, L + 1, rows, L + 1, ans),
-          W("c0", "1 + %d = %d" % (L, L + 1)), W("c1", "%d × %d ÷ 2 = %d" % (L + 1, rows, ans))),
-        B("%s Count the odd numbers, then square the count." % close),
+        B("The numbers go up and down in turns. What comes next?",
+          W("q", shown + ", ?", "given", True), W("q2", "Next = ?", label=True)),
+        B("Look at the first two steps: from %d up to %d is %d, and from %d down to %d is %d."
+          % (terms[0], terms[1], up, terms[1], terms[2], down),
+          W("s1", "%d − %d = %d" % (terms[1], terms[0], up)), W("s2", "%d − %d = %d" % (terms[1], terms[2], down))),
+        B("The next two steps are the same: up %d, then down %d." % (up, down),
+          W("s3", "%d − %d = %d" % (terms[3], terms[2], up)), W("s4", "%d − %d = %d" % (terms[3], t5, down))),
+        B("The last step went down. What is the next step?",
+          ask=ASK(["up %d" % up, "down %d" % down, "up %d" % down], 0,
+                  "The steps take turns: after a step down comes a step up, and the up steps are %d." % up, rot=k)),
+        B("So %d plus %d is %d." % (t5, up, ans),
+          W("s5", "%d + %d = %d" % (t5, up, ans)), W("ans", "Next = %d" % ans, "answer", True), MARK("ans", "%d" % ans)),
+        B("Check: the step after that would go down by %d again, to %d." % (down, ans - down),
+          W("c1", "%d − %d = %d" % (ans, down, ans - down))),
+        B("%s When steps take turns, look at the last step." % close),
     ]
-    note = "Yes! There are %d odd numbers from 1 to %d, and %d × %d = %d." % (rows, L, rows, rows, ans)
+    note = "Yes! The last step went down, so the next goes up by %d: %d + %d = %d." % (up, t5, up, ans)
     return tpl, item(q=q, ans=ic(ans), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
-                     key=("odd", L))
+                     key=("alt", t1, up, down))
+
+
+# ── 6. The next number of a one-place decimal sequence (Easy) ───────────────
+
+def e_decseq(rng, k):
+    tpl = "ab"[k % 2]
+    X0 = rng.randrange(11, 60)
+    D = rng.randrange(3, 10)
+    terms = [F(X0 + i * D, 10) for i in range(4)]
+    retry_unless(len({int(t) for t in terms}) >= 3 and all(t.denominator != 1 for t in terms))
+    d = F(D, 10)
+    t4 = terms[3]
+    ans = t4 + d
+    need(ans == F(X0 + 4 * D, 10) and ans == terms[0] + 4 * d, "next decimal term two ways")
+    retry_unless(ans.denominator != 1)
+    shown = ", ".join(n(t) for t in terms)
+    if tpl == "a":
+        q = ("The numbers %s, … go up by the same amount each time. Which number comes next?" % shown)
+        unit, say_unit = "", ""
+        close = "So the next number is %s." % n(ans)
+    else:
+        q = ("A bamboo shoot is measured at the same time each day: %s. It grows by the same amount every day. "
+             "How tall will it be on the next day?" % ", ".join("%s m" % n(t) for t in terms))
+        unit, say_unit = " m", " metres"
+        close = "So it will be %s m tall on the next day." % n(ans)
+    fmt = lambda v: "%s%s" % (n(v), unit)
+    wrong = [
+        (fmt(t4 + D), "This adds %d instead of %s. The jump is %d tenths, not %d ones." % (D, n(d), D, D), "%s + %d" % (n(t4), D)),
+        (fmt(t4 + 2 * d), "This adds the jump twice. The next number is only one jump on.", "%s + 2 × %s" % (n(t4), n(d))),
+        (fmt(d), "This is the jump between the numbers, not the next number.", "%s − %s" % (n(terms[1]), n(terms[0]))),
+    ]
+    hints = [
+        "Find the jump between two numbers that sit side by side.",
+        "The jump is the same each time. Add it to the last number, %s, taking care with the tenths." % n(t4),
+        "A similar one: 1.6, 2.5, 3.4, … goes up by 0.9 each time, so the next number is 4.3.",
+    ]
+    steps = [
+        "The jump is %s − %s = %s." % (n(terms[1]), n(terms[0]), n(d)),
+        "The other jumps agree: %s − %s = %s and %s − %s = %s." % (n(terms[2]), n(terms[1]), n(d), n(t4), n(terms[2]), n(d)),
+        "Next = %s + %s = %s." % (n(t4), n(d), n(ans)),
+        close,
+    ]
+    beats = [
+        B("Here are the numbers, each the same jump more than the one before. What comes next?",
+          W("q", shown + ", ?", "given", True), W("q2", "Next = ?", label=True)),
+        B("First find the jump: %s minus %s is %s." % (n(terms[1]), n(terms[0]), n(d)),
+          W("s1", "%s − %s = %s" % (n(terms[1]), n(terms[0]), n(d)))),
+        B("The other jumps are the same.",
+          W("s2", "%s − %s = %s" % (n(terms[2]), n(terms[1]), n(d))), W("s3", "%s − %s = %s" % (n(t4), n(terms[2]), n(d)))),
+        B("When we add %s, which place does the %d go in?" % (n(d), D),
+          ask=ASK(["the tenths", "the ones", "the hundredths"], 0,
+                  "%s is %d tenths, so the %d is added to the tenths digit." % (n(d), D, D), rot=k)),
+        B("So %s plus %s is %s." % (n(t4), n(d), n(ans)),
+          W("s4", "%s + %s = %s" % (n(t4), n(d), n(ans))), W("ans", "Next = %s%s" % (n(ans), unit), "answer", True), MARK("ans", n(ans))),
+        B("Check: %s minus %s gives %s back." % (n(ans), n(d), n(t4)), W("c1", "%s − %s = %s" % (n(ans), n(d), n(t4)))),
+        B("%s Find the jump, then add it, tenths to tenths." % close.replace(" m ", " metres ")),
+    ]
+    note = "Yes! The jump is %s, and %s + %s = %s." % (n(d), n(t4), n(d), n(ans))
+    return tpl, item(q=q, ans=fmt(ans), ans_note=note, wrong=wrong, hints=hints, steps=steps, lesson_beats=beats,
+                     key=("decseq", X0, D))
 
 
 TYPES = [
-    ("term-a-little-way-along", "Easy", 2, e_term),
-    ("which-term-is-it", "Easy", 2, e_which),
+    ("left-after-equal-take-aways", "Easy", 2, e_drop),
+    ("times-sequence-next-term", "Easy", 2, e_times),
     ("missing-middle-term", "Easy", 2, e_missing),
     ("growing-gaps-next-term", "Easy", 2, e_growing),
-    ("sum-one-to-n-story", "Easy", 2, e_sum),
-    ("sum-of-odd-numbers", "Easy", 2, e_odd),
+    ("up-and-down-in-turns", "Easy", 2, e_alt),
+    ("decimal-sequence-next-term", "Easy", 2, e_decseq),
 ]
