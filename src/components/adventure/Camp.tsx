@@ -204,8 +204,16 @@ export default function Camp({
             </p>
           </div>
 
-          {/* What the child found on the way */}
-          <div className="grid grid-cols-3 gap-2 text-center" role="group" aria-label="How this quest went">
+          {/* What the child found on the way. On a phone that shows the floating Ask Sparky
+              button, the row keeps the button's lane clear at its right (--shell-fab-lane,
+              less the row's own 36px from the screen edge: the page's 16px and the card's
+              20px), so the third tile never sits under it; 0 everywhere else. */}
+          <div
+            className="grid grid-cols-3 gap-2 text-center mr-[max(0px,calc(var(--shell-fab-lane,0px)_-_36px))]"
+            role="group"
+            aria-label="How this quest went"
+            data-quest-tiles=""
+          >
             <div className="rounded-tile bg-star-soft border-2 border-sparky-edge p-2.5">
               <p className="inline-flex items-center justify-center gap-1 font-display text-heading text-star-ink">
                 <SparkMark size={22} />
