@@ -292,7 +292,7 @@ function expectedFrom(kind: string, text: string, options: string[], beats: Teac
     const r = /ratio\s+(\d+)\s*:\s*(\d+)\s*:\s*(\d+)/.exec(text);
     if (r) { const p = [1, 2, 3].map((i) => Number(r[i])); return [180 * Math.max(...p) / (p[0] + p[1] + p[2])]; }
     const ks = [1];
-    for (const m of Array.from(text.matchAll(/(\d+|two|three|four|five|six)\s+times the smallest|(twice|double) the smallest/gi))) ks.push(m[1] ? (WORDS[m[1].toLowerCase()] ?? Number(m[1])) : 2);
+    for (const m of Array.from(text.matchAll(/(\d+|two|three|four|five|six)\s+times (?:the|its) smallest|(twice|double) (?:the|its) smallest/gi))) ks.push(m[1] ? (WORDS[m[1].toLowerCase()] ?? Number(m[1])) : 2);
     const extras = Array.from(text.matchAll(/(\d+)°\s*more than the smallest/g)).map((m) => Number(m[1]));
     if (ks.length + extras.length !== 3) return null;
     const x = (180 - extras.reduce((a, b) => a + b, 0)) / (ks.reduce((a, b) => a + b, 0) + extras.length);
@@ -306,15 +306,17 @@ function expectedFrom(kind: string, text: string, options: string[], beats: Teac
   }
   if (kind === 'exterior') {
     const e = /exterior angle[^.]*?(\d+)°/.exec(text);
-    const d = /(\d+)°\s*bigger/.exec(text);
+    // "one is 8° more than the other" (G5C, Jan 2027) says the same as "8° bigger".
+    const d = /(\d+)°\s*(?:bigger|more than the other)/.exec(text);
     if (!e || !d) return null;
     const small = (Number(e[1]) - Number(d[1])) / 2;
     return [small, small + Number(d[1]), 180 - Number(e[1])];
   }
   if (kind === 'isoPlus') {
-    const p = /perimeter[^.•]*?(\d+)\s*cm/.exec(text);
-    const x = /(\d+)\s*cm longer/.exec(text);
-    return p && x ? [(Number(p[1]) - Number(x[1])) / 3] : null;
+    // In cm, or in m (G5C, Jan 2027): both lengths in the same unit.
+    const p = /perimeter[^.•]*?(\d+)\s*(cm|m)\b/.exec(text);
+    const x = /(\d+)\s*(cm|m) longer/.exec(text);
+    return p && x && p[2] === x[2] ? [(Number(p[1]) - Number(x[1])) / 3] : null;
   }
   if (kind === 'halfNext') return degs.length >= 1 && /two equal parts|bisect|half/i.test(text) ? [(180 - degs[0]) / 2] : null;
   if (kind === 'turnRest') return degs.length === 1 && /other three/i.test(text) ? [360 - degs[0]] : null;
@@ -336,6 +338,9 @@ function expectedFrom(kind: string, text: string, options: string[], beats: Teac
       if (/twice/i.test(text)) out.push(180 - 3 * a);
       for (const b of degs) if (b !== a) out.push(180 - a - b);
     }
+    // "A second angle is 38° more than the first" (G5C, Jan 2027): the third is 180 − first − (first + 38).
+    const more = /(\d+)°\s*more than the first/.exec(text);
+    if (more) out.push(180 - 2 * degs[0] - Number(more[1]));
     return out;
   }
   // No number in the question: the lesson's own example ("Say the acute angle is 50 degrees").
