@@ -448,7 +448,7 @@ def s5(rng, level, i):
     bx = {"★": "the star", "?": "the question mark", "___": "the gap"}[box]
     q = pick(("s5", i), ["Find the missing number: %s", "What number should replace %s in the series %s?", "Which number goes in %s? %s"])
     if q.startswith("What"):
-        q = q % ("the star" if box == "★" else ("?" if box == "?" else "the blank"), line)
+        q = q % ("the star" if box == "★" else ("the question mark" if box == "?" else "the blank"), line)
     elif q.startswith("Which"):
         q = q % ("the blank" if box == "___" else box, line)
     else:

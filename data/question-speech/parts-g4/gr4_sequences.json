@@ -979,7 +979,7 @@
   ]
  },
  "G4_C_SEQUENCES_024": {
-  "q": "What number should replace? in the series 23, 31, 41, 53,?, 83, 101?",
+  "q": "What number should replace the question mark in the series 23, 31, 41, 53,?, 83, 101?",
   "options": [
    "67",
    "65",
@@ -1017,7 +1017,7 @@
   ]
  },
  "G4_C_SEQUENCES_026": {
-  "q": "What number should replace? in the series 7, 10, 17, 28,?, 62, 85?",
+  "q": "What number should replace the question mark in the series 7, 10, 17, 28,?, 62, 85?",
   "options": [
    "39",
    "47",
