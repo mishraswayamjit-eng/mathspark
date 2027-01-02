@@ -45,10 +45,14 @@ import { buildChartScene, buildColumnScene, buildSlideScene, columnable, smallSu
 import { placeProblems } from './checks';
 import { buildArrangeScene, buildExtremeScene, buildMostScene, buildPickScene, buildZeroScene } from './digits';
 import { buildShareScene, buildTableScene } from './divide';
+import { buildChainScene, chainKind, MAX_CHAIN_STEPS, type ChainNote, type ChainStep } from './chain';
 import { decStr, digitsOf, eq, fromInt, isWhole, parseDec, shift, sub, add, mul, type Dec } from './num';
 import type { PlaceScene } from './types';
 import { isGrade4Question } from '../expr/grade4';
 import { g4GateProblems } from '../g4Gate';
+import { exprLogic } from '../expr/board';
+import { sequenceLogic } from '../sequence/logic';
+import type { BoardLogic } from '../registry';
 
 /** Chapters (topic-tree nodes) this board serves. */
 export const PLACE_NODES: ReadonlySet<string> = new Set([
@@ -134,6 +138,7 @@ export function placeFromLesson(
   questionId: string,
   beats: TeachBeat[],
   correctOptionText: string,
+  node?: string,
 ): LivingLesson<PlaceScene> | null {
   const keyed = keyedNumber(correctOptionText);
   if (!keyed || mentionsMillions(beats)) return null;
@@ -169,6 +174,7 @@ export function placeFromLesson(
     () => mostG4Lesson(questionId, beats, keyed, answered),
     () => changeLesson(questionId, beats, keyed, answered),
     () => givenSumLesson(questionId, beats, keyed, answered),
+    () => chainLesson(questionId, beats, correctOptionText, keyed, answered, node),
   );
   for (const way of ways) {
     const lesson = way();
@@ -835,4 +841,178 @@ function arrangeG4Lesson(questionId: string, beats: TeachBeat[], keyed: Dec, ans
   });
   if (!ok) return null;
   return assembleLesson(beats, made, { beat: startBeat, op: 0 });
+}
+
+// ── 6. A chain of column sums (Grade 4, Release 4.3) ─────────────────────────
+//
+// A word problem the lesson works in two or three written steps, each a column sum, each later
+// step starting from a number an earlier step made ("28.75 + 12.50 = 41.25", then "50.00 − 41.25 =
+// 8.75"). The place board alone may not animate only the last of them (../g4Gate.ts), so the scene
+// works every step, in the lesson's order (./chain.ts). Tried last, for Grade 4 only.
+
+/** "9 × 12 = 90 + 18 = 108", "Rs.97 − Rs.72 = Rs.25": a true line of one operation; middle parts must be worth the same. */
+export function chainArith(text: string): Arith | null {
+  const t = text.replace(/Rs\.?\s*|₹\s*/g, '').replace(/\s+/g, ' ').trim();
+  const parts = t.split(' = ');
+  if (parts.length < 2) return null;
+  const last = parts[parts.length - 1];
+  const a = parseArith(`${parts[0]} = ${last}`);
+  if (!a) return null;
+  for (const mid of parts.slice(1, -1)) {
+    const v = /^\d[\d,]*(?:\.\d+)?$/.test(mid) ? parseDec(mid) : null;
+    if (v ? !eq(v, a.result) : !parseArith(`${mid} = ${last}`)) return null;
+  }
+  return a;
+}
+
+/** The numbers the question itself gives (the lesson's given lines). */
+function givenDecs(beats: TeachBeat[]): Set<string> {
+  const out = new Set<string>();
+  for (const b of beats) {
+    for (const op of b.board ?? []) {
+      if (op.op !== 'write' || op.tone !== 'given') continue;
+      for (const m of op.text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []) {
+        const d = parseDec(m);
+        if (d) out.add(decStr(d));
+      }
+    }
+  }
+  return out;
+}
+
+/** "11 = 10 + 1": a given number split into parts, the line true. The parts, or null. */
+function splitOfGiven(text: string, given: Set<string>): Dec[] | null {
+  const m = /^(\d[\d,]*(?:\.\d+)?) = (.+)$/.exec(text.replace(/\s+/g, ' ').trim());
+  if (!m) return null;
+  const whole = parseDec(m[1]);
+  if (!whole || !given.has(decStr(whole))) return null;
+  const a = parseArith(`${m[2]} = ${m[1]}`);
+  return a && a.op === '+' ? a.terms : null;
+}
+
+/** The left side of a step as written: "3912 − 2198". */
+function lhsOf(text: string): string {
+  return text.replace(/Rs\.?\s*|₹\s*/g, '').replace(/\s+/g, ' ').trim().split(' = ')[0];
+}
+
+function chainLesson(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  keyed: Dec,
+  answered: number,
+  node?: string,
+): LivingLesson<PlaceScene> | null {
+  if (answered < 0) return null;
+  const writes = writesOf(beats).filter((w) => w.beat <= answered);
+  const given = givenDecs(beats);
+  // Numbers the question gives, or parts of one the lesson splits ("12 = 10 + 2").
+  const known = new Set(given);
+  for (const w of writes) for (const p of splitOfGiven(w.text, given) ?? []) known.add(decStr(p));
+  const parsed = writes.map((w) => ({ w, a: w.label ? null : chainArith(w.text) }));
+  // What a step needs from an earlier one: its numbers the question does not give (a slide's 10 is the move).
+  const worked = (i: number, v: string) => parsed.slice(0, i).some((p) => !!p.a && decStr(p.a.result) === v);
+  // A slide's 10, 100 or 1000 is the move itself, unless the lesson worked it out (then it is a
+  // number of the story, not "times ten"): refused.
+  const needs = (a: Arith, i: number): string[] | null => {
+    const k = chainKind({ op: a.op, terms: a.terms });
+    let terms = a.terms;
+    if (k && k.kind === 'slide') {
+      const power = a.terms.find((t) => !eq(t, k.number)) as Dec;
+      if (!known.has(decStr(power)) && worked(i, decStr(power))) return null;
+      terms = [k.number];
+    }
+    return terms.map(decStr).filter((v) => !known.has(v));
+  };
+  for (let fi = parsed.length - 1; fi >= 0; fi--) {
+    const fa = parsed[fi].a;
+    if (!fa || !eq(fa.result, keyed)) continue;
+    const chain = [fi];
+    let need: string[] | null = needs(fa, fi);
+    for (let j = fi - 1; j >= 0 && need && need.length > 0; j--) {
+      const a = parsed[j].a;
+      if (!a) continue;
+      const v = decStr(a.result);
+      if (!need.includes(v)) continue;
+      chain.unshift(j);
+      const more = needs(a, j);
+      need = more ? need.filter((x) => x !== v).concat(more) : null;
+    }
+    if (!need || need.length > 0 || chain.length < 2 || chain.length > MAX_CHAIN_STEPS) continue;
+    const steps: ChainStep[] = chain.map((i) => {
+      const a = parsed[i].a as Arith;
+      return { op: a.op, terms: a.terms };
+    });
+    // Worth the written method: at least one step is a column sum with a number of three or more
+    // digits or a decimal, or a multiplication in columns (not only slides or small sums).
+    if (!steps.some((st) => {
+      const k = chainKind(st);
+      if (!k || k.kind === 'slide') return false;
+      if (k.kind === 'column') return columnable(k.op, k.terms);
+      return k.kind === 'decProduct' || k.big.n >= BigInt(10);
+    })) continue;
+    const startBeat = parsed[chain[0]].w.beat;
+    // Every other line from the first step's beat to the answer is side working the scene stands
+    // in for, and true: a label, a true line, a number written with more zeros, a given number
+    // split, or a step's own sum written before it is worked.
+    const lhs = new Set(chain.map((i) => lhsOf(parsed[i].w.text)));
+    const inChain = new Set(chain);
+    const side = parsed.every((p, i) => {
+      if (p.w.beat < startBeat || inChain.has(i) || p.w.label || p.a) return true;
+      const t = p.w.text.replace(/Rs\.?\s*|₹\s*/g, '').replace(/\s+/g, ' ').trim();
+      const pad = /^(\d[\d,]*(?:\.\d+)?) = (\d[\d,]*(?:\.\d+)?)$/.exec(t);
+      if (pad && eq(parseDec(pad[1]) as Dec, parseDec(pad[2]) as Dec)) return true;
+      if (splitOfGiven(t, given)) return true;
+      if (parseShare(t)) return true;
+      return lhs.has(t.replace(/ = \?$/, ''));
+    });
+    if (!side) continue;
+    // The lesson's beats between two steps that write nothing (why the next step, the child's
+    // turn) are said in their place. Any other turn from the first step to the answer would be
+    // lost with the beat it sits in: refused.
+    const stepBeats = chain.map((i) => parsed[i].w.beat);
+    const writesIn = (b: number) => (beats[b].board ?? []).some((op) => op.op === 'write');
+    const notes: ChainNote[][] = stepBeats.map(() => []);
+    let turns = true;
+    for (let b = startBeat; b <= answered; b++) {
+      const beat = beats[b];
+      const next = stepBeats.findIndex((sb) => sb > b);
+      const between = next > 0 && !writesIn(b);
+      if (between) {
+        const ask = beat.ask && beat.ask.kind === 'choose'
+          ? { prompt: beat.say, choices: beat.ask.choices, answer: beat.ask.answer, ifNot: beat.ask.ifNot }
+          : undefined;
+        notes[next].push(ask ? { say: beat.say, ask } : { say: beat.say });
+      } else if (beat.ask) {
+        turns = false;
+      }
+    }
+    if (!turns) continue;
+    const scene = buildChainScene({ id: questionId, steps, notes });
+    if (!sound(scene) || !eq(parseDec(scene.answer.value) as Dec, keyed)) continue;
+    // A board tried after this one that teaches the question keeps it.
+    if (laterBoardTeaches(questionId, beats, correctOptionText, node)) return null;
+    return assembleLesson(beats, scene, { beat: startBeat, op: 0 });
+  }
+  return null;
+}
+
+/**
+ * The boards tried after this one in the chapters it shares with them (../registry.ts, BOARDS
+ * order): the expressions board (operations, decimals) and the sequence strip (place value). A
+ * chain is this board's last Grade 4 way, so it keeps out of their way: when one of them would
+ * teach the question (its truth checks and the Grade 4 gate pass), it keeps it. No chapter given:
+ * every chapter the two share with this board is asked.
+ */
+function laterBoardTeaches(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): boolean {
+  const later: ReadonlyArray<BoardLogic> = [exprLogic, sequenceLogic];
+  for (const board of later) {
+    const chapters = node ? [node] : Array.from(PLACE_NODES);
+    for (const chapter of chapters) {
+      if (!board.nodes.has(chapter) || !PLACE_NODES.has(chapter)) continue;
+      const lesson = board.fromLesson(questionId, beats, correctOptionText, chapter);
+      if (lesson && board.problems(lesson.scene).length === 0 && g4GateProblems(lesson, beats).length === 0) return true;
+    }
+  }
+  return false;
 }
