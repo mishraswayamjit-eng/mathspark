@@ -38,6 +38,7 @@ import { round3FromLesson } from './fromLessonRound3';
 import { beatReaching, firstFigure, numbersOf, workStarts } from './lessonRead';
 import { keyedNumber } from './numbers';
 import type { GeoScene } from './types';
+import type { LessonAccept } from '../registry';
 
 /** Chapters whose questions get the geometry board (Grade 5 for now). */
 export const GEOMETRY_NODES: ReadonlySet<string> = new Set(['gr5_area', 'gr5_angles', 'gr5_triangles']);
@@ -57,6 +58,8 @@ export function geometryFromLesson(
   questionId: string,
   beats: TeachBeat[],
   correctOptionText: string,
+  _node?: string,
+  accept?: LessonAccept<GeoScene>,
 ): LivingLesson<GeoScene> | null {
   // The first five kinds of scene come first, exactly as before; the newer kinds only take
   // questions those cannot serve.
@@ -64,7 +67,9 @@ export function geometryFromLesson(
   // (./fromLessonRound3.ts) only what none of the three serves.
   // The Grade 4 reader (./fromLessonG4.ts) comes last of all: it only takes what none of the
   // others serves, so no scene served before changes.
-  return g5Readers(questionId, beats, correctOptionText) ?? g4FromLesson(questionId, beats, correctOptionText, READERS);
+  // `accept` is given for Grade 4 questions only (src/lib/living/registry.ts): a reader's lesson it
+  // refuses is passed over and the next reader asked. Without it (Grade 5) nothing changes.
+  return g5Readers(questionId, beats, correctOptionText, accept) ?? g4FromLesson(questionId, beats, correctOptionText, READERS, accept);
 }
 
 const READERS: GeoReader[] = [
@@ -75,10 +80,15 @@ const READERS: GeoReader[] = [
 ];
 
 /** The readers as they were before Grade 4 (every Grade 5 scene comes from these alone). */
-export function g5Readers(questionId: string, beats: TeachBeat[], correctOptionText: string): LivingLesson<GeoScene> | null {
+export function g5Readers(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  accept?: LessonAccept<GeoScene>,
+): LivingLesson<GeoScene> | null {
   for (const read of READERS) {
     const lesson = read(questionId, beats, correctOptionText);
-    if (lesson) return lesson;
+    if (lesson && (!accept || accept(lesson))) return lesson;
   }
   return null;
 }

@@ -31,6 +31,7 @@ import { geometryProblems } from './checks';
 import { beatReaching, firstFigure, numbersOf, workStarts } from './lessonRead';
 import { isMystery, keyedNumber, parseAngle, parseLength } from './numbers';
 import type { GeoScene } from './types';
+import type { LessonAccept } from '../registry';
 
 /** The Grade 5 readers, in their order (./fromLesson.ts passes them in, so the files do not import each other in a ring). */
 export type GeoReader = (questionId: string, beats: TeachBeat[], correctOptionText: string) => LivingLesson<GeoScene> | null;
@@ -235,18 +236,23 @@ export function g4FromLesson(
   beats: TeachBeat[],
   correctOptionText: string,
   readers: GeoReader[],
+  accept?: LessonAccept<GeoScene>,
 ): LivingLesson<GeoScene> | null {
   if (!isGrade4Reader(questionId)) return null;
+  // `accept` (Grade 4, from the registry): pass over a lesson it refuses and try the next way.
+  const ok = (l: LivingLesson<GeoScene> | null): LivingLesson<GeoScene> | null => (l && (!accept || accept(l)) ? l : null);
   const read = readFirstPolygon(beats);
   if (read) {
     for (const r of readers) {
       const lesson = r(questionId, read.beats, correctOptionText);
-      if (lesson) return restore(lesson, read.swap);
+      const back = lesson ? ok(restore(lesson, read.swap)) : null;
+      if (back) return back;
     }
   }
   const first = rectFirstStep(questionId, read ? read.beats : beats);
-  if (first) return read ? restore(first, read.swap) : first;
-  return circleFromLesson(questionId, beats, correctOptionText);
+  const firstBack = first ? ok(read ? restore(first, read.swap) : first) : null;
+  if (firstBack) return firstBack;
+  return ok(circleFromLesson(questionId, beats, correctOptionText));
 }
 
 /** No working before the lesson's first figure, and its answer comes after it. */

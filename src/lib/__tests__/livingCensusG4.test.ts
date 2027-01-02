@@ -48,6 +48,9 @@ import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
  * Raised 2 Jan 2027 (Release 4.1b) after 169 below-grade Grade 5 questions moved to Grade 4
  * (scripts/fixes/g5_below_grade.py; they keep their ids, src/lib/living/movedToGrade4.ts): 157 of
  * them served, through the same gate and truth checks, and nothing served before was lost: 1,884.
+ * Raised 2 Jan 2027 (r43-lm-g4): a board with several ways of teaching may pass over one the
+ * Grade 4 gate refuses and offer its next (LessonAccept in src/lib/living/registry.ts; Grade 4 only):
+ * +6 (squares from their perimeter on the geometry board): 1,890.
  * Raise a floor when it grows; lower one only with a gate change like that one, said here.
  */
 const FLOORS: Record<string, number> = {
@@ -64,7 +67,7 @@ const FLOORS: Record<string, number> = {
   gr4_time: 89,
   gr4_angles: 113,
   gr4_triangles: 97,
-  gr4_quads: 118,
+  gr4_quads: 124,
   gr4_circle: 57,
   gr4_data: 23,
   gr4_squares: 72,
@@ -74,7 +77,7 @@ const FLOORS: Record<string, number> = {
 };
 
 /** Grade 4 served with Grade 4 open (1 Jan 2027, with the Grade 4 gate; 977 before the authored questions, 1,646 before the time board, 1,727 before the moved Grade 5 questions). */
-const TOTAL_FLOOR = 1884;
+const TOTAL_FLOOR = 1890;
 
 const OPEN = [4, 5] as const;
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G4-CENSUS.md');

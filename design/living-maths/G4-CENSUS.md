@@ -76,14 +76,14 @@ How it was made:
 | Measurement of Time & Calendar | `gr4_time` | 122 | 122 | 89 | 73% | time 88, expr 1 |
 | Angles | `gr4_angles` | 201 | 201 | 113 | 56% | geometry 95, flow 18 |
 | Triangles | `gr4_triangles` | 176 | 176 | 97 | 55% | geometry 97 |
-| Quadrilaterals | `gr4_quads` | 222 | 222 | 118 | 53% | geometry 112, flow 6 |
+| Quadrilaterals | `gr4_quads` | 222 | 222 | 124 | 56% | geometry 118, flow 6 |
 | Circle | `gr4_circle` | 114 | 114 | 57 | 50% | geometry 57 |
 | Data Handling & Graphs | `gr4_data` | 89 | 89 | 23 | 26% | expr 13, bar 9, place 1 |
 | Squares & Square Roots | `gr4_squares` | 121 | 121 | 72 | 60% | squares 68, expr 4 |
 | Ratio & Proportion | `gr4_ratio` | 96 | 96 | 56 | 58% | bar 28, ratio 28 |
 | Age Problems | `gr4_ages` | 81 | 81 | 54 | 67% | expr 28, bar 25, place 1 |
 | Counting & Arrangements | `gr4_counting` | 97 | 97 | 44 | 45% | counting 36, expr 8 |
-| **All Grade 4** | | **3166** | **3166** | **1884** | **60%** | |
+| **All Grade 4** | | **3166** | **3166** | **1890** | **60%** | |
 
 ## 2. Served by an existing board if its chapter were opened
 
@@ -103,13 +103,13 @@ Each board refuses chapters outside its `nodes` set. Trying every board on every
 | Sequence & Series | 12 | expr 11, squares 1 |
 | Angles | 26 | geometry 18, expr 8 |
 | Triangles | 28 | geometry 20, expr 6, place 2 |
-| Quadrilaterals | 58 | geometry 39, squares 10, expr 7, place 2 |
+| Quadrilaterals | 52 | geometry 33, squares 10, expr 7, place 2 |
 | Circle | 13 | geometry 7, place 3, expr 2, squares 1 |
 | Data Handling & Graphs | 2 | squares 2 |
 | Squares & Square Roots | 1 | expr 1 |
 | Ratio & Proportion | 7 | expr 4, place 2, squares 1 |
 | Counting & Arrangements | 2 | squares 2 |
-| **All** | **226** | expr 71, place 21, squares 26, ratio 11, journey 1, flow 12, geometry 84 |
+| **All** | **220** | expr 71, place 21, squares 26, ratio 11, journey 1, flow 12, geometry 78 |
 
 ## 3. Why served topics still have gaps
 
@@ -156,8 +156,8 @@ Shapes: 28 × Complements and supplements (including with letters); 21 × Clock 
 **Triangles** (79 not served of 176).
 Shapes: 57 × Angles from the 180° rule (ratios, isosceles, exterior); 10 × Name the type of triangle (answer in words); 9 × No working: the lesson has no line of maths; 2 × Other triangle questions.
 
-**Quadrilaterals** (104 not served of 222).
-Shapes: 24 × Other area and perimeter questions (regular polygons, decimals); 20 × Two shapes with equal perimeter or area; 17 × Tiles, cost per square metre, how many fit; 16 × Side from perimeter or area (then the other measure).
+**Quadrilaterals** (98 not served of 222).
+Shapes: 21 × Other area and perimeter questions (regular polygons, decimals); 20 × Two shapes with equal perimeter or area; 17 × Tiles, cost per square metre, how many fit; 13 × Side from perimeter or area (then the other measure).
 
 **Circle** (57 not served of 114).
 Shapes: 24 × Circles (circumference with π); 17 × Paths, borders, cut-outs and painted walls (outer minus inner); 11 × No working: the lesson has no line of maths; 3 × Two shapes with equal perimeter or area.
@@ -333,7 +333,7 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Other triangle questions | 2 | 0 / 1 | partly | Triangle facts on the geometry board | `G4D_TRIANGLES_055` A triangular piece of paper has an area of 95 sq cm. Its base is 10 c…<br>`G4D_TRIANGLES_060` A carpenter joins three wooden strips end to end to make a triangular… | Mixed. |
 | Other | 2 | 0 / 1 | no | — | `G4D_TRIANGLES_055` A triangular piece of paper has an area of 95 sq cm. Its base is 10 c…<br>`G4D_TRIANGLES_060` A carpenter joins three wooden strips end to end to make a triangular… | No rule matched. |
 
-### Quadrilaterals (`gr4_quads`): 104 not served
+### Quadrilaterals (`gr4_quads`): 98 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
@@ -341,11 +341,11 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Sides written with letters (perimeter as an expression) | 1 | 0 / 1 | partly | Expressions board, more shapes | `EXT_G4_FP_2021_038` Perimeter of square a = 28cm. Area of rectangle 3a × 2a? | Add the sides as expressions, then substitute. |
 | Two shapes with equal perimeter or area | 20 | 0 / 20 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2020_028` Wire bent into rectangle 16×12cm. Same wire bent into square. Side?<br>`G4D_QUADS_026` A wire is bent into a rectangle 33 cm long and 23 cm wide. The same w…<br>`G4D_QUADS_033` The perimeter of a square is equal to the perimeter of a rectangle 30… | Work out one shape, carry the number to the other. |
 | Triangles inside area questions (half a rectangle, a missing side, possible perimeters) | 1 | 0 / 0 | partly | Triangle facts on the geometry board | `PYQ_2016_Q29` A square and an equilateral triangle have equal perimeter. Then which… | Triangle inequality or a missing side; small. |
-| Side from perimeter or area (then the other measure) | 16 | 0 / 15 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2020_017` Rectangle length 2 more than width. Length=8ft. Area?<br>`G4D_QUADS_013` The perimeter of a square is 24 cm. What is its area?<br>`G4D_QUADS_025` The area of a rectangle is 312 sq cm and its length is 24 cm. What is… | Half the perimeter minus the length, or area ÷ length: two fixed steps, then often area or perimeter. |
+| Side from perimeter or area (then the other measure) | 13 | 0 / 12 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2020_017` Rectangle length 2 more than width. Length=8ft. Area?<br>`G4A_QUADS_024` A square sheet of paper is cut into 4 equal rectangular strips by thr…<br>`PYQ_2016_Q24` A rectangle of length 4 cm and breadth 1 cm is cut into 4 equal squar… | Half the perimeter minus the length, or area ÷ length: two fixed steps, then often area or perimeter. |
 | Paths, borders, cut-outs and painted walls (outer minus inner) | 12 | 0 / 12 | partly | Area and perimeter, more recipes | `EXT_G4_FP_2024_024` Eight equal circles are drawn inside a rectangle in 2 rows of 4. Each…<br>`G4A_QUADS_012` A rectangular field is 30 m long and 20 m wide. Fence posts are fixed…<br>`G4D_QUADS_040` A rectangle 24 cm long and 6 cm wide is cut into 4 equal squares. By… | Outer area minus inner area is regular; the stories add tiles, cans and costs. |
 | Tiles, cost per square metre, how many fit | 17 | 0 / 17 | partly | Area and perimeter, more recipes | `G4A_QUADS_007` A floor is 6 m long and 4 m wide. It is covered with square tiles of…<br>`G4D_QUADS_041` Meena puts 5 square tiles of side 9 cm in one straight row, edge to e…<br>`G4D_QUADS_054` A school puts a wire all round its rectangular garden, 25 m by 21 m.… | Area then ÷ or ×. |
-| Other area and perimeter questions (regular polygons, decimals) | 24 | 0 / 21 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2022_013` Perimeter of square = 132cm. Area?<br>`G4A_QUADS_023` The four angles of a quadrilateral add up to 360°. Which of these can…<br>`PYQ_2019_Q30` The perimeter of a square is 36 cm. Three such squares are joined edg… | Side × count or ÷ count. |
-| Other | 24 | 0 / 21 | no | — | `EXT_G4_FP_2022_013` Perimeter of square = 132cm. Area?<br>`G4A_QUADS_023` The four angles of a quadrilateral add up to 360°. Which of these can…<br>`PYQ_2019_Q30` The perimeter of a square is 36 cm. Three such squares are joined edg… | No rule matched. |
+| Other area and perimeter questions (regular polygons, decimals) | 21 | 0 / 18 | yes | Area and perimeter, more recipes | `EXT_G4_FP_2022_013` Perimeter of square = 132cm. Area?<br>`G4A_QUADS_018` A rectangle is drawn on paper. If its length were made 3 cm longer, w…<br>`Q_CH20_001` The sum of all angles of a quadrilateral is: | Side × count or ÷ count. |
+| Other | 21 | 0 / 18 | no | — | `EXT_G4_FP_2022_013` Perimeter of square = 132cm. Area?<br>`G4A_QUADS_018` A rectangle is drawn on paper. If its length were made 3 cm longer, w…<br>`Q_CH20_001` The sum of all angles of a quadrilateral is: | No rule matched. |
 
 ### Circle (`gr4_circle`): 57 not served
 
@@ -421,7 +421,7 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 
 | # | Family | Kind | Regular | Partly | Likely | Stretch | Owner-held | Topics and groups | Draws | Reuses |
 |---:|---|---|---:|---:|---:|---:|---:|---|---|---|
-| 1 | Area and perimeter, more recipes | extend | 63 | 70 | 89 | 0 | 0 | quads: inverse 16, compare-shapes 20, other 24, composite 12, cost-tiles 17; circle: circle 24, compare-shapes 3, composite 17 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
+| 1 | Area and perimeter, more recipes | extend | 57 | 70 | 83 | 0 | 0 | quads: inverse 13, compare-shapes 20, other 21, composite 12, cost-tiles 17; circle: circle 24, compare-shapes 3, composite 17 | The rectangle stage run backwards (side from perimeter or area), with a path or border cut away (outer minus inner), and two shapes with the same perimeter side by side. | geometry board (rectangle stage, unit squares) |
 | 2 | Expressions board, more shapes | extend | 44 | 45 | 60 | 0 | 0 | fractions: expression 7; algebra: story 7, simplify 12, substitute-compare 4, evaluate 5; puzzles: fraction-of 16, compare-options 12, other 14, story 3; quads: algebra 1; circle: algebra 1; squares: square-expression 7 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
 | 3 | Factor tree, more shapes | extend | 30 | 49 | 50 | 0 | 0 | factors: other 47, large-hcf 1, hcf-lcm-product 10, three-numbers 12, remainder 6, bells 2; data: venn 1 | Three trees and a three-circle Venn for HCF or LCM of three numbers, the LCM carried on to a clock time or a count of multiples, and remainders added back. | factor board (tree, Venn, digit rules) |
 | 4 | Triangle facts on the geometry board | extend | 57 | 15 | 56 | 0 | 0 | triangles: angle-sum 57, classify 10, sides 1, other 2; quads: triangle-sides 1; circle: triangle-sides 1 | A triangle whose angles fill in from the 180° rule (ratios as one tape of parts, isosceles twins), sides tested against each other, and its type named from what was found. | geometry board; tape for angle ratios |
@@ -458,14 +458,14 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 | Measurement of Time & Calendar | 122 | 89 | 0 | 23 | 112 | 92% | 101 | 83% | 0 |
 | Angles | 201 | 113 | 28 | 7 | 148 | 74% | 140 | 70% | 40 |
 | Triangles | 176 | 97 | 57 | 13 | 167 | 95% | 152 | 86% | 0 |
-| Quadrilaterals | 222 | 118 | 60 | 31 | 209 | 94% | 185 | 83% | 0 |
+| Quadrilaterals | 222 | 124 | 54 | 31 | 209 | 94% | 185 | 83% | 0 |
 | Circle | 114 | 57 | 3 | 43 | 103 | 90% | 81 | 71% | 0 |
 | Data Handling & Graphs | 89 | 23 | 0 | 14 | 37 | 42% | 30 | 34% | 0 |
 | Squares & Square Roots | 121 | 72 | 19 | 9 | 100 | 83% | 93 | 77% | 0 |
 | Ratio & Proportion | 96 | 56 | 17 | 18 | 91 | 95% | 79 | 82% | 0 |
 | Age Problems | 81 | 54 | 25 | 0 | 79 | 98% | 75 | 93% | 0 |
 | Counting & Arrangements | 97 | 44 | 7 | 12 | 63 | 65% | 56 | 58% | 0 |
-| **All Grade 4** | **3166** | **1884** | **360** | **357** | **2601** | **82%** | **2371** | **75%** | **54** |
+| **All Grade 4** | **3166** | **1890** | **354** | **357** | **2601** | **82%** | **2371** | **75%** | **54** |
 
 Topics under 70% even on the likely count: `gr4_decimals`, `gr4_units`, `gr4_algebra`, `gr4_angles`, `gr4_data`, `gr4_counting`.
 

@@ -3,7 +3,7 @@ import path from 'path';
 import Link from 'next/link';
 import TeachPlayer from '@/components/teach/TeachPlayer';
 import { teachFor } from '@/lib/teach/lookup';
-import { BOARDS, boardChaptersFor } from '@/lib/living/registry';
+import { BOARDS, boardChaptersFor, livingLessonWithChapter } from '@/lib/living/registry';
 import { KNOWN_LIVING_GRADES, gradeOfNode } from '@/lib/living/grades';
 import { livingGradeOn, livingGrades } from '@/lib/living/fromLesson';
 import type { LivingLessonData } from '@/lib/living/beats';
@@ -91,6 +91,12 @@ function attempts(found: Found, beats: Parameters<(typeof BOARDS)[number]['fromL
       tries.push({ board: b.board, chapter, made: !!lesson, problems });
       if (lesson && problems.length === 0 && !living) living = lesson;
     }
+  }
+  // What a child would be shown: for a Grade 4 question that includes the Grade 4 gate (and a
+  // board's next way of teaching when its first is refused there), exactly as the lesson route.
+  if (gradeOfNode(found.node) === 4) {
+    const served = livingLessonWithChapter(found.node, found.row.id, beats, keyedText(found.row), KNOWN_LIVING_GRADES);
+    living = served ? served.lesson : null;
   }
   return { tries, living };
 }

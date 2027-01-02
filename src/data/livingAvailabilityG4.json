@@ -460,17 +460,17 @@
         "textbook": 3
       },
       "served": {
-        "real": 115,
+        "real": 121,
         "ai": 0,
         "textbook": 3
       },
       "boards": {
-        "geometry": 112,
+        "geometry": 118,
         "flow": 6
       },
       "chapters": {
         "gr4_quads.perimeter": {
-          "real": 38,
+          "real": 40,
           "ai": 0,
           "textbook": 2
         },
@@ -485,7 +485,7 @@
           "textbook": 0
         },
         "gr4_quads.word": {
-          "real": 20,
+          "real": 24,
           "ai": 0,
           "textbook": 0
         }

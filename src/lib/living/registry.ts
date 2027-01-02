@@ -45,6 +45,15 @@ import { ladderLogic } from './ladder';
 import { countingLogic } from './counting/logic';
 import { timeLogic } from './time';
 
+/**
+ * Asked by a board that can teach a lesson in more than one way: would the registry show this one?
+ * Passed only for a Grade 4 question (the board's own truth checks and the Grade 4 gate,
+ * ./g4Gate.ts), so a board whose first way is refused there can offer its next way instead of
+ * none. Grade 5 is never asked (the argument is left out), so every Grade 5 scene stays exactly
+ * as it was. It only ever takes lessons away: the registry still checks whatever comes back.
+ */
+export type LessonAccept<S extends SceneBase = SceneBase> = (lesson: LivingLesson<S>) => boolean;
+
 export interface BoardLogic<S extends SceneBase = SceneBase> {
   /** The board's name, as scenes carry it in `board` ('flow' when absent). */
   board: string;
@@ -54,8 +63,10 @@ export interface BoardLogic<S extends SceneBase = SceneBase> {
    * The Living lesson for this question, or null when the board cannot teach it truthfully.
    * `node` is the question's chapter (always passed by livingLessonFor), for a board that
    * teaches a chapter differently (the expressions board's number line is for integers only).
+   * `accept`, when given (Grade 4 only), says whether the registry would show a lesson: a board
+   * with several ways may pass over one it refuses and try its next (see LessonAccept).
    */
-  fromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string): LivingLesson<S> | null;
+  fromLesson(questionId: string, beats: TeachBeat[], correctOptionText: string, node?: string, accept?: LessonAccept<S>): LivingLesson<S> | null;
   /** Everything untrue or broken about a scene; empty means it may be shown. */
   problems(scene: S): string[];
   /** A few questions that show the board off, for the developer gallery (/dev/living/boards). */
@@ -121,7 +132,7 @@ export function livingServesNode(node: string, grades: readonly number[] = livin
 /**
  * The Living lesson in one chapter, from the first of its boards that can make one. With
  * `grade4`, a board's lesson must also pass the Grade 4 gate (./g4Gate.ts), else the chapter's
- * next board is tried.
+ * next board is tried; the board is told so (LessonAccept) and may offer another way first.
  */
 export function livingLessonInChapter(
   chapter: string,
@@ -132,7 +143,13 @@ export function livingLessonInChapter(
 ): LivingLesson | null {
   for (const b of BOARDS) {
     if (!b.nodes.has(chapter)) continue;
-    const lesson = b.fromLesson(questionId, beats, correctOptionText, chapter);
+    // Grade 4 only: the board may pass over a way of teaching that would be refused below.
+    const accept: LessonAccept | undefined = opts.grade4
+      ? (l) => b.problems(l.scene).length === 0 && g4GateProblems(l, beats).length === 0
+      : undefined;
+    const lesson = accept
+      ? b.fromLesson(questionId, beats, correctOptionText, chapter, accept)
+      : b.fromLesson(questionId, beats, correctOptionText, chapter);
     if (!lesson) continue;
     // Every board checks its own scenes; this is the last word before a child sees one.
     if (b.problems(lesson.scene).length > 0) continue;
