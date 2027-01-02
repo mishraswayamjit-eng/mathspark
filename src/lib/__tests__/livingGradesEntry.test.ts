@@ -138,19 +138,19 @@ describe('LIVING_GRADES=5,4: Grade 4 entry points appear with the census counts'
   // 8 to 89: 1,727. 169 Grade 5 questions moved down to Grade 4 on 2 Jan 2027 added 157 served
   // (operations 174 -> 207): 1,884 in the census, of which 18 are imported textbook questions the
   // map leaves out while AI_TEXTBOOK_SERVE is off (equations' 2 new ones among them): 1,866 of 3,143.
-  // Raised on branch r43-lm-g4 (census notes in src/lib/__tests__/livingCensusG4.test.ts): 1,872 of 3,143.
-  it('the Grade 4 map serves 1872, topic by topic as the census measured', () => {
+  // Raised on branch r43-lm-g4 (census notes in src/lib/__tests__/livingCensusG4.test.ts): 2,056 of 3,143.
+  it('the Grade 4 map serves 2056, topic by topic as the census measured', () => {
     set('5,4');
     const map = livingAvailability(4);
     expect(map).not.toBeNull();
     if (!map) return;
-    expect(map.served).toBe(1872);
+    expect(map.served).toBe(2056);
     // Every Grade 4 topic now has something served (time too), so all its questions count.
     expect(map.questions).toBe(3143);
     expect(livingAvailabilityByGrade().map((m) => m.grade)).toEqual([4, 5]);
-    expect(livingForTopic('gr4_operations')?.served).toBe(207);
-    expect(livingForTopic('gr4_equations')?.served).toBe(136);
-    expect(livingForTopic('gr4_time')?.served).toBe(89);
+    expect(livingForTopic('gr4_operations')?.served).toBe(232);
+    expect(livingForTopic('gr4_equations')?.served).toBe(141);
+    expect(livingForTopic('gr4_time')?.served).toBe(90);
     for (const t of G4) expect(livingServesNode(t.id), t.id).toBe(true);
   });
 
@@ -166,13 +166,13 @@ describe('LIVING_GRADES=5,4: Grade 4 entry points appear with the census counts'
   it('the Learn card and the Living Maths home show a Grade 4 child its own count and list', () => {
     set('5,4');
     const living = learnPageLiving();
-    expect(livingServedFor(living, 4)).toBe(1872);
+    expect(livingServedFor(living, 4)).toBe(2056);
     const html = learnHtml(4);
     expect(html).toContain('data-testid="learn-living"');
-    expect(html).toContain('1,872 questions with an animated explanation');
+    expect(html).toContain('2,056 questions with an animated explanation');
     const g4 = hubForGrade(hubs(), 4);
     expect(g4?.grade).toBe(4);
-    expect(g4?.served).toBe(1872);
+    expect(g4?.served).toBe(2056);
     const listed = g4 ? g4.families.flatMap((f) => f.topics.map((t) => t.nodeId)) : [];
     expect(listed.length).toBe(20);
     for (const id of listed) expect(id).toMatch(/^gr4_/);
@@ -220,6 +220,6 @@ describe('LIVING_GRADES=5,4: Grade 4 entry points appear with the census counts'
     expect(livingAvailability(5)).toBeNull();
     expect(livingForTopic('gr5_equations')).toBeNull();
     expect(livingServesNode('gr5_equations')).toBe(false);
-    expect(livingAvailability(4)?.served).toBe(1872);
+    expect(livingAvailability(4)?.served).toBe(2056);
   });
 });

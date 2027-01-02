@@ -21,6 +21,10 @@
  * working is one expression (days in a holiday, an average, fence posts) plays on the
  * order-of-operations board. Other topics were tried the same way and left out: the scenes were
  * true but often not the topic's own method ("180 − 90 − 50 − 8" for an angle).
+ *
+ * Equations also borrows gr5_algebra (2 Jan 2027, r43-lm-g4), tried after gr5_equations: Grade 4
+ * equations lessons often work a story backwards in plain sums ("[(3 + 1) × 2 + 1] × 2") or put a
+ * value into one side of an equation; the expressions board teaches exactly those lines (+5).
  */
 
 export const BORROWED_CHAPTERS: Readonly<Record<string, readonly string[]>> = {
@@ -31,7 +35,7 @@ export const BORROWED_CHAPTERS: Readonly<Record<string, readonly string[]>> = {
   gr4_decimals: ['gr5_decimals'],
   gr4_units: ['gr5_measurement', 'gr5_variation'],
   gr4_algebra: ['gr5_algebra', 'gr5_placevalue', 'gr5_area'],
-  gr4_equations: ['gr5_equations'],
+  gr4_equations: ['gr5_equations', 'gr5_algebra'],
   gr4_puzzles: ['gr5_bodmas', 'gr5_operations2', 'gr5_mixed'],
   gr4_sequences: ['gr5_sequences', 'gr5_placevalue'],
   gr4_time: ['gr5_measurement', 'gr5_operations1'],
