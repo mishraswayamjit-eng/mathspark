@@ -20,7 +20,7 @@
  *   - the wide lesson stage: the board fills the box (`--board-h` high). The shape is drawn
  *     as big as the room allows, in proportion (its labels from 17 to 30 px), on graph
  *     paper, with the working under it, or beside it in a box wide enough for both
- *     (stageLayout below). Everything on the shape is in the drawing's own units (its
+ *     (./boardLayout.ts). Everything on the shape is in the drawing's own units (its
  *     viewBox), so it scales as one and nothing moves relative to anything else.
  */
 
@@ -34,87 +34,15 @@ import {
   LABEL_PX, TONE_FILL, TONE_INK, arcPath, armLabelShift, armLength, armTip, deg, fitFigure, labelRect, labelTexts, pointsAttr, polar, pxPts, sectorPath,
   sketchNote, textWidth, ticksPath, type Meter, type Poly,
 } from './draw';
+import { CHECK_HEAD_LEADING, MAX_SCALE, ROW_EM, ROW_PAD_EM, phoneLayout, stageLayout } from './boardLayout';
 
 const MOVE = 0.85;
 /** From this box width the board is drawn at stage size (BoardBox's TALL_FROM). */
 const STAGE_FROM = 560;
-/** Labels are LABEL_PX in the drawing's units: drawn from 17 to 30 px (text-stage) on the stage. */
-const MIN_LABEL = 17;
-const MAX_SCALE = 30 / LABEL_PX;
-/** The working's type on the stage: text-board, and the least it may shrink to before rows are dropped. */
-const WORK_PX = 44;
-const WORK_MIN_PX = 24;
 /** No number or word on the board is drawn smaller than this on screen (px). */
 const READ_PX = 21;
 /** The least the working's type may shrink to so its widest row fits the width. */
 const FIT_MIN_PX = 20;
-/** A row of working is about this many times its type size tall (the row's padding included). */
-const ROW_EM = 1.62;
-
-interface StageLayout {
-  side: boolean;
-  /** The drawing's scale (px per unit) and its size. */
-  k: number;
-  figW: number;
-  figH: number;
-  /** The working's area and its type size. */
-  workW: number;
-  workH: number;
-  font: number;
-}
-
-/**
- * The stage layout for a box of w × h. Stacked: the shape over the working, the working
- * tall enough for (up to) three rows. Side by side, when the box is wide enough that the
- * shape at about half its width still draws its labels at 19 px or more: the shape on the
- * left, the working on the right, full height.
- */
-function stageLayout(w: number, h: number, sw: number, sh: number, rows: number): StageLayout {
-  const gap = 0;
-  const side = (() => {
-    if (w < 900) return null;
-    const figW = Math.round(w * 0.56);
-    const k = Math.min(figW / sw, (h - 16) / sh, MAX_SCALE);
-    if (k * LABEL_PX < 19) return null;
-    return { side: true, k, figW, figH: h, workW: w - figW, workH: h, font: WORK_PX };
-  })();
-  if (side) return side;
-  const want = Math.max(1, Math.min(rows, 3));
-  let best: StageLayout | null = null;
-  for (let n = want; n >= 1 && !best; n--) {
-    for (let font = WORK_PX; font >= WORK_MIN_PX; font -= 2) {
-      const workH = Math.round(n * ROW_EM * font + 16);
-      const room = h - workH - gap;
-      const k = Math.min((w - 16) / sw, (room - 12) / sh, MAX_SCALE);
-      if (k * LABEL_PX >= MIN_LABEL) {
-        best = { side: false, k, figW: w, figH: room, workW: w, workH, font };
-        break;
-      }
-    }
-  }
-  if (best) return best;
-  // A very short box: the smallest working, and the shape as big as what is left allows.
-  const workH = Math.round(ROW_EM * WORK_MIN_PX + 12);
-  const room = Math.max(0, h - workH);
-  return { side: false, k: Math.max(0.1, Math.min((w - 16) / sw, (room - 12) / sh, MAX_SCALE)), figW: w, figH: room, workW: w, workH, font: WORK_MIN_PX };
-}
-/**
- * The layout in a box narrower than STAGE_FROM (a phone, the practice sheet, the developer
- * gallery): the shape over the working, using the box's height (--board-h). The working keeps
- * two to four rows by the box's height (the camera keeps the latest in view), in bigger type
- * when the box is tall; the shape has the rest.
- */
-function phoneLayout(w: number, h: number, rows: number): StageLayout {
-  const font = h >= 400 ? 30 : 24;
-  let n = Math.max(1, Math.min(rows, h >= 480 ? 4 : 3));
-  let workH = Math.round(n * ROW_EM * font + 12);
-  // A short box keeps two rows, so the shape and its labels (20 px and more) have room.
-  while (n > 1 && h - workH < (h < 360 ? 190 : 150)) {
-    n -= 1;
-    workH = Math.round(n * ROW_EM * font + 12);
-  }
-  return { side: false, k: 1, figW: w, figH: Math.max(90, h - workH), workW: w, workH, font };
-}
 
 /** The corners of the box that turn over onto a triangle, and the marks they leave behind. */
 const PIECE_FILL = 'color-mix(in srgb, var(--color-star) 55%, var(--color-card))';
@@ -140,12 +68,13 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
   /** The wide lesson stage (graph paper, an inked frame); narrower boxes keep the phone look. */
   const wide = boxW >= STAGE_FROM && boxH > 0;
   const workRows = scene.lines.filter((ln) => ln.work).length;
+  const hasCheck = scene.lines.some((ln) => ln.work?.kind === 'check');
   // Until the box is measured: a phone box of the column player's size.
   const roomW = boxW > 0 ? boxW : 340;
   const roomH = boxH > 0 ? boxH : compact ? 288 : 384;
   const sl = useMemo(
-    () => (wide ? stageLayout(roomW, roomH, scene.stage.w, scene.stage.h, workRows) : phoneLayout(roomW, roomH, workRows)),
-    [wide, roomW, roomH, scene.stage.w, scene.stage.h, workRows],
+    () => (wide ? stageLayout(roomW, roomH, scene.stage.w, scene.stage.h, workRows, hasCheck) : phoneLayout(roomW, roomH, workRows, hasCheck)),
+    [wide, roomW, roomH, scene.stage.w, scene.stage.h, workRows, hasCheck],
   );
   const workH = sl.workH;
   const base = sl.font;
@@ -866,7 +795,7 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
       <div key={l} data-row={l} className="py-[0.12em] pl-[0.35em]" style={{ visibility: reached ? 'visible' : 'hidden', opacity: reached ? fade : 0, transition: 'opacity 500ms' }}>
         {/* The check is named once, on its own line over its first row, in type a child can read. */}
         {l === firstCheck && (
-          <div className="font-sans font-extrabold leading-tight text-ink-muted" style={{ fontSize: 'max(20px, 0.55em)' }}>Check</div>
+          <div className="font-sans font-extrabold text-ink-muted" style={{ fontSize: 'max(20px, 0.55em)', lineHeight: CHECK_HEAD_LEADING }}>Check</div>
         )}
         <div className="flex items-center gap-[0.35em]">
         <span className="relative inline-flex items-center" data-rowbody="">
@@ -905,7 +834,8 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
         ? `relative min-w-0 shrink-0 overflow-hidden bg-card ${sl.side ? 'flex-1 border-l-2 border-ink' : 'border-t-2 border-ink'}`
         : 'relative shrink-0 overflow-hidden border-t-2 border-line bg-card'}
       style={{ height: workH }} aria-label={said || undefined}>
-      <div ref={listRef} className={`absolute inset-x-0 top-0 font-display text-ink ${wide ? 'px-3 pt-1.5' : 'px-2 pt-1'}`} style={{ fontSize: fontPx }}>
+      {/* Each row is ROW_EM of its type tall (./boardLayout.ts): its line, and its padding (py-[0.12em]). */}
+      <div ref={listRef} className={`absolute inset-x-0 top-0 font-display text-ink ${wide ? 'px-3 pt-1.5' : 'px-2 pt-1'}`} style={{ fontSize: fontPx, lineHeight: ROW_EM - ROW_PAD_EM }}>
         {rows}
       </div>
     </div>
