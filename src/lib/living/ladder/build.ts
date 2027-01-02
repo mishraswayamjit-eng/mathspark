@@ -10,6 +10,8 @@
  *               millilitres, or with some left over; ends on the key
  *   prelude     one change of unit (one or two tokens), or a mixed amount joined into the small
  *               unit; hands back to the lesson
+ *   Grade 4     buildJoinUp (a mixed amount in its big unit), buildSplit (a decimal amount as a
+ *               mixed one), buildConvert2 (two rungs, one step at a time); all end on the key
  */
 
 import * as R from '../build/rational';
@@ -188,6 +190,11 @@ export interface ContainersParams {
   route: 'perLitre' | 'share' | 'leftover';
   /** share and leftover: the lesson's simpler sum "a ÷ b" (zeros crossed off). */
   simpler?: [Q, Q];
+  /**
+   * Per litre, Grade 4: how the lesson counts every glass once it knows a litre's. 'times' (the
+   * default): "litres × glasses in a litre"; 'share': the millilitres shared out, "X ÷ g".
+   */
+  total?: 'times' | 'share';
   givens: number[];
 }
 
@@ -239,12 +246,21 @@ export function buildContainers(p: ContainersParams): LadderScene | null {
       card: { text: `1 litre fills ${k} ${gl(k)}`, value: R.q(k) },
       ledger: `${n(g)} × ${k} = 1000`,
     });
-    solve.push({
-      say: `${n(Lq)} litres, ${k} ${gl(k)} in each: ${n(Lq)} × ${k} is ${total} ${gl(total)}.`,
-      fill: { glasses: total, perLitre: true },
-      count: { text: `${total} ${gl(total)}`, value: R.q(total) },
-      ledger: `${n(Lq)} × ${k} = ${total}`,
-    });
+    if (p.total === 'share') {
+      solve.push({
+        say: `Share the ${n(X)} millilitres into ${glasses} of ${n(g)}: ${n(X)} ÷ ${n(g)} is ${total} ${gl(total)}. That is ${k} in each of the ${n(Lq)} litres.`,
+        fill: { glasses: total, perLitre: true },
+        count: { text: `${total} ${gl(total)}`, value: R.q(total) },
+        ledger: `${n(X)} ÷ ${n(g)} = ${total}`,
+      });
+    } else {
+      solve.push({
+        say: `${n(Lq)} litres, ${k} ${gl(k)} in each: ${n(Lq)} × ${k} is ${total} ${gl(total)}.`,
+        fill: { glasses: total, perLitre: true },
+        count: { text: `${total} ${gl(total)}`, value: R.q(total) },
+        ledger: `${n(Lq)} × ${k} = ${total}`,
+      });
+    }
     solve.push({ say: `So we can fill ${total} ${gl(total)}.`, ring: ['count'] });
     check.push({ say: `Check: ${total} ${gl(total)} of ${n(g)} millilitres make ${n(X)}, the whole ${p.container}.`, ledger: `${total} × ${n(g)} = ${n(X)}`, tick: true });
   } else {
@@ -451,6 +467,228 @@ export function buildJoin(p: JoinParams): LadderScene | null {
     shape: 'prelude',
     givens: p.givens,
     answer: { at: 'token:b', value: b, unit: p.small.unit },
+    lines: [{ kind: 'solve', frames: solve }, { kind: 'check', frames: check }],
+  };
+}
+
+// ── Grade 4: mixed amounts in one unit, and decimal amounts as mixed ones ────
+
+export interface JoinUpParams {
+  id: string;
+  big: { value: Q; unit: UnitId };
+  small: { value: Q; unit: UnitId };
+  givens: number[];
+}
+
+/**
+ * Grade 4: a mixed amount (18 kg 84 g) written in the big unit. The small part goes up one step
+ * (84 ÷ 1000 = 0.084) and joins the big part (18 + 0.084 = 18.084). Ends on the key.
+ */
+export function buildJoinUp(p: JoinUpParams): LadderScene | null {
+  const s = oneStep(p.big.unit, p.small.unit);
+  if (!s || s.up || !STEP_CHOICES.includes(s.f)) return null;
+  const { step, f, family } = s;
+  const F = R.q(f);
+  const a = p.big.value;
+  const c = p.small.value;
+  if (!tidy(a) || !tidy(c) || R.cmp(c, F) >= 0) return null;
+  const v = R.div(c, F);
+  const w = R.add(a, v);
+  const back = R.mul(w, F);
+  if (!tidy(v) || !tidy(w) || !tidy(back)) return null;
+  const L = LADDERS[family];
+  const big = L.rungs[step];
+  const small = L.rungs[step + 1];
+  const solve: LadderFrame[] = [
+    {
+      say: `Here is the ${LADDER_NAME[family]} ladder. We have ${saidUnit(a, p.big.unit)} and ${saidUnit(c, p.small.unit)}: one part on each step.`,
+      show: ['ladder'],
+      place: [{ id: 'a', rung: p.big.unit, value: a, col: 0 }, { id: 'c', rung: p.small.unit, value: c, col: 1 }],
+    },
+    {
+      say: `We want it all in ${big.said}. 1 ${big.saidOne} is ${f} ${small.said}. Up one step: ${n(c)} ÷ ${f} is ${n(v)}.`,
+      ask: factTurn(p.id, big, small, f, true),
+      fact: { text: stepFact(family, step), step },
+      note: `${n(c)} ÷ ${f}`,
+      move: { token: 'c', to: p.big.unit, op: '÷', factor: F, value: v },
+      ledger: `${n(c)} ÷ ${f} = ${n(v)}`,
+    },
+    {
+      say: `Now both parts are ${big.said}. ${n(a)} and ${n(v)} make ${saidUnit(w, p.big.unit)}.`,
+      join: { tokens: ['a', 'c'], into: { id: 'b', rung: p.big.unit, value: w, col: 0 } },
+      note: `${n(a)} + ${n(v)}`,
+      ledger: `${n(a)} + ${n(v)} = ${n(w)}`,
+      ring: ['token:b'],
+    },
+  ];
+  const check: LadderFrame[] = [{
+    say: `Check: back down the step, ${n(w)} × ${f} is ${saidUnit(back, p.small.unit)}. That is ${saidUnit(a, p.big.unit)} and ${saidUnit(c, p.small.unit)}, just what we had.`,
+    ledger: `${n(w)} × ${f} = ${n(back)}`,
+    tick: true,
+  }];
+  return {
+    ...sceneBase(p.id, `${n(a)} ${big.short} ${n(c)} ${small.short} in ${big.short}`, family),
+    shape: 'mixed',
+    givens: p.givens,
+    answer: { at: 'token:b', value: w, unit: p.big.unit },
+    lines: [{ kind: 'solve', frames: solve }, { kind: 'check', frames: check }],
+  };
+}
+
+export interface SplitParams {
+  id: string;
+  /** The decimal amount (2.5) in the big unit. */
+  value: Q;
+  big: UnitId;
+  small: UnitId;
+  givens: number[];
+}
+
+/**
+ * Grade 4: a decimal amount (2.5 kg) written as a mixed one. It splits into its whole units and
+ * the part left (2 + 0.5 = 2.5); the part goes down one step (0.5 × 1000 = 500). Ends on the key,
+ * "2 kg 500 g".
+ */
+export function buildSplit(p: SplitParams): LadderScene | null {
+  const s = oneStep(p.big, p.small);
+  if (!s || s.up || !STEP_CHOICES.includes(s.f)) return null;
+  const { step, f, family } = s;
+  const F = R.q(f);
+  const x = p.value;
+  if (!tidy(x)) return null;
+  const whole = R.q(Math.floor(R.toNumber(x)));
+  const part = R.sub(x, whole);
+  if (R.sign(whole) <= 0 || R.sign(part) <= 0 || R.cmp(part, R.ONE) >= 0) return null;
+  const small = R.mul(part, F);
+  if (!tidy(part) || !tidy(small)) return null;
+  const L = LADDERS[family];
+  const bigR = L.rungs[step];
+  const smallR = L.rungs[step + 1];
+  const solve: LadderFrame[] = [
+    {
+      say: `Here is the ${LADDER_NAME[family]} ladder. Our ${n(x)} is on the ${bigR.saidOne} step.`,
+      show: ['ladder'],
+      place: [{ id: 'a', rung: p.big, value: x, col: 0 }],
+    },
+    {
+      say: `${n(x)} ${bigR.said} is ${saidUnit(whole, p.big)} and ${n(part)} of a ${bigR.saidOne} more.`,
+      split: { token: 'a', into: [{ id: 'w', rung: p.big, value: whole, col: 0 }, { id: 'c', rung: p.big, value: part, col: 1 }] },
+      ledger: `${n(whole)} + ${n(part)} = ${n(x)}`,
+    },
+    {
+      say: `The ${n(part)} is less than 1 ${bigR.saidOne}, so we write it in ${smallR.said}. 1 ${bigR.saidOne} is ${f} ${smallR.said}. Down one step: ${n(part)} × ${f} is ${n(small)}.`,
+      ask: factTurn(p.id, bigR, smallR, f, false),
+      fact: { text: stepFact(family, step), step },
+      note: `${n(part)} × ${f}`,
+      move: { token: 'c', to: p.small, op: '×', factor: F, value: small },
+      ledger: `${n(part)} × ${f} = ${n(small)}`,
+    },
+    {
+      say: `So ${saidUnit(x, p.big)} is ${saidUnit(whole, p.big)} ${saidUnit(small, p.small)}.`,
+      ring: ['token:w', 'token:c'],
+    },
+  ];
+  const check: LadderFrame[] = [{
+    say: `Check: back up the step, ${n(small)} ÷ ${f} is ${n(part)}, and ${n(whole)} and ${n(part)} make ${n(x)}.`,
+    ledger: `${n(small)} ÷ ${f} = ${n(part)}`,
+    tick: true,
+  }];
+  return {
+    ...sceneBase(p.id, `${n(x)} ${bigR.short} in ${bigR.short} and ${smallR.short}`, family),
+    shape: 'mixed',
+    givens: p.givens,
+    answer: { at: 'token:c', value: small, unit: p.small },
+    lines: [{ kind: 'solve', frames: solve }, { kind: 'check', frames: check }],
+  };
+}
+
+export interface Convert2Params {
+  id: string;
+  from: UnitId;
+  to: UnitId;
+  value: Q;
+  givens: number[];
+}
+
+/** A unit as a card writes it: "cm", "7200 seconds" (the time and capacity rungs are words). */
+function cardUnit(v: Q, u: UnitId): string {
+  const r = rungOf(u);
+  return /^[a-z]{1,2}$/.test(r.short) ? r.short : R.isOne(v) ? r.saidOne : r.said;
+}
+
+/**
+ * Grade 4: a conversion two rungs apart (2 hours = ? seconds), one step at a time, as the lesson
+ * writes it: "2 × 60 = 120", then "120 × 60 = 7200". Ends on the key.
+ */
+export function buildConvert2(p: Convert2Params): LadderScene | null {
+  const a = rungIndex(p.from);
+  const b = rungIndex(p.to);
+  if (familyOf(p.from) !== familyOf(p.to) || Math.abs(a - b) !== 2) return null;
+  const family = familyOf(p.from);
+  const L = LADDERS[family];
+  const mid = L.rungs[(a + b) / 2].unit;
+  const s1 = oneStep(p.from, mid);
+  const s2 = oneStep(mid, p.to);
+  if (!s1 || !s2 || s1.up !== s2.up || !tidy(p.value)) return null;
+  const up = s1.up;
+  const op = up ? '÷' : '×';
+  const N = p.value;
+  const F1 = R.q(s1.f);
+  const F2 = R.q(s2.f);
+  const M1 = up ? R.div(N, F1) : R.mul(N, F1);
+  const M2 = up ? R.div(M1, F2) : R.mul(M1, F2);
+  if (!tidy(M1) || !tidy(M2)) return null;
+  const fromR = rungOf(p.from);
+  const midR = rungOf(mid);
+  const toR = rungOf(p.to);
+  const stepSay = (big: { saidOne: string }, small: { said: string }, f: number) => `1 ${big.saidOne} is ${f} ${small.said}.`;
+  const ask = up
+    ? turn(p.id, `${cap(toR.said)} are bigger. Will the number of ${toR.said} be bigger or smaller than ${n(N)}?`, ['Smaller', 'Bigger'],
+      `A ${toR.saidOne} is a big unit. We need fewer of them, not more.`)
+    : turn(p.id, `${cap(toR.said)} are smaller. Will the number of ${toR.said} be bigger or smaller than ${n(N)}?`, ['Bigger', 'Smaller'],
+      `A ${toR.saidOne} is a small unit. We need more of them, not fewer.`);
+  const big1 = up ? midR : fromR;
+  const small1 = up ? fromR : midR;
+  const big2 = up ? toR : midR;
+  const small2 = up ? midR : toR;
+  const solve: LadderFrame[] = [
+    {
+      say: `Here is the ${LADDER_NAME[family]} ladder. Big units at the top, small ones at the bottom. Our ${n(N)} is on the ${fromR.saidOne} step.`,
+      show: ['ladder'],
+      place: [{ id: 'a', rung: p.from, value: N, col: 0 }],
+    },
+    { say: `We go ${up ? 'up' : 'down'} two steps, one at a time. ${up ? 'Bigger units, so fewer of them.' : 'Smaller units, so more of them.'}`, ask },
+    {
+      say: `${stepSay(big1, small1, s1.f)} ${up ? 'Up' : 'Down'} one step: ${n(N)} ${op} ${s1.f} is ${n(M1)} ${midR.said}.`,
+      fact: { text: stepFact(family, s1.step), step: s1.step },
+      note: `${n(N)} ${op} ${s1.f}`,
+      move: { token: 'a', to: mid, op, factor: F1, value: M1 },
+      ledger: `${n(N)} ${op} ${s1.f} = ${n(M1)}`,
+    },
+    {
+      say: `${stepSay(big2, small2, s2.f)} ${up ? 'Up' : 'Down'} one more step: ${n(M1)} ${op} ${s2.f} is ${n(M2)}.`,
+      fact: { text: stepFact(family, s2.step), step: s2.step },
+      note: `${n(M1)} ${op} ${s2.f}`,
+      move: { token: 'a', to: p.to, op, factor: F2, value: M2 },
+      ledger: `${n(M1)} ${op} ${s2.f} = ${n(M2)}`,
+    },
+    {
+      say: `So ${saidUnit(N, p.from)} is the same ${L.measure} as ${saidUnit(M2, p.to)}.`,
+      card: { text: `${n(N)} ${cardUnit(N, p.from)} = ${n(M2)} ${cardUnit(M2, p.to)}`, value: M2 },
+      ring: ['card'],
+    },
+  ];
+  const back = up ? '×' : '÷';
+  const check: LadderFrame[] = [{
+    say: `Check: back ${up ? 'down' : 'up'} the steps, ${n(M2)} ${back} ${s2.f} is ${n(M1)}, and ${n(M1)} ${back} ${s1.f} is ${n(N)}, just where we started.`,
+    ledger: `${n(M2)} ${back} ${s2.f} = ${n(M1)}`,
+    tick: true,
+  }];
+  return {
+    ...sceneBase(p.id, `${n(N)} ${fromR.short} in ${toR.short}`, family),
+    shape: 'convert',
+    givens: p.givens,
+    answer: { at: 'card', value: M2, unit: p.to },
     lines: [{ kind: 'solve', frames: solve }, { kind: 'check', frames: check }],
   };
 }

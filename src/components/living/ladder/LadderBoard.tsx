@@ -252,6 +252,17 @@ export default function LadderBoard({ scene, cursor, cursorKey, animate, reduced
       }
       t += 0.55;
     }
+    if (f.split) {
+      // Grade 4: the two parts slide out of the token's column.
+      const from = prev.tokens.get(f.split.token);
+      for (const p of f.split.into) {
+        const el = q(`[data-token="${p.id}"]`);
+        if (!el || !from) continue;
+        const dx = (layout.cols[from.col] ?? 0) - (layout.cols[p.col] ?? 0);
+        track(gsap.fromTo(el, { x: dx, scale: 0.8, opacity: 0.4 }, { x: 0, scale: 1, opacity: 1, duration: 0.55, delay: t, ease: 'back.out(1.6)' }));
+      }
+      t += 0.55;
+    }
     if (f.group) {
       const blocks = qa('[data-part="block"]');
       track(gsap.fromTo(blocks, { opacity: 0.3 }, { opacity: 1, duration: 0.35, delay: t, stagger: 0.06 }));
