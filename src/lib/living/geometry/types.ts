@@ -131,7 +131,8 @@ export interface GeoFrame extends BaseFrame {
    * Where a newly shown number comes from: a measure on the stage ('stage:<id>'), a token
    * of the working ('L<n>:<id>'), a constant the scene's rule declares ('rule'), or how many
    * equal parts a wedge on show is cut into ('parts:<wedge>', or 'parts' for all of them). The
-   * number after "=" on a working line may be worked out (an empty list).
+   * number after "=" on a working line may be worked out (an empty list). On a 'then' row only, a
+   * number the question states ('given') or a constant of `then.rules` ('rule').
    */
   from?: Record<string, string[]>;
   /** Ring this line: the answer. */
@@ -147,9 +148,13 @@ export type WTok =
   | { id: string; t: 'open' }
   | { id: string; t: 'close' };
 
-/** One row of working. calc: works something out. check: confirms it against what we knew. */
+/**
+ * One row of working. calc: works something out. check: confirms it against what we knew.
+ * then (Grade 4, ./thenRows.ts): after the check, the question goes on from what the stage found,
+ * one of the lesson's own lines at a time ("3 × 202 = 606").
+ */
 export interface WorkRow {
-  kind: 'calc' | 'check';
+  kind: 'calc' | 'check' | 'then';
   /** The row written out (the checks compare it with the tokens). */
   text: string;
   tokens: WTok[];
@@ -363,7 +368,10 @@ export type GeoKind = 'angles' | 'angleSum' | 'rectArea' | 'rectPerimeter' | 'tr
   /** A circle: the area, 22/7 of the square on the radius. */
   | 'circleArea'
   /** A circle: the diameter (and radius) back from the circumference. */
-  | 'circleBack';
+  | 'circleBack'
+  // ── Grade 4 (./buildG4RectBack.ts) ──
+  /** A rectangle: the side it does not give, back from its area and the side it gives. */
+  | 'rectBack';
 
 export interface GeoScene extends SceneBase {
   board: 'geometry';
@@ -379,4 +387,22 @@ export interface GeoScene extends SceneBase {
   rules: number[];
   /** What the scene works out, and the measure that shows it. */
   result: { measure: string; value: Q; family: Family; unit: Unit };
+  /** Grade 4 only: the rows that go on past the stage's result (./thenRows.ts). */
+  then?: GeoThen;
+}
+
+/**
+ * Grade 4: the question goes on past what the stage works out (a cost, rounds of a park, a wire bent
+ * again). After the stage's check, 'then' rows carry on with the lesson's own lines, each
+ * "a op b = c" from what is already worked out, a number the question states or a constant of a
+ * fact the question names; then the lesson takes over where it writes `value` (./thenRows.ts, truth
+ * rules in ./thenChecks.ts).
+ */
+export interface GeoThen {
+  /** Numbers the question states (its given lines): a row going on may bring one in ('given'). */
+  stated: Q[];
+  /** Constants of facts the question names (4 sides of a square, 1000 m in a km): a row may bring one in ('rule'). */
+  rules: number[];
+  /** What the last row works out, where the lesson takes over. */
+  value: Q;
 }

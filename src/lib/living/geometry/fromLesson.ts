@@ -32,6 +32,8 @@ import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { buildGeoScene } from './build';
 import { geometryProblems } from './checks';
 import { g4FromLesson, type GeoReader } from './fromLessonG4';
+import { g4RectSideFromArea, g4SideFromPerimeter } from './fromLessonG4Side';
+import { g4Continued } from './fromLessonG4Then';
 import { moreFromLesson } from './fromLessonMore';
 import { round2FromLesson } from './fromLessonRound2';
 import { round3FromLesson } from './fromLessonRound3';
@@ -69,7 +71,15 @@ export function geometryFromLesson(
   // others serves, so no scene served before changes.
   // `accept` is given for Grade 4 questions only (src/lib/living/registry.ts): a reader's lesson it
   // refuses is passed over and the next reader asked. Without it (Grade 5) nothing changes.
-  return g5Readers(questionId, beats, correctOptionText, accept) ?? g4FromLesson(questionId, beats, correctOptionText, READERS, accept);
+  // Last of all, Grade 4 only (./fromLessonG4Then.ts): a lesson the gate refused for handing back
+  // after one step goes on with the lesson's own next lines; then (./fromLessonG4Side.ts) a side of
+  // a triangle back from the perimeter the question states, the two ways Grade 4 lessons work it,
+  // and a rectangle's other side back from its area.
+  return g5Readers(questionId, beats, correctOptionText, accept)
+    ?? g4FromLesson(questionId, beats, correctOptionText, READERS, accept)
+    ?? g4Continued(questionId, beats, correctOptionText, READERS, accept)
+    ?? g4SideFromPerimeter(questionId, beats, correctOptionText, accept)
+    ?? g4RectSideFromArea(questionId, beats, correctOptionText, accept);
 }
 
 const READERS: GeoReader[] = [

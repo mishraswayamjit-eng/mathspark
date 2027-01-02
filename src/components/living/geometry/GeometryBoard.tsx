@@ -786,6 +786,8 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
   // The working.
   const rows: ReactNode[] = [];
   const firstCheck = scene.lines.findIndex((ln) => ln.work?.kind === 'check');
+  // Grade 4: the rows that go on past the stage's result, after its check, are named once too.
+  const firstThen = scene.lines.findIndex((ln) => ln.work?.kind === 'then');
   scene.lines.forEach((line, l) => {
     if (!line.work) return;
     const reached = l <= state.line;
@@ -796,6 +798,9 @@ export default function GeometryBoard({ scene, cursor, cursorKey, animate, reduc
         {/* The check is named once, on its own line over its first row, in type a child can read. */}
         {l === firstCheck && (
           <div className="font-sans font-extrabold text-ink-muted" style={{ fontSize: 'max(20px, 0.55em)', lineHeight: CHECK_HEAD_LEADING }}>Check</div>
+        )}
+        {l === firstThen && (
+          <div className="font-sans font-extrabold text-ink-muted" style={{ fontSize: 'max(20px, 0.55em)', lineHeight: CHECK_HEAD_LEADING }}>Then</div>
         )}
         <div className="flex items-center gap-[0.35em]">
         <span className="relative inline-flex items-center" data-rowbody="">

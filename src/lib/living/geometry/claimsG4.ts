@@ -16,6 +16,7 @@ export const NEEDS_G4: Partial<Record<GeoKind, Claim['kind'][]>> = {
   circleRim: ['circle'],
   circleArea: ['circle'],
   circleBack: ['circle'],
+  rectBack: ['sides'],
 };
 
 const PI = q(22, 7);
