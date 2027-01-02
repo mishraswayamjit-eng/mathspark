@@ -163,7 +163,12 @@ function pickTarget(trip: Trip, keyed: Keyed): Pick | null {
   const D = legs.reduce((s, l) => R.add(s, l.dist as Q), R.ZERO);
   const avg = R.div(D, T);
   const u = trip.units;
-  if (keyed.kind === 'clock') return single ? null : { target: { kind: 'total-time' }, minutes: false, handBack: true };
+  if (keyed.kind === 'clock') {
+    if (!single) return { target: { kind: 'total-time' }, minutes: false, handBack: true };
+    // One leg whose time the scene works out (distance ÷ speed): the lesson adds it on to the start itself.
+    const l = legs[0];
+    return l.kind === 'move' && !l.timeGiven && l.speedGiven ? { target: { kind: 'leg-time', leg: 0 }, minutes: false, handBack: true } : null;
+  }
   if (keyed.kind === 'time') {
     const v = R.div(keyed.seconds, R.q(SECONDS[u.time]));
     const minutes = keyed.minutesOnly && u.time === 'h';
@@ -180,11 +185,27 @@ function pickTarget(trip: Trip, keyed: Keyed): Pick | null {
     return R.eq(keyed.v, avg) ? { target: { kind: 'leg-speed', leg: 0 }, minutes: false, handBack: false } : null;
   }
   if (keyed.kind === 'dist') {
+    // "540 m in 6 minutes; how many km in one hour?": the scene finds the hour's metres at the sample's
+    // speed, and the lesson itself changes them into kilometres.
+    if (single && trip.sample && u.dist === 'm' && keyed.unit === 'km' && legs[0].distFrom === 'computed' && R.eq(R.mul(keyed.v, R.q(1000)), D)) {
+      return { target: { kind: 'leg-dist', leg: 0 }, minutes: false, handBack: true };
+    }
     if (keyed.unit !== u.dist) return null;
     if (single) {
       const l = legs[0];
+      // "How many metres in one second?" after a change of unit alone: the scene finds the speed in
+      // metres per second, and the lesson itself says that is the metres covered in one second.
+      // (Followed for one hour in hours, the hour's road is the answer itself: rung below, no hand-back.)
+      if (trip.pure && trip.conv && u.time !== 'h' && l.speed && R.eq(keyed.v, l.speed as Q) && !R.eq(keyed.v, D)) {
+        return { target: { kind: 'leg-speed', leg: 0 }, minutes: false, handBack: true };
+      }
       if (trip.asks === 'piece' && l.time && (l.time as Q).d === 1 && R.eq(keyed.v, R.div(D, l.time as Q))) {
         return { target: { kind: 'piece', leg: 0 }, minutes: false, handBack: false };
+      }
+      // A train crossing a tunnel whose length is asked: the scene finds how far the train moves,
+      // and the lesson itself takes the train's own length away.
+      if (trip.cross?.find === 'other' && l.distFrom === 'computed' && R.eq(keyed.v, trip.cross.other)) {
+        return { target: { kind: 'leg-dist', leg: 0 }, minutes: false, handBack: true };
       }
       return R.eq(keyed.v, D) && l.distFrom === 'computed' ? { target: { kind: 'leg-dist', leg: 0 }, minutes: false, handBack: false } : null;
     }
@@ -197,8 +218,20 @@ function pickTarget(trip: Trip, keyed: Keyed): Pick | null {
   return null;
 }
 
-/** Two movers: the keyed answer as the meeting time, the whole time, or how far one went. */
-function pickPair(trip: PairTrip, keyed: Keyed): PairTarget | null {
+/**
+ * Two movers: the keyed answer as the meeting time, the whole time, or how far one went. A clock
+ * time ("They meet at 8:45 am") is the meeting time, which the lesson's own ending adds on to the start.
+ */
+function pickPair(trip: PairTrip, keyed: Keyed): { target: PairTarget; handBack: boolean } | null {
+  if (keyed.kind === 'clock') {
+    const pair = pairOf(trip);
+    return pair && !trip.back ? { target: { kind: 'meet-time' }, handBack: true } : null;
+  }
+  const target = pickPairValue(trip, keyed);
+  return target ? { target, handBack: false } : null;
+}
+
+function pickPairValue(trip: PairTrip, keyed: Keyed): PairTarget | null {
   const pair = pairOf(trip);
   if (!pair) return null;
   const u = trip.units;
@@ -289,10 +322,11 @@ function attempt(
     handBack = pick.handBack;
     build = (givens) => buildJourney({ id: questionId, trip, target: pick.target, givens, minutes: pick.minutes });
   } else if (pairTrip) {
-    const target = pickPair(pairTrip, keyed);
-    if (!target) { why(`the keyed answer "${correctOptionText}" is not a value of these two movers`); return null; }
+    const picked = pickPair(pairTrip, keyed);
+    if (!picked) { why(`the keyed answer "${correctOptionText}" is not a value of these two movers`); return null; }
     units = pairTrip.units;
-    build = (givens) => buildPair(questionId, pairTrip, target, givens);
+    handBack = picked.handBack;
+    build = (givens) => buildPair(questionId, pairTrip, picked.target, givens);
   } else {
     why(`the story is not a trip this board reads: ${story.map((w) => w.text).join(' / ')}`);
     return null;
@@ -355,14 +389,15 @@ function attempt(
   if (!handBack) {
     lesson = assembleLesson(beats, scene, start);
   } else {
-    // The lesson's own ending takes it from the total time to the clock time.
+    // The lesson's own ending takes it from the scene's value (a time, or a distance) to the answer.
     const T = scene.answer.value;
-    const hm = hoursMinutesText(T);
+    const isTime = scene.answer.at.startsWith('time:') || scene.answer.at === 'total:time';
+    const hm = isTime ? hoursMinutesText(T) : null;
     const reached = all.find((w) => {
       if (w.beat < start.beat) return false;
       if (!w.label) {
         const r = resultOf(w.text);
-        return r !== null && timeForms(T, units.time).slice(0, 2).some((v) => R.eq(v, r));
+        return r !== null && (isTime ? timeForms(T, units.time).slice(0, 2) : [T]).some((v) => R.eq(v, r));
       }
       return hm !== null && new RegExp(`=\\s*${hm}\\s*$`).test(normaliseTime(w.text));
     });
