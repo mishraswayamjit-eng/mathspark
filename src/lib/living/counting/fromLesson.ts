@@ -26,12 +26,13 @@
 
 import type { BoardOp, TeachBeat } from '@/lib/teach/types';
 import { answeredAt, assembleLesson, keyedIs, writesOf, type LivingLesson, type Written } from '../lessonParts';
-import { buildCountScene, type CountInput } from './build';
+import { buildCountScene, type CountInput, type PairsInput } from './build';
 import { MAX_LIST as RANGE_LIST } from './build/range';
 import { MAX_LIST as SLOTS_LIST } from './build/slots';
 import { bandsFor } from './build/pages';
 import { countProblems } from './checks';
 import { isPrime, numbersFor, rangeTerms } from './enumerate';
+import { isGrade4Question } from '../expr/grade4';
 import type { CountScene, RangeRule, SlotsDef } from './types';
 
 /** The chapters the counting board serves. */
@@ -450,7 +451,157 @@ function readLessonG4(
     const beat = work ? Math.min(ask, work.beat) : ask;
     return multiplesRead(id, { from: 10, to: 99, inclusive: true, wording: 'digits', k: Number(m[1]) }, writes, lists, { beat, op: 0 });
   }
+  // Pairs (Release 4.3): Grade 4 questions only, so no Grade 5 lesson in this chapter is read this way.
+  if (isGrade4Question(id)) return readPairsG4(id, beats, answered, given, writes);
   return null;
+}
+
+// ── Pairs: handshakes, matches, lines joining points (Grade 4) ─────────────
+
+/** "8 in all. Each pair meets once. How many pairs?" */
+const PAIRS_ALL = /^(\d+) in all\. Each pair meets once\. How many pairs\?$/;
+/** "Points A to H on a circle. Join every pair." */
+const PAIRS_POINTS_NAMED = /^Points ([A-Z]) to ([A-Z]) on a circle\. Join every pair\.$/;
+/** "5 points on a circle. How many chords?" */
+const PAIRS_CHORDS = /^(\d+) points on a circle\. How many chords\?$/;
+/** "10 points on a circle, every pair joined. Lines?" */
+const PAIRS_LINES = /^(\d+) points on a circle, every pair joined\. Lines\?$/;
+/** "A, B, C, D. 2 games with every other. Total?" */
+const PAIRS_GAMES = /^([A-Z](?:, [A-Z])+)\. (\d) games with every other\. Total\?$/;
+/** "4 flavours: M, C, V, S. Pairs of 2 different ones?" */
+const PAIRS_FLAVOURS = /^(\d+) flavours: ([A-Z](?:, [A-Z])+)\. Pairs of 2 different ones\?$/;
+
+/** What the answer line counts, one and many, and what the dots are then. */
+const PAIR_NOUNS: Record<string, { line: [string, string]; dot: [string, string] }> = {
+  handshakes: { line: ['handshake', 'handshakes'], dot: ['person', 'people'] },
+  matches: { line: ['match', 'matches'], dot: ['team', 'teams'] },
+  lines: { line: ['line', 'lines'], dot: ['point', 'points'] },
+  chords: { line: ['chord', 'chords'], dot: ['point', 'points'] },
+  segments: { line: ['segment', 'segments'], dot: ['point', 'points'] },
+  pairs: { line: ['pair', 'pairs'], dot: ['flavour', 'flavours'] },
+  games: { line: ['line', 'lines'], dot: ['player', 'players'] },
+};
+
+const LETTERS = 'ABCDEFGHIJ';
+
+/**
+ * How many pairs a group makes, worked the lesson's way: the first one meets each of the others,
+ * the second one each after it, and so on down to 1; the new ones are added (then, when each pair
+ * plays two games, multiplied by 2), and checked as n × (n − 1), halved. Read only when every
+ * maths line the lesson writes before its answer is one of those, in that order, and its labels
+ * ("First: 7 new pairs", "From B: 6", "AB  AC  AD") agree with the dots.
+ */
+function readPairsG4(
+  id: string,
+  beats: TeachBeat[],
+  answered: number,
+  given: { beat: number; op: number; text: string },
+  writes: Written[],
+): Read | null {
+  const text = given.text;
+  let n = 0;
+  let names: string[] | undefined;
+  let times = 1;
+  let m: RegExpExecArray | null;
+  if ((m = PAIRS_ALL.exec(text)) || (m = PAIRS_CHORDS.exec(text)) || (m = PAIRS_LINES.exec(text))) n = Number(m[1]);
+  else if ((m = PAIRS_POINTS_NAMED.exec(text))) {
+    const a = LETTERS.indexOf(m[1]);
+    const b = LETTERS.indexOf(m[2]);
+    if (a !== 0 || b < 0) return null;
+    n = b + 1;
+    names = LETTERS.slice(0, n).split('');
+  } else if ((m = PAIRS_GAMES.exec(text))) {
+    names = m[1].split(', ');
+    n = names.length;
+    times = Number(m[2]);
+  } else if ((m = PAIRS_FLAVOURS.exec(text))) {
+    names = m[2].split(', ');
+    n = Number(m[1]);
+    if (names.length !== n) return null;
+  } else return null;
+  if (n < 4 || n > 10 || (times !== 1 && times !== 2)) return null;
+  const fans = Array.from({ length: n - 1 }, (_, i) => n - 1 - i);
+  const pairs = (n * (n - 1)) / 2;
+  const total = pairs * times;
+
+  // The answer line names what is counted: "28 handshakes", "12 games".
+  const answer = writes.find((w) => w.beat === answered && w.label);
+  const am = answer ? /^(\d+) ([a-z]+)$/.exec(norm(answer.text)) : null;
+  const nouns = am ? PAIR_NOUNS[am[2]] : undefined;
+  if (!am || !nouns || Number(am[1]) !== total) return null;
+  if ((am[2] === 'games') !== (times === 2)) return null;
+
+  // Labels that name the dots must agree: "From A: 7" (A is the first dot), "AB  AC  AD".
+  const labels = writes.filter((w) => w.label && w.beat > given.beat && w.beat <= answered).map((w) => norm(w.text));
+  const from: Array<[string, number]> = [];
+  for (const l of labels) for (const f of Array.from(l.matchAll(/From ([A-Z]): (\d+)/g))) from.push([f[1], Number(f[2])]);
+  if (from.length > 0) {
+    if (!names) {
+      // "Let's name the points A, B, C, D and E": the letters run from A.
+      if (!from.every(([x], i) => x === LETTERS[i])) return null;
+      names = LETTERS.slice(0, n).split('');
+    }
+    for (const [x, k] of from) {
+      const i = names.indexOf(x);
+      if (i < 0 || k !== n - 1 - i) return null;
+    }
+  }
+  for (const l of labels) {
+    const first = /^First(?: point)?: (\d+)(?: new)? (?:pairs|lines)$/.exec(l);
+    if (first && Number(first[1]) !== fans[0]) return null;
+    if (/^[A-Z]{2}(?: {1,2}[A-Z]{2})*$/.test(l)) {
+      if (!names) return null;
+      for (const pr of l.split(/ +/)) {
+        const i = names.indexOf(pr[0]);
+        const j = names.indexOf(pr[1]);
+        if (i < 0 || j <= i) return null;
+      }
+    }
+  }
+
+  // Every maths line the lesson writes (before its answer, and its check after) is one of ours, in order.
+  const sumText = `${fans.join(' + ')} = ${pairs}`;
+  const gamesTexts = [`${pairs} × ${times} = ${total}`, `${times} × ${pairs} = ${total}`];
+  const twoA = `${n} × ${n - 1} = ${n * (n - 1)}`;
+  const twoB = `${n * (n - 1)} ÷ 2 = ${pairs}`;
+  const one = `${n} × ${n - 1} ÷ 2 = ${pairs}`;
+  const maths = writes.filter((w) => !w.label && w.beat > given.beat).map((w) => ({ beat: w.beat, text: norm(w.text) }));
+  const order: string[] = [];
+  for (const w of maths) {
+    if (w.text === sumText) order.push('sum');
+    else if (times === 2 && gamesTexts.includes(w.text)) order.push(w.text === gamesTexts[0] ? 'games' : 'games-first');
+    else if (w.text === twoA) order.push('twoA');
+    else if (w.text === twoB) order.push('twoB');
+    else if (w.text === one) order.push('one');
+    else return null;
+  }
+  const sumAt = maths.findIndex((w) => w.text === sumText);
+  if (sumAt < 0 || maths[sumAt].beat >= answered) return null;
+  const checks = order.filter((x) => x === 'twoA' || x === 'twoB' || x === 'one');
+  const check: 'two' | 'one' = checks.includes('one') ? 'one' : 'two';
+  if (checks.length > 0 && !(check === 'one' ? checks.join() === 'one' : checks.join() === 'twoA,twoB')) return null;
+  // The order: the sum, then the games, then the check (the scene's order).
+  const rank = (x: string) => (x === 'sum' ? 0 : x.startsWith('games') ? 1 : 2);
+  for (let i = 1; i < order.length; i++) if (rank(order[i]) < rank(order[i - 1])) return null;
+  const gamesAt = order.findIndex((x) => x.startsWith('games'));
+  if (times === 2 && (gamesAt < 0 || maths[gamesAt].beat >= answered)) return null;
+
+  const input: PairsInput = {
+    id,
+    shape: 'pairs',
+    n,
+    times,
+    dot: { one: nouns.dot[0], many: nouns.dot[1] },
+    line: { one: nouns.line[0], many: nouns.line[1] },
+    check,
+  };
+  if (names) input.names = names;
+  if (times === 2) {
+    input.game = { one: 'game', many: 'games' };
+    input.timesOrder = order[gamesAt] === 'games-first' ? 'times-first' : 'pairs-first';
+  }
+  // The scene takes over from the lesson's first step after the question.
+  return { input, start: { beat: given.beat + 1, op: 0 }, agrees: (s) => s.answer === total };
 }
 
 /**
