@@ -1220,6 +1220,709 @@
    "The next perfect-square year is 91 years after 2025."
   ]
  },
+ "G4B_SQUARES_001": {
+  "q": "What is the square of 43?",
+  "options": [
+   "1849",
+   "1609",
+   "86",
+   "1892"
+  ],
+  "hints": [
+   "The square of a number is the number times itself.",
+   "Split one 43 into 40 and 3, multiply each part, then add.",
+   "A similar one: 23 times 23 equals 23 times 20 plus 23 times 3 equals 460 plus 69 equals 529."
+  ],
+  "steps": [
+   "43 times 43 equals 43 times 40 plus 43 times 3.",
+   "1720 plus 129 equals 1849.",
+   "So the square of 43 is 1849."
+  ]
+ },
+ "G4B_SQUARES_002": {
+  "q": "What is the square of 48?",
+  "options": [
+   "1664",
+   "96",
+   "2304",
+   "2352"
+  ],
+  "hints": [
+   "The square of a number is the number times itself.",
+   "Split one 48 into 40 and 8, multiply each part, then add.",
+   "A similar one: 23 times 23 equals 23 times 20 plus 23 times 3 equals 460 plus 69 equals 529."
+  ],
+  "steps": [
+   "48 times 48 equals 48 times 40 plus 48 times 8.",
+   "1920 plus 384 equals 2304.",
+   "So the square of 48 is 2304."
+  ]
+ },
+ "G4B_SQUARES_003": {
+  "q": "Find the square of 56.",
+  "options": [
+   "2536",
+   "112",
+   "3136",
+   "3192"
+  ],
+  "hints": [
+   "The square of a number is the number times itself.",
+   "Split one 56 into 50 and 6, multiply each part, then add.",
+   "A similar one: 23 times 23 equals 23 times 20 plus 23 times 3 equals 460 plus 69 equals 529."
+  ],
+  "steps": [
+   "56 times 56 equals 56 times 50 plus 56 times 6.",
+   "2800 plus 336 equals 3136.",
+   "So the square of 56 is 3136."
+  ]
+ },
+ "G4B_SQUARES_004": {
+  "q": "Find the square of 73.",
+  "options": [
+   "4909",
+   "5329",
+   "146",
+   "5402"
+  ],
+  "hints": [
+   "The square of a number is the number times itself.",
+   "Split one 73 into 70 and 3, multiply each part, then add.",
+   "A similar one: 23 times 23 equals 23 times 20 plus 23 times 3 equals 460 plus 69 equals 529."
+  ],
+  "steps": [
+   "73 times 73 equals 73 times 70 plus 73 times 3.",
+   "5110 plus 219 equals 5329.",
+   "So the square of 73 is 5329."
+  ]
+ },
+ "G4B_SQUARES_005": {
+  "q": "What is the square root of 1764?",
+  "options": [
+   "48",
+   "882",
+   "42",
+   "40"
+  ],
+  "hints": [
+   "Find two tens whose squares are just below and just above 1764.",
+   "Look at the last digit of 1764: it tells you the last digit of the root.",
+   "A similar one: 1369 lies between 900 and 1600, ends in 9, and 37 times 37 equals 1369."
+  ],
+  "steps": [
+   "40 times 40 equals 1600 and 50 times 50 equals 2500, so the root is between 40 and 50.",
+   "1764 ends in 4, so the root ends in 2 or 8.",
+   "42 times 42 equals 1764, so the square root is 42."
+  ]
+ },
+ "G4B_SQUARES_006": {
+  "q": "What is the square root of 2809?",
+  "options": [
+   "57",
+   "50",
+   "53",
+   "55"
+  ],
+  "hints": [
+   "Find two tens whose squares are just below and just above 2809.",
+   "Look at the last digit of 2809: it tells you the last digit of the root.",
+   "A similar one: 1369 lies between 900 and 1600, ends in 9, and 37 times 37 equals 1369."
+  ],
+  "steps": [
+   "50 times 50 equals 2500 and 60 times 60 equals 3600, so the root is between 50 and 60.",
+   "2809 ends in 9, so the root ends in 3 or 7.",
+   "53 times 53 equals 2809, so the square root is 53."
+  ]
+ },
+ "G4B_SQUARES_007": {
+  "q": "Find the square root of 3136.",
+  "options": [
+   "54",
+   "1568",
+   "50",
+   "56"
+  ],
+  "hints": [
+   "Find two tens whose squares are just below and just above 3136.",
+   "Look at the last digit of 3136: it tells you the last digit of the root.",
+   "A similar one: 1369 lies between 900 and 1600, ends in 9, and 37 times 37 equals 1369."
+  ],
+  "steps": [
+   "50 times 50 equals 2500 and 60 times 60 equals 3600, so the root is between 50 and 60.",
+   "3136 ends in 6, so the root ends in 4 or 6.",
+   "56 times 56 equals 3136, so the square root is 56."
+  ]
+ },
+ "G4B_SQUARES_008": {
+  "q": "Find the square root of 7569.",
+  "options": [
+   "83",
+   "87",
+   "80",
+   "89"
+  ],
+  "hints": [
+   "Find two tens whose squares are just below and just above 7569.",
+   "Look at the last digit of 7569: it tells you the last digit of the root.",
+   "A similar one: 1369 lies between 900 and 1600, ends in 9, and 37 times 37 equals 1369."
+  ],
+  "steps": [
+   "80 times 80 equals 6400 and 90 times 90 equals 8100, so the root is between 80 and 90.",
+   "7569 ends in 9, so the root ends in 3 or 7.",
+   "87 times 87 equals 7569, so the square root is 87."
+  ]
+ },
+ "G4B_SQUARES_009": {
+  "q": "What is the least number that must be added to 850 to make it a perfect square?",
+  "options": [
+   "9",
+   "30",
+   "111",
+   "50"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 850.",
+   "The number to add is the gap up to the next square.",
+   "A similar one: 620 lies between 24 times 24 equals 576 and 25 times 25 equals 625."
+  ],
+  "steps": [
+   "29 times 29 equals 841 and 30 times 30 equals 900.",
+   "850 lies between them.",
+   "900 minus 850 equals 50."
+  ]
+ },
+ "G4B_SQUARES_010": {
+  "q": "Which smallest number should be added to 1400 so that the result is a square number?",
+  "options": [
+   "31",
+   "38",
+   "44",
+   "121"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 1400.",
+   "The number to add is the gap up to the next square.",
+   "A similar one: 620 lies between 24 times 24 equals 576 and 25 times 25 equals 625."
+  ],
+  "steps": [
+   "37 times 37 equals 1369 and 38 times 38 equals 1444.",
+   "1400 lies between them.",
+   "1444 minus 1400 equals 44."
+  ]
+ },
+ "G4B_SQUARES_011": {
+  "q": "What is the least number that must be added to 2000 to make it a perfect square?",
+  "options": [
+   "64",
+   "25",
+   "45",
+   "116"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 2000.",
+   "The number to add is the gap up to the next square.",
+   "A similar one: 1700 lies between 41 times 41 equals 1681 and 42 times 42 equals 1764."
+  ],
+  "steps": [
+   "44 times 44 equals 1936 and 45 times 45 equals 2025.",
+   "2000 lies between them.",
+   "2025 minus 2000 equals 25."
+  ]
+ },
+ "G4B_SQUARES_012": {
+  "q": "Which smallest number should be added to 3500 so that the result is a square number?",
+  "options": [
+   "100",
+   "19",
+   "60",
+   "221"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 3500.",
+   "The number to add is the gap up to the next square.",
+   "A similar one: 620 lies between 24 times 24 equals 576 and 25 times 25 equals 625."
+  ],
+  "steps": [
+   "59 times 59 equals 3481 and 60 times 60 equals 3600.",
+   "3500 lies between them.",
+   "3600 minus 3500 equals 100."
+  ]
+ },
+ "G4B_SQUARES_013": {
+  "q": "Which smallest number should be added to 4917 so that the result is a square number?",
+  "options": [
+   "17",
+   "71",
+   "124",
+   "267"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 4917.",
+   "The number to add is the gap up to the next square.",
+   "A similar one: 620 lies between 24 times 24 equals 576 and 25 times 25 equals 625."
+  ],
+  "steps": [
+   "70 times 70 equals 4900 and 71 times 71 equals 5041.",
+   "4917 lies between them.",
+   "5041 minus 4917 equals 124."
+  ]
+ },
+ "G4B_SQUARES_014": {
+  "q": "Which smallest number must be taken away from 800 to leave a perfect square?",
+  "options": [
+   "41",
+   "28",
+   "16",
+   "71"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 800.",
+   "The number to take away is the gap down to the square just below.",
+   "A similar one: 620 lies between 24 times 24 equals 576 and 25 times 25 equals 625."
+  ],
+  "steps": [
+   "28 times 28 equals 784 and 29 times 29 equals 841.",
+   "800 lies between them.",
+   "800 minus 784 equals 16."
+  ]
+ },
+ "G4B_SQUARES_015": {
+  "q": "What is the least number that must be subtracted from 1500 to get a perfect square?",
+  "options": [
+   "21",
+   "38",
+   "131",
+   "56"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 1500.",
+   "The number to take away is the gap down to the square just below.",
+   "A similar one: 620 lies between 24 times 24 equals 576 and 25 times 25 equals 625."
+  ],
+  "steps": [
+   "38 times 38 equals 1444 and 39 times 39 equals 1521.",
+   "1500 lies between them.",
+   "1500 minus 1444 equals 56."
+  ]
+ },
+ "G4B_SQUARES_016": {
+  "q": "What is the least number that must be subtracted from 2600 to get a perfect square?",
+  "options": [
+   "1",
+   "50",
+   "100",
+   "199"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 2600.",
+   "The number to take away is the gap down to the square just below.",
+   "A similar one: 620 lies between 24 times 24 equals 576 and 25 times 25 equals 625."
+  ],
+  "steps": [
+   "50 times 50 equals 2500 and 51 times 51 equals 2601.",
+   "2600 lies between them.",
+   "2600 minus 2500 equals 100."
+  ]
+ },
+ "G4B_SQUARES_017": {
+  "q": "What is the least number that must be subtracted from 4000 to get a perfect square?",
+  "options": [
+   "96",
+   "63",
+   "156",
+   "31"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 4000.",
+   "The number to take away is the gap down to the square just below.",
+   "A similar one: 620 lies between 24 times 24 equals 576 and 25 times 25 equals 625."
+  ],
+  "steps": [
+   "63 times 63 equals 3969 and 64 times 64 equals 4096.",
+   "4000 lies between them.",
+   "4000 minus 3969 equals 31."
+  ]
+ },
+ "G4B_SQUARES_018": {
+  "q": "What is the least number that must be subtracted from 6000 to get a perfect square?",
+  "options": [
+   "84",
+   "71",
+   "77",
+   "224"
+  ],
+  "hints": [
+   "Find the perfect squares just below and just above 6000.",
+   "The number to take away is the gap down to the square just below.",
+   "A similar one: 620 lies between 24 times 24 equals 576 and 25 times 25 equals 625."
+  ],
+  "steps": [
+   "77 times 77 equals 5929 and 78 times 78 equals 6084.",
+   "6000 lies between them.",
+   "6000 minus 5929 equals 71."
+  ]
+ },
+ "G4B_SQUARES_019": {
+  "q": "Only one of these is a square number. Which one? 2138, 2209, 2327, 2453",
+  "options": [
+   "2209",
+   "2138",
+   "2327",
+   "2453"
+  ],
+  "hints": [
+   "Look at how each number ends.",
+   "A perfect square can only end in 0, 1, 4, 5, 6 or 9.",
+   "A similar one: of 2453, 2567, 2601 and 2718, only 2601 equals 51 times 51 is a square."
+  ],
+  "steps": [
+   "No perfect square ends in 2, 3, 7 or 8.",
+   "That rules out every choice except 2209.",
+   "And 47 times 47 equals 2209, so 2209 is the perfect square."
+  ]
+ },
+ "G4B_SQUARES_020": {
+  "q": "Which of these numbers is a perfect square? 3728, 3843, 3969, 4052",
+  "options": [
+   "3728",
+   "3969",
+   "3843",
+   "4052"
+  ],
+  "hints": [
+   "Look at how each number ends.",
+   "A perfect square can only end in 0, 1, 4, 5, 6 or 9.",
+   "A similar one: of 2453, 2567, 2601 and 2718, only 2601 equals 51 times 51 is a square."
+  ],
+  "steps": [
+   "No perfect square ends in 2, 3, 7 or 8.",
+   "That rules out every choice except 3969.",
+   "And 63 times 63 equals 3969, so 3969 is the perfect square."
+  ]
+ },
+ "G4B_SQUARES_021": {
+  "q": "Which of these numbers is a perfect square? 36000, 3600, 360, 3600000",
+  "options": [
+   "36000",
+   "3600",
+   "360",
+   "3600000"
+  ],
+  "hints": [
+   "Look at how each number ends.",
+   "A perfect square always ends in an even number of zeros.",
+   "A similar one: of 2453, 2567, 2601 and 2718, only 2601 equals 51 times 51 is a square."
+  ],
+  "steps": [
+   "A perfect square ends in an even number of zeros.",
+   "That rules out every choice except 3600.",
+   "And 60 times 60 equals 3600, so 3600 is the perfect square."
+  ]
+ },
+ "G4B_SQUARES_022": {
+  "q": "Only one of these is a square number. Which one? 1345, 2415, 1225, 3565",
+  "options": [
+   "1225",
+   "1345",
+   "2415",
+   "3565"
+  ],
+  "hints": [
+   "Look at how each number ends.",
+   "A perfect square that ends in 5 always ends in 25.",
+   "A similar one: of 2453, 2567, 2601 and 2718, only 2601 equals 51 times 51 is a square."
+  ],
+  "steps": [
+   "A perfect square that ends in 5 ends in 25.",
+   "That rules out every choice except 1225.",
+   "And 35 times 35 equals 1225, so 1225 is the perfect square."
+  ]
+ },
+ "G4B_SQUARES_023": {
+  "q": "1296 soldiers stand in a square, with the same number in every row and every column. How many stand in each row?",
+  "options": [
+   "324",
+   "648",
+   "36",
+   "37"
+  ],
+  "hints": [
+   "In a square arrangement, the number in a row times itself gives the total.",
+   "Find the square root of 1296.",
+   "A similar one: 784 children in a square: 28 times 28 equals 784, so 28 in each row."
+  ],
+  "steps": [
+   "Rows times columns equals 1296, with rows equals columns.",
+   "36 times 36 equals 1296.",
+   "So each row has 36."
+  ]
+ },
+ "G4B_SQUARES_024": {
+  "q": "2025 chairs stand in a square, with the same number in every row and every column. How many stand in each row?",
+  "options": [
+   "45",
+   "46",
+   "44",
+   "55"
+  ],
+  "hints": [
+   "In a square arrangement, the number in a row times itself gives the total.",
+   "Find the square root of 2025.",
+   "A similar one: 784 children in a square: 28 times 28 equals 784, so 28 in each row."
+  ],
+  "steps": [
+   "Rows times columns equals 2025, with rows equals columns.",
+   "45 times 45 equals 2025.",
+   "So each row has 45."
+  ]
+ },
+ "G4B_SQUARES_025": {
+  "q": "A teacher has 520 children. She makes them stand in the biggest square she can, with equal rows and columns. How many are left out?",
+  "options": [
+   "36",
+   "9",
+   "22",
+   "79"
+  ],
+  "hints": [
+   "A square arrangement uses a perfect square number.",
+   "Find the perfect squares just below and just above 520.",
+   "A similar one: 90 children: 9 times 9 equals 81 fit, and 9 are left out."
+  ],
+  "steps": [
+   "22 times 22 equals 484 and 23 times 23 equals 529.",
+   "520 lies between them.",
+   "520 minus 484 equals 36."
+  ]
+ },
+ "G4B_SQUARES_026": {
+  "q": "A gardener has 700 plants. He wants to plant all of them in a square, with equal rows and columns. What is the least number of extra plants he needs?",
+  "options": [
+   "29",
+   "24",
+   "27",
+   "84"
+  ],
+  "hints": [
+   "A square arrangement uses a perfect square number.",
+   "Find the perfect squares just below and just above 700.",
+   "A similar one: 90 children: 9 times 9 equals 81 fit, and 9 are left out."
+  ],
+  "steps": [
+   "26 times 26 equals 676 and 27 times 27 equals 729.",
+   "700 lies between them.",
+   "729 minus 700 equals 29."
+  ]
+ },
+ "G4B_SQUARES_027": {
+  "q": "The square of a number is 361. What is the square of the number that is 1 more?",
+  "options": [
+   "362",
+   "399",
+   "400",
+   "20"
+  ],
+  "hints": [
+   "First find the number whose square is 361.",
+   "Change it by 1, then square it.",
+   "A similar one: a number squared is 196, so the number is 14, and 15 times 15 equals 225."
+  ],
+  "steps": [
+   "19 times 19 equals 361, so the number is 19.",
+   "The new number is 20.",
+   "20 times 20 equals 400."
+  ]
+ },
+ "G4B_SQUARES_028": {
+  "q": "The square of a number is 576. What is the square of the number that is 1 less?",
+  "options": [
+   "575",
+   "528",
+   "23",
+   "529"
+  ],
+  "hints": [
+   "First find the number whose square is 576.",
+   "Change it by 1, then square it.",
+   "A similar one: a number squared is 196, so the number is 14, and 15 times 15 equals 225."
+  ],
+  "steps": [
+   "24 times 24 equals 576, so the number is 24.",
+   "The new number is 23.",
+   "23 times 23 equals 529."
+  ]
+ },
+ "G4B_SQUARES_029": {
+  "q": "Rohan has made a square with 81 small tiles. How many more tiles does he need to make the next bigger square?",
+  "options": [
+   "100",
+   "18",
+   "9",
+   "19"
+  ],
+  "hints": [
+   "First find how many tiles are in each row now.",
+   "The next square has one more in each row and column.",
+   "A similar one: 49 tiles make 7 by 7; 8 by 8 needs 64, so 15 more."
+  ],
+  "steps": [
+   "81 equals 9 times 9, so each row has 9 tiles.",
+   "The next square is 10 times 10 equals 100.",
+   "100 minus 81 equals 19 more tiles."
+  ]
+ },
+ "G4B_SQUARES_030": {
+  "q": "Rohan has made a square with 225 small tiles. How many more tiles does he need to make the next bigger square?",
+  "options": [
+   "31",
+   "256",
+   "30",
+   "15"
+  ],
+  "hints": [
+   "First find how many tiles are in each row now.",
+   "The next square has one more in each row and column.",
+   "A similar one: 49 tiles make 7 by 7; 8 by 8 needs 64, so 15 more."
+  ],
+  "steps": [
+   "225 equals 15 times 15, so each row has 15 tiles.",
+   "The next square is 16 times 16 equals 256.",
+   "256 minus 225 equals 31 more tiles."
+  ]
+ },
+ "G4B_SQUARES_031": {
+  "q": "What is the smallest number by which 180 must be multiplied to get a perfect square?",
+  "options": [
+   "5",
+   "2",
+   "25",
+   "180"
+  ],
+  "hints": [
+   "Break 180 into prime factors.",
+   "In a perfect square every prime factor comes in pairs. Find the prime without a partner.",
+   "A similar one: 72 equals 2 times 2 times 2 times 3 times 3. One 2 has no partner, so multiply by 2: 144 equals 12 times 12."
+  ],
+  "steps": [
+   "180 equals 2 times 2 times 3 times 3 times 5.",
+   "The prime without a partner: 5.",
+   "So multiply by 5: 180 times 5 equals 900 equals 30 times 30."
+  ]
+ },
+ "G4B_SQUARES_032": {
+  "q": "What is the smallest number by which 252 must be multiplied to get a perfect square?",
+  "options": [
+   "2",
+   "49",
+   "7",
+   "252"
+  ],
+  "hints": [
+   "Break 252 into prime factors.",
+   "In a perfect square every prime factor comes in pairs. Find the prime without a partner.",
+   "A similar one: 72 equals 2 times 2 times 2 times 3 times 3. One 2 has no partner, so multiply by 2: 144 equals 12 times 12."
+  ],
+  "steps": [
+   "252 equals 2 times 2 times 3 times 3 times 7.",
+   "The prime without a partner: 7.",
+   "So multiply by 7: 252 times 7 equals 1764 equals 42 times 42."
+  ]
+ },
+ "G4B_SQUARES_033": {
+  "q": "By which smallest number should 98 be multiplied so that the product is a square number?",
+  "options": [
+   "4",
+   "98",
+   "3",
+   "2"
+  ],
+  "hints": [
+   "Break 98 into prime factors.",
+   "In a perfect square every prime factor comes in pairs. Find the prime without a partner.",
+   "A similar one: 72 equals 2 times 2 times 2 times 3 times 3. One 2 has no partner, so multiply by 2: 144 equals 12 times 12."
+  ],
+  "steps": [
+   "98 equals 2 times 7 times 7.",
+   "The prime without a partner: 2.",
+   "So multiply by 2: 98 times 2 equals 196 equals 14 times 14."
+  ]
+ },
+ "G4B_SQUARES_034": {
+  "q": "What is the smallest number by which 75 must be multiplied to get a perfect square?",
+  "options": [
+   "9",
+   "3",
+   "75",
+   "4"
+  ],
+  "hints": [
+   "Break 75 into prime factors.",
+   "In a perfect square every prime factor comes in pairs. Find the prime without a partner.",
+   "A similar one: 72 equals 2 times 2 times 2 times 3 times 3. One 2 has no partner, so multiply by 2: 144 equals 12 times 12."
+  ],
+  "steps": [
+   "75 equals 3 times 5 times 5.",
+   "The prime without a partner: 3.",
+   "So multiply by 3: 75 times 3 equals 225 equals 15 times 15."
+  ]
+ },
+ "G4B_SQUARES_035": {
+  "q": "Look at the pattern: 1 plus 3 equals 4, 1 plus 3 plus 5 equals 9, 1 plus 3 plus 5 plus 7 equals 16. What is the sum 1 plus 3 plus 5 plus... plus 29?",
+  "options": [
+   "841",
+   "256",
+   "196",
+   "225"
+  ],
+  "hints": [
+   "The answers 4, 9, 16 are squares.",
+   "Count how many odd numbers there are from 1 to 29, then square that count.",
+   "A similar one: 1 plus 3 plus 5 plus... plus 19 has 10 odd numbers, so the sum is 10 times 10 equals 100."
+  ],
+  "steps": [
+   "The sum of the first few odd numbers is their count times itself.",
+   "From 1 to 29 there are open bracket 29 plus 1 close bracket divided by 2 equals 15 odd numbers.",
+   "15 times 15 equals 225."
+  ]
+ },
+ "G4B_SQUARES_036": {
+  "q": "Look at the pattern: 1 plus 3 equals 4, 1 plus 3 plus 5 equals 9, 1 plus 3 plus 5 plus 7 equals 16. What is the sum 1 plus 3 plus 5 plus... plus 47?",
+  "options": [
+   "2209",
+   "576",
+   "625",
+   "529"
+  ],
+  "hints": [
+   "The answers 4, 9, 16 are squares.",
+   "Count how many odd numbers there are from 1 to 47, then square that count.",
+   "A similar one: 1 plus 3 plus 5 plus... plus 19 has 10 odd numbers, so the sum is 10 times 10 equals 100."
+  ],
+  "steps": [
+   "The sum of the first few odd numbers is their count times itself.",
+   "From 1 to 47 there are open bracket 47 plus 1 close bracket divided by 2 equals 24 odd numbers.",
+   "24 times 24 equals 576."
+  ]
+ },
+ "G4B_SQUARES_037": {
+  "q": "Look at the pattern: 1 plus 3 equals 4, 1 plus 3 plus 5 equals 9, 1 plus 3 plus 5 plus 7 equals 16. What is the sum 1 plus 3 plus 5 plus... plus 61?",
+  "options": [
+   "3721",
+   "1024",
+   "900",
+   "961"
+  ],
+  "hints": [
+   "The answers 4, 9, 16 are squares.",
+   "Count how many odd numbers there are from 1 to 61, then square that count.",
+   "A similar one: 1 plus 3 plus 5 plus... plus 19 has 10 odd numbers, so the sum is 10 times 10 equals 100."
+  ],
+  "steps": [
+   "The sum of the first few odd numbers is their count times itself.",
+   "From 1 to 61 there are open bracket 61 plus 1 close bracket divided by 2 equals 31 odd numbers.",
+   "31 times 31 equals 961."
+  ]
+ },
  "PYQ_2016_Q31": {
   "q": "The number of chairs in the rows is the same as the number of chairs in a column in a hall. On a certain day the hall was completely filled by men. Which of the following can be the number of men in the hall that day?",
   "options": [

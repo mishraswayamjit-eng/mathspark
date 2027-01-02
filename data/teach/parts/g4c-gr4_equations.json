@@ -1,0 +1,5448 @@
+{
+ "G4_C_EQUATIONS_001": {
+  "origin": "rule",
+  "check": {
+   "variable": "x",
+   "value": "7"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 4 x, plus 14, equals 42. The x is a hidden number, and we are going to find it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4x + 14 = 42",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "4 x means 4 times x. So a secret number was multiplied by 4, then we added 14, and that made 42.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "4x"
+      },
+      "text": "4 times x"
+     }
+    ]
+   },
+   {
+    "say": "Both sides are worth the same, like a level balance. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the 42",
+      "the plus 14",
+      "the times 4"
+     ],
+     "answer": 1,
+     "ifNot": "We undo the last thing that was done first. That is the plus 14."
+    }
+   },
+   {
+    "say": "To undo plus 14, we take away 14. We do it to both sides, so the balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 14"
+      },
+      "note": "− 14"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 14"
+     }
+    ]
+   },
+   {
+    "say": "Now the left side is just 4 x. And 42 minus 14 makes 28.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4x = 42 − 14"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4x = 28"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 28 is what 4 x is worth, not x. What undoes times 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 4",
+      "take away 4",
+      "times 4"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide undo each other. To undo times 4, we divide both sides by 4."
+    }
+   },
+   {
+    "say": "So we divide both sides by 4. 28 divided by 4 is 7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "28 ÷ 4 = 7"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "4"
+     }
+    ]
+   },
+   {
+    "say": "So x is 7. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "x = 7",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "x = 7"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Good mathematicians check. 4 times 7 is 28, and add 14 gives 42. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "4 × 7 + 14 = 42"
+     }
+    ]
+   },
+   {
+    "say": "So undo the plus or minus first, then the times. Do the same to both sides every time."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_002": {
+  "origin": "rule",
+  "check": {
+   "variable": "y",
+   "value": "10"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 2 y, plus 29, equals 49. The y is a hidden number, and we are going to find it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2y + 29 = 49",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "2 y means 2 times y. So a secret number was multiplied by 2, then we added 29, and that made 49.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "2y"
+      },
+      "text": "2 times y"
+     }
+    ]
+   },
+   {
+    "say": "Both sides are worth the same, like a level balance. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the times 2",
+      "the 49",
+      "the plus 29"
+     ],
+     "answer": 2,
+     "ifNot": "We undo the last thing that was done first. That is the plus 29."
+    }
+   },
+   {
+    "say": "To undo plus 29, we take away 29. We do it to both sides, so the balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 29"
+      },
+      "note": "− 29"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 29"
+     }
+    ]
+   },
+   {
+    "say": "Now the left side is just 2 y. And 49 minus 29 makes 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "2y = 49 − 29"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2y = 20"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 20 is what 2 y is worth, not y. What undoes times 2?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 2",
+      "take away 2",
+      "times 2"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide undo each other. To undo times 2, we divide both sides by 2."
+    }
+   },
+   {
+    "say": "So we divide both sides by 2. 20 divided by 2 is 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "20 ÷ 2 = 10"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     }
+    ]
+   },
+   {
+    "say": "So y is 10. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "y = 10",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "y = 10"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Good mathematicians check. 2 times 10 is 20, and add 29 gives 49. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "2 × 10 + 29 = 49"
+     }
+    ]
+   },
+   {
+    "say": "So undo the plus or minus first, then the times. Do the same to both sides every time."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_003": {
+  "origin": "rule",
+  "check": {
+   "variable": "a",
+   "value": "19"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 4 a, minus 39, equals 37. The a is a hidden number, and we are going to find it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4a − 39 = 37",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "4 a means 4 times a. So a secret number was multiplied by 4, then we took away 39, and that made 37.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "4a"
+      },
+      "text": "4 times a"
+     }
+    ]
+   },
+   {
+    "say": "Both sides are worth the same, like a level balance. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the times 4",
+      "the 37",
+      "the minus 39"
+     ],
+     "answer": 2,
+     "ifNot": "We undo the last thing that was done first. That is the minus 39."
+    }
+   },
+   {
+    "say": "To undo minus 39, we add 39. We do it to both sides, so the balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "− 39"
+      },
+      "note": "+ 39"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "+ 39"
+     }
+    ]
+   },
+   {
+    "say": "Now the left side is just 4 a. And 37 plus 39 makes 76.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4a = 37 + 39"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4a = 76"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 76 is what 4 a is worth, not a. What undoes times 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 4",
+      "take away 4",
+      "times 4"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide undo each other. To undo times 4, we divide both sides by 4."
+    }
+   },
+   {
+    "say": "So we divide both sides by 4. 76 divided by 4 is 19.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "76 ÷ 4 = 19"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "4"
+     }
+    ]
+   },
+   {
+    "say": "So a is 19. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "a = 19",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "a = 19"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Good mathematicians check. 4 times 19 is 76, and take away 39 gives 37. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "4 × 19 − 39 = 37"
+     }
+    ]
+   },
+   {
+    "say": "So undo the plus or minus first, then the times. Do the same to both sides every time."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_004": {
+  "origin": "rule",
+  "check": {
+   "variable": "p",
+   "value": "12"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 3 p, minus 6, equals 30. The p is a hidden number, and we are going to find it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3p − 6 = 30",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "3 p means 3 times p. So a secret number was multiplied by 3, then we took away 6, and that made 30.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "3p"
+      },
+      "text": "3 times p"
+     }
+    ]
+   },
+   {
+    "say": "Both sides are worth the same, like a level balance. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the times 3",
+      "the 30",
+      "the minus 6"
+     ],
+     "answer": 2,
+     "ifNot": "We undo the last thing that was done first. That is the minus 6."
+    }
+   },
+   {
+    "say": "To undo minus 6, we add 6. We do it to both sides, so the balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "− 6"
+      },
+      "note": "+ 6"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "+ 6"
+     }
+    ]
+   },
+   {
+    "say": "Now the left side is just 3 p. And 30 plus 6 makes 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3p = 30 + 6"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3p = 36"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 36 is what 3 p is worth, not p. What undoes times 3?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 3",
+      "take away 3",
+      "times 3"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide undo each other. To undo times 3, we divide both sides by 3."
+    }
+   },
+   {
+    "say": "So we divide both sides by 3. 36 divided by 3 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "36 ÷ 3 = 12"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "3"
+     }
+    ]
+   },
+   {
+    "say": "So p is 12. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "p = 12",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "p = 12"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Good mathematicians check. 3 times 12 is 36, and take away 6 gives 30. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "3 × 12 − 6 = 30"
+     }
+    ]
+   },
+   {
+    "say": "So undo the plus or minus first, then the times. Do the same to both sides every time."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_005": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "15"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 4 n, minus 32, equals 28. The n is a hidden number, and we are going to find it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4n − 32 = 28",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "4 n means 4 times n. So a secret number was multiplied by 4, then we took away 32, and that made 28.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "4n"
+      },
+      "text": "4 times n"
+     }
+    ]
+   },
+   {
+    "say": "Both sides are worth the same, like a level balance. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the minus 32",
+      "the times 4",
+      "the 28"
+     ],
+     "answer": 0,
+     "ifNot": "We undo the last thing that was done first. That is the minus 32."
+    }
+   },
+   {
+    "say": "To undo minus 32, we add 32. We do it to both sides, so the balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "− 32"
+      },
+      "note": "+ 32"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "+ 32"
+     }
+    ]
+   },
+   {
+    "say": "Now the left side is just 4 n. And 28 plus 32 makes 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4n = 28 + 32"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4n = 60"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 60 is what 4 n is worth, not n. What undoes times 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 4",
+      "times 4",
+      "divide by 4"
+     ],
+     "answer": 2,
+     "ifNot": "Times and divide undo each other. To undo times 4, we divide both sides by 4."
+    }
+   },
+   {
+    "say": "So we divide both sides by 4. 60 divided by 4 is 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "60 ÷ 4 = 15"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "4"
+     }
+    ]
+   },
+   {
+    "say": "So n is 15. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "n = 15",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "n = 15"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Good mathematicians check. 4 times 15 is 60, and take away 32 gives 28. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "4 × 15 − 32 = 28"
+     }
+    ]
+   },
+   {
+    "say": "So undo the plus or minus first, then the times. Do the same to both sides every time."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_006": {
+  "origin": "rule",
+  "check": {
+   "variable": "b",
+   "value": "9"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 5 b, plus 7, equals 52. The b is a hidden number, and we are going to find it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "5b + 7 = 52",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "5 b means 5 times b. So a secret number was multiplied by 5, then we added 7, and that made 52.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "5b"
+      },
+      "text": "5 times b"
+     }
+    ]
+   },
+   {
+    "say": "Both sides are worth the same, like a level balance. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the 52",
+      "the plus 7",
+      "the times 5"
+     ],
+     "answer": 1,
+     "ifNot": "We undo the last thing that was done first. That is the plus 7."
+    }
+   },
+   {
+    "say": "To undo plus 7, we take away 7. We do it to both sides, so the balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 7"
+      },
+      "note": "− 7"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 7"
+     }
+    ]
+   },
+   {
+    "say": "Now the left side is just 5 b. And 52 minus 7 makes 45.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "5b = 52 − 7"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "5b = 45"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 45 is what 5 b is worth, not b. What undoes times 5?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 5",
+      "take away 5",
+      "times 5"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide undo each other. To undo times 5, we divide both sides by 5."
+    }
+   },
+   {
+    "say": "So we divide both sides by 5. 45 divided by 5 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "45 ÷ 5 = 9"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "5"
+     }
+    ]
+   },
+   {
+    "say": "So b is 9. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "b = 9",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "b = 9"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Good mathematicians check. 5 times 9 is 45, and add 7 gives 52. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "5 × 9 + 7 = 52"
+     }
+    ]
+   },
+   {
+    "say": "So undo the plus or minus first, then the times. Do the same to both sides every time."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_007": {
+  "origin": "rule",
+  "check": {
+   "variable": "p",
+   "value": "8"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 11 p, minus 25, equals 3 p, plus 39. This time the hidden number p is on both sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "11p − 25 = 3p + 39",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Let's gather the p's on one side first. Which is the smaller amount of p?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "11 p",
+      "39",
+      "3 p"
+     ],
+     "answer": 2,
+     "ifNot": "Look at the two sides. 3 p is less than 11 p, so we take 3 p away from both sides."
+    }
+   },
+   {
+    "say": "So we take 3 p away from both sides. The balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "3p"
+      },
+      "note": "− 3p"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 3p"
+     }
+    ]
+   },
+   {
+    "say": "11 p take away 3 p leaves 8 p. Now p is on the left side only.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "8p − 25 = 39"
+     }
+    ]
+   },
+   {
+    "say": "Next we clear the 25. To undo minus 25, we add 25 on both sides. 39 plus 25 makes 64.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "+ 25"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "8p = 64"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 64 is what 8 p is worth, not p. What undoes times 8?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times 8",
+      "divide by 8",
+      "take away 8"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide undo each other. To undo times 8, we divide both sides by 8."
+    }
+   },
+   {
+    "say": "So we divide both sides by 8. 64 divided by 8 is 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "64 ÷ 8 = 8"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "8"
+     }
+    ]
+   },
+   {
+    "say": "So p is 8. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "p = 8",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "p = 8"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check both sides with 8. The left makes 63, and the right makes 63 too. They match!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "11 × 8 − 25 = 63"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "3 × 8 + 39 = 63"
+     }
+    ]
+   },
+   {
+    "say": "When the letter is on both sides, take the smaller amount away from both sides first. Then solve as usual."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_008": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "9"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 13 n, minus 53, equals 5 n, plus 19. This time the hidden number n is on both sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "13n − 53 = 5n + 19",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Let's gather the n's on one side first. Which is the smaller amount of n?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5 n",
+      "13 n",
+      "19"
+     ],
+     "answer": 0,
+     "ifNot": "Look at the two sides. 5 n is less than 13 n, so we take 5 n away from both sides."
+    }
+   },
+   {
+    "say": "So we take 5 n away from both sides. The balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "5n"
+      },
+      "note": "− 5n"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 5n"
+     }
+    ]
+   },
+   {
+    "say": "13 n take away 5 n leaves 8 n. Now n is on the left side only.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "8n − 53 = 19"
+     }
+    ]
+   },
+   {
+    "say": "Next we clear the 53. To undo minus 53, we add 53 on both sides. 19 plus 53 makes 72.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "+ 53"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "8n = 72"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 72 is what 8 n is worth, not n. What undoes times 8?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 8",
+      "times 8",
+      "divide by 8"
+     ],
+     "answer": 2,
+     "ifNot": "Times and divide undo each other. To undo times 8, we divide both sides by 8."
+    }
+   },
+   {
+    "say": "So we divide both sides by 8. 72 divided by 8 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "72 ÷ 8 = 9"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "8"
+     }
+    ]
+   },
+   {
+    "say": "So n is 9. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "n = 9",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "n = 9"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check both sides with 9. The left makes 64, and the right makes 64 too. They match!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "13 × 9 − 53 = 64"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "5 × 9 + 19 = 64"
+     }
+    ]
+   },
+   {
+    "say": "When the letter is on both sides, take the smaller amount away from both sides first. Then solve as usual."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_009": {
+  "origin": "rule",
+  "check": {
+   "variable": "b",
+   "value": "3"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 12 b, plus 15, equals 6 b, plus 33. This time the hidden number b is on both sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "12b + 15 = 6b + 33",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Let's gather the b's on one side first. Which is the smaller amount of b?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6 b",
+      "12 b",
+      "33"
+     ],
+     "answer": 0,
+     "ifNot": "Look at the two sides. 6 b is less than 12 b, so we take 6 b away from both sides."
+    }
+   },
+   {
+    "say": "So we take 6 b away from both sides. The balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "6b"
+      },
+      "note": "− 6b"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 6b"
+     }
+    ]
+   },
+   {
+    "say": "12 b take away 6 b leaves 6 b. Now b is on the left side only.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "6b + 15 = 33"
+     }
+    ]
+   },
+   {
+    "say": "Next we clear the 15. To undo plus 15, we take away 15 on both sides. 33 minus 15 makes 18.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 15"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "6b = 18"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 18 is what 6 b is worth, not b. What undoes times 6?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 6",
+      "take away 6",
+      "times 6"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide undo each other. To undo times 6, we divide both sides by 6."
+    }
+   },
+   {
+    "say": "So we divide both sides by 6. 18 divided by 6 is 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "18 ÷ 6 = 3"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "6"
+     }
+    ]
+   },
+   {
+    "say": "So b is 3. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "b = 3",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "b = 3"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check both sides with 3. The left makes 51, and the right makes 51 too. They match!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "12 × 3 + 15 = 51"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "6 × 3 + 33 = 51"
+     }
+    ]
+   },
+   {
+    "say": "When the letter is on both sides, take the smaller amount away from both sides first. Then solve as usual."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_010": {
+  "origin": "rule",
+  "check": {
+   "variable": "t",
+   "value": "14"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 7 t, minus 44, equals 3 t, plus 12. This time the hidden number t is on both sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "7t − 44 = 3t + 12",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Let's gather the t's on one side first. Which is the smaller amount of t?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7 t",
+      "12",
+      "3 t"
+     ],
+     "answer": 2,
+     "ifNot": "Look at the two sides. 3 t is less than 7 t, so we take 3 t away from both sides."
+    }
+   },
+   {
+    "say": "So we take 3 t away from both sides. The balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "3t"
+      },
+      "note": "− 3t"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 3t"
+     }
+    ]
+   },
+   {
+    "say": "7 t take away 3 t leaves 4 t. Now t is on the left side only.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "4t − 44 = 12"
+     }
+    ]
+   },
+   {
+    "say": "Next we clear the 44. To undo minus 44, we add 44 on both sides. 12 plus 44 makes 56.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "+ 44"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4t = 56"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 56 is what 4 t is worth, not t. What undoes times 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 4",
+      "take away 4",
+      "times 4"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide undo each other. To undo times 4, we divide both sides by 4."
+    }
+   },
+   {
+    "say": "So we divide both sides by 4. 56 divided by 4 is 14.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "56 ÷ 4 = 14"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "4"
+     }
+    ]
+   },
+   {
+    "say": "So t is 14. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "t = 14",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "t = 14"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check both sides with 14. The left makes 54, and the right makes 54 too. They match!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "7 × 14 − 44 = 54"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "3 × 14 + 12 = 54"
+     }
+    ]
+   },
+   {
+    "say": "When the letter is on both sides, take the smaller amount away from both sides first. Then solve as usual."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_011": {
+  "origin": "rule",
+  "check": {
+   "variable": "k",
+   "value": "15"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 11 k, minus 48, equals 7 k, plus 12. This time the hidden number k is on both sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "11k − 48 = 7k + 12",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Let's gather the k's on one side first. Which is the smaller amount of k?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "12",
+      "7 k",
+      "11 k"
+     ],
+     "answer": 1,
+     "ifNot": "Look at the two sides. 7 k is less than 11 k, so we take 7 k away from both sides."
+    }
+   },
+   {
+    "say": "So we take 7 k away from both sides. The balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "7k"
+      },
+      "note": "− 7k"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 7k"
+     }
+    ]
+   },
+   {
+    "say": "11 k take away 7 k leaves 4 k. Now k is on the left side only.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "4k − 48 = 12"
+     }
+    ]
+   },
+   {
+    "say": "Next we clear the 48. To undo minus 48, we add 48 on both sides. 12 plus 48 makes 60.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "+ 48"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4k = 60"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 60 is what 4 k is worth, not k. What undoes times 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 4",
+      "take away 4",
+      "times 4"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide undo each other. To undo times 4, we divide both sides by 4."
+    }
+   },
+   {
+    "say": "So we divide both sides by 4. 60 divided by 4 is 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "60 ÷ 4 = 15"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "4"
+     }
+    ]
+   },
+   {
+    "say": "So k is 15. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "k = 15",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "k = 15"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check both sides with 15. The left makes 117, and the right makes 117 too. They match!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "11 × 15 − 48 = 117"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "7 × 15 + 12 = 117"
+     }
+    ]
+   },
+   {
+    "say": "When the letter is on both sides, take the smaller amount away from both sides first. Then solve as usual."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_012": {
+  "origin": "rule",
+  "check": {
+   "variable": "x",
+   "value": "11"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 7 x, plus 4, equals 3 x, plus 48. This time the hidden number x is on both sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "7x + 4 = 3x + 48",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Let's gather the x's on one side first. Which is the smaller amount of x?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7 x",
+      "48",
+      "3 x"
+     ],
+     "answer": 2,
+     "ifNot": "Look at the two sides. 3 x is less than 7 x, so we take 3 x away from both sides."
+    }
+   },
+   {
+    "say": "So we take 3 x away from both sides. The balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "3x"
+      },
+      "note": "− 3x"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 3x"
+     }
+    ]
+   },
+   {
+    "say": "7 x take away 3 x leaves 4 x. Now x is on the left side only.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "4x + 4 = 48"
+     }
+    ]
+   },
+   {
+    "say": "Next we clear the 4. To undo plus 4, we take away 4 on both sides. 48 minus 4 makes 44.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 4"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4x = 44"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 44 is what 4 x is worth, not x. What undoes times 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times 4",
+      "divide by 4",
+      "take away 4"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide undo each other. To undo times 4, we divide both sides by 4."
+    }
+   },
+   {
+    "say": "So we divide both sides by 4. 44 divided by 4 is 11.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "44 ÷ 4 = 11"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "4"
+     }
+    ]
+   },
+   {
+    "say": "So x is 11. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "x = 11",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "x = 11"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check both sides with 11. The left makes 81, and the right makes 81 too. They match!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "7 × 11 + 4 = 81"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "3 × 11 + 48 = 81"
+     }
+    ]
+   },
+   {
+    "say": "When the letter is on both sides, take the smaller amount away from both sides first. Then solve as usual."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_013": {
+  "origin": "rule",
+  "check": {
+   "variable": "y",
+   "value": "11"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation. 9 y, minus 23, equals 3 y, plus 43. This time the hidden number y is on both sides.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "9y − 23 = 3y + 43",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Let's gather the y's on one side first. Which is the smaller amount of y?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "43",
+      "3 y",
+      "9 y"
+     ],
+     "answer": 1,
+     "ifNot": "Look at the two sides. 3 y is less than 9 y, so we take 3 y away from both sides."
+    }
+   },
+   {
+    "say": "So we take 3 y away from both sides. The balance stays level.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "3y"
+      },
+      "note": "− 3y"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 3y"
+     }
+    ]
+   },
+   {
+    "say": "9 y take away 3 y leaves 6 y. Now y is on the left side only.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "6y − 23 = 43"
+     }
+    ]
+   },
+   {
+    "say": "Next we clear the 23. To undo minus 23, we add 23 on both sides. 43 plus 23 makes 66.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "+ 23"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "6y = 66"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 66 is what 6 y is worth, not y. What undoes times 6?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times 6",
+      "divide by 6",
+      "take away 6"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide undo each other. To undo times 6, we divide both sides by 6."
+    }
+   },
+   {
+    "say": "So we divide both sides by 6. 66 divided by 6 is 11.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "66 ÷ 6 = 11"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "6"
+     }
+    ]
+   },
+   {
+    "say": "So y is 11. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "y = 11",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "y = 11"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check both sides with 11. The left makes 76, and the right makes 76 too. They match!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "9 × 11 − 23 = 76"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "3 × 11 + 43 = 76"
+     }
+    ]
+   },
+   {
+    "say": "When the letter is on both sides, take the smaller amount away from both sides first. Then solve as usual."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_014": {
+  "origin": "rule",
+  "check": {
+   "variable": "b",
+   "value": "5"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation: 3 times, open bracket, b plus 4, close bracket, equals b, plus 22.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3(b + 4) = b + 22",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 3 outside the bracket multiplies everything inside it. What is 3 times 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7",
+      "12",
+      "4"
+     ],
+     "answer": 1,
+     "ifNot": "Careful: the 3 multiplies the 4 as well, not only the b. 3 times 4 is 12."
+    }
+   },
+   {
+    "say": "So the bracket opens to 3 b, plus 12. This is the trap: the 4 inside gets multiplied too.",
+    "board": [
+     {
+      "op": "arc",
+      "line": "g",
+      "from": {
+       "text": "3"
+      },
+      "to": [
+       {
+        "text": "b"
+       },
+       {
+        "text": "4"
+       }
+      ]
+     },
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "3b + 12 = b + 22"
+     }
+    ]
+   },
+   {
+    "say": "Now take b away from both sides, and take away 12 on both sides.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− b"
+     }
+    ]
+   },
+   {
+    "say": "3 b take away b leaves 2 b. And 22 minus 12 makes 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2b = 10"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 10 is what 2 b is worth, not b. What undoes times 2?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times 2",
+      "divide by 2",
+      "take away 2"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide undo each other. To undo times 2, we divide both sides by 2."
+    }
+   },
+   {
+    "say": "So we divide both sides by 2. 10 divided by 2 is 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "10 ÷ 2 = 5"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     }
+    ]
+   },
+   {
+    "say": "So b is 5. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "b = 5",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "b = 5"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with 5. Inside the bracket we get 9, and 3 times 9 is 27. The right side is 27 too. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "3 × 9 = 27"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "1 × 5 + 22 = 27"
+     }
+    ]
+   },
+   {
+    "say": "Open the bracket first, multiplying everything inside. Then gather the letters and solve."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_015": {
+  "origin": "rule",
+  "check": {
+   "variable": "t",
+   "value": "12"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation: 2 times, open bracket, t plus 5, close bracket, equals t, plus 22.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2(t + 5) = t + 22",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 2 outside the bracket multiplies everything inside it. What is 2 times 5?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "10",
+      "5",
+      "7"
+     ],
+     "answer": 0,
+     "ifNot": "Careful: the 2 multiplies the 5 as well, not only the t. 2 times 5 is 10."
+    }
+   },
+   {
+    "say": "So the bracket opens to 2 t, plus 10. This is the trap: the 5 inside gets multiplied too.",
+    "board": [
+     {
+      "op": "arc",
+      "line": "g",
+      "from": {
+       "text": "2"
+      },
+      "to": [
+       {
+        "text": "t"
+       },
+       {
+        "text": "5"
+       }
+      ]
+     },
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "2t + 10 = t + 22"
+     }
+    ]
+   },
+   {
+    "say": "Now take t away from both sides, and take away 10 on both sides.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− t"
+     }
+    ]
+   },
+   {
+    "say": "2 t take away t leaves t. And 22 minus 10 makes 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "t = 12"
+     }
+    ]
+   },
+   {
+    "say": "So t is 12. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "t = 12",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "t = 12"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with 12. Inside the bracket we get 17, and 2 times 17 is 34. The right side is 34 too. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "2 × 17 = 34"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "1 × 12 + 22 = 34"
+     }
+    ]
+   },
+   {
+    "say": "Open the bracket first, multiplying everything inside. Then gather the letters and solve."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_016": {
+  "origin": "rule",
+  "check": {
+   "variable": "k",
+   "value": "9"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation: 6 times, open bracket, k plus 3, close bracket, equals 4 k, plus 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6(k + 3) = 4k + 36",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 6 outside the bracket multiplies everything inside it. What is 6 times 3?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "18",
+      "3"
+     ],
+     "answer": 1,
+     "ifNot": "Careful: the 6 multiplies the 3 as well, not only the k. 6 times 3 is 18."
+    }
+   },
+   {
+    "say": "So the bracket opens to 6 k, plus 18. This is the trap: the 3 inside gets multiplied too.",
+    "board": [
+     {
+      "op": "arc",
+      "line": "g",
+      "from": {
+       "text": "6"
+      },
+      "to": [
+       {
+        "text": "k"
+       },
+       {
+        "text": "3"
+       }
+      ]
+     },
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "6k + 18 = 4k + 36"
+     }
+    ]
+   },
+   {
+    "say": "Now take 4 k away from both sides, and take away 18 on both sides.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 4k"
+     }
+    ]
+   },
+   {
+    "say": "6 k take away 4 k leaves 2 k. And 36 minus 18 makes 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2k = 18"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 18 is what 2 k is worth, not k. What undoes times 2?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 2",
+      "times 2",
+      "divide by 2"
+     ],
+     "answer": 2,
+     "ifNot": "Times and divide undo each other. To undo times 2, we divide both sides by 2."
+    }
+   },
+   {
+    "say": "So we divide both sides by 2. 18 divided by 2 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "18 ÷ 2 = 9"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     }
+    ]
+   },
+   {
+    "say": "So k is 9. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "k = 9",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "k = 9"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with 9. Inside the bracket we get 12, and 6 times 12 is 72. The right side is 72 too. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "6 × 12 = 72"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "4 × 9 + 36 = 72"
+     }
+    ]
+   },
+   {
+    "say": "Open the bracket first, multiplying everything inside. Then gather the letters and solve."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_017": {
+  "origin": "rule",
+  "check": {
+   "variable": "x",
+   "value": "9"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation: 4 times, open bracket, x minus 5, close bracket, equals x, plus 7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4(x − 5) = x + 7",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 4 outside the bracket multiplies everything inside it. What is 4 times 5?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "9",
+      "20"
+     ],
+     "answer": 2,
+     "ifNot": "Careful: the 4 multiplies the 5 as well, not only the x. 4 times 5 is 20."
+    }
+   },
+   {
+    "say": "So the bracket opens to 4 x, minus 20. This is the trap: the 5 inside gets multiplied too.",
+    "board": [
+     {
+      "op": "arc",
+      "line": "g",
+      "from": {
+       "text": "4"
+      },
+      "to": [
+       {
+        "text": "x"
+       },
+       {
+        "text": "5"
+       }
+      ]
+     },
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "4x − 20 = x + 7"
+     }
+    ]
+   },
+   {
+    "say": "Now take x away from both sides, and add 20 on both sides.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− x"
+     }
+    ]
+   },
+   {
+    "say": "4 x take away x leaves 3 x. And 7 plus 20 makes 27.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3x = 27"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 27 is what 3 x is worth, not x. What undoes times 3?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times 3",
+      "divide by 3",
+      "take away 3"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide undo each other. To undo times 3, we divide both sides by 3."
+    }
+   },
+   {
+    "say": "So we divide both sides by 3. 27 divided by 3 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "27 ÷ 3 = 9"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "3"
+     }
+    ]
+   },
+   {
+    "say": "So x is 9. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "x = 9",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "x = 9"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with 9. Inside the bracket we get 4, and 4 times 4 is 16. The right side is 16 too. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "4 × 4 = 16"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "1 × 9 + 7 = 16"
+     }
+    ]
+   },
+   {
+    "say": "Open the bracket first, multiplying everything inside. Then gather the letters and solve."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_018": {
+  "origin": "rule",
+  "check": {
+   "variable": "y",
+   "value": "11"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation: 6 times, open bracket, y minus 1, close bracket, equals 2 y, plus 38.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6(y − 1) = 2y + 38",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 6 outside the bracket multiplies everything inside it. What is 6 times 1?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1",
+      "7",
+      "6"
+     ],
+     "answer": 2,
+     "ifNot": "Careful: the 6 multiplies the 1 as well, not only the y. 6 times 1 is 6."
+    }
+   },
+   {
+    "say": "So the bracket opens to 6 y, minus 6. This is the trap: the 1 inside gets multiplied too.",
+    "board": [
+     {
+      "op": "arc",
+      "line": "g",
+      "from": {
+       "text": "6"
+      },
+      "to": [
+       {
+        "text": "y"
+       },
+       {
+        "text": "1"
+       }
+      ]
+     },
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "6y − 6 = 2y + 38"
+     }
+    ]
+   },
+   {
+    "say": "Now take 2 y away from both sides, and add 6 on both sides.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 2y"
+     }
+    ]
+   },
+   {
+    "say": "6 y take away 2 y leaves 4 y. And 38 plus 6 makes 44.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4y = 44"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 44 is what 4 y is worth, not y. What undoes times 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 4",
+      "times 4",
+      "divide by 4"
+     ],
+     "answer": 2,
+     "ifNot": "Times and divide undo each other. To undo times 4, we divide both sides by 4."
+    }
+   },
+   {
+    "say": "So we divide both sides by 4. 44 divided by 4 is 11.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "44 ÷ 4 = 11"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "4"
+     }
+    ]
+   },
+   {
+    "say": "So y is 11. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "y = 11",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "y = 11"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with 11. Inside the bracket we get 10, and 6 times 10 is 60. The right side is 60 too. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "6 × 10 = 60"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "2 × 11 + 38 = 60"
+     }
+    ]
+   },
+   {
+    "say": "Open the bracket first, multiplying everything inside. Then gather the letters and solve."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_019": {
+  "origin": "rule",
+  "check": {
+   "variable": "a",
+   "value": "11"
+  },
+  "beats": [
+   {
+    "say": "Here is our equation: 2 times, open bracket, a minus 1, close bracket, equals a, plus 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2(a − 1) = a + 9",
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "The 2 outside the bracket multiplies everything inside it. What is 2 times 1?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2",
+      "1",
+      "3"
+     ],
+     "answer": 0,
+     "ifNot": "Careful: the 2 multiplies the 1 as well, not only the a. 2 times 1 is 2."
+    }
+   },
+   {
+    "say": "So the bracket opens to 2 a, minus 2. This is the trap: the 1 inside gets multiplied too.",
+    "board": [
+     {
+      "op": "arc",
+      "line": "g",
+      "from": {
+       "text": "2"
+      },
+      "to": [
+       {
+        "text": "a"
+       },
+       {
+        "text": "1"
+       }
+      ]
+     },
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "2a − 2 = a + 9"
+     }
+    ]
+   },
+   {
+    "say": "Now take a away from both sides, and add 2 on both sides.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− a"
+     }
+    ]
+   },
+   {
+    "say": "2 a take away a leaves a. And 9 plus 2 makes 11.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "a = 11"
+     }
+    ]
+   },
+   {
+    "say": "So a is 11. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "a = 11",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "a = 11"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with 11. Inside the bracket we get 10, and 2 times 10 is 20. The right side is 20 too. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "2 × 10 = 20"
+     },
+     {
+      "op": "write",
+      "id": "chk1",
+      "text": "1 × 11 + 9 = 20"
+     }
+    ]
+   },
+   {
+    "say": "Open the bracket first, multiplying everything inside. Then gather the letters and solve."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_020": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know that 6 y, minus 30, equals 48. We want the value of 9 y, plus 34.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6y − 30 = 48",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "t",
+      "text": "9y + 34 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "To get there, we first find the hidden number y. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the 34",
+      "the minus 30",
+      "the times 6"
+     ],
+     "answer": 1,
+     "ifNot": "Undo the last thing first: the minus 30."
+    }
+   },
+   {
+    "say": "To undo minus 30, we add 30 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "− 30"
+      },
+      "note": "+ 30"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "+ 30"
+     }
+    ]
+   },
+   {
+    "say": "48 plus 30 makes 78. So 6 y is 78.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "6y = 48 + 30",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "6y = 78",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now divide both sides by 6. 78 divided by 6 is 13, so y is 13.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "6"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "y = 13",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Don't stop at 13! The question asks for 9 y, plus 34. What do we do with the 13 now?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "choose 13",
+      "add 6 to it",
+      "put it in place of y"
+     ],
+     "answer": 2,
+     "ifNot": "13 is only y. We put it into 9 y, plus 34 to finish."
+    }
+   },
+   {
+    "say": "9 times 13 is 117, and 34 more makes 151.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "9 × 13 = 117"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "117 + 34 = 151"
+     }
+    ]
+   },
+   {
+    "say": "So 9 y, plus 34 is 151.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9y + 34 = 151",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "151"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Find the hidden number first. Then put it into the new expression. The answer is 151."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_021": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know that 8 a, plus 3, equals 59. We want the value of 9 a, plus 38.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "8a + 3 = 59",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "t",
+      "text": "9a + 38 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "To get there, we first find the hidden number a. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the times 8",
+      "the 38",
+      "the plus 3"
+     ],
+     "answer": 2,
+     "ifNot": "Undo the last thing first: the plus 3."
+    }
+   },
+   {
+    "say": "To undo plus 3, we take away 3 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 3"
+      },
+      "note": "− 3"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 3"
+     }
+    ]
+   },
+   {
+    "say": "59 minus 3 makes 56. So 8 a is 56.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "8a = 59 − 3",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "8a = 56",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now divide both sides by 8. 56 divided by 8 is 7, so a is 7.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "8"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "a = 7",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Don't stop at 7! The question asks for 9 a, plus 38. What do we do with the 7 now?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 8 to it",
+      "put it in place of a",
+      "choose 7"
+     ],
+     "answer": 1,
+     "ifNot": "7 is only a. We put it into 9 a, plus 38 to finish."
+    }
+   },
+   {
+    "say": "9 times 7 is 63, and 38 more makes 101.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "9 × 7 = 63"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "63 + 38 = 101"
+     }
+    ]
+   },
+   {
+    "say": "So 9 a, plus 38 is 101.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9a + 38 = 101",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "101"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Find the hidden number first. Then put it into the new expression. The answer is 101."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_022": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know that 9 p, plus 29, equals 137. We want the value of 8 p, plus 38.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "9p + 29 = 137",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "t",
+      "text": "8p + 38 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "To get there, we first find the hidden number p. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the 38",
+      "the plus 29",
+      "the times 9"
+     ],
+     "answer": 1,
+     "ifNot": "Undo the last thing first: the plus 29."
+    }
+   },
+   {
+    "say": "To undo plus 29, we take away 29 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 29"
+      },
+      "note": "− 29"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 29"
+     }
+    ]
+   },
+   {
+    "say": "137 minus 29 makes 108. So 9 p is 108.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9p = 137 − 29",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "9p = 108",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now divide both sides by 9. 108 divided by 9 is 12, so p is 12.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "9"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "p = 12",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Don't stop at 12! The question asks for 8 p, plus 38. What do we do with the 12 now?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "choose 12",
+      "add 9 to it",
+      "put it in place of p"
+     ],
+     "answer": 2,
+     "ifNot": "12 is only p. We put it into 8 p, plus 38 to finish."
+    }
+   },
+   {
+    "say": "8 times 12 is 96, and 38 more makes 134.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "8 × 12 = 96"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "96 + 38 = 134"
+     }
+    ]
+   },
+   {
+    "say": "So 8 p, plus 38 is 134.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8p + 38 = 134",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "134"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Find the hidden number first. Then put it into the new expression. The answer is 134."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_023": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know that 11 n, minus 18, equals 59. We want the value of 6 n, plus 35.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "11n − 18 = 59",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "t",
+      "text": "6n + 35 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "To get there, we first find the hidden number n. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the times 11",
+      "the 35",
+      "the minus 18"
+     ],
+     "answer": 2,
+     "ifNot": "Undo the last thing first: the minus 18."
+    }
+   },
+   {
+    "say": "To undo minus 18, we add 18 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "− 18"
+      },
+      "note": "+ 18"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "+ 18"
+     }
+    ]
+   },
+   {
+    "say": "59 plus 18 makes 77. So 11 n is 77.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "11n = 59 + 18",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "11n = 77",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now divide both sides by 11. 77 divided by 11 is 7, so n is 7.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "11"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 7",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Don't stop at 7! The question asks for 6 n, plus 35. What do we do with the 7 now?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "choose 7",
+      "add 11 to it",
+      "put it in place of n"
+     ],
+     "answer": 2,
+     "ifNot": "7 is only n. We put it into 6 n, plus 35 to finish."
+    }
+   },
+   {
+    "say": "6 times 7 is 42, and 35 more makes 77.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "6 × 7 = 42"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "42 + 35 = 77"
+     }
+    ]
+   },
+   {
+    "say": "So 6 n, plus 35 is 77.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "6n + 35 = 77",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "77"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Find the hidden number first. Then put it into the new expression. The answer is 77."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_024": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know that 7 b, plus 4, equals 88. We want the value of 9 b, plus 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "7b + 4 = 88",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "t",
+      "text": "9b + 18 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "To get there, we first find the hidden number b. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the times 7",
+      "the 18",
+      "the plus 4"
+     ],
+     "answer": 2,
+     "ifNot": "Undo the last thing first: the plus 4."
+    }
+   },
+   {
+    "say": "To undo plus 4, we take away 4 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 4"
+      },
+      "note": "− 4"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 4"
+     }
+    ]
+   },
+   {
+    "say": "88 minus 4 makes 84. So 7 b is 84.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "7b = 88 − 4",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "7b = 84",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now divide both sides by 7. 84 divided by 7 is 12, so b is 12.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "7"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "b = 12",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Don't stop at 12! The question asks for 9 b, plus 18. What do we do with the 12 now?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "put it in place of b",
+      "choose 12",
+      "add 7 to it"
+     ],
+     "answer": 0,
+     "ifNot": "12 is only b. We put it into 9 b, plus 18 to finish."
+    }
+   },
+   {
+    "say": "9 times 12 is 108, and 18 more makes 126.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "9 × 12 = 108"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "108 + 18 = 126"
+     }
+    ]
+   },
+   {
+    "say": "So 9 b, plus 18 is 126.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9b + 18 = 126",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "126"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Find the hidden number first. Then put it into the new expression. The answer is 126."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_025": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We know that 4 t, plus 14, equals 50. We want the value of 6 t, plus 25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4t + 14 = 50",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "t",
+      "text": "6t + 25 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "To get there, we first find the hidden number t. What do we undo first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the plus 14",
+      "the times 4",
+      "the 25"
+     ],
+     "answer": 0,
+     "ifNot": "Undo the last thing first: the plus 14."
+    }
+   },
+   {
+    "say": "To undo plus 14, we take away 14 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 14"
+      },
+      "note": "− 14"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 14"
+     }
+    ]
+   },
+   {
+    "say": "50 minus 14 makes 36. So 4 t is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4t = 50 − 14",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4t = 36",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now divide both sides by 4. 36 divided by 4 is 9, so t is 9.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "4"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "t = 9",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Don't stop at 9! The question asks for 6 t, plus 25. What do we do with the 9 now?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "put it in place of t",
+      "choose 9",
+      "add 4 to it"
+     ],
+     "answer": 0,
+     "ifNot": "9 is only t. We put it into 6 t, plus 25 to finish."
+    }
+   },
+   {
+    "say": "6 times 9 is 54, and 25 more makes 79.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "6 × 9 = 54"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "54 + 25 = 79"
+     }
+    ]
+   },
+   {
+    "say": "So 6 t, plus 25 is 79.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "6t + 25 = 79",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "79"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Find the hidden number first. Then put it into the new expression. The answer is 79."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_026": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "5"
+  },
+  "beats": [
+   {
+    "say": "Riya thinks of a number, doubles the number, adds 15, and gets 25. Let's call the secret number n.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "secret number: n",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's write the story as an equation. 2 n, plus 15, equals 25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2n + 15 = 25"
+     }
+    ]
+   },
+   {
+    "say": "To find n, we undo the steps, the last one first. Which step was last?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "adding 15",
+      "multiplying by 2",
+      "getting 25"
+     ],
+     "answer": 0,
+     "ifNot": "The story ends with adding 15. So that is what we undo first."
+    }
+   },
+   {
+    "say": "To undo it, we take away 15 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 15"
+      },
+      "note": "− 15"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 15"
+     }
+    ]
+   },
+   {
+    "say": "25 minus 15 makes 10. So 2 n is 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "2n = 25 − 15"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2n = 10"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 10 is what 2 n is worth, not n. What undoes times 2?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 2",
+      "take away 2",
+      "times 2"
+     ],
+     "answer": 0,
+     "ifNot": "Times and divide undo each other. To undo times 2, we divide both sides by 2."
+    }
+   },
+   {
+    "say": "So we divide both sides by 2. 10 divided by 2 is 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "10 ÷ 2 = 5"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     }
+    ]
+   },
+   {
+    "say": "So n is 5. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "n = 5",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "n = 5"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by telling the story forwards. 5 times 2 is 10, and adding 15 gives 25. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "5 × 2 + 15 = 25"
+     }
+    ]
+   },
+   {
+    "say": "Write the story as an equation. Then undo the steps backwards, the last one first."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_027": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "25"
+  },
+  "beats": [
+   {
+    "say": "Arjun thinks of a number, multiplies the number by 3, adds 25, and gets 100. Let's call the secret number n.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "secret number: n",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's write the story as an equation. 3 n, plus 25, equals 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3n + 25 = 100"
+     }
+    ]
+   },
+   {
+    "say": "To find n, we undo the steps, the last one first. Which step was last?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiplying by 3",
+      "getting 100",
+      "adding 25"
+     ],
+     "answer": 2,
+     "ifNot": "The story ends with adding 25. So that is what we undo first."
+    }
+   },
+   {
+    "say": "To undo it, we take away 25 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 25"
+      },
+      "note": "− 25"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 25"
+     }
+    ]
+   },
+   {
+    "say": "100 minus 25 makes 75. So 3 n is 75.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3n = 100 − 25"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3n = 75"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 75 is what 3 n is worth, not n. What undoes times 3?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 3",
+      "times 3",
+      "divide by 3"
+     ],
+     "answer": 2,
+     "ifNot": "Times and divide undo each other. To undo times 3, we divide both sides by 3."
+    }
+   },
+   {
+    "say": "So we divide both sides by 3. 75 divided by 3 is 25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "75 ÷ 3 = 25"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "3"
+     }
+    ]
+   },
+   {
+    "say": "So n is 25. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "n = 25",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "n = 25"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by telling the story forwards. 25 times 3 is 75, and adding 25 gives 100. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "25 × 3 + 25 = 100"
+     }
+    ]
+   },
+   {
+    "say": "Write the story as an equation. Then undo the steps backwards, the last one first."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_028": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "25"
+  },
+  "beats": [
+   {
+    "say": "Meera thinks of a number, multiplies the number by 3, takes away 23, and gets 52. Let's call the secret number n.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "secret number: n",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's write the story as an equation. 3 n, minus 23, equals 52.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "3n − 23 = 52"
+     }
+    ]
+   },
+   {
+    "say": "To find n, we undo the steps, the last one first. Which step was last?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiplying by 3",
+      "getting 52",
+      "taking away 23"
+     ],
+     "answer": 2,
+     "ifNot": "The story ends with taking away 23. So that is what we undo first."
+    }
+   },
+   {
+    "say": "To undo it, we add 23 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "− 23"
+      },
+      "note": "+ 23"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "+ 23"
+     }
+    ]
+   },
+   {
+    "say": "52 plus 23 makes 75. So 3 n is 75.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3n = 52 + 23"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3n = 75"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 75 is what 3 n is worth, not n. What undoes times 3?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times 3",
+      "divide by 3",
+      "take away 3"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide undo each other. To undo times 3, we divide both sides by 3."
+    }
+   },
+   {
+    "say": "So we divide both sides by 3. 75 divided by 3 is 25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "75 ÷ 3 = 25"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "3"
+     }
+    ]
+   },
+   {
+    "say": "So n is 25. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "n = 25",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "n = 25"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by telling the story forwards. 25 times 3 is 75, and taking away 23 gives 52. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "25 × 3 − 23 = 52"
+     }
+    ]
+   },
+   {
+    "say": "Write the story as an equation. Then undo the steps backwards, the last one first."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_029": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "15"
+  },
+  "beats": [
+   {
+    "say": "Kabir thinks of a number, multiplies the number by 5, takes away 15, and gets 60. Let's call the secret number n.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "secret number: n",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's write the story as an equation. 5 n, minus 15, equals 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "5n − 15 = 60"
+     }
+    ]
+   },
+   {
+    "say": "To find n, we undo the steps, the last one first. Which step was last?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "getting 60",
+      "taking away 15",
+      "multiplying by 5"
+     ],
+     "answer": 1,
+     "ifNot": "The story ends with taking away 15. So that is what we undo first."
+    }
+   },
+   {
+    "say": "To undo it, we add 15 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "− 15"
+      },
+      "note": "+ 15"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "+ 15"
+     }
+    ]
+   },
+   {
+    "say": "60 plus 15 makes 75. So 5 n is 75.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "5n = 60 + 15"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "5n = 75"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 75 is what 5 n is worth, not n. What undoes times 5?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times 5",
+      "divide by 5",
+      "take away 5"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide undo each other. To undo times 5, we divide both sides by 5."
+    }
+   },
+   {
+    "say": "So we divide both sides by 5. 75 divided by 5 is 15.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "75 ÷ 5 = 15"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "5"
+     }
+    ]
+   },
+   {
+    "say": "So n is 15. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "n = 15",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "n = 15"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by telling the story forwards. 15 times 5 is 75, and taking away 15 gives 60. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "15 × 5 − 15 = 60"
+     }
+    ]
+   },
+   {
+    "say": "Write the story as an equation. Then undo the steps backwards, the last one first."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_030": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "18"
+  },
+  "beats": [
+   {
+    "say": "Isha thinks of a number, doubles the number, adds 10, and gets 46. Let's call the secret number n.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "secret number: n",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's write the story as an equation. 2 n, plus 10, equals 46.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2n + 10 = 46"
+     }
+    ]
+   },
+   {
+    "say": "To find n, we undo the steps, the last one first. Which step was last?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiplying by 2",
+      "getting 46",
+      "adding 10"
+     ],
+     "answer": 2,
+     "ifNot": "The story ends with adding 10. So that is what we undo first."
+    }
+   },
+   {
+    "say": "To undo it, we take away 10 on both sides.",
+    "board": [
+     {
+      "op": "strike",
+      "line": "g",
+      "target": {
+       "text": "+ 10"
+      },
+      "note": "− 10"
+     },
+     {
+      "op": "both",
+      "line": "g",
+      "text": "− 10"
+     }
+    ]
+   },
+   {
+    "say": "46 minus 10 makes 36. So 2 n is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "2n = 46 − 10"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2n = 36"
+     }
+    ]
+   },
+   {
+    "say": "Not finished yet! 36 is what 2 n is worth, not n. What undoes times 2?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "times 2",
+      "divide by 2",
+      "take away 2"
+     ],
+     "answer": 1,
+     "ifNot": "Times and divide undo each other. To undo times 2, we divide both sides by 2."
+    }
+   },
+   {
+    "say": "So we divide both sides by 2. 36 divided by 2 is 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "d1",
+      "text": "36 ÷ 2 = 18"
+     },
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     }
+    ]
+   },
+   {
+    "say": "So n is 18. We found the hidden number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "n = 18",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "n = 18"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by telling the story forwards. 18 times 2 is 36, and adding 10 gives 46. It works!",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk0",
+      "text": "18 × 2 + 10 = 46"
+     }
+    ]
+   },
+   {
+    "say": "Write the story as an equation. Then undo the steps backwards, the last one first."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_031": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "3 even numbers that come one after another add up to 108. We want the greatest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "3 numbers in a row, sum 108",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest one n. Each next number is 2 more than the one before it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "n, n + 2, n + 4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add all 3 and the sum is 108. How many n's are there?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 2 + n + 4 = 108",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "2",
+      "4"
+     ],
+     "answer": 0,
+     "ifNot": "Count them: there is one n in each of the 3 numbers."
+    }
+   },
+   {
+    "say": "So we have 3 n, plus 6, equals 108.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "3n + 6 = 108",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Take 6 away from both sides. 108 minus 6 is 102.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 6"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3n = 102",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 3. 102 divided by 3 is 34. So n is 34.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "3"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 34",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Careful! n is the smallest number. Which number does the question want?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the greatest",
+      "the middle one",
+      "n plus 1"
+     ],
+     "answer": 0,
+     "ifNot": "Read the question again: it asks for the greatest."
+    }
+   },
+   {
+    "say": "The numbers are 34, 36, 38. They add up to 108.",
+    "board": [
+     {
+      "op": "write",
+      "id": "list",
+      "text": "34 + 36 + 38 = 108"
+     }
+    ]
+   },
+   {
+    "say": "So the greatest number is 38.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "greatest = 38",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "38"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest number n, write the sum as an equation, and solve. Then read what the question asks for."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_032": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "46"
+  },
+  "beats": [
+   {
+    "say": "3 even numbers that come one after another add up to 144. We want the smallest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "3 numbers in a row, sum 144",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest one n. Each next number is 2 more than the one before it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "n, n + 2, n + 4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add all 3 and the sum is 144. How many n's are there?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 2 + n + 4 = 144"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "2",
+      "4"
+     ],
+     "answer": 0,
+     "ifNot": "Count them: there is one n in each of the 3 numbers."
+    }
+   },
+   {
+    "say": "So we have 3 n, plus 6, equals 144.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "3n + 6 = 144"
+     }
+    ]
+   },
+   {
+    "say": "Take 6 away from both sides. 144 minus 6 is 138.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 6"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3n = 138"
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 3. 138 divided by 3 is 46. So n is 46.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "3"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 46"
+     }
+    ]
+   },
+   {
+    "say": "Careful! n is the smallest number. Which number does the question want?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the middle one",
+      "n plus 1",
+      "the smallest"
+     ],
+     "answer": 2,
+     "ifNot": "Read the question again: it asks for the smallest."
+    }
+   },
+   {
+    "say": "The numbers are 46, 48, 50. They add up to 144.",
+    "board": [
+     {
+      "op": "write",
+      "id": "list",
+      "text": "46 + 48 + 50 = 144"
+     }
+    ]
+   },
+   {
+    "say": "So the smallest number is 46.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "smallest = 46",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "46"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest number n, write the sum as an equation, and solve. Then read what the question asks for."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_033": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "3 odd numbers that come one after another add up to 111. We want the greatest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "3 numbers in a row, sum 111",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest one n. Each next number is 2 more than the one before it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "n, n + 2, n + 4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add all 3 and the sum is 111. How many n's are there?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 2 + n + 4 = 111",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "2",
+      "4"
+     ],
+     "answer": 0,
+     "ifNot": "Count them: there is one n in each of the 3 numbers."
+    }
+   },
+   {
+    "say": "So we have 3 n, plus 6, equals 111.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "3n + 6 = 111",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Take 6 away from both sides. 111 minus 6 is 105.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 6"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3n = 105",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 3. 105 divided by 3 is 35. So n is 35.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "3"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 35",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Careful! n is the smallest number. Which number does the question want?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the greatest",
+      "the middle one",
+      "n plus 1"
+     ],
+     "answer": 0,
+     "ifNot": "Read the question again: it asks for the greatest."
+    }
+   },
+   {
+    "say": "The numbers are 35, 37, 39. They add up to 111.",
+    "board": [
+     {
+      "op": "write",
+      "id": "list",
+      "text": "35 + 37 + 39 = 111"
+     }
+    ]
+   },
+   {
+    "say": "So the greatest number is 39.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "greatest = 39",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "39"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest number n, write the sum as an equation, and solve. Then read what the question asks for."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_034": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "14"
+  },
+  "beats": [
+   {
+    "say": "4 whole numbers that come one after another add up to 62. We want the smallest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "4 numbers in a row, sum 62",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest one n. Each next number is 1 more than the one before it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "n, n + 1, n + 2, n + 3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add all 4 and the sum is 62. How many n's are there?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 1 + n + 2 + n + 3 = 62"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "5",
+      "4"
+     ],
+     "answer": 2,
+     "ifNot": "Count them: there is one n in each of the 4 numbers."
+    }
+   },
+   {
+    "say": "So we have 4 n, plus 6, equals 62.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "4n + 6 = 62"
+     }
+    ]
+   },
+   {
+    "say": "Take 6 away from both sides. 62 minus 6 is 56.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 6"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4n = 56"
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 4. 56 divided by 4 is 14. So n is 14.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "4"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 14"
+     }
+    ]
+   },
+   {
+    "say": "Careful! n is the smallest number. Which number does the question want?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "n plus 1",
+      "the smallest",
+      "the middle one"
+     ],
+     "answer": 1,
+     "ifNot": "Read the question again: it asks for the smallest."
+    }
+   },
+   {
+    "say": "The numbers are 14, 15, 16, 17. They add up to 62.",
+    "board": [
+     {
+      "op": "write",
+      "id": "list",
+      "text": "14 + 15 + 16 + 17 = 62"
+     }
+    ]
+   },
+   {
+    "say": "So the smallest number is 14.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "smallest = 14",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "14"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest number n, write the sum as an equation, and solve. Then read what the question asks for."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_035": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "3 odd numbers that come one after another add up to 153. We want the greatest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "3 numbers in a row, sum 153",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest one n. Each next number is 2 more than the one before it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "n, n + 2, n + 4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add all 3 and the sum is 153. How many n's are there?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 2 + n + 4 = 153",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2",
+      "4",
+      "3"
+     ],
+     "answer": 2,
+     "ifNot": "Count them: there is one n in each of the 3 numbers."
+    }
+   },
+   {
+    "say": "So we have 3 n, plus 6, equals 153.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "3n + 6 = 153",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Take 6 away from both sides. 153 minus 6 is 147.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 6"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3n = 147",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 3. 147 divided by 3 is 49. So n is 49.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "3"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 49",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Careful! n is the smallest number. Which number does the question want?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the middle one",
+      "n plus 1",
+      "the greatest"
+     ],
+     "answer": 2,
+     "ifNot": "Read the question again: it asks for the greatest."
+    }
+   },
+   {
+    "say": "The numbers are 49, 51, 53. They add up to 153.",
+    "board": [
+     {
+      "op": "write",
+      "id": "list",
+      "text": "49 + 51 + 53 = 153"
+     }
+    ]
+   },
+   {
+    "say": "So the greatest number is 53.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "greatest = 53",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "53"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smallest number n, write the sum as an equation, and solve. Then read what the question asks for."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_036": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "102 in all, and one group has 40 more than the other. Let's find the women.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "women = men + 40,  total 102",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller group n. Then the bigger group is n, plus 40. Together they make 102.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 40 = 102",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "n plus n is 2 n. So 2 n, plus 40, equals 102. What do we do first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "2n + 40 = 102",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide by 2",
+      "add 40",
+      "take away 40"
+     ],
+     "answer": 2,
+     "ifNot": "We undo the plus 40 first, by taking 40 away from both sides."
+    }
+   },
+   {
+    "say": "102 minus 40 is 62. So 2 n is 62.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 40"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2n = 62",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 2. 62 divided by 2 is 31. So n is 31.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 31",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "n is the smaller group, men. The women has 40 more: 31 plus 40 is 71.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "31 + 40 = 71"
+     }
+    ]
+   },
+   {
+    "say": "Check: 31 plus 71 makes 102. That is the total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "31 + 71 = 102"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 71.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "women = 71",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "71"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller amount n, write the total as an equation, then solve. Read which group the question wants."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_037": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "16"
+  },
+  "beats": [
+   {
+    "say": "67 in all, and one group has 35 more than the other. Let's find the blue beads.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "red beads = blue beads + 35,  total 67",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller group n. Then the bigger group is n, plus 35. Together they make 67.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 35 = 67"
+     }
+    ]
+   },
+   {
+    "say": "n plus n is 2 n. So 2 n, plus 35, equals 67. What do we do first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "2n + 35 = 67"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 35",
+      "divide by 2",
+      "add 35"
+     ],
+     "answer": 0,
+     "ifNot": "We undo the plus 35 first, by taking 35 away from both sides."
+    }
+   },
+   {
+    "say": "67 minus 35 is 32. So 2 n is 32.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 35"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2n = 32"
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 2. 32 divided by 2 is 16. So n is 16.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 16"
+     }
+    ]
+   },
+   {
+    "say": "n is the smaller group, blue beads. The red beads has 35 more: 16 plus 35 is 51.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "16 + 35 = 51"
+     }
+    ]
+   },
+   {
+    "say": "Check: 16 plus 51 makes 67. That is the total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "16 + 51 = 67"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 16.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "blue beads = 16",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "16"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller amount n, write the total as an equation, then solve. Read which group the question wants."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_038": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "70 in all, and one group has 40 more than the other. Let's find the girls.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "girls = boys + 40,  total 70",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller group n. Then the bigger group is n, plus 40. Together they make 70.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 40 = 70",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "n plus n is 2 n. So 2 n, plus 40, equals 70. What do we do first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "2n + 40 = 70",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 40",
+      "divide by 2",
+      "add 40"
+     ],
+     "answer": 0,
+     "ifNot": "We undo the plus 40 first, by taking 40 away from both sides."
+    }
+   },
+   {
+    "say": "70 minus 40 is 30. So 2 n is 30.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 40"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2n = 30",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 2. 30 divided by 2 is 15. So n is 15.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 15",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "n is the smaller group, boys. The girls has 40 more: 15 plus 40 is 55.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "15 + 40 = 55"
+     }
+    ]
+   },
+   {
+    "say": "Check: 15 plus 55 makes 70. That is the total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "15 + 55 = 70"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 55.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "girls = 55",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "55"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller amount n, write the total as an equation, then solve. Read which group the question wants."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_039": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "83 in all, and one group has 31 more than the other. Let's find the hens.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "hens = ducks + 31,  total 83",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller group n. Then the bigger group is n, plus 31. Together they make 83.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 31 = 83",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "n plus n is 2 n. So 2 n, plus 31, equals 83. What do we do first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "2n + 31 = 83",
+      "label": true
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 31",
+      "take away 31",
+      "divide by 2"
+     ],
+     "answer": 1,
+     "ifNot": "We undo the plus 31 first, by taking 31 away from both sides."
+    }
+   },
+   {
+    "say": "83 minus 31 is 52. So 2 n is 52.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 31"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2n = 52",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 2. 52 divided by 2 is 26. So n is 26.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 26",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "n is the smaller group, ducks. The hens has 31 more: 26 plus 31 is 57.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "26 + 31 = 57"
+     }
+    ]
+   },
+   {
+    "say": "Check: 26 plus 57 makes 83. That is the total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "26 + 57 = 83"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 57.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "hens = 57",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "57"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller amount n, write the total as an equation, then solve. Read which group the question wants."
+   }
+  ]
+ },
+ "G4_C_EQUATIONS_040": {
+  "origin": "rule",
+  "check": {
+   "variable": "n",
+   "value": "46"
+  },
+  "beats": [
+   {
+    "say": "113 in all, and one group has 21 more than the other. Let's find the small basket.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g0",
+      "text": "big basket = small basket + 21,  total 113",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller group n. Then the bigger group is n, plus 21. Together they make 113.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "n + n + 21 = 113"
+     }
+    ]
+   },
+   {
+    "say": "n plus n is 2 n. So 2 n, plus 21, equals 113. What do we do first?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "2n + 21 = 113"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 21",
+      "take away 21",
+      "divide by 2"
+     ],
+     "answer": 1,
+     "ifNot": "We undo the plus 21 first, by taking 21 away from both sides."
+    }
+   },
+   {
+    "say": "113 minus 21 is 92. So 2 n is 92.",
+    "board": [
+     {
+      "op": "both",
+      "line": "s0",
+      "text": "− 21"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2n = 92"
+     }
+    ]
+   },
+   {
+    "say": "Divide both sides by 2. 92 divided by 2 is 46. So n is 46.",
+    "board": [
+     {
+      "op": "divide",
+      "line": "s2",
+      "by": "2"
+     },
+     {
+      "op": "write",
+      "id": "x",
+      "text": "n = 46"
+     }
+    ]
+   },
+   {
+    "say": "n is the smaller group, small basket. The big basket has 21 more: 46 plus 21 is 67.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "46 + 21 = 67"
+     }
+    ]
+   },
+   {
+    "say": "Check: 46 plus 67 makes 113. That is the total.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "46 + 67 = 113"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 46.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "small basket = 46",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "46"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Call the smaller amount n, write the total as an equation, then solve. Read which group the question wants."
+   }
+  ]
+ }
+}

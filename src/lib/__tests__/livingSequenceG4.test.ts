@@ -22,8 +22,8 @@ import { censusQuestions, type CensusQuestion } from '../../../scripts/living/ce
  */
 
 const OPEN = [4, 5] as const;
-/** Served after this pass (43 before it, 31 Dec 2026). Raise, never lower. */
-const FLOOR = 53;
+/** Served after this pass (43 before it, 31 Dec 2026; 53 before the G4_C_ questions of 1 Jan 2027). Raise, never lower. */
+const FLOOR = 93;
 
 const opsOf = (beats: TeachBeat[]) => beats.flatMap((b) => b.board ?? []);
 
@@ -35,7 +35,7 @@ describe('sequence strip, Grade 4', () => {
   });
 
   it(`serves at least ${FLOOR} Grade 4 sequences questions on the strip`, () => {
-    expect(qs.length).toBe(86);
+    expect(qs.length).toBe(129);
     expect(served.length).toBeGreaterThanOrEqual(FLOOR);
   });
 

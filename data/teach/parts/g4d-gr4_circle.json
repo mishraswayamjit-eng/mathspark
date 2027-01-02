@@ -1,0 +1,5097 @@
+{
+ "G4D_CIRCLE_001": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: diameter 74 cm. Radius = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "74 cm",
+       "highlight": [
+        "diameter"
+       ],
+       "kind": "circle",
+       "note": "Radius = ?"
+      }
+     }
+    ],
+    "say": "The diameter is 74 centimetres. What is the radius?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "half of 74",
+      "74 itself",
+      "twice 74"
+     ],
+     "ifNot": "Two radii, end to end through the centre, make one diameter. So the radius is half of it.",
+     "kind": "choose"
+    },
+    "say": "The diameter goes right across the circle through the centre. The radius goes from the centre to the edge. So the radius is what?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "74 ÷ 2 = 37"
+     }
+    ],
+    "say": "Half of 74 is 37."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Radius = 37 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "37"
+      }
+     }
+    ],
+    "say": "So the radius is 37 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "2 × 37 = 74"
+     }
+    ],
+    "say": "Check: 2 radii of 37 make 74, the diameter."
+   },
+   {
+    "say": "Diameter to radius: halve it. Radius to diameter: double it."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_002": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: radius 28 cm. Diameter = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "circle",
+       "note": "Longest line across = ?",
+       "radius": "28 cm"
+      }
+     }
+    ],
+    "say": "The radius is 28 centimetres. We want the longest line straight across the circle."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "the diameter",
+      "the radius"
+     ],
+     "ifNot": "A line through the centre from edge to edge is the diameter. It is longer than any other line across.",
+     "kind": "choose"
+    },
+    "say": "The longest straight line across a circle goes through the centre. What is it called?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "2 × 28 = 56"
+     }
+    ],
+    "say": "The diameter is 2 radii. 2 times 28 is 56."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Diameter = 56 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "56"
+      }
+     }
+    ],
+    "say": "So the diameter is 56 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "56 ÷ 2 = 28"
+     }
+    ],
+    "say": "Check: half of 56 is 28, the radius we were given."
+   },
+   {
+    "say": "The radius reaches only from the centre to the edge. The diameter goes all the way across."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_003": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle of radius 20 cm fits exactly inside a square.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter of the square = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "circle",
+       "note": "A square fits round it, touching. Perimeter of the square = ?",
+       "radius": "20 cm"
+      }
+     }
+    ],
+    "say": "A circle of radius 20 centimetres fits exactly inside a square, touching all four sides. What is the perimeter of the square?"
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "the diameter",
+      "the radius"
+     ],
+     "ifNot": "The circle stretches right across the square, from one side to the other. Right across a circle is its diameter.",
+     "kind": "choose"
+    },
+    "say": "The circle touches opposite sides of the square. So the side of the square is as long as which part of the circle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "2 × 20 = 40"
+     },
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "40"
+      },
+      "text": "side of square"
+     }
+    ],
+    "say": "The side equals the diameter. 2 times 20 is 40 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "4 × 40 = 160"
+     }
+    ],
+    "say": "A square has 4 equal sides. 4 times 40 is 160."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 160 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "160"
+      }
+     }
+    ],
+    "say": "The perimeter of the square is 160 centimetres."
+   },
+   {
+    "say": "Two steps: radius to diameter gives the side, then 4 sides give the perimeter."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_004": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Touching circles, radii 7 cm and 8 cm.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Centre to centre = ?",
+      "tone": "given"
+     }
+    ],
+    "say": "Two circles touch. Their radii are 7 and 8 centimetres. How far apart are their centres?"
+   },
+   {
+    "board": [
+     {
+      "id": "r",
+      "label": true,
+      "op": "write",
+      "text": "centre to centre = radius + radius"
+     }
+    ],
+    "say": "From the first centre to the touching point is one radius. From the touching point to the second centre is the other radius."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "8 − 7",
+      "7 + 8",
+      "2 × (7 + 8)"
+     ],
+     "ifNot": "The two radii lie end to end along one straight line, so we add them.",
+     "kind": "choose"
+    },
+    "say": "So which sum gives the distance?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "7 + 8 = 15"
+     }
+    ],
+    "say": "7 plus 8 is 15."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Distance = 15 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "15"
+      }
+     }
+    ],
+    "say": "The centres are 15 centimetres apart."
+   },
+   {
+    "say": "When circles touch, the line between the centres passes through the touching point: add the radii."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_005": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: radius 35 cm. Circumference = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = ?",
+       "radius": "35 cm"
+      }
+     }
+    ],
+    "say": "Find the distance round a circle with radius 35 centimetres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     }
+    ],
+    "say": "The circumference is the distance round the circle. It is pi times the diameter."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "35 cm",
+      "42 cm",
+      "70 cm"
+     ],
+     "ifNot": "The diameter is two radii, end to end. So we double 35.",
+     "kind": "choose"
+    },
+    "say": "We are given the radius, 35. So what is the diameter?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 35 = 70"
+     }
+    ],
+    "say": "Double 35 is 70. Careful not to skip this: pi times the radius alone gives only half of the way round."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 70"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "70 ÷ 7 = 10"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "22 × 10 = 220"
+     }
+    ],
+    "say": "Now 22 over 7, times 70. Let the 7 divide first: 70 divided by 7 is 10. 22 times 10 is 220."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = 220 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "220"
+      }
+     }
+    ],
+    "say": "The circumference is 220 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 70 = 210"
+     }
+    ],
+    "say": "Does it look sensible? Going round is a bit more than 3 times the diameter. 3 times 70 is 210, so 220 fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_006": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: diameter 28 m. Circumference = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "28 m",
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = ?"
+      }
+     }
+    ],
+    "say": "Find the distance round a circle with diameter 28 metres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     }
+    ],
+    "say": "The circumference is the distance round the circle. It is pi times the diameter."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "22/7 × 28",
+      "2 × 22/7 × 28",
+      "22/7 × 28 × 28"
+     ],
+     "ifNot": "Circumference is pi times the diameter, used once. The rule with 2 is for the radius.",
+     "kind": "choose"
+    },
+    "say": "We are given the diameter, 28. Which sum gives the circumference?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 28"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "28 ÷ 7 = 4"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "22 × 4 = 88"
+     }
+    ],
+    "say": "Now 22 over 7, times 28. Let the 7 divide first: 28 divided by 7 is 4. 22 times 4 is 88."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = 88 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "88"
+      }
+     }
+    ],
+    "say": "The circumference is 88 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 28 = 84"
+     }
+    ],
+    "say": "Does it look sensible? Going round is a bit more than 3 times the diameter. 3 times 28 is 84, so 88 fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_007": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: radius 14 m. Circumference = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = ?",
+       "radius": "14 m"
+      }
+     }
+    ],
+    "say": "Find the distance round a circle with radius 14 metres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     }
+    ],
+    "say": "The circumference is the distance round the circle. It is pi times the diameter."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "14 m",
+      "7 m",
+      "28 m"
+     ],
+     "ifNot": "The diameter is two radii, end to end. So we double 14.",
+     "kind": "choose"
+    },
+    "say": "We are given the radius, 14. So what is the diameter?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 14 = 28"
+     }
+    ],
+    "say": "Double 14 is 28. Careful not to skip this: pi times the radius alone gives only half of the way round."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 28"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "28 ÷ 7 = 4"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "22 × 4 = 88"
+     }
+    ],
+    "say": "Now 22 over 7, times 28. Let the 7 divide first: 28 divided by 7 is 4. 22 times 4 is 88."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = 88 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "88"
+      }
+     }
+    ],
+    "say": "The circumference is 88 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 28 = 84"
+     }
+    ],
+    "say": "Does it look sensible? Going round is a bit more than 3 times the diameter. 3 times 28 is 84, so 88 fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_008": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: diameter 35 cm. Circumference = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "35 cm",
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = ?"
+      }
+     }
+    ],
+    "say": "Find the distance round a circle with diameter 35 centimetres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     }
+    ],
+    "say": "The circumference is the distance round the circle. It is pi times the diameter."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "2 × 22/7 × 35",
+      "22/7 × 35",
+      "22/7 × 35 × 35"
+     ],
+     "ifNot": "Circumference is pi times the diameter, used once. The rule with 2 is for the radius.",
+     "kind": "choose"
+    },
+    "say": "We are given the diameter, 35. Which sum gives the circumference?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 35"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "35 ÷ 7 = 5"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "22 × 5 = 110"
+     }
+    ],
+    "say": "Now 22 over 7, times 35. Let the 7 divide first: 35 divided by 7 is 5. 22 times 5 is 110."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = 110 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "110"
+      }
+     }
+    ],
+    "say": "The circumference is 110 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 35 = 105"
+     }
+    ],
+    "say": "Does it look sensible? Going round is a bit more than 3 times the diameter. 3 times 35 is 105, so 110 fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_009": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: radius 7 cm. Circumference = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = ?",
+       "radius": "7 cm"
+      }
+     }
+    ],
+    "say": "Find the distance round a circle with radius 7 centimetres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     }
+    ],
+    "say": "The circumference is the distance round the circle. It is pi times the diameter."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "7 cm",
+      "14 cm"
+     ],
+     "ifNot": "The diameter is two radii, end to end. So we double 7.",
+     "kind": "choose"
+    },
+    "say": "We are given the radius, 7. So what is the diameter?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 7 = 14"
+     }
+    ],
+    "say": "Double 7 is 14. Careful not to skip this: pi times the radius alone gives only half of the way round."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 14"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "14 ÷ 7 = 2"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "22 × 2 = 44"
+     }
+    ],
+    "say": "Now 22 over 7, times 14. Let the 7 divide first: 14 divided by 7 is 2. 22 times 2 is 44."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = 44 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "44"
+      }
+     }
+    ],
+    "say": "The circumference is 44 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 14 = 42"
+     }
+    ],
+    "say": "Does it look sensible? Going round is a bit more than 3 times the diameter. 3 times 14 is 42, so 44 fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_010": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: diameter 84 m. Circumference = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "84 m",
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = ?"
+      }
+     }
+    ],
+    "say": "Find the distance round a circle with diameter 84 metres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     }
+    ],
+    "say": "The circumference is the distance round the circle. It is pi times the diameter."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "22/7 × 84",
+      "22/7 × 84 × 84",
+      "2 × 22/7 × 84"
+     ],
+     "ifNot": "Circumference is pi times the diameter, used once. The rule with 2 is for the radius.",
+     "kind": "choose"
+    },
+    "say": "We are given the diameter, 84. Which sum gives the circumference?"
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 84"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "84 ÷ 7 = 12"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "20 × 12 = 240"
+     },
+     {
+      "id": "l3m1",
+      "op": "write",
+      "text": "2 × 12 = 24"
+     },
+     {
+      "id": "l3m2",
+      "op": "write",
+      "text": "240 + 24 = 264"
+     }
+    ],
+    "say": "Now 22 over 7, times 84. Let the 7 divide first: 84 divided by 7 is 12. 20 times 12 is 240, and 2 times 12 is 24. Together, 264."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = 264 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "264"
+      }
+     }
+    ],
+    "say": "The circumference is 264 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "3 × 84 = 252"
+     }
+    ],
+    "say": "Does it look sensible? Going round is a bit more than 3 times the diameter. 3 times 84 is 252, so 264 fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_011": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 220 m. Radius = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 220 m",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 220 metres. We want the radius. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "The circumference is 22 over 7 times the diameter. Think of it in parts: if the diameter is 7 parts, the circumference is 22 of the same parts."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "220 ÷ 22",
+      "220 ÷ 7",
+      "220 × 22"
+     ],
+     "ifNot": "22 equal parts make 220. To find one part, share 220 into 22.",
+     "kind": "choose"
+    },
+    "say": "The circumference, 220, is 22 parts. So how big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "220 ÷ 22 = 10"
+     }
+    ],
+    "say": "220 divided by 22 is 10. One part is 10 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 10 = 70"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "70"
+      },
+      "text": "diameter"
+     }
+    ],
+    "say": "The diameter is 7 parts. 7 times 10 is 70 metres."
+   },
+   {
+    "board": [
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "Radius"
+      }
+     }
+    ],
+    "say": "Stop! Is 70 our answer? The question asks for the radius, and 70 is the diameter."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "70 ÷ 2 = 35"
+     }
+    ],
+    "say": "The radius is half the diameter. Half of 70 is 35."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Radius = 35 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "35"
+      }
+     }
+    ],
+    "say": "The radius is 35 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "22/7 × 70 = 220"
+     }
+    ],
+    "say": "Check: the diameter is 70. 70 divided by 7 is 10, and 22 times 10 is 220. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_012": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 396 cm. Radius = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 396 cm",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 396 centimetres. We want the radius. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "The circumference is 22 over 7 times the diameter. Think of it in parts: if the diameter is 7 parts, the circumference is 22 of the same parts."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "396 ÷ 7",
+      "396 × 22",
+      "396 ÷ 22"
+     ],
+     "ifNot": "22 equal parts make 396. To find one part, share 396 into 22.",
+     "kind": "choose"
+    },
+    "say": "The circumference, 396, is 22 parts. So how big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "396 ÷ 22 = 18"
+     }
+    ],
+    "say": "396 divided by 22 is 18. One part is 18 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 18 = 126"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "126"
+      },
+      "text": "diameter"
+     }
+    ],
+    "say": "The diameter is 7 parts. 7 times 18 is 126 centimetres."
+   },
+   {
+    "board": [
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "Radius"
+      }
+     }
+    ],
+    "say": "Stop! Is 126 our answer? The question asks for the radius, and 126 is the diameter."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "126 ÷ 2 = 63"
+     }
+    ],
+    "say": "The radius is half the diameter. Half of 126 is 63."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Radius = 63 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "63"
+      }
+     }
+    ],
+    "say": "The radius is 63 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "22/7 × 126 = 396"
+     }
+    ],
+    "say": "Check: the diameter is 126. 126 divided by 7 is 18, and 22 times 18 is 396. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_013": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 220 m. Diameter = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 220 m",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 220 metres. We want the diameter. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "The circumference is 22 over 7 times the diameter. Think of it in parts: if the diameter is 7 parts, the circumference is 22 of the same parts."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "220 × 22",
+      "220 ÷ 22",
+      "220 ÷ 7"
+     ],
+     "ifNot": "22 equal parts make 220. To find one part, share 220 into 22.",
+     "kind": "choose"
+    },
+    "say": "The circumference, 220, is 22 parts. So how big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "220 ÷ 22 = 10"
+     }
+    ],
+    "say": "220 divided by 22 is 10. One part is 10 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 10 = 70"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "70"
+      },
+      "text": "diameter"
+     }
+    ],
+    "say": "The diameter is 7 parts. 7 times 10 is 70 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Diameter = 70 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "70"
+      }
+     }
+    ],
+    "say": "The diameter is 70 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "22/7 × 70 = 220"
+     }
+    ],
+    "say": "Check: the diameter is 70. 70 divided by 7 is 10, and 22 times 10 is 220. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_014": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 132 m. Radius = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 132 m",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 132 metres. We want the radius. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "The circumference is 22 over 7 times the diameter. Think of it in parts: if the diameter is 7 parts, the circumference is 22 of the same parts."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "132 ÷ 7",
+      "132 ÷ 22",
+      "132 × 22"
+     ],
+     "ifNot": "22 equal parts make 132. To find one part, share 132 into 22.",
+     "kind": "choose"
+    },
+    "say": "The circumference, 132, is 22 parts. So how big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "132 ÷ 22 = 6"
+     }
+    ],
+    "say": "132 divided by 22 is 6. One part is 6 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 6 = 42"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "42"
+      },
+      "text": "diameter"
+     }
+    ],
+    "say": "The diameter is 7 parts. 7 times 6 is 42 metres."
+   },
+   {
+    "board": [
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "Radius"
+      }
+     }
+    ],
+    "say": "Stop! Is 42 our answer? The question asks for the radius, and 42 is the diameter."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "42 ÷ 2 = 21"
+     }
+    ],
+    "say": "The radius is half the diameter. Half of 42 is 21."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Radius = 21 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "21"
+      }
+     }
+    ],
+    "say": "The radius is 21 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "22/7 × 42 = 132"
+     }
+    ],
+    "say": "Check: the diameter is 42. 42 divided by 7 is 6, and 22 times 6 is 132. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_015": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 352 cm. Radius = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 352 cm",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 352 centimetres. We want the radius. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "The circumference is 22 over 7 times the diameter. Think of it in parts: if the diameter is 7 parts, the circumference is 22 of the same parts."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "352 ÷ 22",
+      "352 × 22",
+      "352 ÷ 7"
+     ],
+     "ifNot": "22 equal parts make 352. To find one part, share 352 into 22.",
+     "kind": "choose"
+    },
+    "say": "The circumference, 352, is 22 parts. So how big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "352 ÷ 22 = 16"
+     }
+    ],
+    "say": "352 divided by 22 is 16. One part is 16 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 16 = 112"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "112"
+      },
+      "text": "diameter"
+     }
+    ],
+    "say": "The diameter is 7 parts. 7 times 16 is 112 centimetres."
+   },
+   {
+    "board": [
+     {
+      "line": "q",
+      "op": "mark",
+      "shape": "box",
+      "target": {
+       "text": "Radius"
+      }
+     }
+    ],
+    "say": "Stop! Is 112 our answer? The question asks for the radius, and 112 is the diameter."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "112 ÷ 2 = 56"
+     }
+    ],
+    "say": "The radius is half the diameter. Half of 112 is 56."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Radius = 56 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "56"
+      }
+     }
+    ],
+    "say": "The radius is 56 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "22/7 × 112 = 352"
+     }
+    ],
+    "say": "Check: the diameter is 112. 112 divided by 7 is 16, and 22 times 16 is 352. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_016": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 330 cm. Diameter = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 330 cm",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 330 centimetres. We want the diameter. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "The circumference is 22 over 7 times the diameter. Think of it in parts: if the diameter is 7 parts, the circumference is 22 of the same parts."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "330 ÷ 22",
+      "330 × 22",
+      "330 ÷ 7"
+     ],
+     "ifNot": "22 equal parts make 330. To find one part, share 330 into 22.",
+     "kind": "choose"
+    },
+    "say": "The circumference, 330, is 22 parts. So how big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "330 ÷ 22 = 15"
+     }
+    ],
+    "say": "330 divided by 22 is 15. One part is 15 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 15 = 105"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "105"
+      },
+      "text": "diameter"
+     }
+    ],
+    "say": "The diameter is 7 parts. 7 times 15 is 105 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Diameter = 105 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "105"
+      }
+     }
+    ],
+    "say": "The diameter is 105 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "22/7 × 105 = 330"
+     }
+    ],
+    "say": "Check: the diameter is 105. 105 divided by 7 is 15, and 22 times 15 is 330. It fits."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_017": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: radius 7 cm. Area = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "circle",
+       "note": "Area = ?",
+       "radius": "7 cm"
+      }
+     }
+    ],
+    "say": "Find the area of a circle with radius 7 centimetres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Area = π × radius × radius"
+     }
+    ],
+    "say": "The area is the space inside the circle. The rule is pi times the radius times the radius."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "22/7 × 7",
+      "22/7 × 7 × 7",
+      "2 × 22/7 × 7"
+     ],
+     "ifNot": "The rule with the 2 is for the distance round. For the space inside, the radius is used twice.",
+     "kind": "choose"
+    },
+    "say": "Which sum is that for our circle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "22/7 × 7 × 7"
+     }
+    ],
+    "say": "22 over 7, times 7, times 7. The radius goes in twice, and there is no 2."
+   },
+   {
+    "board": [
+     {
+      "line": "l2",
+      "op": "strike",
+      "target": {
+       "text": "/7"
+      }
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 ÷ 7 = 1"
+     },
+     {
+      "id": "l40",
+      "op": "write",
+      "text": "22 × 1 = 22"
+     }
+    ],
+    "say": "Let the 7 divide one radius: 7 divided by 7 is 1. 22 times 1 is 22."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "22 × 7 = 154"
+     }
+    ],
+    "say": "Then 22 times the other radius, 7, is 154."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 154 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "154"
+      }
+     }
+    ],
+    "say": "The area is 154 square centimetres."
+   },
+   {
+    "say": "Remember: radius times radius for area, and the answer is in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_018": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: radius 28 m. Area = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "circle",
+       "note": "Area = ?",
+       "radius": "28 m"
+      }
+     }
+    ],
+    "say": "Find the area of a circle with radius 28 metres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Area = π × radius × radius"
+     }
+    ],
+    "say": "The area is the space inside the circle. The rule is pi times the radius times the radius."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "2 × 22/7 × 28",
+      "22/7 × 28",
+      "22/7 × 28 × 28"
+     ],
+     "ifNot": "The rule with the 2 is for the distance round. For the space inside, the radius is used twice.",
+     "kind": "choose"
+    },
+    "say": "Which sum is that for our circle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "22/7 × 28 × 28"
+     }
+    ],
+    "say": "22 over 7, times 28, times 28. The radius goes in twice, and there is no 2."
+   },
+   {
+    "board": [
+     {
+      "line": "l2",
+      "op": "strike",
+      "target": {
+       "text": "/7"
+      }
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "28 ÷ 7 = 4"
+     },
+     {
+      "id": "l40",
+      "op": "write",
+      "text": "22 × 4 = 88"
+     }
+    ],
+    "say": "Let the 7 divide one radius: 28 divided by 7 is 4. 22 times 4 is 88."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "88 × 28 = 2464"
+     }
+    ],
+    "say": "Then 88 times the other radius, 28, is 2464."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 2464 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "2464"
+      }
+     }
+    ],
+    "say": "The area is 2464 square metres."
+   },
+   {
+    "say": "Remember: radius times radius for area, and the answer is in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_019": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: radius 7 m. Area = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "circle",
+       "note": "Area = ?",
+       "radius": "7 m"
+      }
+     }
+    ],
+    "say": "Find the area of a circle with radius 7 metres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Area = π × radius × radius"
+     }
+    ],
+    "say": "The area is the space inside the circle. The rule is pi times the radius times the radius."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "22/7 × 7 × 7",
+      "22/7 × 7",
+      "2 × 22/7 × 7"
+     ],
+     "ifNot": "The rule with the 2 is for the distance round. For the space inside, the radius is used twice.",
+     "kind": "choose"
+    },
+    "say": "Which sum is that for our circle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "22/7 × 7 × 7"
+     }
+    ],
+    "say": "22 over 7, times 7, times 7. The radius goes in twice, and there is no 2."
+   },
+   {
+    "board": [
+     {
+      "line": "l2",
+      "op": "strike",
+      "target": {
+       "text": "/7"
+      }
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 ÷ 7 = 1"
+     },
+     {
+      "id": "l40",
+      "op": "write",
+      "text": "22 × 1 = 22"
+     }
+    ],
+    "say": "Let the 7 divide one radius: 7 divided by 7 is 1. 22 times 1 is 22."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "22 × 7 = 154"
+     }
+    ],
+    "say": "Then 22 times the other radius, 7, is 154."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 154 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "154"
+      }
+     }
+    ],
+    "say": "The area is 154 square metres."
+   },
+   {
+    "say": "Remember: radius times radius for area, and the answer is in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_020": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: radius 35 m. Area = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "circle",
+       "note": "Area = ?",
+       "radius": "35 m"
+      }
+     }
+    ],
+    "say": "Find the area of a circle with radius 35 metres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Area = π × radius × radius"
+     }
+    ],
+    "say": "The area is the space inside the circle. The rule is pi times the radius times the radius."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "2 × 22/7 × 35",
+      "22/7 × 35",
+      "22/7 × 35 × 35"
+     ],
+     "ifNot": "The rule with the 2 is for the distance round. For the space inside, the radius is used twice.",
+     "kind": "choose"
+    },
+    "say": "Which sum is that for our circle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "22/7 × 35 × 35"
+     }
+    ],
+    "say": "22 over 7, times 35, times 35. The radius goes in twice, and there is no 2."
+   },
+   {
+    "board": [
+     {
+      "line": "l2",
+      "op": "strike",
+      "target": {
+       "text": "/7"
+      }
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "35 ÷ 7 = 5"
+     },
+     {
+      "id": "l40",
+      "op": "write",
+      "text": "22 × 5 = 110"
+     }
+    ],
+    "say": "Let the 7 divide one radius: 35 divided by 7 is 5. 22 times 5 is 110."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "110 × 35 = 3850"
+     }
+    ],
+    "say": "Then 110 times the other radius, 35, is 3850."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 3850 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "3850"
+      }
+     }
+    ],
+    "say": "The area is 3850 square metres."
+   },
+   {
+    "say": "Remember: radius times radius for area, and the answer is in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_021": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: radius 7 cm. Area = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "kind": "circle",
+       "note": "Area = ?",
+       "radius": "7 cm"
+      }
+     }
+    ],
+    "say": "Find the area of a circle with radius 7 centimetres. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Area = π × radius × radius"
+     }
+    ],
+    "say": "The area is the space inside the circle. The rule is pi times the radius times the radius."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "22/7 × 7 × 7",
+      "2 × 22/7 × 7",
+      "22/7 × 7"
+     ],
+     "ifNot": "The rule with the 2 is for the distance round. For the space inside, the radius is used twice.",
+     "kind": "choose"
+    },
+    "say": "Which sum is that for our circle?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "22/7 × 7 × 7"
+     }
+    ],
+    "say": "22 over 7, times 7, times 7. The radius goes in twice, and there is no 2."
+   },
+   {
+    "board": [
+     {
+      "line": "l2",
+      "op": "strike",
+      "target": {
+       "text": "/7"
+      }
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 ÷ 7 = 1"
+     },
+     {
+      "id": "l40",
+      "op": "write",
+      "text": "22 × 1 = 22"
+     }
+    ],
+    "say": "Let the 7 divide one radius: 7 divided by 7 is 1. 22 times 1 is 22."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "22 × 7 = 154"
+     }
+    ],
+    "say": "Then 22 times the other radius, 7, is 154."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 154 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "154"
+      }
+     }
+    ],
+    "say": "The area is 154 square centimetres."
+   },
+   {
+    "say": "Remember: radius times radius for area, and the answer is in square units."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_022": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 44 cm. Area = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 44 cm",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 44 centimetres. We want the area. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "For the area we need the radius. If the diameter is 7 parts, the circumference is 22 parts."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "44 × 22",
+      "44 ÷ 7",
+      "44 ÷ 22"
+     ],
+     "ifNot": "The 44 is 22 equal parts. Share it into 22.",
+     "kind": "choose"
+    },
+    "say": "How big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "44 ÷ 22 = 2"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 2 = 14"
+     }
+    ],
+    "say": "44 divided by 22 is 2. The diameter is 7 parts: 7 times 2 is 14."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "14 ÷ 2 = 7"
+     }
+    ],
+    "say": "The radius is half of 14, which is 7."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "22/7 × 7 × 7"
+     },
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "7 ÷ 7 = 1"
+     },
+     {
+      "id": "l7",
+      "op": "write",
+      "text": "22 × 1 = 22"
+     }
+    ],
+    "say": "Now the area: 22 over 7, times 7, times 7. 7 divided by 7 is 1, and 22 times 1 is 22."
+   },
+   {
+    "board": [
+     {
+      "id": "l8",
+      "op": "write",
+      "text": "22 × 7 = 154"
+     }
+    ],
+    "say": "Then 22 times 7 is 154."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 154 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "154"
+      }
+     }
+    ],
+    "say": "The area is 154 square centimetres."
+   },
+   {
+    "say": "From the circumference, get the radius first. Only then use radius times radius."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_023": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 88 cm. Area = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 88 cm",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 88 centimetres. We want the area. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "For the area we need the radius. If the diameter is 7 parts, the circumference is 22 parts."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "88 ÷ 7",
+      "88 × 22",
+      "88 ÷ 22"
+     ],
+     "ifNot": "The 88 is 22 equal parts. Share it into 22.",
+     "kind": "choose"
+    },
+    "say": "How big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "88 ÷ 22 = 4"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 4 = 28"
+     }
+    ],
+    "say": "88 divided by 22 is 4. The diameter is 7 parts: 7 times 4 is 28."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "28 ÷ 2 = 14"
+     }
+    ],
+    "say": "The radius is half of 28, which is 14."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "22/7 × 14 × 14"
+     },
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "14 ÷ 7 = 2"
+     },
+     {
+      "id": "l7",
+      "op": "write",
+      "text": "22 × 2 = 44"
+     }
+    ],
+    "say": "Now the area: 22 over 7, times 14, times 14. 14 divided by 7 is 2, and 22 times 2 is 44."
+   },
+   {
+    "board": [
+     {
+      "id": "l8",
+      "op": "write",
+      "text": "44 × 14 = 616"
+     }
+    ],
+    "say": "Then 44 times 14 is 616."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 616 sq cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "616"
+      }
+     }
+    ],
+    "say": "The area is 616 square centimetres."
+   },
+   {
+    "say": "From the circumference, get the radius first. Only then use radius times radius."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_024": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 132 m. Area = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 132 m",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 132 metres. We want the area. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "For the area we need the radius. If the diameter is 7 parts, the circumference is 22 parts."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "132 ÷ 22",
+      "132 ÷ 7",
+      "132 × 22"
+     ],
+     "ifNot": "The 132 is 22 equal parts. Share it into 22.",
+     "kind": "choose"
+    },
+    "say": "How big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "132 ÷ 22 = 6"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 6 = 42"
+     }
+    ],
+    "say": "132 divided by 22 is 6. The diameter is 7 parts: 7 times 6 is 42."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "42 ÷ 2 = 21"
+     }
+    ],
+    "say": "The radius is half of 42, which is 21."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "22/7 × 21 × 21"
+     },
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "21 ÷ 7 = 3"
+     },
+     {
+      "id": "l7",
+      "op": "write",
+      "text": "22 × 3 = 66"
+     }
+    ],
+    "say": "Now the area: 22 over 7, times 21, times 21. 21 divided by 7 is 3, and 22 times 3 is 66."
+   },
+   {
+    "board": [
+     {
+      "id": "l8",
+      "op": "write",
+      "text": "66 × 21 = 1386"
+     }
+    ],
+    "say": "Then 66 times 21 is 1386."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 1386 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "1386"
+      }
+     }
+    ],
+    "say": "The area is 1386 square metres."
+   },
+   {
+    "say": "From the circumference, get the radius first. Only then use radius times radius."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_025": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Circle: circumference = 44 m. Area = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "Circumference = 44 m",
+       "radius": "?"
+      }
+     }
+    ],
+    "say": "The circumference is 44 metres. We want the area. Use 22 over 7 for pi."
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "circumference: 22 parts.  diameter: 7 parts."
+     }
+    ],
+    "say": "For the area we need the radius. If the diameter is 7 parts, the circumference is 22 parts."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "44 ÷ 7",
+      "44 ÷ 22",
+      "44 × 22"
+     ],
+     "ifNot": "The 44 is 22 equal parts. Share it into 22.",
+     "kind": "choose"
+    },
+    "say": "How big is one part?"
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "44 ÷ 22 = 2"
+     },
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "7 × 2 = 14"
+     }
+    ],
+    "say": "44 divided by 22 is 2. The diameter is 7 parts: 7 times 2 is 14."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "14 ÷ 2 = 7"
+     }
+    ],
+    "say": "The radius is half of 14, which is 7."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "22/7 × 7 × 7"
+     },
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "7 ÷ 7 = 1"
+     },
+     {
+      "id": "l7",
+      "op": "write",
+      "text": "22 × 1 = 22"
+     }
+    ],
+    "say": "Now the area: 22 over 7, times 7, times 7. 7 divided by 7 is 1, and 22 times 1 is 22."
+   },
+   {
+    "board": [
+     {
+      "id": "l8",
+      "op": "write",
+      "text": "22 × 7 = 154"
+     }
+    ],
+    "say": "Then 22 times 7 is 154."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Area = 154 sq m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "154"
+      }
+     }
+    ],
+    "say": "The area is 154 square metres."
+   },
+   {
+    "say": "From the circumference, get the radius first. Only then use radius times radius."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_026": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wheel: diameter 56 cm. Turns to cover 880 cm = ?",
+      "tone": "given"
+     },
+     {
+      "id": "p",
+      "label": true,
+      "op": "write",
+      "text": "π = 22/7"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "56 cm",
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "How many full turns to cover 880 cm?"
+      }
+     }
+    ],
+    "say": "A wheel has a diameter of 56 centimetres. How many complete turns will it make to cover 880 centimetres? Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "its radius",
+      "its circumference",
+      "its diameter"
+     ],
+     "ifNot": "In one turn the whole rim is laid out along the ground. The length of the rim is the circumference.",
+     "kind": "choose"
+    },
+    "say": "Picture the wheel rolling. In one full turn, every bit of its rim touches the ground once. So how far does it move in one turn?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "one turn = circumference"
+     }
+    ],
+    "say": "One turn moves the wheel forward by one circumference: 22 over 7, times 56."
+   },
+   {
+    "board": [
+     {
+      "id": "l2a",
+      "op": "write",
+      "text": "22/7 × 56"
+     },
+     {
+      "line": "l2a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l2b",
+      "op": "write",
+      "text": "56 ÷ 7 = 8"
+     },
+     {
+      "id": "l2m0",
+      "op": "write",
+      "text": "22 × 8 = 176"
+     }
+    ],
+    "say": "Now 22 over 7, times 56. Let the 7 divide first: 56 divided by 7 is 8. 22 times 8 is 176."
+   },
+   {
+    "board": [
+     {
+      "line": "l2m0",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "176"
+      },
+      "text": "one turn"
+     }
+    ],
+    "say": "So each turn covers 176 centimetres. Careful: 176 is not the answer. It is the distance for one turn."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "880 ÷ 176 = 5"
+     }
+    ],
+    "say": "How many 176s fit into 880? 880 divided by 176 is 5."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "5 turns",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "5"
+      }
+     }
+    ],
+    "say": "The wheel makes 5 complete turns."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "5 × 176 = 880"
+     }
+    ],
+    "say": "Check: 5 turns of 176 make 880."
+   },
+   {
+    "say": "For rolling wheels: one turn is one circumference. Then divide the whole distance by that."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_027": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wheel: diameter 56 cm, 3 turns. Distance = ?",
+      "tone": "given"
+     },
+     {
+      "id": "p",
+      "label": true,
+      "op": "write",
+      "text": "π = 22/7"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "56 cm",
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "3 full turns = ?"
+      }
+     }
+    ],
+    "say": "A wheel of diameter 56 centimetres makes 3 full turns. How far does it travel? Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "its radius",
+      "its circumference",
+      "its diameter"
+     ],
+     "ifNot": "In one turn the whole rim is laid out along the ground, so the wheel moves one circumference.",
+     "kind": "choose"
+    },
+    "say": "In one full turn, how far does the wheel move forward?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "one turn = circumference"
+     }
+    ],
+    "say": "One turn is one circumference: 22 over 7, times 56."
+   },
+   {
+    "board": [
+     {
+      "id": "l2a",
+      "op": "write",
+      "text": "22/7 × 56"
+     },
+     {
+      "line": "l2a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l2b",
+      "op": "write",
+      "text": "56 ÷ 7 = 8"
+     },
+     {
+      "id": "l2m0",
+      "op": "write",
+      "text": "22 × 8 = 176"
+     }
+    ],
+    "say": "Now 22 over 7, times 56. Let the 7 divide first: 56 divided by 7 is 8. 22 times 8 is 176."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "3 × 176 = 528"
+     }
+    ],
+    "say": "Don't stop at one turn! 3 turns: 3 times 176 is 528."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Distance = 528 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "528"
+      }
+     }
+    ],
+    "say": "The wheel travels 528 centimetres."
+   },
+   {
+    "say": "One turn is one circumference. Then multiply by the number of turns."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_028": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wheel: diameter 70 cm. Turns to cover 880 cm = ?",
+      "tone": "given"
+     },
+     {
+      "id": "p",
+      "label": true,
+      "op": "write",
+      "text": "π = 22/7"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "70 cm",
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "How many full turns to cover 880 cm?"
+      }
+     }
+    ],
+    "say": "A wheel has a diameter of 70 centimetres. How many complete turns will it make to cover 880 centimetres? Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "its radius",
+      "its diameter",
+      "its circumference"
+     ],
+     "ifNot": "In one turn the whole rim is laid out along the ground. The length of the rim is the circumference.",
+     "kind": "choose"
+    },
+    "say": "Picture the wheel rolling. In one full turn, every bit of its rim touches the ground once. So how far does it move in one turn?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "one turn = circumference"
+     }
+    ],
+    "say": "One turn moves the wheel forward by one circumference: 22 over 7, times 70."
+   },
+   {
+    "board": [
+     {
+      "id": "l2a",
+      "op": "write",
+      "text": "22/7 × 70"
+     },
+     {
+      "line": "l2a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l2b",
+      "op": "write",
+      "text": "70 ÷ 7 = 10"
+     },
+     {
+      "id": "l2m0",
+      "op": "write",
+      "text": "22 × 10 = 220"
+     }
+    ],
+    "say": "Now 22 over 7, times 70. Let the 7 divide first: 70 divided by 7 is 10. 22 times 10 is 220."
+   },
+   {
+    "board": [
+     {
+      "line": "l2m0",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "220"
+      },
+      "text": "one turn"
+     }
+    ],
+    "say": "So each turn covers 220 centimetres. Careful: 220 is not the answer. It is the distance for one turn."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "880 ÷ 220 = 4"
+     }
+    ],
+    "say": "How many 220s fit into 880? 880 divided by 220 is 4."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "4 turns",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "4"
+      }
+     }
+    ],
+    "say": "The wheel makes 4 complete turns."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "4 × 220 = 880"
+     }
+    ],
+    "say": "Check: 4 turns of 220 make 880."
+   },
+   {
+    "say": "For rolling wheels: one turn is one circumference. Then divide the whole distance by that."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_029": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wheel: diameter 28 cm, 7 turns. Distance = ?",
+      "tone": "given"
+     },
+     {
+      "id": "p",
+      "label": true,
+      "op": "write",
+      "text": "π = 22/7"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "28 cm",
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "7 full turns = ?"
+      }
+     }
+    ],
+    "say": "A wheel of diameter 28 centimetres makes 7 full turns. How far does it travel? Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "its circumference",
+      "its radius",
+      "its diameter"
+     ],
+     "ifNot": "In one turn the whole rim is laid out along the ground, so the wheel moves one circumference.",
+     "kind": "choose"
+    },
+    "say": "In one full turn, how far does the wheel move forward?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "one turn = circumference"
+     }
+    ],
+    "say": "One turn is one circumference: 22 over 7, times 28."
+   },
+   {
+    "board": [
+     {
+      "id": "l2a",
+      "op": "write",
+      "text": "22/7 × 28"
+     },
+     {
+      "line": "l2a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l2b",
+      "op": "write",
+      "text": "28 ÷ 7 = 4"
+     },
+     {
+      "id": "l2m0",
+      "op": "write",
+      "text": "22 × 4 = 88"
+     }
+    ],
+    "say": "Now 22 over 7, times 28. Let the 7 divide first: 28 divided by 7 is 4. 22 times 4 is 88."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "7 × 88 = 616"
+     }
+    ],
+    "say": "Don't stop at one turn! 7 turns: 7 times 88 is 616."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Distance = 616 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "616"
+      }
+     }
+    ],
+    "say": "The wheel travels 616 centimetres."
+   },
+   {
+    "say": "One turn is one circumference. Then multiply by the number of turns."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_030": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Wheel: diameter 56 cm. Turns to cover 3696 cm = ?",
+      "tone": "given"
+     },
+     {
+      "id": "p",
+      "label": true,
+      "op": "write",
+      "text": "π = 22/7"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "56 cm",
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "How many full turns to cover 3696 cm?"
+      }
+     }
+    ],
+    "say": "A wheel has a diameter of 56 centimetres. How many complete turns will it make to cover 3696 centimetres? Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "its radius",
+      "its diameter",
+      "its circumference"
+     ],
+     "ifNot": "In one turn the whole rim is laid out along the ground. The length of the rim is the circumference.",
+     "kind": "choose"
+    },
+    "say": "Picture the wheel rolling. In one full turn, every bit of its rim touches the ground once. So how far does it move in one turn?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "one turn = circumference"
+     }
+    ],
+    "say": "One turn moves the wheel forward by one circumference: 22 over 7, times 56."
+   },
+   {
+    "board": [
+     {
+      "id": "l2a",
+      "op": "write",
+      "text": "22/7 × 56"
+     },
+     {
+      "line": "l2a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l2b",
+      "op": "write",
+      "text": "56 ÷ 7 = 8"
+     },
+     {
+      "id": "l2m0",
+      "op": "write",
+      "text": "22 × 8 = 176"
+     }
+    ],
+    "say": "Now 22 over 7, times 56. Let the 7 divide first: 56 divided by 7 is 8. 22 times 8 is 176."
+   },
+   {
+    "board": [
+     {
+      "line": "l2m0",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "176"
+      },
+      "text": "one turn"
+     }
+    ],
+    "say": "So each turn covers 176 centimetres. Careful: 176 is not the answer. It is the distance for one turn."
+   },
+   {
+    "board": [
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "3696 ÷ 176 = 21"
+     }
+    ],
+    "say": "How many 176s fit into 3696? 3696 divided by 176 is 21."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "21 turns",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "21"
+      }
+     }
+    ],
+    "say": "The wheel makes 21 complete turns."
+   },
+   {
+    "board": [
+     {
+      "id": "c",
+      "op": "write",
+      "text": "21 × 176 = 3696"
+     }
+    ],
+    "say": "Check: 21 turns of 176 make 3696."
+   },
+   {
+    "say": "For rolling wheels: one turn is one circumference. Then divide the whole distance by that."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_031": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Track: radius 35 m. Distance in 4 laps = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "One lap is once round the track. 4 laps = ?",
+       "radius": "35 m"
+      }
+     }
+    ],
+    "say": "A circular track has a radius of 35 metres. How far does a runner go in 4 laps? Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "the diameter",
+      "the area",
+      "the circumference"
+     ],
+     "ifNot": "The runner goes round the edge of the circle. The distance round the edge is the circumference.",
+     "kind": "choose"
+    },
+    "say": "One lap is once round the track. Which measure of a circle is that?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 35 = 70"
+     }
+    ],
+    "say": "One lap is pi times the diameter. The diameter is double the radius: 2 times 35 is 70."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 70"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "70 ÷ 7 = 10"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "22 × 10 = 220"
+     }
+    ],
+    "say": "Now 22 over 7, times 70. Let the 7 divide first: 70 divided by 7 is 10. 22 times 10 is 220."
+   },
+   {
+    "board": [
+     {
+      "line": "l3m0",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "220"
+      },
+      "text": "one lap"
+     }
+    ],
+    "say": "So one lap is 220 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "4 × 220 = 880"
+     }
+    ],
+    "say": "Don't stop at one lap! 4 laps: 4 times 220 is 880."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "4 laps = 880 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "880 m"
+      }
+     }
+    ],
+    "say": "The runner goes 880 metres."
+   },
+   {
+    "say": "Always read to the end of the question. First one lap, then as many laps as it asks for."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_032": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Track: radius 105 m. Distance in 3 laps = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "One lap is once round the track. 3 laps = ?",
+       "radius": "105 m"
+      }
+     }
+    ],
+    "say": "A circular track has a radius of 105 metres. How far does a runner go in 3 laps? Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "the circumference",
+      "the area",
+      "the diameter"
+     ],
+     "ifNot": "The runner goes round the edge of the circle. The distance round the edge is the circumference.",
+     "kind": "choose"
+    },
+    "say": "One lap is once round the track. Which measure of a circle is that?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 105 = 210"
+     }
+    ],
+    "say": "One lap is pi times the diameter. The diameter is double the radius: 2 times 105 is 210."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 210"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "210 ÷ 7 = 30"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "20 × 30 = 600"
+     },
+     {
+      "id": "l3m1",
+      "op": "write",
+      "text": "2 × 30 = 60"
+     },
+     {
+      "id": "l3m2",
+      "op": "write",
+      "text": "600 + 60 = 660"
+     }
+    ],
+    "say": "Now 22 over 7, times 210. Let the 7 divide first: 210 divided by 7 is 30. 20 times 30 is 600, and 2 times 30 is 60. Together, 660."
+   },
+   {
+    "board": [
+     {
+      "line": "l3m2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "660"
+      },
+      "text": "one lap"
+     }
+    ],
+    "say": "So one lap is 660 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "3 × 660 = 1980"
+     }
+    ],
+    "say": "Don't stop at one lap! 3 laps: 3 times 660 is 1980."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "3 laps = 1980 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "1980 m"
+      }
+     }
+    ],
+    "say": "The runner goes 1980 metres."
+   },
+   {
+    "say": "Always read to the end of the question. First one lap, then as many laps as it asks for."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_033": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Track: radius 21 m. Distance in 6 laps = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "One lap is once round the track. 6 laps = ?",
+       "radius": "21 m"
+      }
+     }
+    ],
+    "say": "A circular track has a radius of 21 metres. How far does a runner go in 6 laps? Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "the diameter",
+      "the area",
+      "the circumference"
+     ],
+     "ifNot": "The runner goes round the edge of the circle. The distance round the edge is the circumference.",
+     "kind": "choose"
+    },
+    "say": "One lap is once round the track. Which measure of a circle is that?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 21 = 42"
+     }
+    ],
+    "say": "One lap is pi times the diameter. The diameter is double the radius: 2 times 21 is 42."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 42"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "42 ÷ 7 = 6"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "22 × 6 = 132"
+     }
+    ],
+    "say": "Now 22 over 7, times 42. Let the 7 divide first: 42 divided by 7 is 6. 22 times 6 is 132."
+   },
+   {
+    "board": [
+     {
+      "line": "l3m0",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "132"
+      },
+      "text": "one lap"
+     }
+    ],
+    "say": "So one lap is 132 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "6 × 132 = 792"
+     }
+    ],
+    "say": "Don't stop at one lap! 6 laps: 6 times 132 is 792."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "6 laps = 792 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "792 m"
+      }
+     }
+    ],
+    "say": "The runner goes 792 metres."
+   },
+   {
+    "say": "Always read to the end of the question. First one lap, then as many laps as it asks for."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_034": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Track: radius 35 m. Distance in 3 laps = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "highlight": [
+        "edge"
+       ],
+       "kind": "circle",
+       "note": "One lap is once round the track. 3 laps = ?",
+       "radius": "35 m"
+      }
+     }
+    ],
+    "say": "A circular track has a radius of 35 metres. How far does a runner go in 3 laps? Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 2,
+     "choices": [
+      "the diameter",
+      "the area",
+      "the circumference"
+     ],
+     "ifNot": "The runner goes round the edge of the circle. The distance round the edge is the circumference.",
+     "kind": "choose"
+    },
+    "say": "One lap is once round the track. Which measure of a circle is that?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Circumference = π × diameter"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "2 × 35 = 70"
+     }
+    ],
+    "say": "One lap is pi times the diameter. The diameter is double the radius: 2 times 35 is 70."
+   },
+   {
+    "board": [
+     {
+      "id": "l3a",
+      "op": "write",
+      "text": "22/7 × 70"
+     },
+     {
+      "line": "l3a",
+      "op": "strike",
+      "target": {
+       "text": "7"
+      }
+     },
+     {
+      "id": "l3b",
+      "op": "write",
+      "text": "70 ÷ 7 = 10"
+     },
+     {
+      "id": "l3m0",
+      "op": "write",
+      "text": "22 × 10 = 220"
+     }
+    ],
+    "say": "Now 22 over 7, times 70. Let the 7 divide first: 70 divided by 7 is 10. 22 times 10 is 220."
+   },
+   {
+    "board": [
+     {
+      "line": "l3m0",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "220"
+      },
+      "text": "one lap"
+     }
+    ],
+    "say": "So one lap is 220 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l6",
+      "op": "write",
+      "text": "3 × 220 = 660"
+     }
+    ],
+    "say": "Don't stop at one lap! 3 laps: 3 times 220 is 660."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "3 laps = 660 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "660 m"
+      }
+     }
+    ],
+    "say": "The runner goes 660 metres."
+   },
+   {
+    "say": "Always read to the end of the question. First one lap, then as many laps as it asks for."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_035": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Semicircle: diameter 14 cm. Perimeter = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "14 cm",
+       "kind": "circle",
+       "note": "Cut along the diameter. Perimeter of one half = ?"
+      }
+     }
+    ],
+    "say": "Find the perimeter of a semicircle with diameter 14 centimetres. Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "a curved edge and a straight edge",
+      "a curved edge only"
+     ],
+     "ifNot": "Half a roti has a round side and a flat side where it was cut. The perimeter goes along both.",
+     "kind": "choose"
+    },
+    "say": "A semicircle is half a circle, like half a roti. Walk all the way round its edge. What kinds of edge do you walk along?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = curved edge + straight edge"
+     }
+    ],
+    "say": "A curved edge and a straight edge. People often forget the straight edge."
+   },
+   {
+    "board": [
+     {
+      "id": "l2a",
+      "op": "write",
+      "text": "14 ÷ 7 = 2"
+     },
+     {
+      "id": "l2b",
+      "op": "write",
+      "text": "22 × 2 = 44"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "22/7 × 14 = 44"
+     }
+    ],
+    "say": "The curved edge is half of the whole circle's circumference. The whole circle: 14 divided by 7 is 2, and 22 times 2 is 44."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "44 ÷ 2 = 22"
+     }
+    ],
+    "say": "Half of 44 is 22. So the curved edge is 22 centimetres."
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "straight edge"
+      },
+      "text": "14 cm"
+     }
+    ],
+    "say": "The straight edge is the diameter itself: 14 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "22 + 14 = 36"
+     }
+    ],
+    "say": "Add the two edges. 22 plus 14 is 36."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 36 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "36"
+      }
+     }
+    ],
+    "say": "The perimeter of the semicircle is 36 centimetres."
+   },
+   {
+    "say": "Perimeter means all the way round. For a semicircle that is the curve and the flat side together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_036": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Semicircle: diameter 14 cm. Perimeter = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "14 cm",
+       "kind": "circle",
+       "note": "Cut along the diameter. Perimeter of one half = ?"
+      }
+     }
+    ],
+    "say": "Find the perimeter of a semicircle with diameter 14 centimetres. Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "a curved edge and a straight edge",
+      "a curved edge only"
+     ],
+     "ifNot": "Half a roti has a round side and a flat side where it was cut. The perimeter goes along both.",
+     "kind": "choose"
+    },
+    "say": "A semicircle is half a circle, like half a roti. Walk all the way round its edge. What kinds of edge do you walk along?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = curved edge + straight edge"
+     }
+    ],
+    "say": "A curved edge and a straight edge. People often forget the straight edge."
+   },
+   {
+    "board": [
+     {
+      "id": "l2a",
+      "op": "write",
+      "text": "14 ÷ 7 = 2"
+     },
+     {
+      "id": "l2b",
+      "op": "write",
+      "text": "22 × 2 = 44"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "22/7 × 14 = 44"
+     }
+    ],
+    "say": "The curved edge is half of the whole circle's circumference. The whole circle: 14 divided by 7 is 2, and 22 times 2 is 44."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "44 ÷ 2 = 22"
+     }
+    ],
+    "say": "Half of 44 is 22. So the curved edge is 22 centimetres."
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "straight edge"
+      },
+      "text": "14 cm"
+     }
+    ],
+    "say": "The straight edge is the diameter itself: 14 centimetres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "22 + 14 = 36"
+     }
+    ],
+    "say": "Add the two edges. 22 plus 14 is 36."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 36 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "36"
+      }
+     }
+    ],
+    "say": "The perimeter of the semicircle is 36 centimetres."
+   },
+   {
+    "say": "Perimeter means all the way round. For a semicircle that is the curve and the flat side together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_037": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Semicircle: diameter 28 m. Perimeter = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "28 m",
+       "kind": "circle",
+       "note": "Cut along the diameter. Perimeter of one half = ?"
+      }
+     }
+    ],
+    "say": "Find the perimeter of a semicircle with diameter 28 metres. Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "a curved edge and a straight edge",
+      "a curved edge only"
+     ],
+     "ifNot": "Half a roti has a round side and a flat side where it was cut. The perimeter goes along both.",
+     "kind": "choose"
+    },
+    "say": "A semicircle is half a circle, like half a roti. Walk all the way round its edge. What kinds of edge do you walk along?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = curved edge + straight edge"
+     }
+    ],
+    "say": "A curved edge and a straight edge. People often forget the straight edge."
+   },
+   {
+    "board": [
+     {
+      "id": "l2a",
+      "op": "write",
+      "text": "28 ÷ 7 = 4"
+     },
+     {
+      "id": "l2b",
+      "op": "write",
+      "text": "22 × 4 = 88"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "22/7 × 28 = 88"
+     }
+    ],
+    "say": "The curved edge is half of the whole circle's circumference. The whole circle: 28 divided by 7 is 4, and 22 times 4 is 88."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "88 ÷ 2 = 44"
+     }
+    ],
+    "say": "Half of 88 is 44. So the curved edge is 44 metres."
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "straight edge"
+      },
+      "text": "28 m"
+     }
+    ],
+    "say": "The straight edge is the diameter itself: 28 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "44 + 28 = 72"
+     }
+    ],
+    "say": "Add the two edges. 44 plus 28 is 72."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 72 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "72"
+      }
+     }
+    ],
+    "say": "The perimeter of the semicircle is 72 metres."
+   },
+   {
+    "say": "Perimeter means all the way round. For a semicircle that is the curve and the flat side together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_038": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "Semicircle: diameter 98 m. Perimeter = ? (π = 22/7)",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "diameter": "98 m",
+       "kind": "circle",
+       "note": "Cut along the diameter. Perimeter of one half = ?"
+      }
+     }
+    ],
+    "say": "Find the perimeter of a semicircle with diameter 98 metres. Use 22 over 7 for pi."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "a curved edge only",
+      "a curved edge and a straight edge"
+     ],
+     "ifNot": "Half a roti has a round side and a flat side where it was cut. The perimeter goes along both.",
+     "kind": "choose"
+    },
+    "say": "A semicircle is half a circle, like half a roti. Walk all the way round its edge. What kinds of edge do you walk along?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = curved edge + straight edge"
+     }
+    ],
+    "say": "A curved edge and a straight edge. People often forget the straight edge."
+   },
+   {
+    "board": [
+     {
+      "id": "l2a",
+      "op": "write",
+      "text": "98 ÷ 7 = 14"
+     },
+     {
+      "id": "l2b",
+      "op": "write",
+      "text": "22 × 14 = 308"
+     },
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "22/7 × 98 = 308"
+     }
+    ],
+    "say": "The curved edge is half of the whole circle's circumference. The whole circle: 98 divided by 7 is 14, and 22 times 14 is 308."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "308 ÷ 2 = 154"
+     }
+    ],
+    "say": "Half of 308 is 154. So the curved edge is 154 metres."
+   },
+   {
+    "board": [
+     {
+      "line": "l1",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "straight edge"
+      },
+      "text": "98 m"
+     }
+    ],
+    "say": "The straight edge is the diameter itself: 98 metres."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "154 + 98 = 252"
+     }
+    ],
+    "say": "Add the two edges. 154 plus 98 is 252."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 252 m",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "252"
+      }
+     }
+    ],
+    "say": "The perimeter of the semicircle is 252 metres."
+   },
+   {
+    "say": "Perimeter means all the way round. For a semicircle that is the curve and the flat side together."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_039": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "2 rows of 4 coins, radius 4 cm, in a box.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter of the box = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "grid": {
+        "cols": 4,
+        "rows": 2
+       },
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Each space holds one coin"
+      }
+     }
+    ],
+    "say": "8 equal coins of radius 4 centimetres sit in 2 rows of 4, touching each other and the sides of a box. We want the perimeter of the box."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "4 cm",
+      "8 cm",
+      "16 cm"
+     ],
+     "ifNot": "Across a coin is its diameter, twice the radius.",
+     "kind": "choose"
+    },
+    "say": "How wide is one coin, from side to side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "2 × 4 = 8"
+     }
+    ],
+    "say": "One coin is a diameter wide: 2 times 4 is 8."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "4 × 8 = 32"
+     },
+     {
+      "line": "l2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "32"
+      },
+      "text": "length"
+     }
+    ],
+    "say": "Along the length there are 4 coins. 4 times 8 is 32."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "2 × 8 = 16"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "16"
+      },
+      "text": "breadth"
+     }
+    ],
+    "say": "Across the breadth there are 2 rows. 2 times 8 is 16."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "32 + 16 = 48"
+     },
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "2 × 48 = 96"
+     }
+    ],
+    "say": "Perimeter: 32 plus 16 is 48, and double is 96."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 96 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "96"
+      }
+     }
+    ],
+    "say": "So the perimeter of the box is 96 centimetres."
+   },
+   {
+    "say": "Each coin takes up one diameter each way. Count the coins along each side, then multiply by the diameter."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_040": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "2 rows of 5 coins, radius 9 cm, in a box.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Length of the box = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "grid": {
+        "cols": 5,
+        "rows": 2
+       },
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Each space holds one coin"
+      }
+     }
+    ],
+    "say": "10 equal coins of radius 9 centimetres sit in 2 rows of 5, touching each other and the sides of a box. We want the length of the box."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "9 cm",
+      "18 cm",
+      "36 cm"
+     ],
+     "ifNot": "Across a coin is its diameter, twice the radius.",
+     "kind": "choose"
+    },
+    "say": "How wide is one coin, from side to side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "2 × 9 = 18"
+     }
+    ],
+    "say": "One coin is a diameter wide: 2 times 9 is 18."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "5 × 18 = 90"
+     },
+     {
+      "line": "l2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "90"
+      },
+      "text": "length"
+     }
+    ],
+    "say": "Along the length there are 5 coins. 5 times 18 is 90."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Length = 90 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "90"
+      }
+     }
+    ],
+    "say": "So the length of the box is 90 centimetres."
+   },
+   {
+    "say": "Each coin takes up one diameter each way. Count the coins along each side, then multiply by the diameter."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_041": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "3 rows of 4 coins, radius 4 cm, in a box.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter of the box = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "grid": {
+        "cols": 4,
+        "rows": 3
+       },
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Each space holds one coin"
+      }
+     }
+    ],
+    "say": "12 equal coins of radius 4 centimetres sit in 3 rows of 4, touching each other and the sides of a box. We want the perimeter of the box."
+   },
+   {
+    "ask": {
+     "answer": 1,
+     "choices": [
+      "16 cm",
+      "8 cm",
+      "4 cm"
+     ],
+     "ifNot": "Across a coin is its diameter, twice the radius.",
+     "kind": "choose"
+    },
+    "say": "How wide is one coin, from side to side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "2 × 4 = 8"
+     }
+    ],
+    "say": "One coin is a diameter wide: 2 times 4 is 8."
+   },
+   {
+    "board": [
+     {
+      "id": "l2",
+      "op": "write",
+      "text": "4 × 8 = 32"
+     },
+     {
+      "line": "l2",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "32"
+      },
+      "text": "length"
+     }
+    ],
+    "say": "Along the length there are 4 coins. 4 times 8 is 32."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "3 × 8 = 24"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "24"
+      },
+      "text": "breadth"
+     }
+    ],
+    "say": "Across the breadth there are 3 rows. 3 times 8 is 24."
+   },
+   {
+    "board": [
+     {
+      "id": "l4",
+      "op": "write",
+      "text": "32 + 24 = 56"
+     },
+     {
+      "id": "l5",
+      "op": "write",
+      "text": "2 × 56 = 112"
+     }
+    ],
+    "say": "Perimeter: 32 plus 24 is 56, and double is 112."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Perimeter = 112 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "112"
+      }
+     }
+    ],
+    "say": "So the perimeter of the box is 112 centimetres."
+   },
+   {
+    "say": "Each coin takes up one diameter each way. Count the coins along each side, then multiply by the diameter."
+   }
+  ],
+  "origin": "rule"
+ },
+ "G4D_CIRCLE_042": {
+  "beats": [
+   {
+    "board": [
+     {
+      "id": "q",
+      "label": true,
+      "op": "write",
+      "text": "2 rows of 3 coins, radius 5 cm, in a box.",
+      "tone": "given"
+     },
+     {
+      "id": "q2",
+      "label": true,
+      "op": "write",
+      "text": "Breadth of the box = ?",
+      "tone": "given"
+     },
+     {
+      "id": "f",
+      "op": "figure",
+      "spec": {
+       "breadth": "?",
+       "grid": {
+        "cols": 3,
+        "rows": 2
+       },
+       "kind": "rectangle",
+       "length": "?",
+       "note": "Each space holds one coin"
+      }
+     }
+    ],
+    "say": "6 equal coins of radius 5 centimetres sit in 2 rows of 3, touching each other and the sides of a box. We want the breadth of the box."
+   },
+   {
+    "ask": {
+     "answer": 0,
+     "choices": [
+      "10 cm",
+      "20 cm",
+      "5 cm"
+     ],
+     "ifNot": "Across a coin is its diameter, twice the radius.",
+     "kind": "choose"
+    },
+    "say": "How wide is one coin, from side to side?"
+   },
+   {
+    "board": [
+     {
+      "id": "l1",
+      "op": "write",
+      "text": "2 × 5 = 10"
+     }
+    ],
+    "say": "One coin is a diameter wide: 2 times 5 is 10."
+   },
+   {
+    "board": [
+     {
+      "id": "l3",
+      "op": "write",
+      "text": "2 × 10 = 20"
+     },
+     {
+      "line": "l3",
+      "op": "note",
+      "place": "below",
+      "target": {
+       "text": "20"
+      },
+      "text": "breadth"
+     }
+    ],
+    "say": "Across the breadth there are 2 rows. 2 times 10 is 20."
+   },
+   {
+    "board": [
+     {
+      "id": "a",
+      "label": true,
+      "op": "write",
+      "text": "Breadth = 20 cm",
+      "tone": "answer"
+     },
+     {
+      "line": "a",
+      "op": "mark",
+      "shape": "circle",
+      "target": {
+       "text": "20"
+      }
+     }
+    ],
+    "say": "So the breadth of the box is 20 centimetres."
+   },
+   {
+    "say": "Each coin takes up one diameter each way. Count the coins along each side, then multiply by the diameter."
+   }
+  ],
+  "origin": "rule"
+ }
+}

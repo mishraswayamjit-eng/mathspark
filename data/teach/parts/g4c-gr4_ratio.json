@@ -1,0 +1,2120 @@
+{
+ "G4_C_RATIO_001": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "10 pens cost 70 rupees. We want the cost of 14 at the same price.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "10 pens cost ₹ 70",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "14 pens cost ₹ ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We cannot jump straight from 10 to 14. So we go through 1 first. How do we find the cost of 1 pen?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take 10 from 70",
+      "divide 70 by 10",
+      "multiply 70 by 10"
+     ],
+     "answer": 1,
+     "ifNot": "70 rupees pays for 10. Share it into 10 equal parts to find the cost of 1."
+    }
+   },
+   {
+    "say": "70 divided by 10 is 7. So 1 pen costs 7 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "70 ÷ 10 = 7"
+     }
+    ]
+   },
+   {
+    "say": "Now 14 cost 14 times as much. 7 times 14 is 98.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "14 × 7 = 98"
+     }
+    ]
+   },
+   {
+    "say": "So 14 pens cost 98 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "14 pens cost ₹ 98",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "98"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Here is the trap. 70 times 14 would be far too much, because 70 rupees is the price of 10, not of 1."
+   },
+   {
+    "say": "So: find the cost of one first, then multiply by how many you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_002": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "3 notebooks cost 108 rupees. We want the cost of 2 at the same price.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "3 notebooks cost ₹ 108",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "2 notebooks cost ₹ ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We cannot jump straight from 3 to 2. So we go through 1 first. How do we find the cost of 1 notebook?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide 108 by 3",
+      "multiply 108 by 3",
+      "take 3 from 108"
+     ],
+     "answer": 0,
+     "ifNot": "108 rupees pays for 3. Share it into 3 equal parts to find the cost of 1."
+    }
+   },
+   {
+    "say": "108 divided by 3 is 36. So 1 notebook costs 36 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "108 ÷ 3 = 36"
+     }
+    ]
+   },
+   {
+    "say": "Now 2 cost 2 times as much. 36 times 2 is 72.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2 × 36 = 72"
+     }
+    ]
+   },
+   {
+    "say": "So 2 notebooks cost 72 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "2 notebooks cost ₹ 72",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "72"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Here is the trap. 108 times 2 would be far too much, because 108 rupees is the price of 3, not of 1."
+   },
+   {
+    "say": "So: find the cost of one first, then multiply by how many you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_003": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "10 samosas cost 360 rupees. We want the cost of 25 at the same price.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "10 samosas cost ₹ 360",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "25 samosas cost ₹ ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We cannot jump straight from 10 to 25. So we go through 1 first. How do we find the cost of 1 samosa?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take 10 from 360",
+      "divide 360 by 10",
+      "multiply 360 by 10"
+     ],
+     "answer": 1,
+     "ifNot": "360 rupees pays for 10. Share it into 10 equal parts to find the cost of 1."
+    }
+   },
+   {
+    "say": "360 divided by 10 is 36. So 1 samosa costs 36 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "360 ÷ 10 = 36"
+     }
+    ]
+   },
+   {
+    "say": "Now 25 cost 25 times as much. 36 times 25 is 900.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "25 × 36 = 900"
+     }
+    ]
+   },
+   {
+    "say": "So 25 samosas cost 900 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "25 samosas cost ₹ 900",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "900"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Here is the trap. 360 times 25 would be far too much, because 360 rupees is the price of 10, not of 1."
+   },
+   {
+    "say": "So: find the cost of one first, then multiply by how many you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_004": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "5 mangoes cost 355 rupees. We want the cost of 3 at the same price.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "5 mangoes cost ₹ 355",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "3 mangoes cost ₹ ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We cannot jump straight from 5 to 3. So we go through 1 first. How do we find the cost of 1 mango?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply 355 by 5",
+      "take 5 from 355",
+      "divide 355 by 5"
+     ],
+     "answer": 2,
+     "ifNot": "355 rupees pays for 5. Share it into 5 equal parts to find the cost of 1."
+    }
+   },
+   {
+    "say": "355 divided by 5 is 71. So 1 mango costs 71 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "355 ÷ 5 = 71"
+     }
+    ]
+   },
+   {
+    "say": "Now 3 cost 3 times as much. 71 times 3 is 213.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3 × 71 = 213"
+     }
+    ]
+   },
+   {
+    "say": "So 3 mangoes cost 213 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3 mangoes cost ₹ 213",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "213"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Here is the trap. 355 times 3 would be far too much, because 355 rupees is the price of 5, not of 1."
+   },
+   {
+    "say": "So: find the cost of one first, then multiply by how many you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_005": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "7 erasers cost 161 rupees. We want the cost of 23 at the same price.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "7 erasers cost ₹ 161",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "23 erasers cost ₹ ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We cannot jump straight from 7 to 23. So we go through 1 first. How do we find the cost of 1 eraser?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply 161 by 7",
+      "take 7 from 161",
+      "divide 161 by 7"
+     ],
+     "answer": 2,
+     "ifNot": "161 rupees pays for 7. Share it into 7 equal parts to find the cost of 1."
+    }
+   },
+   {
+    "say": "161 divided by 7 is 23. So 1 eraser costs 23 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "161 ÷ 7 = 23"
+     }
+    ]
+   },
+   {
+    "say": "Now 23 cost 23 times as much. 23 times 23 is 529.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "23 × 23 = 529"
+     }
+    ]
+   },
+   {
+    "say": "So 23 erasers cost 529 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "23 erasers cost ₹ 529",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "529"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Here is the trap. 161 times 23 would be far too much, because 161 rupees is the price of 7, not of 1."
+   },
+   {
+    "say": "So: find the cost of one first, then multiply by how many you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_006": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "11 kilograms of rice cost 176 rupees. We want the cost of 9 kilograms at the same price.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "11 kg of rice costs ₹ 176",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "9 kg of rice costs ₹ ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We cannot jump straight from 11 to 9. So we go through 1 first. How do we find the cost of 1 kilogram?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply 176 by 11",
+      "take 11 from 176",
+      "divide 176 by 11"
+     ],
+     "answer": 2,
+     "ifNot": "176 rupees pays for 11. Share it into 11 equal parts to find the cost of 1."
+    }
+   },
+   {
+    "say": "176 divided by 11 is 16. So 1 kilogram costs 16 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "176 ÷ 11 = 16"
+     }
+    ]
+   },
+   {
+    "say": "Now 9 cost 9 times as much. 16 times 9 is 144.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "9 × 16 = 144"
+     }
+    ]
+   },
+   {
+    "say": "So 9 kilograms cost 144 rupees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9 kg of rice costs ₹ 144",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "144"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Here is the trap. 176 times 9 would be far too much, because 176 rupees is the price of 11, not of 1."
+   },
+   {
+    "say": "So: find the cost of one first, then multiply by how many you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_007": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "On a map, 4 centimetres stands for 100 kilometres. Two towns are 15 centimetres apart on the map. How far apart are they really?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "On the map: 4 cm stands for 100 km",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "15 cm stands for ? km",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We know what 4 centimetres stand for. Let us find what 1 centimetre stands for. How?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide 100 by 4",
+      "multiply 100 by 4",
+      "add 100 and 4"
+     ],
+     "answer": 0,
+     "ifNot": "100 kilometres go with 4 centimetres. Share them equally to find 1 centimetre."
+    }
+   },
+   {
+    "say": "100 divided by 4 is 25. So every centimetre is 25 kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "100 ÷ 4 = 25"
+     }
+    ]
+   },
+   {
+    "say": "We want 15 centimetres. 15 times 25 is 375.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "15 × 25 = 375"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 375 kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "15 cm stands for 375 km",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "375"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is 15 times 100. But 100 kilometres goes with 4, not with 1. That is why we found 1 first."
+   },
+   {
+    "say": "So find what 1 stands for, then multiply by how many you have."
+   }
+  ]
+ },
+ "G4_C_RATIO_008": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "A bus goes 65 kilometres in 5 hours. How far does it go in 8 hours, at the same speed?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "65 km in 5 hours",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "? km in 8 hours",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We know what 5 hours stand for. Let us find what 1 hour stands for. How?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 65 and 5",
+      "divide 65 by 5",
+      "multiply 65 by 5"
+     ],
+     "answer": 1,
+     "ifNot": "65 kilometres go with 5 hours. Share them equally to find 1 hour."
+    }
+   },
+   {
+    "say": "65 divided by 5 is 13. So every hour is 13 kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "65 ÷ 5 = 13"
+     }
+    ]
+   },
+   {
+    "say": "We want 8 hours. 8 times 13 is 104.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "8 × 13 = 104"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 104 kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "104 km in 8 hours",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "104"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is 8 times 65. But 65 kilometres goes with 5, not with 1. That is why we found 1 first."
+   },
+   {
+    "say": "So find what 1 stands for, then multiply by how many you have."
+   }
+  ]
+ },
+ "G4_C_RATIO_009": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "On a map, 2 centimetres stands for 50 kilometres. Two towns are 7 centimetres apart on the map. How far apart are they really?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "On the map: 2 cm stands for 50 km",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "7 cm stands for ? km",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "We know what 2 centimetres stand for. Let us find what 1 centimetre stands for. How?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply 50 by 2",
+      "add 50 and 2",
+      "divide 50 by 2"
+     ],
+     "answer": 2,
+     "ifNot": "50 kilometres go with 2 centimetres. Share them equally to find 1 centimetre."
+    }
+   },
+   {
+    "say": "50 divided by 2 is 25. So every centimetre is 25 kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "50 ÷ 2 = 25"
+     }
+    ]
+   },
+   {
+    "say": "We want 7 centimetres. 7 times 25 is 175.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "7 × 25 = 175"
+     }
+    ]
+   },
+   {
+    "say": "So the answer is 175 kilometres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "7 cm stands for 175 km",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "175"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is 7 times 50. But 50 kilometres goes with 2, not with 1. That is why we found 1 first."
+   },
+   {
+    "say": "So find what 1 stands for, then multiply by how many you have."
+   }
+  ]
+ },
+ "G4_C_RATIO_010": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "9 workers can paint a school in 29 days. We want to know how many days 3 workers need.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "9 workers in 29 days",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "3 workers in ? days",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Fewer workers this time. Will the job take more days, or fewer?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "fewer days",
+      "the same days",
+      "more days"
+     ],
+     "answer": 2,
+     "ifNot": "Fewer hands make slower work."
+    }
+   },
+   {
+    "say": "So when one number goes up, the other comes down. Think of the whole job as days of work for one. 9 times 29 is 261 days of work.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9 × 29 = 261"
+     }
+    ]
+   },
+   {
+    "say": "Now share those 261 days of work among 3 workers. 261 divided by 3 is 87.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "261 ÷ 3 = 87"
+     }
+    ]
+   },
+   {
+    "say": "So 3 workers need 87 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "3 workers in 87 days",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "87"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Does it fit our guess? 87 is more than 29. Yes."
+   },
+   {
+    "say": "For workers and days: multiply to find the total work, then divide by the new number of workers."
+   }
+  ]
+ },
+ "G4_C_RATIO_011": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "24 workers can build a wall in 8 days. We want to know how many days 2 workers need.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "24 workers in 8 days",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "2 workers in ? days",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Fewer workers this time. Will the job take more days, or fewer?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "more days",
+      "fewer days",
+      "the same days"
+     ],
+     "answer": 0,
+     "ifNot": "Fewer hands make slower work."
+    }
+   },
+   {
+    "say": "So when one number goes up, the other comes down. Think of the whole job as days of work for one. 24 times 8 is 192 days of work.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "24 × 8 = 192"
+     }
+    ]
+   },
+   {
+    "say": "Now share those 192 days of work among 2 workers. 192 divided by 2 is 96.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "192 ÷ 2 = 96"
+     }
+    ]
+   },
+   {
+    "say": "So 2 workers need 96 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "2 workers in 96 days",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "96"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Does it fit our guess? 96 is more than 8. Yes."
+   },
+   {
+    "say": "For workers and days: multiply to find the total work, then divide by the new number of workers."
+   }
+  ]
+ },
+ "G4_C_RATIO_012": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "7 workers can paint a school in 10 days. We want to know how many days 35 workers need.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "7 workers in 10 days",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "35 workers in ? days",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "More workers this time. Will the job take more days, or fewer?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "more days",
+      "the same days",
+      "fewer days"
+     ],
+     "answer": 2,
+     "ifNot": "More hands make quicker work."
+    }
+   },
+   {
+    "say": "So when one number goes up, the other comes down. Think of the whole job as days of work for one. 7 times 10 is 70 days of work.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "7 × 10 = 70"
+     }
+    ]
+   },
+   {
+    "say": "Now share those 70 days of work among 35 workers. 70 divided by 35 is 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "70 ÷ 35 = 2"
+     }
+    ]
+   },
+   {
+    "say": "So 35 workers need 2 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "35 workers in 2 days",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Does it fit our guess? 2 is fewer than 10. Yes."
+   },
+   {
+    "say": "For workers and days: multiply to find the total work, then divide by the new number of workers."
+   }
+  ]
+ },
+ "G4_C_RATIO_013": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "4 workers can paint a school in 13 days. We want to know how many days 26 workers need.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "4 workers in 13 days",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "26 workers in ? days",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "More workers this time. Will the job take more days, or fewer?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "more days",
+      "the same days",
+      "fewer days"
+     ],
+     "answer": 2,
+     "ifNot": "More hands make quicker work."
+    }
+   },
+   {
+    "say": "So when one number goes up, the other comes down. Think of the whole job as days of work for one. 4 times 13 is 52 days of work.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4 × 13 = 52"
+     }
+    ]
+   },
+   {
+    "say": "Now share those 52 days of work among 26 workers. 52 divided by 26 is 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "52 ÷ 26 = 2"
+     }
+    ]
+   },
+   {
+    "say": "So 26 workers need 2 days.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "26 workers in 2 days",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Does it fit our guess? 2 is fewer than 13. Yes."
+   },
+   {
+    "say": "For workers and days: multiply to find the total work, then divide by the new number of workers."
+   }
+  ]
+ },
+ "G4_C_RATIO_014": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "330 is shared in the ratio 4 to 7. We want Riya's share.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Riya : Isha = 4 : 7",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Total ₹330. Riya = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "A ratio of 4 to 7 means the whole lot is cut into equal parts. Riya gets 4 parts and Isha gets 7. How many parts altogether?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7",
+      "3",
+      "11"
+     ],
+     "answer": 2,
+     "ifNot": "4 parts and 7 parts make 11 parts."
+    }
+   },
+   {
+    "say": "4 plus 7 is 11 equal parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4 + 7 = 11"
+     }
+    ]
+   },
+   {
+    "say": "Share 330 into 11 equal parts. 330 divided by 11 is 30. One part is 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "330 ÷ 11 = 30"
+     }
+    ]
+   },
+   {
+    "say": "Riya has 4 parts of 30 each. 4 times 30 is 120.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "4 × 30 = 120"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Riya = 120",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "120"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the other share is 7 parts, which is 210. And 120 plus 210 is 330. Nothing is lost.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "120 + 210 = 330"
+     }
+    ]
+   },
+   {
+    "say": "For sharing in a ratio: add the parts, find one part, then multiply by the parts you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_015": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "264 is shared in the ratio 3 to 5. We want Dev's share.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Arjun : Dev = 3 : 5",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Total 264 marbles. Dev = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "A ratio of 3 to 5 means the whole lot is cut into equal parts. Arjun gets 3 parts and Dev gets 5. How many parts altogether?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2",
+      "8",
+      "5"
+     ],
+     "answer": 1,
+     "ifNot": "3 parts and 5 parts make 8 parts."
+    }
+   },
+   {
+    "say": "3 plus 5 is 8 equal parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "3 + 5 = 8"
+     }
+    ]
+   },
+   {
+    "say": "Share 264 into 8 equal parts. 264 divided by 8 is 33. One part is 33.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "264 ÷ 8 = 33"
+     }
+    ]
+   },
+   {
+    "say": "Dev has 5 parts of 33 each. 5 times 33 is 165.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "5 × 33 = 165"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Dev = 165",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "165"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the other share is 3 parts, which is 99. And 165 plus 99 is 264. Nothing is lost.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "165 + 99 = 264"
+     }
+    ]
+   },
+   {
+    "say": "For sharing in a ratio: add the parts, find one part, then multiply by the parts you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_016": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "162 is shared in the ratio 4 to 5. We want Anaya's share.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Meera : Anaya = 4 : 5",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Total ₹162. Anaya = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "A ratio of 4 to 5 means the whole lot is cut into equal parts. Meera gets 4 parts and Anaya gets 5. How many parts altogether?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "20",
+      "9",
+      "5"
+     ],
+     "answer": 1,
+     "ifNot": "4 parts and 5 parts make 9 parts."
+    }
+   },
+   {
+    "say": "4 plus 5 is 9 equal parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4 + 5 = 9"
+     }
+    ]
+   },
+   {
+    "say": "Share 162 into 9 equal parts. 162 divided by 9 is 18. One part is 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "162 ÷ 9 = 18"
+     }
+    ]
+   },
+   {
+    "say": "Anaya has 5 parts of 18 each. 5 times 18 is 90.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "5 × 18 = 90"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Anaya = 90",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "90"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the other share is 4 parts, which is 72. And 90 plus 72 is 162. Nothing is lost.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "90 + 72 = 162"
+     }
+    ]
+   },
+   {
+    "say": "For sharing in a ratio: add the parts, find one part, then multiply by the parts you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_017": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "539 is shared in the ratio 2 to 5. We want Kabir's share.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Kabir : Rohan = 2 : 5",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Total 539 marbles. Kabir = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "A ratio of 2 to 5 means the whole lot is cut into equal parts. Kabir gets 2 parts and Rohan gets 5. How many parts altogether?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "3",
+      "7"
+     ],
+     "answer": 2,
+     "ifNot": "2 parts and 5 parts make 7 parts."
+    }
+   },
+   {
+    "say": "2 plus 5 is 7 equal parts.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "2 + 5 = 7"
+     }
+    ]
+   },
+   {
+    "say": "Share 539 into 7 equal parts. 539 divided by 7 is 77. One part is 77.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "539 ÷ 7 = 77"
+     }
+    ]
+   },
+   {
+    "say": "Kabir has 2 parts of 77 each. 2 times 77 is 154.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "2 × 77 = 154"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Kabir = 154",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "154"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the other share is 5 parts, which is 385. And 154 plus 385 is 539. Nothing is lost.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c",
+      "text": "154 + 385 = 539"
+     }
+    ]
+   },
+   {
+    "say": "For sharing in a ratio: add the parts, find one part, then multiply by the parts you need."
+   }
+  ]
+ },
+ "G4_C_RATIO_018": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Boys to girls is 4 to 7, and there are 12 more girls than boys.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Boys : girls = 4 : 7",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Girls − boys = 12. All = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The boys are 4 parts and the girls are 7 of the same parts. How many parts more do the girls have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "11",
+      "7",
+      "3"
+     ],
+     "answer": 2,
+     "ifNot": "7 parts take away 4 parts leaves 3 parts."
+    }
+   },
+   {
+    "say": "7 take away 4 is 3 parts. Those 3 parts are the 12 extra girls.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "7 − 4 = 3"
+     }
+    ]
+   },
+   {
+    "say": "So one part is 12 divided by 3, which is 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "12 ÷ 3 = 4"
+     }
+    ]
+   },
+   {
+    "say": "All the children are 4 plus 7, which is 11 parts. 11 times 4 is 44.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "4 + 7 = 11"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "11 × 4 = 44"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "All = 44",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "44"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 16 boys and 28 girls. 28 minus 16 is 12 more girls. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "4 × 4 = 16"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "28 − 16 = 12"
+     }
+    ]
+   },
+   {
+    "say": "When you know a difference, match it to the difference in parts. That gives one part."
+   }
+  ]
+ },
+ "G4_C_RATIO_019": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Boys to girls is 7 to 9, and there are 8 more girls than boys.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Boys : girls = 7 : 9",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Girls − boys = 8. Girls = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The boys are 7 parts and the girls are 9 of the same parts. How many parts more do the girls have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "16",
+      "9",
+      "2"
+     ],
+     "answer": 2,
+     "ifNot": "9 parts take away 7 parts leaves 2 parts."
+    }
+   },
+   {
+    "say": "9 take away 7 is 2 parts. Those 2 parts are the 8 extra girls.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9 − 7 = 2"
+     }
+    ]
+   },
+   {
+    "say": "So one part is 8 divided by 2, which is 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "8 ÷ 2 = 4"
+     }
+    ]
+   },
+   {
+    "say": "The girls are 9 parts. 9 times 4 is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "9 × 4 = 36"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Girls = 36",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "36"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 28 boys and 36 girls. 36 minus 28 is 8 more girls. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "7 × 4 = 28"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "36 − 28 = 8"
+     }
+    ]
+   },
+   {
+    "say": "When you know a difference, match it to the difference in parts. That gives one part."
+   }
+  ]
+ },
+ "G4_C_RATIO_020": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Boys to girls is 7 to 9, and there are 24 more girls than boys.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Boys : girls = 7 : 9",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Girls − boys = 24. All = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The boys are 7 parts and the girls are 9 of the same parts. How many parts more do the girls have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2",
+      "16",
+      "9"
+     ],
+     "answer": 0,
+     "ifNot": "9 parts take away 7 parts leaves 2 parts."
+    }
+   },
+   {
+    "say": "9 take away 7 is 2 parts. Those 2 parts are the 24 extra girls.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9 − 7 = 2"
+     }
+    ]
+   },
+   {
+    "say": "So one part is 24 divided by 2, which is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "24 ÷ 2 = 12"
+     }
+    ]
+   },
+   {
+    "say": "All the children are 7 plus 9, which is 16 parts. 16 times 12 is 192.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "7 + 9 = 16"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "16 × 12 = 192"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "All = 192",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "192"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 84 boys and 108 girls. 108 minus 84 is 24 more girls. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "7 × 12 = 84"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "108 − 84 = 24"
+     }
+    ]
+   },
+   {
+    "say": "When you know a difference, match it to the difference in parts. That gives one part."
+   }
+  ]
+ },
+ "G4_C_RATIO_021": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Boys to girls is 4 to 7, and there are 9 more girls than boys.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "Boys : girls = 4 : 7",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "Girls − boys = 9. Boys = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The boys are 4 parts and the girls are 7 of the same parts. How many parts more do the girls have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7",
+      "3",
+      "11"
+     ],
+     "answer": 1,
+     "ifNot": "7 parts take away 4 parts leaves 3 parts."
+    }
+   },
+   {
+    "say": "7 take away 4 is 3 parts. Those 3 parts are the 9 extra girls.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "7 − 4 = 3"
+     }
+    ]
+   },
+   {
+    "say": "So one part is 9 divided by 3, which is 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "9 ÷ 3 = 3"
+     }
+    ]
+   },
+   {
+    "say": "The boys are 4 parts. 4 times 3 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "4 × 3 = 12"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Boys = 12",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "12"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 12 boys and 21 girls. 21 minus 12 is 9 more girls. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "7 × 3 = 21"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "21 − 12 = 9"
+     }
+    ]
+   },
+   {
+    "say": "When you know a difference, match it to the difference in parts. That gives one part."
+   }
+  ]
+ },
+ "G4_C_RATIO_022": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "4 cups of juice go with 16 cups of water. How much water for 8 cups of juice?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "4 cups juice with 16 cups water",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "8 cups juice with ? cups water",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "To keep the same taste, every cup of juice must bring the same amount of water. How do we find the water for 1 cup?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide 16 by 4",
+      "take 4 from 16",
+      "multiply 16 by 4"
+     ],
+     "answer": 0,
+     "ifNot": "16 cups of water are shared over 4 cups of juice. Divide to find 1 cup's share."
+    }
+   },
+   {
+    "say": "16 divided by 4 is 4. So 1 cup of juice goes with 4 cups of water.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "16 ÷ 4 = 4"
+     }
+    ]
+   },
+   {
+    "say": "For 8 cups of juice we need 8 times as much. 8 times 4 is 32.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "8 × 4 = 32"
+     }
+    ]
+   },
+   {
+    "say": "So we need 32 cups of water.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "8 cups juice with 32 cups water",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "32"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is to add: 4 more cups of juice does not mean 4 more cups of water. A recipe grows by multiplying."
+   },
+   {
+    "say": "To keep a mix the same, find what goes with 1, then multiply."
+   }
+  ]
+ },
+ "G4_C_RATIO_023": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "2 cups of pulp go with 6 cups of milk. How much milk for 11 cups of pulp?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "2 cups pulp with 6 cups milk",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "11 cups pulp with ? cups milk",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "To keep the same taste, every cup of pulp must bring the same amount of milk. How do we find the milk for 1 cup?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply 6 by 2",
+      "divide 6 by 2",
+      "take 2 from 6"
+     ],
+     "answer": 1,
+     "ifNot": "6 cups of milk are shared over 2 cups of pulp. Divide to find 1 cup's share."
+    }
+   },
+   {
+    "say": "6 divided by 2 is 3. So 1 cup of pulp goes with 3 cups of milk.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "6 ÷ 2 = 3"
+     }
+    ]
+   },
+   {
+    "say": "For 11 cups of pulp we need 11 times as much. 11 times 3 is 33.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "11 × 3 = 33"
+     }
+    ]
+   },
+   {
+    "say": "So we need 33 cups of milk.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "11 cups pulp with 33 cups milk",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "33"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is to add: 9 more cups of pulp does not mean 9 more cups of milk. A recipe grows by multiplying."
+   },
+   {
+    "say": "To keep a mix the same, find what goes with 1, then multiply."
+   }
+  ]
+ },
+ "G4_C_RATIO_024": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "3 cups of juice go with 9 cups of water. How much water for 9 cups of juice?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g1",
+      "text": "3 cups juice with 9 cups water",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "9 cups juice with ? cups water",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "To keep the same taste, every cup of juice must bring the same amount of water. How do we find the water for 1 cup?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "divide 9 by 3",
+      "take 3 from 9",
+      "multiply 9 by 3"
+     ],
+     "answer": 0,
+     "ifNot": "9 cups of water are shared over 3 cups of juice. Divide to find 1 cup's share."
+    }
+   },
+   {
+    "say": "9 divided by 3 is 3. So 1 cup of juice goes with 3 cups of water.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9 ÷ 3 = 3"
+     }
+    ]
+   },
+   {
+    "say": "For 9 cups of juice we need 9 times as much. 9 times 3 is 27.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "9 × 3 = 27"
+     }
+    ]
+   },
+   {
+    "say": "So we need 27 cups of water.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "9 cups juice with 27 cups water",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "27"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "The trap is to add: 6 more cups of juice does not mean 6 more cups of water. A recipe grows by multiplying."
+   },
+   {
+    "say": "To keep a mix the same, find what goes with 1, then multiply."
+   }
+  ]
+ }
+}

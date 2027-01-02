@@ -1171,6 +1171,1127 @@
    "Kiran should have got 12."
   ]
  },
+ "G4B_OPERATIONS_001": {
+  "q": "Simplify: 15 plus 48 divided by 6 times 3 minus 9",
+  "options": [
+   "39",
+   "48",
+   "14",
+   "30"
+  ],
+  "hints": [
+   "BODMAS: brackets first, then division and multiplication, then addition and subtraction.",
+   "Do every times and divided by first, from left to right. Then do plus and minus from left to right.",
+   "A similar one: 6 plus 4 times 5 minus 8 divided by 2 equals 6 plus 20 minus 4 equals 22."
+  ],
+  "steps": [
+   "Times and divide first: 48 divided by 6 equals 8, 8 times 3 equals 24.",
+   "Now the sum is 15 plus 24 minus 9.",
+   "Then plus and minus from left to right: 15 plus 24 minus 9 equals 30."
+  ]
+ },
+ "G4B_OPERATIONS_002": {
+  "q": "What is the value of 72 divided by 9 plus 6 times 7 minus 15?",
+  "options": [
+   "35",
+   "83",
+   "50",
+   "65"
+  ],
+  "hints": [
+   "BODMAS: brackets first, then division and multiplication, then addition and subtraction.",
+   "Do every times and divided by first, from left to right. Then do plus and minus from left to right.",
+   "A similar one: 6 plus 4 times 5 minus 8 divided by 2 equals 6 plus 20 minus 4 equals 22."
+  ],
+  "steps": [
+   "Times and divide first: 72 divided by 9 equals 8, 6 times 7 equals 42.",
+   "Now the sum is 8 plus 42 minus 15.",
+   "Then plus and minus from left to right: 8 plus 42 minus 15 equals 35."
+  ]
+ },
+ "G4B_OPERATIONS_003": {
+  "q": "What is the value of 9 times 8 minus 36 divided by 4 plus 11?",
+  "options": [
+   "20",
+   "63",
+   "52",
+   "74"
+  ],
+  "hints": [
+   "BODMAS: brackets first, then division and multiplication, then addition and subtraction.",
+   "Do every times and divided by first, from left to right. Then do plus and minus from left to right.",
+   "A similar one: 6 plus 4 times 5 minus 8 divided by 2 equals 6 plus 20 minus 4 equals 22."
+  ],
+  "steps": [
+   "Times and divide first: 9 times 8 equals 72, 36 divided by 4 equals 9.",
+   "Now the sum is 72 minus 9 plus 11.",
+   "Then plus and minus from left to right: 72 minus 9 plus 11 equals 74."
+  ]
+ },
+ "G4B_OPERATIONS_004": {
+  "q": "Use BODMAS to find the value of 64 minus 7 times 8 plus 45 divided by 5.",
+  "options": [
+   "17",
+   "8",
+   "53",
+   "66"
+  ],
+  "hints": [
+   "BODMAS: brackets first, then division and multiplication, then addition and subtraction.",
+   "Do every times and divided by first, from left to right. Then do plus and minus from left to right.",
+   "A similar one: 6 plus 4 times 5 minus 8 divided by 2 equals 6 plus 20 minus 4 equals 22."
+  ],
+  "steps": [
+   "Times and divide first: 7 times 8 equals 56, 45 divided by 5 equals 9.",
+   "Now the sum is 64 minus 56 plus 9.",
+   "Then plus and minus from left to right: 64 minus 56 plus 9 equals 17."
+  ]
+ },
+ "G4B_OPERATIONS_005": {
+  "q": "What is the value of 120 divided by 8 times 3 minus 25 plus 6?",
+  "options": [
+   "20",
+   "14",
+   "51",
+   "26"
+  ],
+  "hints": [
+   "BODMAS: brackets first, then division and multiplication, then addition and subtraction.",
+   "Do every times and divided by first, from left to right. Then do plus and minus from left to right.",
+   "A similar one: 6 plus 4 times 5 minus 8 divided by 2 equals 6 plus 20 minus 4 equals 22."
+  ],
+  "steps": [
+   "Times and divide first: 120 divided by 8 equals 15, 15 times 3 equals 45.",
+   "Now the sum is 45 minus 25 plus 6.",
+   "Then plus and minus from left to right: 45 minus 25 plus 6 equals 26."
+  ]
+ },
+ "G4B_OPERATIONS_006": {
+  "q": "Use BODMAS to find the value of 18 plus 6 times 9 minus 81 divided by 9 times 4.",
+  "options": [
+   "36",
+   "60",
+   "72",
+   "108"
+  ],
+  "hints": [
+   "BODMAS: brackets first, then division and multiplication, then addition and subtraction.",
+   "Do every times and divided by first, from left to right. Then do plus and minus from left to right.",
+   "A similar one: 6 plus 4 times 5 minus 8 divided by 2 equals 6 plus 20 minus 4 equals 22."
+  ],
+  "steps": [
+   "Times and divide first: 6 times 9 equals 54, 81 divided by 9 equals 9, 9 times 4 equals 36.",
+   "Now the sum is 18 plus 54 minus 36.",
+   "Then plus and minus from left to right: 18 plus 54 minus 36 equals 36."
+  ]
+ },
+ "G4B_OPERATIONS_007": {
+  "q": "Use BODMAS to find the value of 5 plus 5 times 5 minus 5 divided by 5.",
+  "options": [
+   "9",
+   "0",
+   "29",
+   "30"
+  ],
+  "hints": [
+   "BODMAS: brackets first, then division and multiplication, then addition and subtraction.",
+   "Do every times and divided by first, from left to right. Then do plus and minus from left to right.",
+   "A similar one: 6 plus 4 times 5 minus 8 divided by 2 equals 6 plus 20 minus 4 equals 22."
+  ],
+  "steps": [
+   "Times and divide first: 5 times 5 equals 25, 5 divided by 5 equals 1.",
+   "Now the sum is 5 plus 25 minus 1.",
+   "Then plus and minus from left to right: 5 plus 25 minus 1 equals 29."
+  ]
+ },
+ "G4B_OPERATIONS_008": {
+  "q": "Simplify: 14 times 3 minus 56 divided by 8 times 5 plus 2",
+  "options": [
+   "7",
+   "5",
+   "37",
+   "9"
+  ],
+  "hints": [
+   "BODMAS: brackets first, then division and multiplication, then addition and subtraction.",
+   "Do every times and divided by first, from left to right. Then do plus and minus from left to right.",
+   "A similar one: 6 plus 4 times 5 minus 8 divided by 2 equals 6 plus 20 minus 4 equals 22."
+  ],
+  "steps": [
+   "Times and divide first: 14 times 3 equals 42, 56 divided by 8 equals 7, 7 times 5 equals 35.",
+   "Now the sum is 42 minus 35 plus 2.",
+   "Then plus and minus from left to right: 42 minus 35 plus 2 equals 9."
+  ]
+ },
+ "G4B_OPERATIONS_009": {
+  "q": "Find the value of open bracket 36 plus 4 times 6 close bracket divided by 5 plus 7 times 2.",
+  "options": [
+   "110",
+   "40",
+   "26",
+   "12"
+  ],
+  "hints": [
+   "Start with the innermost bracket and work outwards.",
+   "Inside each bracket, still do times and divided by before plus and minus.",
+   "A similar one: 50 minus open bracket 4 times open bracket 3 plus 2 close bracket close bracket equals 50 minus open bracket 4 times 5 close bracket equals 50 minus 20 equals 30."
+  ],
+  "steps": [
+   "4 times 6 equals 24, 36 plus 24 equals 60, so it becomes 60 divided by 5 plus 7 times 2.",
+   "60 divided by 5 equals 12, 7 times 2 equals 14, so it becomes 12 plus 14.",
+   "Finally 12 plus 14 equals 26."
+  ]
+ },
+ "G4B_OPERATIONS_010": {
+  "q": "Use BODMAS to simplify 96 minus open bracket 8 plus 4 times open bracket 15 minus 3 times 4 close bracket close bracket.",
+  "options": [
+   "136",
+   "96",
+   "116",
+   "76"
+  ],
+  "hints": [
+   "Start with the innermost bracket and work outwards.",
+   "Inside each bracket, still do times and divided by before plus and minus.",
+   "A similar one: 50 minus open bracket 4 times open bracket 3 plus 2 close bracket close bracket equals 50 minus open bracket 4 times 5 close bracket equals 50 minus 20 equals 30."
+  ],
+  "steps": [
+   "3 times 4 equals 12, 15 minus 12 equals 3, so it becomes 96 minus open bracket 8 plus 4 times 3 close bracket.",
+   "4 times 3 equals 12, 8 plus 12 equals 20, so it becomes 96 minus 20.",
+   "Finally 96 minus 20 equals 76."
+  ]
+ },
+ "G4B_OPERATIONS_011": {
+  "q": "Use BODMAS to simplify 150 divided by open bracket 12 plus 3 times 6 close bracket plus 9 times 4.",
+  "options": [
+   "5",
+   "41",
+   "46",
+   "20"
+  ],
+  "hints": [
+   "Start with the innermost bracket and work outwards.",
+   "Inside each bracket, still do times and divided by before plus and minus.",
+   "A similar one: 50 minus open bracket 4 times open bracket 3 plus 2 close bracket close bracket equals 50 minus open bracket 4 times 5 close bracket equals 50 minus 20 equals 30."
+  ],
+  "steps": [
+   "3 times 6 equals 18, 12 plus 18 equals 30, so it becomes 150 divided by 30 plus 9 times 4.",
+   "150 divided by 30 equals 5, 9 times 4 equals 36, so it becomes 5 plus 36.",
+   "Finally 5 plus 36 equals 41."
+  ]
+ },
+ "G4B_OPERATIONS_012": {
+  "q": "Find the value of open bracket 84 minus open bracket 20 plus open bracket 36 divided by 4 minus 5 close bracket times 3 close bracket close bracket divided by 4.",
+  "options": [
+   "3",
+   "13",
+   "52",
+   "48"
+  ],
+  "hints": [
+   "Start with the innermost bracket and work outwards.",
+   "Inside each bracket, still do times and divided by before plus and minus.",
+   "A similar one: 50 minus open bracket 4 times open bracket 3 plus 2 close bracket close bracket equals 50 minus open bracket 4 times 5 close bracket equals 50 minus 20 equals 30."
+  ],
+  "steps": [
+   "36 divided by 4 equals 9, 9 minus 5 equals 4, 4 times 3 equals 12, so it becomes open bracket 84 minus open bracket 20 plus 12 close bracket close bracket divided by 4.",
+   "20 plus 12 equals 32, 84 minus 32 equals 52, so it becomes 52 divided by 4.",
+   "Finally 52 divided by 4 equals 13."
+  ]
+ },
+ "G4B_OPERATIONS_013": {
+  "q": "Simplify: 7 times open bracket 18 minus 45 divided by 5 close bracket minus 20",
+  "options": [
+   "43",
+   "97",
+   "63",
+   "83"
+  ],
+  "hints": [
+   "Start with the innermost bracket and work outwards.",
+   "Inside each bracket, still do times and divided by before plus and minus.",
+   "A similar one: 50 minus open bracket 4 times open bracket 3 plus 2 close bracket close bracket equals 50 minus open bracket 4 times 5 close bracket equals 50 minus 20 equals 30."
+  ],
+  "steps": [
+   "45 divided by 5 equals 9, 18 minus 9 equals 9, so it becomes 7 times 9 minus 20.",
+   "7 times 9 equals 63, so it becomes 63 minus 20.",
+   "Finally 63 minus 20 equals 43."
+  ]
+ },
+ "G4B_OPERATIONS_014": {
+  "q": "Find the value of 200 minus open bracket 64 divided by open bracket 10 minus 2 close bracket times 9 close bracket.",
+  "options": [
+   "200",
+   "272",
+   "192",
+   "128"
+  ],
+  "hints": [
+   "Start with the innermost bracket and work outwards.",
+   "Inside each bracket, still do times and divided by before plus and minus.",
+   "A similar one: 50 minus open bracket 4 times open bracket 3 plus 2 close bracket close bracket equals 50 minus open bracket 4 times 5 close bracket equals 50 minus 20 equals 30."
+  ],
+  "steps": [
+   "10 minus 2 equals 8, 64 divided by 8 equals 8, so it becomes 200 minus open bracket 8 times 9 close bracket.",
+   "8 times 9 equals 72, so it becomes 200 minus 72.",
+   "Finally 200 minus 72 equals 128."
+  ]
+ },
+ "G4B_OPERATIONS_015": {
+  "q": "Find the value of open bracket 25 plus 35 divided by 7 close bracket times 3 minus 48 divided by 6.",
+  "options": [
+   "32",
+   "90",
+   "98",
+   "82"
+  ],
+  "hints": [
+   "Start with the innermost bracket and work outwards.",
+   "Inside each bracket, still do times and divided by before plus and minus.",
+   "A similar one: 50 minus open bracket 4 times open bracket 3 plus 2 close bracket close bracket equals 50 minus open bracket 4 times 5 close bracket equals 50 minus 20 equals 30."
+  ],
+  "steps": [
+   "35 divided by 7 equals 5, 25 plus 5 equals 30, so it becomes 30 times 3 minus 48 divided by 6.",
+   "30 times 3 equals 90, 48 divided by 6 equals 8, so it becomes 90 minus 8.",
+   "Finally 90 minus 8 equals 82."
+  ]
+ },
+ "G4B_OPERATIONS_016": {
+  "q": "Simplify: open bracket 120 minus open bracket 6 plus 9 close bracket times 4 close bracket divided by 12",
+  "options": [
+   "35",
+   "117",
+   "5",
+   "60"
+  ],
+  "hints": [
+   "Start with the innermost bracket and work outwards.",
+   "Inside each bracket, still do times and divided by before plus and minus.",
+   "A similar one: 50 minus open bracket 4 times open bracket 3 plus 2 close bracket close bracket equals 50 minus open bracket 4 times 5 close bracket equals 50 minus 20 equals 30."
+  ],
+  "steps": [
+   "6 plus 9 equals 15, 15 times 4 equals 60, so it becomes open bracket 120 minus 60 close bracket divided by 12.",
+   "120 minus 60 equals 60, so it becomes 60 divided by 12.",
+   "Finally 60 divided by 12 equals 5."
+  ]
+ },
+ "G4B_OPERATIONS_017": {
+  "q": "Where must one pair of brackets be put to make this true? 6 times 8 minus 2 plus 5 equals 66",
+  "options": [
+   "open bracket 6 times 8 close bracket",
+   "open bracket 8 minus 2 plus 5 close bracket",
+   "open bracket 8 minus 2 close bracket",
+   "open bracket 2 plus 5 close bracket"
+  ],
+  "hints": [
+   "Try each choice: put the bracket in, work it out with BODMAS, and see which gives 66.",
+   "Without brackets the value is 51. Think about which part must be worked out first to change it.",
+   "A similar one: to make 2 times 3 plus 4 come to 14, the bracket goes round 3 plus 4, because 2 times open bracket 3 plus 4 close bracket equals 2 times 7 equals 14."
+  ],
+  "steps": [
+   "Without a bracket, 6 times 8 minus 2 plus 5 equals 51, which is not 66.",
+   "With the bracket round 8 minus 2 plus 5: 6 times open bracket 8 minus 2 plus 5 close bracket equals 66.",
+   "So the bracket goes round 8 minus 2 plus 5."
+  ]
+ },
+ "G4B_OPERATIONS_018": {
+  "q": "Where must one pair of brackets be put to make this true? 4 times 9 plus 3 minus 2 equals 46",
+  "options": [
+   "open bracket 4 times 9 close bracket",
+   "open bracket 3 minus 2 close bracket",
+   "open bracket 9 plus 3 minus 2 close bracket",
+   "open bracket 9 plus 3 close bracket"
+  ],
+  "hints": [
+   "Try each choice: put the bracket in, work it out with BODMAS, and see which gives 46.",
+   "Without brackets the value is 37. Think about which part must be worked out first to change it.",
+   "A similar one: to make 2 times 3 plus 4 come to 14, the bracket goes round 3 plus 4, because 2 times open bracket 3 plus 4 close bracket equals 2 times 7 equals 14."
+  ],
+  "steps": [
+   "Without a bracket, 4 times 9 plus 3 minus 2 equals 37, which is not 46.",
+   "With the bracket round 9 plus 3: 4 times open bracket 9 plus 3 close bracket minus 2 equals 46.",
+   "So the bracket goes round 9 plus 3."
+  ]
+ },
+ "G4B_OPERATIONS_019": {
+  "q": "Where must one pair of brackets be put to make this true? 60 divided by 10 plus 2 times 3 equals 24",
+  "options": [
+   "open bracket 60 divided by 10 close bracket",
+   "open bracket 10 plus 2 close bracket",
+   "open bracket 2 times 3 close bracket",
+   "open bracket 60 divided by 10 plus 2 close bracket"
+  ],
+  "hints": [
+   "Try each choice: put the bracket in, work it out with BODMAS, and see which gives 24.",
+   "Without brackets the value is 12. Think about which part must be worked out first to change it.",
+   "A similar one: to make 2 times 3 plus 4 come to 14, the bracket goes round 3 plus 4, because 2 times open bracket 3 plus 4 close bracket equals 2 times 7 equals 14."
+  ],
+  "steps": [
+   "Without a bracket, 60 divided by 10 plus 2 times 3 equals 12, which is not 24.",
+   "With the bracket round 60 divided by 10 plus 2: open bracket 60 divided by 10 plus 2 close bracket times 3 equals 24.",
+   "So the bracket goes round 60 divided by 10 plus 2."
+  ]
+ },
+ "G4B_OPERATIONS_020": {
+  "q": "Where must one pair of brackets be put to make this true? 7 plus 5 times 3 minus 4 equals 32",
+  "options": [
+   "open bracket 5 times 3 close bracket",
+   "open bracket 3 minus 4 close bracket",
+   "open bracket 5 times 3 minus 4 close bracket",
+   "open bracket 7 plus 5 close bracket"
+  ],
+  "hints": [
+   "Try each choice: put the bracket in, work it out with BODMAS, and see which gives 32.",
+   "Without brackets the value is 18. Think about which part must be worked out first to change it.",
+   "A similar one: to make 2 times 3 plus 4 come to 14, the bracket goes round 3 plus 4, because 2 times open bracket 3 plus 4 close bracket equals 2 times 7 equals 14."
+  ],
+  "steps": [
+   "Without a bracket, 7 plus 5 times 3 minus 4 equals 18, which is not 32.",
+   "With the bracket round 7 plus 5: open bracket 7 plus 5 close bracket times 3 minus 4 equals 32.",
+   "So the bracket goes round 7 plus 5."
+  ]
+ },
+ "G4B_OPERATIONS_021": {
+  "q": "Where must one pair of brackets be put to make this true? 48 divided by 6 minus 2 plus 3 equals 15",
+  "options": [
+   "open bracket 48 divided by 6 close bracket",
+   "open bracket 2 plus 3 close bracket",
+   "open bracket 6 minus 2 close bracket",
+   "open bracket 48 divided by 6 minus 2 close bracket"
+  ],
+  "hints": [
+   "Try each choice: put the bracket in, work it out with BODMAS, and see which gives 15.",
+   "Without brackets the value is 9. Think about which part must be worked out first to change it.",
+   "A similar one: to make 2 times 3 plus 4 come to 14, the bracket goes round 3 plus 4, because 2 times open bracket 3 plus 4 close bracket equals 2 times 7 equals 14."
+  ],
+  "steps": [
+   "Without a bracket, 48 divided by 6 minus 2 plus 3 equals 9, which is not 15.",
+   "With the bracket round 6 minus 2: 48 divided by open bracket 6 minus 2 close bracket plus 3 equals 15.",
+   "So the bracket goes round 6 minus 2."
+  ]
+ },
+ "G4B_OPERATIONS_022": {
+  "q": "Where must one pair of brackets be put to make this true? 8 times 7 minus 3 plus 2 equals 34",
+  "options": [
+   "open bracket 8 times 7 close bracket",
+   "open bracket 3 plus 2 close bracket",
+   "open bracket 7 minus 3 plus 2 close bracket",
+   "open bracket 7 minus 3 close bracket"
+  ],
+  "hints": [
+   "Try each choice: put the bracket in, work it out with BODMAS, and see which gives 34.",
+   "Without brackets the value is 55. Think about which part must be worked out first to change it.",
+   "A similar one: to make 2 times 3 plus 4 come to 14, the bracket goes round 3 plus 4, because 2 times open bracket 3 plus 4 close bracket equals 2 times 7 equals 14."
+  ],
+  "steps": [
+   "Without a bracket, 8 times 7 minus 3 plus 2 equals 55, which is not 34.",
+   "With the bracket round 7 minus 3: 8 times open bracket 7 minus 3 close bracket plus 2 equals 34.",
+   "So the bracket goes round 7 minus 3."
+  ]
+ },
+ "G4B_OPERATIONS_023": {
+  "q": "Which signs, in this order, go in the boxes to make this true? 6 blank 4 blank 5 blank 8 equals 18",
+  "options": [
+   "times plus minus",
+   "minus times plus",
+   "plus times minus",
+   "plus plus times"
+  ],
+  "hints": [
+   "Put each choice of signs into the boxes and work the sum out with BODMAS.",
+   "Remember that times and divided by are done before plus and minus, wherever they sit.",
+   "A similar one: 4 blank 2 blank 3 equals 10 works with plus and times, because 4 plus 2 times 3 equals 4 plus 6 equals 10."
+  ],
+  "steps": [
+   "Try plus times minus: 6 plus 4 times 5 minus 8.",
+   "4 times 5 equals 20, then 6 plus 20 minus 8 equals 18.",
+   "So the signs are plus times minus."
+  ]
+ },
+ "G4B_OPERATIONS_024": {
+  "q": "Which signs, in this order, go in the boxes to make this true? 9 blank 3 blank 2 blank 4 equals 29",
+  "options": [
+   "plus times minus",
+   "times plus minus",
+   "times minus plus",
+   "minus times plus"
+  ],
+  "hints": [
+   "Put each choice of signs into the boxes and work the sum out with BODMAS.",
+   "Remember that times and divided by are done before plus and minus, wherever they sit.",
+   "A similar one: 4 blank 2 blank 3 equals 10 works with plus and times, because 4 plus 2 times 3 equals 4 plus 6 equals 10."
+  ],
+  "steps": [
+   "Try times minus plus: 9 times 3 minus 2 plus 4.",
+   "9 times 3 equals 27, then 27 minus 2 plus 4 equals 29.",
+   "So the signs are times minus plus."
+  ]
+ },
+ "G4B_OPERATIONS_025": {
+  "q": "Which signs, in this order, go in the boxes to make this true? 8 blank 6 blank 3 blank 5 equals 18",
+  "options": [
+   "plus divided by times",
+   "times divided by plus",
+   "plus times minus",
+   "minus divided by plus"
+  ],
+  "hints": [
+   "Put each choice of signs into the boxes and work the sum out with BODMAS.",
+   "Remember that times and divided by are done before plus and minus, wherever they sit.",
+   "A similar one: 4 blank 2 blank 3 equals 10 works with plus and times, because 4 plus 2 times 3 equals 4 plus 6 equals 10."
+  ],
+  "steps": [
+   "Try plus divided by times: 8 plus 6 divided by 3 times 5.",
+   "6 divided by 3 equals 2, then 8 plus 2 times 5 equals 18.",
+   "So the signs are plus divided by times."
+  ]
+ },
+ "G4B_OPERATIONS_026": {
+  "q": "Which signs, in this order, go in the boxes to make this true? 12 blank 4 blank 3 blank 7 equals 16",
+  "options": [
+   "times divided by plus",
+   "plus times minus",
+   "divided by times plus",
+   "minus plus times"
+  ],
+  "hints": [
+   "Put each choice of signs into the boxes and work the sum out with BODMAS.",
+   "Remember that times and divided by are done before plus and minus, wherever they sit.",
+   "A similar one: 4 blank 2 blank 3 equals 10 works with plus and times, because 4 plus 2 times 3 equals 4 plus 6 equals 10."
+  ],
+  "steps": [
+   "Try divided by times plus: 12 divided by 4 times 3 plus 7.",
+   "12 divided by 4 equals 3, then 3 times 3 plus 7 equals 16.",
+   "So the signs are divided by times plus."
+  ]
+ },
+ "G4B_OPERATIONS_027": {
+  "q": "Which signs, in this order, go in the boxes to make this true? 7 blank 2 blank 9 blank 6 equals 17",
+  "options": [
+   "plus times minus",
+   "times minus plus",
+   "times plus minus",
+   "plus plus times"
+  ],
+  "hints": [
+   "Put each choice of signs into the boxes and work the sum out with BODMAS.",
+   "Remember that times and divided by are done before plus and minus, wherever they sit.",
+   "A similar one: 4 blank 2 blank 3 equals 10 works with plus and times, because 4 plus 2 times 3 equals 4 plus 6 equals 10."
+  ],
+  "steps": [
+   "Try times plus minus: 7 times 2 plus 9 minus 6.",
+   "7 times 2 equals 14, then 14 plus 9 minus 6 equals 17.",
+   "So the signs are times plus minus."
+  ]
+ },
+ "G4B_OPERATIONS_028": {
+  "q": "Find the value of 12 times 8 plus 15 times 8 minus 8 times 7 plus 5 times 8.",
+  "options": [
+   "200",
+   "312",
+   "25",
+   "208"
+  ],
+  "hints": [
+   "Look for a number that is in every part.",
+   "Each part is some lots of 8. Count the lots: add the plus parts and take away the minus part.",
+   "A similar one: 5 times 3 plus 7 times 3 minus 2 times 3 equals open bracket 5 plus 7 minus 2 close bracket times 3 equals 10 times 3 equals 30."
+  ],
+  "steps": [
+   "Every part has 8 in it, so count the lots of 8: 12 plus 15 minus 7 plus 5 equals 25.",
+   "So the value is 25 times 8 equals 200."
+  ]
+ },
+ "G4B_OPERATIONS_029": {
+  "q": "Find the value of 14 times 9 minus 9 times 4 plus 10 times 9.",
+  "options": [
+   "252",
+   "20",
+   "189",
+   "180"
+  ],
+  "hints": [
+   "Look for a number that is in every part.",
+   "Each part is some lots of 9. Count the lots: add the plus parts and take away the minus part.",
+   "A similar one: 5 times 3 plus 7 times 3 minus 2 times 3 equals open bracket 5 plus 7 minus 2 close bracket times 3 equals 10 times 3 equals 30."
+  ],
+  "steps": [
+   "Every part has 9 in it, so count the lots of 9: 14 minus 4 plus 10 equals 20.",
+   "So the value is 20 times 9 equals 180."
+  ]
+ },
+ "G4B_OPERATIONS_030": {
+  "q": "23 times 6 plus 17 times 6 minus 6 times 6 plus 16 times 6 equals?",
+  "options": [
+   "372",
+   "50",
+   "300",
+   "306"
+  ],
+  "hints": [
+   "Look for a number that is in every part.",
+   "Each part is some lots of 6. Count the lots: add the plus parts and take away the minus part.",
+   "A similar one: 5 times 3 plus 7 times 3 minus 2 times 3 equals open bracket 5 plus 7 minus 2 close bracket times 3 equals 10 times 3 equals 30."
+  ],
+  "steps": [
+   "Every part has 6 in it, so count the lots of 6: 23 plus 17 minus 6 plus 16 equals 50.",
+   "So the value is 50 times 6 equals 300."
+  ]
+ },
+ "G4B_OPERATIONS_031": {
+  "q": "Find the value of 12 times 9 plus 6 times 12 minus 5 times 12.",
+  "options": [
+   "120",
+   "240",
+   "10",
+   "132"
+  ],
+  "hints": [
+   "Look for a number that is in every part.",
+   "Each part is some lots of 12. Count the lots: add the plus parts and take away the minus part.",
+   "A similar one: 5 times 3 plus 7 times 3 minus 2 times 3 equals open bracket 5 plus 7 minus 2 close bracket times 3 equals 10 times 3 equals 30."
+  ],
+  "steps": [
+   "Every part has 12 in it, so count the lots of 12: 9 plus 6 minus 5 equals 10.",
+   "So the value is 10 times 12 equals 120."
+  ]
+ },
+ "G4B_OPERATIONS_032": {
+  "q": "Find the value of 7 times 25 plus 9 times 25 minus 25 times 4 plus 8 times 25.",
+  "options": [
+   "700",
+   "20",
+   "525",
+   "500"
+  ],
+  "hints": [
+   "Look for a number that is in every part.",
+   "Each part is some lots of 25. Count the lots: add the plus parts and take away the minus part.",
+   "A similar one: 5 times 3 plus 7 times 3 minus 2 times 3 equals open bracket 5 plus 7 minus 2 close bracket times 3 equals 10 times 3 equals 30."
+  ],
+  "steps": [
+   "Every part has 25 in it, so count the lots of 25: 7 plus 9 minus 4 plus 8 equals 20.",
+   "So the value is 20 times 25 equals 500."
+  ]
+ },
+ "G4B_OPERATIONS_033": {
+  "q": "18 times 11 minus 11 times 3 plus 5 times 11 equals?",
+  "options": [
+   "286",
+   "220",
+   "20",
+   "231"
+  ],
+  "hints": [
+   "Look for a number that is in every part.",
+   "Each part is some lots of 11. Count the lots: add the plus parts and take away the minus part.",
+   "A similar one: 5 times 3 plus 7 times 3 minus 2 times 3 equals open bracket 5 plus 7 minus 2 close bracket times 3 equals 10 times 3 equals 30."
+  ],
+  "steps": [
+   "Every part has 11 in it, so count the lots of 11: 18 minus 3 plus 5 equals 20.",
+   "So the value is 20 times 11 equals 220."
+  ]
+ },
+ "G4B_OPERATIONS_034": {
+  "q": "A shopkeeper buys 5 gross of pencils. He packs them in boxes of one dozen. How many boxes does he fill?",
+  "options": [
+   "720",
+   "50",
+   "72",
+   "60"
+  ],
+  "hints": [
+   "1 dozen equals 12, 1 score equals 20 and 1 gross equals 12 dozen equals 144.",
+   "Change every amount to the same unit before you add, take away or share.",
+   "A similar one: 2 gross equals 2 times 144 equals 288 things."
+  ],
+  "steps": [
+   "1 gross equals 12 dozen, so 5 gross equals 5 times 12 equals 60 dozen.",
+   "Each box holds one dozen, so he fills 60 boxes."
+  ]
+ },
+ "G4B_OPERATIONS_035": {
+  "q": "A shopkeeper buys 4 gross of pencils. He packs them in boxes of 3 dozen. How many boxes does he fill?",
+  "options": [
+   "576",
+   "48",
+   "16",
+   "192"
+  ],
+  "hints": [
+   "1 dozen equals 12, 1 score equals 20 and 1 gross equals 12 dozen equals 144.",
+   "Change every amount to the same unit before you add, take away or share.",
+   "A similar one: 2 gross equals 2 times 144 equals 288 things."
+  ],
+  "steps": [
+   "1 gross equals 12 dozen, so 4 gross equals 4 times 12 equals 48 dozen.",
+   "Each box holds 3 dozen, so 48 divided by 3 equals 16 boxes."
+  ]
+ },
+ "G4B_OPERATIONS_036": {
+  "q": "Raju buys 11 dozen bananas and Seema buys 6 score bananas. How many bananas do they buy altogether?",
+  "options": [
+   "252",
+   "204",
+   "230",
+   "17"
+  ],
+  "hints": [
+   "1 dozen equals 12, 1 score equals 20 and 1 gross equals 12 dozen equals 144.",
+   "Change every amount to the same unit before you add, take away or share.",
+   "A similar one: 2 gross equals 2 times 144 equals 288 things."
+  ],
+  "steps": [
+   "11 dozen equals 11 times 12 equals 132 bananas.",
+   "6 score equals 6 times 20 equals 120 bananas.",
+   "Altogether 132 plus 120 equals 252 bananas."
+  ]
+ },
+ "G4B_OPERATIONS_037": {
+  "q": "Raju buys 7 dozen bananas and Seema buys 9 score bananas. How many bananas do they buy altogether?",
+  "options": [
+   "264",
+   "192",
+   "250",
+   "16"
+  ],
+  "hints": [
+   "1 dozen equals 12, 1 score equals 20 and 1 gross equals 12 dozen equals 144.",
+   "Change every amount to the same unit before you add, take away or share.",
+   "A similar one: 2 gross equals 2 times 144 equals 288 things."
+  ],
+  "steps": [
+   "7 dozen equals 7 times 12 equals 84 bananas.",
+   "9 score equals 9 times 20 equals 180 bananas.",
+   "Altogether 84 plus 180 equals 264 bananas."
+  ]
+ },
+ "G4B_OPERATIONS_038": {
+  "q": "A box has 3 gross of buttons. 14 dozen buttons are used. How many buttons are left?",
+  "options": [
+   "264",
+   "22",
+   "132",
+   "418"
+  ],
+  "hints": [
+   "1 dozen equals 12, 1 score equals 20 and 1 gross equals 12 dozen equals 144.",
+   "Change every amount to the same unit before you add, take away or share.",
+   "A similar one: 2 gross equals 2 times 144 equals 288 things."
+  ],
+  "steps": [
+   "3 gross equals 3 times 144 equals 432 buttons.",
+   "14 dozen equals 14 times 12 equals 168 buttons.",
+   "Left: 432 minus 168 equals 264 buttons."
+  ]
+ },
+ "G4B_OPERATIONS_039": {
+  "q": "A box has 2 gross of buttons. 9 dozen buttons are used. How many buttons are left?",
+  "options": [
+   "15",
+   "92",
+   "279",
+   "180"
+  ],
+  "hints": [
+   "1 dozen equals 12, 1 score equals 20 and 1 gross equals 12 dozen equals 144.",
+   "Change every amount to the same unit before you add, take away or share.",
+   "A similar one: 2 gross equals 2 times 144 equals 288 things."
+  ],
+  "steps": [
+   "2 gross equals 2 times 144 equals 288 buttons.",
+   "9 dozen equals 9 times 12 equals 108 buttons.",
+   "Left: 288 minus 108 equals 180 buttons."
+  ]
+ },
+ "G4B_OPERATIONS_040": {
+  "q": "1 gross of notebooks costs 3024 rupees. What is the cost of 45 notebooks?",
+  "options": [
+   "1134 rupees",
+   "21 rupees",
+   "945 rupees",
+   "924 rupees"
+  ],
+  "hints": [
+   "First find how many notebooks there are in 1 gross.",
+   "Find the cost of one, then multiply by 45.",
+   "A similar one: if 1 dozen pens cost 60, rupees one pen costs 5 rupees and 7 pens cost 35 rupees."
+  ],
+  "steps": [
+   "1 gross equals 144 notebooks.",
+   "One costs 3024 rupees divided by 144 equals 21 rupees.",
+   "So 45 cost 45 times 21 rupees equals 945 rupees."
+  ]
+ },
+ "G4B_OPERATIONS_041": {
+  "q": "A dozen pens cost 540 rupees. What is the cost of 17 pens?",
+  "options": [
+   "918 rupees",
+   "45 rupees",
+   "720 rupees",
+   "765 rupees"
+  ],
+  "hints": [
+   "First find how many pens there are in 1 dozen.",
+   "Find the cost of one, then multiply by 17.",
+   "A similar one: if 1 dozen pens cost 60, rupees one pen costs 5 rupees and 7 pens cost 35 rupees."
+  ],
+  "steps": [
+   "1 dozen equals 12 pens.",
+   "One costs 540 rupees divided by 12 equals 45 rupees.",
+   "So 17 cost 17 times 45 rupees equals 765 rupees."
+  ]
+ },
+ "G4B_OPERATIONS_042": {
+  "q": "1 gross of pencil boxes costs 2160 rupees. What is the cost of 35 pencil boxes?",
+  "options": [
+   "525 rupees",
+   "630 rupees",
+   "15 rupees",
+   "510 rupees"
+  ],
+  "hints": [
+   "First find how many pencil boxes there are in 1 gross.",
+   "Find the cost of one, then multiply by 35.",
+   "A similar one: if 1 dozen pens cost 60, rupees one pen costs 5 rupees and 7 pens cost 35 rupees."
+  ],
+  "steps": [
+   "1 gross equals 144 pencil boxes.",
+   "One costs 2160 rupees divided by 144 equals 15 rupees.",
+   "So 35 cost 35 times 15 rupees equals 525 rupees."
+  ]
+ },
+ "G4B_OPERATIONS_043": {
+  "q": "3 dozen bananas cost 1296 rupees. What is the cost of 25 bananas?",
+  "options": [
+   "1080 rupees",
+   "36 rupees",
+   "900 rupees",
+   "864 rupees"
+  ],
+  "hints": [
+   "First find how many bananas there are in 3 dozen.",
+   "Find the cost of one, then multiply by 25.",
+   "A similar one: if 1 dozen pens cost 60, rupees one pen costs 5 rupees and 7 pens cost 35 rupees."
+  ],
+  "steps": [
+   "3 dozen equals 36 bananas.",
+   "One costs 1296 rupees divided by 36 equals 36 rupees.",
+   "So 25 cost 25 times 36 rupees equals 900 rupees."
+  ]
+ },
+ "G4B_OPERATIONS_044": {
+  "q": "2 gross of erasers costs 4320 rupees. What is the cost of 26 erasers?",
+  "options": [
+   "468 rupees",
+   "390 rupees",
+   "15 rupees",
+   "375 rupees"
+  ],
+  "hints": [
+   "First find how many erasers there are in 2 gross.",
+   "Find the cost of one, then multiply by 26.",
+   "A similar one: if 1 dozen pens cost 60, rupees one pen costs 5 rupees and 7 pens cost 35 rupees."
+  ],
+  "steps": [
+   "2 gross equals 288 erasers.",
+   "One costs 4320 rupees divided by 288 equals 15 rupees.",
+   "So 26 cost 26 times 15 rupees equals 390 rupees."
+  ]
+ },
+ "G4B_OPERATIONS_045": {
+  "q": "2 dozen candles cost 912 rupees. What is the cost of 15 candles?",
+  "options": [
+   "684 rupees",
+   "38 rupees",
+   "570 rupees",
+   "532 rupees"
+  ],
+  "hints": [
+   "First find how many candles there are in 2 dozen.",
+   "Find the cost of one, then multiply by 15.",
+   "A similar one: if 1 dozen pens cost 60, rupees one pen costs 5 rupees and 7 pens cost 35 rupees."
+  ],
+  "steps": [
+   "2 dozen equals 24 candles.",
+   "One costs 912 rupees divided by 24 equals 38 rupees.",
+   "So 15 cost 15 times 38 rupees equals 570 rupees."
+  ]
+ },
+ "G4B_OPERATIONS_046": {
+  "q": "A number divided by 9 gives 16, with nothing left over. What do you get when the same number is divided by 4?",
+  "options": [
+   "37",
+   "36",
+   "144",
+   "25"
+  ],
+  "hints": [
+   "First find the number: divisor times quotient plus remainder.",
+   "Then divide that number by 4.",
+   "A similar one: a number divided by 5 gives 7 remainder 2, so the number is 5 times 7 plus 2 equals 37, and 37 divided by 37 equals 1."
+  ],
+  "steps": [
+   "The number is 9 times 16 equals 144.",
+   "144 divided by 4 equals 36."
+  ]
+ },
+ "G4B_OPERATIONS_047": {
+  "q": "A number divided by 7 gives 18, with nothing left over. What do you get when the same number is divided by 6?",
+  "options": [
+   "21",
+   "22",
+   "126",
+   "25"
+  ],
+  "hints": [
+   "First find the number: divisor times quotient plus remainder.",
+   "Then divide that number by 6.",
+   "A similar one: a number divided by 5 gives 7 remainder 2, so the number is 5 times 7 plus 2 equals 37, and 37 divided by 37 equals 1."
+  ],
+  "steps": [
+   "The number is 7 times 18 equals 126.",
+   "126 divided by 6 equals 21."
+  ]
+ },
+ "G4B_OPERATIONS_048": {
+  "q": "When a number is divided by 8, the quotient is 21 and the remainder is 4. What is the quotient when the same number is divided by 4?",
+  "options": [
+   "43",
+   "42",
+   "172",
+   "29"
+  ],
+  "hints": [
+   "First find the number: divisor times quotient plus remainder.",
+   "Then divide that number by 4.",
+   "A similar one: a number divided by 5 gives 7 remainder 2, so the number is 5 times 7 plus 2 equals 37, and 37 divided by 37 equals 1."
+  ],
+  "steps": [
+   "The number is 8 times 21 plus 4 equals 172.",
+   "172 divided by 4 equals 43."
+  ]
+ },
+ "G4B_OPERATIONS_049": {
+  "q": "When a number is divided by 6, the quotient is 25 and the remainder is 2. What is the quotient when the same number is divided by 8?",
+  "options": [
+   "150",
+   "19",
+   "152",
+   "31"
+  ],
+  "hints": [
+   "First find the number: divisor times quotient plus remainder.",
+   "Then divide that number by 8.",
+   "A similar one: a number divided by 5 gives 7 remainder 2, so the number is 5 times 7 plus 2 equals 37, and 37 divided by 37 equals 1."
+  ],
+  "steps": [
+   "The number is 6 times 25 plus 2 equals 152.",
+   "152 divided by 8 equals 19."
+  ]
+ },
+ "G4B_OPERATIONS_050": {
+  "q": "A number divided by 12 gives 15, with nothing left over. What do you get when the same number is divided by 9?",
+  "options": [
+   "21",
+   "180",
+   "27",
+   "20"
+  ],
+  "hints": [
+   "First find the number: divisor times quotient plus remainder.",
+   "Then divide that number by 9.",
+   "A similar one: a number divided by 5 gives 7 remainder 2, so the number is 5 times 7 plus 2 equals 37, and 37 divided by 37 equals 1."
+  ],
+  "steps": [
+   "The number is 12 times 15 equals 180.",
+   "180 divided by 9 equals 20."
+  ]
+ },
+ "G4B_OPERATIONS_051": {
+  "q": "What number must be subtracted from the sum of 3045 and 867 to get 2198?",
+  "options": [
+   "1714",
+   "6110",
+   "3912",
+   "847"
+  ],
+  "hints": [
+   "First add the two numbers.",
+   "The number to take away is the gap between the sum and 2198.",
+   "A similar one: from the sum of 300 and 150, take away 200 to leave 250, because 450 minus 250 equals 200."
+  ],
+  "steps": [
+   "3045 plus 867 equals 3912.",
+   "3912 minus 2198 equals 1714."
+  ]
+ },
+ "G4B_OPERATIONS_052": {
+  "q": "The sum of 4508 and 1296 is found. Which number must be taken away from it to leave 3879?",
+  "options": [
+   "9683",
+   "1925",
+   "5804",
+   "629"
+  ],
+  "hints": [
+   "First add the two numbers.",
+   "The number to take away is the gap between the sum and 3879.",
+   "A similar one: from the sum of 300 and 150, take away 200 to leave 250, because 450 minus 250 equals 200."
+  ],
+  "steps": [
+   "4508 plus 1296 equals 5804.",
+   "5804 minus 3879 equals 1925."
+  ]
+ },
+ "G4B_OPERATIONS_053": {
+  "q": "The sum of 2764 and 938 is found. Which number must be taken away from it to leave 1852?",
+  "options": [
+   "5554",
+   "3702",
+   "1850",
+   "912"
+  ],
+  "hints": [
+   "First add the two numbers.",
+   "The number to take away is the gap between the sum and 1852.",
+   "A similar one: from the sum of 300 and 150, take away 200 to leave 250, because 450 minus 250 equals 200."
+  ],
+  "steps": [
+   "2764 plus 938 equals 3702.",
+   "3702 minus 1852 equals 1850."
+  ]
+ },
+ "G4B_OPERATIONS_054": {
+  "q": "The sum of 6030 and 2485 is found. Which number must be taken away from it to leave 5617?",
+  "options": [
+   "2898",
+   "14132",
+   "8515",
+   "413"
+  ],
+  "hints": [
+   "First add the two numbers.",
+   "The number to take away is the gap between the sum and 5617.",
+   "A similar one: from the sum of 300 and 150, take away 200 to leave 250, because 450 minus 250 equals 200."
+  ],
+  "steps": [
+   "6030 plus 2485 equals 8515.",
+   "8515 minus 5617 equals 2898."
+  ]
+ },
+ "G4B_OPERATIONS_055": {
+  "q": "The sum of 1999 and 1001 is found. Which number must be taken away from it to leave 2345?",
+  "options": [
+   "655",
+   "5345",
+   "3000",
+   "346"
+  ],
+  "hints": [
+   "First add the two numbers.",
+   "The number to take away is the gap between the sum and 2345.",
+   "A similar one: from the sum of 300 and 150, take away 200 to leave 250, because 450 minus 250 equals 200."
+  ],
+  "steps": [
+   "1999 plus 1001 equals 3000.",
+   "3000 minus 2345 equals 655."
+  ]
+ },
+ "G4B_OPERATIONS_056": {
+  "q": "What number must be subtracted from the sum of 5280 and 3745 to get 6908?",
+  "options": [
+   "2117",
+   "15933",
+   "9025",
+   "1628"
+  ],
+  "hints": [
+   "First add the two numbers.",
+   "The number to take away is the gap between the sum and 6908.",
+   "A similar one: from the sum of 300 and 150, take away 200 to leave 250, because 450 minus 250 equals 200."
+  ],
+  "steps": [
+   "5280 plus 3745 equals 9025.",
+   "9025 minus 6908 equals 2117."
+  ]
+ },
+ "G4B_OPERATIONS_057": {
+  "q": "Which sign goes in the box? 18 times 18 plus 24 blank 17 times 19 plus 30",
+  "options": [
+   "is greater than",
+   "equals",
+   "None of these",
+   "is less than"
+  ],
+  "hints": [
+   "Work out each side on its own, using BODMAS.",
+   "Then compare the two values.",
+   "A similar one: 3 times 4 plus 1 blank 2 times 7 gives 13 and 14, so the sign is is less than."
+  ],
+  "steps": [
+   "Left side: 18 times 18 plus 24 equals 348.",
+   "Right side: 17 times 19 plus 30 equals 353.",
+   "348 is less than 353, so the sign is is less than."
+  ]
+ },
+ "G4B_OPERATIONS_058": {
+  "q": "Which sign goes in the box? 1 plus 3 plus 5 plus 7 plus 9 plus 11 blank 6 times 6",
+  "options": [
+   "is less than",
+   "equals",
+   "is greater than",
+   "None of these"
+  ],
+  "hints": [
+   "Work out each side on its own, using BODMAS.",
+   "Then compare the two values.",
+   "A similar one: 3 times 4 plus 1 blank 2 times 7 gives 13 and 14, so the sign is is less than."
+  ],
+  "steps": [
+   "Left side: 1 plus 3 plus 5 plus 7 plus 9 plus 11 equals 36.",
+   "Right side: 6 times 6 equals 36.",
+   "36 equals 36, so the sign is equals."
+  ]
+ },
+ "G4B_OPERATIONS_059": {
+  "q": "Which sign goes in the box? 25 times 4 minus 36 blank 8 times 8",
+  "options": [
+   "is less than",
+   "is greater than",
+   "equals",
+   "None of these"
+  ],
+  "hints": [
+   "Work out each side on its own, using BODMAS.",
+   "Then compare the two values.",
+   "A similar one: 3 times 4 plus 1 blank 2 times 7 gives 13 and 14, so the sign is is less than."
+  ],
+  "steps": [
+   "Left side: 25 times 4 minus 36 equals 64.",
+   "Right side: 8 times 8 equals 64.",
+   "64 equals 64, so the sign is equals."
+  ]
+ },
+ "G4B_OPERATIONS_060": {
+  "q": "Which sign goes in the box? 15 times 15 minus 100 blank 11 times 11 plus 5",
+  "options": [
+   "is greater than",
+   "equals",
+   "None of these",
+   "is less than"
+  ],
+  "hints": [
+   "Work out each side on its own, using BODMAS.",
+   "Then compare the two values.",
+   "A similar one: 3 times 4 plus 1 blank 2 times 7 gives 13 and 14, so the sign is is less than."
+  ],
+  "steps": [
+   "Left side: 15 times 15 minus 100 equals 125.",
+   "Right side: 11 times 11 plus 5 equals 126.",
+   "125 is less than 126, so the sign is is less than."
+  ]
+ },
  "PYQ_2016_Q04": {
   "q": "Insert the proper sign of comparison in the box: 1 plus 2 plus 3 plus 4 plus 5 plus 6 plus 7 plus 8 plus 9, box, 5 times 7.",
   "options": [

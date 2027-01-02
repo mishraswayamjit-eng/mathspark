@@ -805,6 +805,1338 @@
    "So angle A O C could be 100 degrees or 40 degrees."
   ]
  },
+ "G4D_ANGLES_001": {
+  "q": "Two rays start from a point O on a straight line AB and make three angles side by side. Two of the angles are 80 degrees and 40 degrees. What is the third angle?",
+  "options": [
+   "120 degrees",
+   "240 degrees",
+   "70 degrees",
+   "60 degrees"
+  ],
+  "hints": [
+   "Angles that lie side by side on a straight line add up to a straight angle. Remember how many degrees that is.",
+   "A straight angle is 180 degrees. Add the angles you know, then see what is left.",
+   "A similar one: angles of 50 degrees and 70 degrees on a straight line make 120 degrees together, so the third angle is 180 degrees minus 120 degrees equals 60 degrees."
+  ],
+  "steps": [
+   "Angles on a straight line add up to 180 degrees.",
+   "Add the angles you know. 80 plus 40 equals 120.",
+   "Take this away from 180 degrees. 180 minus 120 equals 60.",
+   "The third angle is 60 degrees."
+  ]
+ },
+ "G4D_ANGLES_002": {
+  "q": "Riya folds a paper strip twice from one point on its straight edge, so that three angles sit side by side along the edge. Two of them measure 55 degrees and 72 degrees. How big is the third angle?",
+  "options": [
+   "127 degrees",
+   "233 degrees",
+   "63 degrees",
+   "53 degrees"
+  ],
+  "hints": [
+   "Angles that lie side by side on a straight line add up to a straight angle. Remember how many degrees that is.",
+   "A straight angle is 180 degrees. Add the angles you know, then see what is left.",
+   "A similar one: angles of 50 degrees and 70 degrees on a straight line make 120 degrees together, so the third angle is 180 degrees minus 120 degrees equals 60 degrees."
+  ],
+  "steps": [
+   "Angles on a straight line add up to 180 degrees.",
+   "Add the angles you know. 55 plus 72 equals 127.",
+   "Take this away from 180 degrees. 180 minus 127 equals 53.",
+   "The third angle is 53 degrees."
+  ]
+ },
+ "G4D_ANGLES_003": {
+  "q": "Two rays start from a point O on a straight line AB and make three angles side by side. Two of the angles are 62 degrees and 63 degrees. What is the third angle?",
+  "options": [
+   "125 degrees",
+   "235 degrees",
+   "65 degrees",
+   "55 degrees"
+  ],
+  "hints": [
+   "Angles that lie side by side on a straight line add up to a straight angle. Remember how many degrees that is.",
+   "A straight angle is 180 degrees. Add the angles you know, then see what is left.",
+   "A similar one: angles of 50 degrees and 70 degrees on a straight line make 120 degrees together, so the third angle is 180 degrees minus 120 degrees equals 60 degrees."
+  ],
+  "steps": [
+   "Angles on a straight line add up to 180 degrees.",
+   "Add the angles you know. 62 plus 63 equals 125.",
+   "Take this away from 180 degrees. 180 minus 125 equals 55.",
+   "The third angle is 55 degrees."
+  ]
+ },
+ "G4D_ANGLES_004": {
+  "q": "Two rays start from a point O on a straight line AB and make three angles side by side. Two of the angles are 49 degrees and 70 degrees. What is the third angle?",
+  "options": [
+   "119 degrees",
+   "241 degrees",
+   "61 degrees",
+   "71 degrees"
+  ],
+  "hints": [
+   "Angles that lie side by side on a straight line add up to a straight angle. Remember how many degrees that is.",
+   "A straight angle is 180 degrees. Add the angles you know, then see what is left.",
+   "A similar one: angles of 50 degrees and 70 degrees on a straight line make 120 degrees together, so the third angle is 180 degrees minus 120 degrees equals 60 degrees."
+  ],
+  "steps": [
+   "Angles on a straight line add up to 180 degrees.",
+   "Add the angles you know. 49 plus 70 equals 119.",
+   "Take this away from 180 degrees. 180 minus 119 equals 61.",
+   "The third angle is 61 degrees."
+  ]
+ },
+ "G4D_ANGLES_005": {
+  "q": "Two rays start from a point O on a straight line AB and make three angles side by side. Two of the angles are 27 degrees and 58 degrees. What is the third angle?",
+  "options": [
+   "85 degrees",
+   "275 degrees",
+   "105 degrees",
+   "95 degrees"
+  ],
+  "hints": [
+   "Angles that lie side by side on a straight line add up to a straight angle. Remember how many degrees that is.",
+   "A straight angle is 180 degrees. Add the angles you know, then see what is left.",
+   "A similar one: angles of 50 degrees and 70 degrees on a straight line make 120 degrees together, so the third angle is 180 degrees minus 120 degrees equals 60 degrees."
+  ],
+  "steps": [
+   "Angles on a straight line add up to 180 degrees.",
+   "Add the angles you know. 27 plus 58 equals 85.",
+   "Take this away from 180 degrees. 180 minus 85 equals 95.",
+   "The third angle is 95 degrees."
+  ]
+ },
+ "G4D_ANGLES_006": {
+  "q": "Four angles lie side by side on a straight line. Three of them are 28.5 degrees, 65.5 degrees and 45 degrees. What is the fourth angle?",
+  "options": [
+   "139 degrees",
+   "221 degrees",
+   "41 degrees",
+   "51 degrees"
+  ],
+  "hints": [
+   "Angles that lie side by side on a straight line add up to a straight angle. Remember how many degrees that is.",
+   "A straight angle is 180 degrees. Add the angles you know, then see what is left.",
+   "A similar one: angles of 50 degrees and 70 degrees on a straight line make 120 degrees together, so the third angle is 180 degrees minus 120 degrees equals 60 degrees."
+  ],
+  "steps": [
+   "Angles on a straight line add up to 180 degrees.",
+   "Add the angles you know. 28.5 plus 65.5 plus 45 equals 139.",
+   "Take this away from 180 degrees. 180 minus 139 equals 41.",
+   "The fourth angle is 41 degrees."
+  ]
+ },
+ "G4D_ANGLES_007": {
+  "q": "Four angles lie side by side on a straight line. Three of them are 42.5 degrees, 40.5 degrees and 34 degrees. What is the fourth angle?",
+  "options": [
+   "117 degrees",
+   "243 degrees",
+   "73 degrees",
+   "63 degrees"
+  ],
+  "hints": [
+   "Angles that lie side by side on a straight line add up to a straight angle. Remember how many degrees that is.",
+   "A straight angle is 180 degrees. Add the angles you know, then see what is left.",
+   "A similar one: angles of 50 degrees and 70 degrees on a straight line make 120 degrees together, so the third angle is 180 degrees minus 120 degrees equals 60 degrees."
+  ],
+  "steps": [
+   "Angles on a straight line add up to 180 degrees.",
+   "Add the angles you know. 42.5 plus 40.5 plus 34 equals 117.",
+   "Take this away from 180 degrees. 180 minus 117 equals 63.",
+   "The fourth angle is 63 degrees."
+  ]
+ },
+ "G4D_ANGLES_008": {
+  "q": "Three straight paths start from a fountain in a park and make three angles around it. Two of the angles are 105 degrees and 144 degrees. What is the third angle?",
+  "options": [
+   "249 degrees",
+   "111 degrees",
+   "69 degrees",
+   "121 degrees"
+  ],
+  "hints": [
+   "The angles go all the way round the point. How many degrees make a full turn?",
+   "A full turn is 360 degrees. Add the angles you know and take the total away from 360 degrees.",
+   "A similar one: angles of 100 degrees, 90 degrees and 80 degrees round a point make 270 degrees, so the last angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Angles round a point add up to 360 degrees.",
+   "Add the angles you know. 105 plus 144 equals 249.",
+   "Take this away from 360 degrees. 360 minus 249 equals 111.",
+   "The third angle is 111 degrees."
+  ]
+ },
+ "G4D_ANGLES_009": {
+  "q": "Three straight paths start from a fountain in a park and make three angles around it. Two of the angles are 136 degrees and 116 degrees. What is the third angle?",
+  "options": [
+   "108 degrees",
+   "252 degrees",
+   "72 degrees",
+   "118 degrees"
+  ],
+  "hints": [
+   "The angles go all the way round the point. How many degrees make a full turn?",
+   "A full turn is 360 degrees. Add the angles you know and take the total away from 360 degrees.",
+   "A similar one: angles of 100 degrees, 90 degrees and 80 degrees round a point make 270 degrees, so the last angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Angles round a point add up to 360 degrees.",
+   "Add the angles you know. 136 plus 116 equals 252.",
+   "Take this away from 360 degrees. 360 minus 252 equals 108.",
+   "The third angle is 108 degrees."
+  ]
+ },
+ "G4D_ANGLES_010": {
+  "q": "The spokes of a toy wheel make four angles around its centre. Three of the angles are 96 degrees, 62 degrees and 50 degrees. What is the fourth angle?",
+  "options": [
+   "208 degrees",
+   "28 degrees",
+   "162 degrees",
+   "152 degrees"
+  ],
+  "hints": [
+   "The angles go all the way round the point. How many degrees make a full turn?",
+   "A full turn is 360 degrees. Add the angles you know and take the total away from 360 degrees.",
+   "A similar one: angles of 100 degrees, 90 degrees and 80 degrees round a point make 270 degrees, so the last angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Angles round a point add up to 360 degrees.",
+   "Add the angles you know. 96 plus 62 plus 50 equals 208.",
+   "Take this away from 360 degrees. 360 minus 208 equals 152.",
+   "The fourth angle is 152 degrees."
+  ]
+ },
+ "G4D_ANGLES_011": {
+  "q": "Four angles meet at a point and fill the whole turn around it. Three of them are 107 degrees, 68 degrees and 77 degrees. What is the fourth angle?",
+  "options": [
+   "252 degrees",
+   "108 degrees",
+   "72 degrees",
+   "118 degrees"
+  ],
+  "hints": [
+   "The angles go all the way round the point. How many degrees make a full turn?",
+   "A full turn is 360 degrees. Add the angles you know and take the total away from 360 degrees.",
+   "A similar one: angles of 100 degrees, 90 degrees and 80 degrees round a point make 270 degrees, so the last angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Angles round a point add up to 360 degrees.",
+   "Add the angles you know. 107 plus 68 plus 77 equals 252.",
+   "Take this away from 360 degrees. 360 minus 252 equals 108.",
+   "The fourth angle is 108 degrees."
+  ]
+ },
+ "G4D_ANGLES_012": {
+  "q": "The spokes of a toy wheel make four angles around its centre. Three of the angles are 64.5 degrees, 90.5 degrees and 44 degrees. What is the fourth angle?",
+  "options": [
+   "199 degrees",
+   "19 degrees",
+   "161 degrees",
+   "171 degrees"
+  ],
+  "hints": [
+   "The angles go all the way round the point. How many degrees make a full turn?",
+   "A full turn is 360 degrees. Add the angles you know and take the total away from 360 degrees.",
+   "A similar one: angles of 100 degrees, 90 degrees and 80 degrees round a point make 270 degrees, so the last angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Angles round a point add up to 360 degrees.",
+   "Add the angles you know. 64.5 plus 90.5 plus 44 equals 199.",
+   "Take this away from 360 degrees. 360 minus 199 equals 161.",
+   "The fourth angle is 161 degrees."
+  ]
+ },
+ "G4D_ANGLES_013": {
+  "q": "Three straight paths start from a fountain in a park and make three angles around it. Two of the angles are 142 degrees and 118 degrees. What is the third angle?",
+  "options": [
+   "260 degrees",
+   "80 degrees",
+   "100 degrees",
+   "110 degrees"
+  ],
+  "hints": [
+   "The angles go all the way round the point. How many degrees make a full turn?",
+   "A full turn is 360 degrees. Add the angles you know and take the total away from 360 degrees.",
+   "A similar one: angles of 100 degrees, 90 degrees and 80 degrees round a point make 270 degrees, so the last angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Angles round a point add up to 360 degrees.",
+   "Add the angles you know. 142 plus 118 equals 260.",
+   "Take this away from 360 degrees. 360 minus 260 equals 100.",
+   "The third angle is 100 degrees."
+  ]
+ },
+ "G4D_ANGLES_014": {
+  "q": "A ray is drawn inside a right angle, splitting it into two angles. One of the two angles is 60 degrees. What is the other angle?",
+  "options": [
+   "120 degrees",
+   "60 degrees",
+   "30 degrees",
+   "40 degrees"
+  ],
+  "hints": [
+   "A right angle is a square corner. How many degrees is it?",
+   "The two parts make 90 degrees. Take the part you know away from 90 degrees.",
+   "A similar one: a right angle split into 35 degrees and another part. The other part is 90 degrees minus 35 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The two parts make a right angle, which is 90 degrees.",
+   "Take away the part we know. 90 minus 60 equals 30.",
+   "The other part is 30 degrees."
+  ]
+ },
+ "G4D_ANGLES_015": {
+  "q": "A ray is drawn inside a right angle, splitting it into two angles. One of the two angles is 50 degrees. What is the other angle?",
+  "options": [
+   "130 degrees",
+   "50 degrees",
+   "40 degrees",
+   "30 degrees"
+  ],
+  "hints": [
+   "A right angle is a square corner. How many degrees is it?",
+   "The two parts make 90 degrees. Take the part you know away from 90 degrees.",
+   "A similar one: a right angle split into 35 degrees and another part. The other part is 90 degrees minus 35 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The two parts make a right angle, which is 90 degrees.",
+   "Take away the part we know. 90 minus 50 equals 40.",
+   "The other part is 40 degrees."
+  ]
+ },
+ "G4D_ANGLES_016": {
+  "q": "The hands of a toy robot make a right angle. Its arm splits this right angle into two parts, and one part is 73 degrees. How big is the other part?",
+  "options": [
+   "107 degrees",
+   "73 degrees",
+   "27 degrees",
+   "17 degrees"
+  ],
+  "hints": [
+   "A right angle is a square corner. How many degrees is it?",
+   "The two parts make 90 degrees. Take the part you know away from 90 degrees.",
+   "A similar one: a right angle split into 35 degrees and another part. The other part is 90 degrees minus 35 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The two parts make a right angle, which is 90 degrees.",
+   "Take away the part we know. 90 minus 73 equals 17.",
+   "The other part is 17 degrees."
+  ]
+ },
+ "G4D_ANGLES_017": {
+  "q": "A ray is drawn inside a right angle, splitting it into two angles. One of the two angles is 28 degrees. What is the other angle?",
+  "options": [
+   "152 degrees",
+   "28 degrees",
+   "72 degrees",
+   "62 degrees"
+  ],
+  "hints": [
+   "A right angle is a square corner. How many degrees is it?",
+   "The two parts make 90 degrees. Take the part you know away from 90 degrees.",
+   "A similar one: a right angle split into 35 degrees and another part. The other part is 90 degrees minus 35 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The two parts make a right angle, which is 90 degrees.",
+   "Take away the part we know. 90 minus 28 equals 62.",
+   "The other part is 62 degrees."
+  ]
+ },
+ "G4D_ANGLES_018": {
+  "q": "The hands of a toy robot make a right angle. Its arm splits this right angle into two parts, and one part is 24 degrees. How big is the other part?",
+  "options": [
+   "156 degrees",
+   "66 degrees",
+   "24 degrees",
+   "76 degrees"
+  ],
+  "hints": [
+   "A right angle is a square corner. How many degrees is it?",
+   "The two parts make 90 degrees. Take the part you know away from 90 degrees.",
+   "A similar one: a right angle split into 35 degrees and another part. The other part is 90 degrees minus 35 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The two parts make a right angle, which is 90 degrees.",
+   "Take away the part we know. 90 minus 24 equals 66.",
+   "The other part is 66 degrees."
+  ]
+ },
+ "G4D_ANGLES_019": {
+  "q": "The corner of a square tile is a right angle. A straight line drawn from the corner splits it into two angles. One of them is 19 degrees. What is the other?",
+  "options": [
+   "161 degrees",
+   "19 degrees",
+   "81 degrees",
+   "71 degrees"
+  ],
+  "hints": [
+   "A right angle is a square corner. How many degrees is it?",
+   "The two parts make 90 degrees. Take the part you know away from 90 degrees.",
+   "A similar one: a right angle split into 35 degrees and another part. The other part is 90 degrees minus 35 degrees equals 55 degrees."
+  ],
+  "steps": [
+   "The two parts make a right angle, which is 90 degrees.",
+   "Take away the part we know. 90 minus 19 equals 71.",
+   "The other part is 71 degrees."
+  ]
+ },
+ "G4D_ANGLES_020": {
+  "q": "An angle measures 25 degrees. What is the sum of its complement and its supplement?",
+  "options": [
+   "220 degrees",
+   "155 degrees",
+   "245 degrees",
+   "230 degrees"
+  ],
+  "hints": [
+   "Find the complement first, then the supplement, then add them.",
+   "Complementary angles add up to 90 degrees. Supplementary angles add up to 180 degrees.",
+   "A similar one: for 40 degrees, the complement is 50 degrees and the supplement is 140 degrees, so the sum is 190 degrees."
+  ],
+  "steps": [
+   "The complement is 90 degrees minus the angle. 90 minus 25 equals 65.",
+   "The supplement is 180 degrees minus the angle. 180 minus 25 equals 155.",
+   "Add the two. 65 plus 155 equals 220."
+  ]
+ },
+ "G4D_ANGLES_021": {
+  "q": "An angle measures 68.5 degrees. What is the sum of its complement and its supplement?",
+  "options": [
+   "111.5 degrees",
+   "201.5 degrees",
+   "143 degrees",
+   "133 degrees"
+  ],
+  "hints": [
+   "Find the complement first, then the supplement, then add them.",
+   "Complementary angles add up to 90 degrees. Supplementary angles add up to 180 degrees.",
+   "A similar one: for 40 degrees, the complement is 50 degrees and the supplement is 140 degrees, so the sum is 190 degrees."
+  ],
+  "steps": [
+   "The complement is 90 degrees minus the angle. 90 minus 68.5 equals 21.5.",
+   "The supplement is 180 degrees minus the angle. 180 minus 68.5 equals 111.5.",
+   "Add the two. 21.5 plus 111.5 equals 133."
+  ]
+ },
+ "G4D_ANGLES_022": {
+  "q": "An angle measures 12 degrees. What is the sum of its complement and its supplement?",
+  "options": [
+   "168 degrees",
+   "258 degrees",
+   "246 degrees",
+   "256 degrees"
+  ],
+  "hints": [
+   "Find the complement first, then the supplement, then add them.",
+   "Complementary angles add up to 90 degrees. Supplementary angles add up to 180 degrees.",
+   "A similar one: for 40 degrees, the complement is 50 degrees and the supplement is 140 degrees, so the sum is 190 degrees."
+  ],
+  "steps": [
+   "The complement is 90 degrees minus the angle. 90 minus 12 equals 78.",
+   "The supplement is 180 degrees minus the angle. 180 minus 12 equals 168.",
+   "Add the two. 78 plus 168 equals 246."
+  ]
+ },
+ "G4D_ANGLES_023": {
+  "q": "An angle measures 60 degrees. By how many degrees is its supplement bigger than its complement?",
+  "options": [
+   "120 degrees",
+   "90 degrees",
+   "30 degrees",
+   "180 degrees"
+  ],
+  "hints": [
+   "Work out the supplement and the complement, then subtract.",
+   "The supplement is 180 degrees minus the angle; the complement is 90 degrees minus the angle.",
+   "A similar one: for 30 degrees, the supplement is 150 degrees and the complement is 60 degrees. 150 minus 60 equals 90."
+  ],
+  "steps": [
+   "The complement is 90 degrees minus the angle. 90 minus 60 equals 30.",
+   "The supplement is 180 degrees minus the angle. 180 minus 60 equals 120.",
+   "Take the complement from the supplement. 120 minus 30 equals 90.",
+   "The supplement is always 90 degrees more, because 180 minus 90 equals 90."
+  ]
+ },
+ "G4D_ANGLES_024": {
+  "q": "The supplement of an angle is 166 degrees. What is the complement of the same angle?",
+  "options": [
+   "14 degrees",
+   "104 degrees",
+   "76 degrees",
+   "86 degrees"
+  ],
+  "hints": [
+   "Find the angle itself first.",
+   "An angle and its supplement make 180 degrees; an angle and its complement make 90 degrees.",
+   "A similar one: the supplement is 130 degrees, so the angle is 50 degrees, and its complement is 40 degrees."
+  ],
+  "steps": [
+   "An angle and its supplement make 180 degrees. 180 minus 166 equals 14.",
+   "An angle and its complement make 90 degrees. 90 minus 14 equals 76.",
+   "The complement is 76 degrees."
+  ]
+ },
+ "G4D_ANGLES_025": {
+  "q": "The complement of an angle is 65 degrees. What is the supplement of the same angle?",
+  "options": [
+   "155 degrees",
+   "25 degrees",
+   "115 degrees",
+   "165 degrees"
+  ],
+  "hints": [
+   "Find the angle itself first.",
+   "An angle and its supplement make 180 degrees; an angle and its complement make 90 degrees.",
+   "A similar one: the supplement is 130 degrees, so the angle is 50 degrees, and its complement is 40 degrees."
+  ],
+  "steps": [
+   "An angle and its complement make 90 degrees. 90 minus 65 equals 25.",
+   "An angle and its supplement make 180 degrees. 180 minus 25 equals 155.",
+   "The supplement is 155 degrees."
+  ]
+ },
+ "G4D_ANGLES_026": {
+  "q": "An angle measures 15 degrees. What do the angle, its complement and its supplement add up to?",
+  "options": [
+   "255 degrees",
+   "240 degrees",
+   "270 degrees",
+   "265 degrees"
+  ],
+  "hints": [
+   "Find the complement and the supplement first.",
+   "The angle and its complement together always make 90 degrees.",
+   "A similar one: for 40 degrees, the complement is 50 degrees and the supplement is 140 degrees. 40 plus 50 plus 140 equals 230."
+  ],
+  "steps": [
+   "The complement is 90 degrees minus the angle. 90 minus 15 equals 75.",
+   "The supplement is 180 degrees minus the angle. 180 minus 15 equals 165.",
+   "The angle and its complement make 90 degrees. 15 plus 75 equals 90.",
+   "Add the supplement. 90 plus 165 equals 255."
+  ]
+ },
+ "G4D_ANGLES_027": {
+  "q": "Two straight sticks are tied so that they cross each other. One of the angles between them is 55 degrees. What is the angle straight opposite to it?",
+  "options": [
+   "125 degrees",
+   "305 degrees",
+   "55 degrees",
+   "35 degrees"
+  ],
+  "hints": [
+   "Angles straight opposite each other at a crossing have a special rule.",
+   "Vertically opposite angles are equal.",
+   "A similar one: two lines cross and one angle is 50 degrees. The angle opposite is also 50 degrees."
+  ],
+  "steps": [
+   "The angle next to it makes 180 degrees with it. 180 minus 55 equals 125.",
+   "The opposite angle makes 180 degrees with that one. 180 minus 125 equals 55.",
+   "Vertically opposite angles are equal: 55 degrees."
+  ]
+ },
+ "G4D_ANGLES_028": {
+  "q": "Two straight roads cross each other at a crossing. One of the four angles at the crossing is 102 degrees. What is the angle next to it, on the same straight line?",
+  "options": [
+   "78 degrees",
+   "102 degrees",
+   "258 degrees",
+   "88 degrees"
+  ],
+  "hints": [
+   "The two angles lie side by side on one straight line.",
+   "Angles on a straight line add up to 180 degrees.",
+   "A similar one: one angle is 70 degrees, so the angle next to it is 180 degrees minus 70 degrees equals 110 degrees."
+  ],
+  "steps": [
+   "Angles next to each other on a straight line make 180 degrees.",
+   "Take the angle away from 180 degrees. 180 minus 102 equals 78.",
+   "The angle next to it is 78 degrees."
+  ]
+ },
+ "G4D_ANGLES_029": {
+  "q": "Two straight sticks are tied so that they cross each other. One of the angles between them is 150 degrees. What is the angle straight opposite to it?",
+  "options": [
+   "30 degrees",
+   "150 degrees",
+   "210 degrees",
+   "60 degrees"
+  ],
+  "hints": [
+   "Angles straight opposite each other at a crossing have a special rule.",
+   "Vertically opposite angles are equal.",
+   "A similar one: two lines cross and one angle is 50 degrees. The angle opposite is also 50 degrees."
+  ],
+  "steps": [
+   "The angle next to it makes 180 degrees with it. 180 minus 150 equals 30.",
+   "The opposite angle makes 180 degrees with that one. 180 minus 30 equals 150.",
+   "Vertically opposite angles are equal: 150 degrees."
+  ]
+ },
+ "G4D_ANGLES_030": {
+  "q": "Two straight sticks are tied so that they cross each other. One of the angles between them is 50 degrees. What is the angle next to it, on the same straight line?",
+  "options": [
+   "50 degrees",
+   "130 degrees",
+   "310 degrees",
+   "140 degrees"
+  ],
+  "hints": [
+   "The two angles lie side by side on one straight line.",
+   "Angles on a straight line add up to 180 degrees.",
+   "A similar one: one angle is 70 degrees, so the angle next to it is 180 degrees minus 70 degrees equals 110 degrees."
+  ],
+  "steps": [
+   "Angles next to each other on a straight line make 180 degrees.",
+   "Take the angle away from 180 degrees. 180 minus 50 equals 130.",
+   "The angle next to it is 130 degrees."
+  ]
+ },
+ "G4D_ANGLES_031": {
+  "q": "Two straight lines cross each other. One of the angles formed is 8 times the angle next to it. What is the bigger of these two angles?",
+  "options": [
+   "20 degrees",
+   "160 degrees",
+   "320 degrees",
+   "157.5 degrees"
+  ],
+  "hints": [
+   "The two angles lie side by side on one straight line. What do they add up to?",
+   "Think of the small angle as 1 part. Then the big one is 8 parts. Share 180 degrees among all the parts.",
+   "A similar one: one angle is 2 times the other. 3 parts make 180 degrees, so 1 part is 60 degrees and the bigger angle is 120 degrees."
+  ],
+  "steps": [
+   "The two angles are next to each other on a straight line, so they add up to 180 degrees.",
+   "The small angle is 1 part and the big one is 8 parts: 9 parts in all. 1 plus 8 equals 9.",
+   "One part is 180 degrees shared among them. 180 divided by 9 equals 20.",
+   "The bigger angle is 8 parts. 8 times 20 equals 160."
+  ]
+ },
+ "G4D_ANGLES_032": {
+  "q": "Two straight lines cross each other. One of the angles formed is 2 times the angle next to it. What is the bigger of these two angles?",
+  "options": [
+   "120 degrees",
+   "60 degrees",
+   "240 degrees",
+   "90 degrees"
+  ],
+  "hints": [
+   "The two angles lie side by side on one straight line. What do they add up to?",
+   "Think of the small angle as 1 part. Then the big one is 2 parts. Share 180 degrees among all the parts.",
+   "A similar one: one angle is 2 times the other. 3 parts make 180 degrees, so 1 part is 60 degrees and the bigger angle is 120 degrees."
+  ],
+  "steps": [
+   "The two angles are next to each other on a straight line, so they add up to 180 degrees.",
+   "The small angle is 1 part and the big one is 2 parts: 3 parts in all. 1 plus 2 equals 3.",
+   "One part is 180 degrees shared among them. 180 divided by 3 equals 60.",
+   "The bigger angle is 2 parts. 2 times 60 equals 120."
+  ]
+ },
+ "G4D_ANGLES_033": {
+  "q": "An angle is 1 over 5 of its supplement. What is the angle?",
+  "options": [
+   "30 degrees",
+   "150 degrees",
+   "36 degrees",
+   "15 degrees"
+  ],
+  "hints": [
+   "An angle and its supplement add up to 180 degrees.",
+   "Call the smaller angle 1 part. The other is 5 parts. How many parts make 180 degrees?",
+   "A similar one: an angle is 2 times its supplement. 3 parts make 180 degrees, so 1 part is 60 degrees and the angle is 120 degrees."
+  ],
+  "steps": [
+   "An angle and its supplement add up to 180 degrees.",
+   "One is 1 part and the other is 5 parts: 6 parts in all. 1 plus 5 equals 6.",
+   "One part is 180 degrees shared among them. 180 divided by 6 equals 30.",
+   "The angle is 30 degrees. 1 times 30 equals 30."
+  ]
+ },
+ "G4D_ANGLES_034": {
+  "q": "An angle is 4 times its complement. What is the angle?",
+  "options": [
+   "18 degrees",
+   "62 degrees",
+   "72 degrees",
+   "144 degrees"
+  ],
+  "hints": [
+   "An angle and its complement add up to 90 degrees.",
+   "Call the smaller angle 1 part. The other is 4 parts. How many parts make 90 degrees?",
+   "A similar one: an angle is 2 times its supplement. 3 parts make 180 degrees, so 1 part is 60 degrees and the angle is 120 degrees."
+  ],
+  "steps": [
+   "An angle and its complement add up to 90 degrees.",
+   "One is 1 part and the other is 4 parts: 5 parts in all. 1 plus 4 equals 5.",
+   "One part is 90 degrees shared among them. 90 divided by 5 equals 18.",
+   "The angle is 72 degrees. 4 times 18 equals 72."
+  ]
+ },
+ "G4D_ANGLES_035": {
+  "q": "An angle is 2 times its supplement. What is the angle?",
+  "options": [
+   "60 degrees",
+   "90 degrees",
+   "130 degrees",
+   "120 degrees"
+  ],
+  "hints": [
+   "An angle and its supplement add up to 180 degrees.",
+   "Call the smaller angle 1 part. The other is 2 parts. How many parts make 180 degrees?",
+   "A similar one: an angle is 2 times its supplement. 3 parts make 180 degrees, so 1 part is 60 degrees and the angle is 120 degrees."
+  ],
+  "steps": [
+   "An angle and its supplement add up to 180 degrees.",
+   "One is 1 part and the other is 2 parts: 3 parts in all. 1 plus 2 equals 3.",
+   "One part is 180 degrees shared among them. 180 divided by 3 equals 60.",
+   "The angle is 120 degrees. 2 times 60 equals 120."
+  ]
+ },
+ "G4D_ANGLES_036": {
+  "q": "An angle is 1 over 3 of its supplement. What is the angle?",
+  "options": [
+   "45 degrees",
+   "135 degrees",
+   "60 degrees",
+   "65 degrees"
+  ],
+  "hints": [
+   "An angle and its supplement add up to 180 degrees.",
+   "Call the smaller angle 1 part. The other is 3 parts. How many parts make 180 degrees?",
+   "A similar one: an angle is 2 times its supplement. 3 parts make 180 degrees, so 1 part is 60 degrees and the angle is 120 degrees."
+  ],
+  "steps": [
+   "An angle and its supplement add up to 180 degrees.",
+   "One is 1 part and the other is 3 parts: 4 parts in all. 1 plus 3 equals 4.",
+   "One part is 180 degrees shared among them. 180 divided by 4 equals 45.",
+   "The angle is 45 degrees. 1 times 45 equals 45."
+  ]
+ },
+ "G4D_ANGLES_037": {
+  "q": "An angle is 5 times its complement. What is the angle?",
+  "options": [
+   "15 degrees",
+   "72 degrees",
+   "150 degrees",
+   "75 degrees"
+  ],
+  "hints": [
+   "An angle and its complement add up to 90 degrees.",
+   "Call the smaller angle 1 part. The other is 5 parts. How many parts make 90 degrees?",
+   "A similar one: an angle is 2 times its supplement. 3 parts make 180 degrees, so 1 part is 60 degrees and the angle is 120 degrees."
+  ],
+  "steps": [
+   "An angle and its complement add up to 90 degrees.",
+   "One is 1 part and the other is 5 parts: 6 parts in all. 1 plus 5 equals 6.",
+   "One part is 90 degrees shared among them. 90 divided by 6 equals 15.",
+   "The angle is 75 degrees. 5 times 15 equals 75."
+  ]
+ },
+ "G4D_ANGLES_038": {
+  "q": "An angle is 9 times its supplement. What is the angle?",
+  "options": [
+   "18 degrees",
+   "162 degrees",
+   "160 degrees",
+   "81 degrees"
+  ],
+  "hints": [
+   "An angle and its supplement add up to 180 degrees.",
+   "Call the smaller angle 1 part. The other is 9 parts. How many parts make 180 degrees?",
+   "A similar one: an angle is 2 times its supplement. 3 parts make 180 degrees, so 1 part is 60 degrees and the angle is 120 degrees."
+  ],
+  "steps": [
+   "An angle and its supplement add up to 180 degrees.",
+   "One is 1 part and the other is 9 parts: 10 parts in all. 1 plus 9 equals 10.",
+   "One part is 180 degrees shared among them. 180 divided by 10 equals 18.",
+   "The angle is 162 degrees. 9 times 18 equals 162."
+  ]
+ },
+ "G4D_ANGLES_039": {
+  "q": "An angle is 1 over 5 of its complement. What is the angle?",
+  "options": [
+   "75 degrees",
+   "18 degrees",
+   "30 degrees",
+   "15 degrees"
+  ],
+  "hints": [
+   "An angle and its complement add up to 90 degrees.",
+   "Call the smaller angle 1 part. The other is 5 parts. How many parts make 90 degrees?",
+   "A similar one: an angle is 2 times its supplement. 3 parts make 180 degrees, so 1 part is 60 degrees and the angle is 120 degrees."
+  ],
+  "steps": [
+   "An angle and its complement add up to 90 degrees.",
+   "One is 1 part and the other is 5 parts: 6 parts in all. 1 plus 5 equals 6.",
+   "One part is 90 degrees shared among them. 90 divided by 6 equals 15.",
+   "The angle is 15 degrees. 1 times 15 equals 15."
+  ]
+ },
+ "G4D_ANGLES_040": {
+  "q": "Two angles are supplementary. One of them is 36 degrees more than the other. What is the larger angle?",
+  "options": [
+   "72 degrees",
+   "90 degrees",
+   "108 degrees",
+   "144 degrees"
+  ],
+  "hints": [
+   "Supplementary angles add up to 180 degrees.",
+   "Take the difference away from 180 degrees. What is left is two equal angles.",
+   "A similar one: two supplementary angles differ by 40 degrees. 180 minus 40 equals 140, half is 70, so the angles are 70 degrees and 110 degrees."
+  ],
+  "steps": [
+   "The two angles add up to 180 degrees. Call the larger angle x; the other is x minus 36. x plus x minus 36 equals 180.",
+   "Two x's make 2x. 2x minus 36 equals 180.",
+   "Add 36 degrees on both sides. 2x equals 216.",
+   "Halve it. x equals 108."
+  ]
+ },
+ "G4D_ANGLES_041": {
+  "q": "Two angles are supplementary. One of them is 48 degrees more than the other. What is the smaller angle?",
+  "options": [
+   "66 degrees",
+   "114 degrees",
+   "90 degrees",
+   "132 degrees"
+  ],
+  "hints": [
+   "Supplementary angles add up to 180 degrees.",
+   "Take the difference away from 180 degrees. What is left is two equal angles.",
+   "A similar one: two supplementary angles differ by 40 degrees. 180 minus 40 equals 140, half is 70, so the angles are 70 degrees and 110 degrees."
+  ],
+  "steps": [
+   "The two angles add up to 180 degrees. Call the smaller angle x; the other is x plus 48. x plus x plus 48 equals 180.",
+   "Two x's make 2x. 2x plus 48 equals 180.",
+   "Take away 48 degrees on both sides. 2x equals 132.",
+   "Halve it. x equals 66."
+  ]
+ },
+ "G4D_ANGLES_042": {
+  "q": "Two angles are complementary. One of them is 4 degrees more than the other. What is the larger angle?",
+  "options": [
+   "43 degrees",
+   "45 degrees",
+   "47 degrees",
+   "86 degrees"
+  ],
+  "hints": [
+   "Complementary angles add up to 90 degrees.",
+   "Take the difference away from 90 degrees. What is left is two equal angles.",
+   "A similar one: two supplementary angles differ by 40 degrees. 180 minus 40 equals 140, half is 70, so the angles are 70 degrees and 110 degrees."
+  ],
+  "steps": [
+   "The two angles add up to 90 degrees. Call the larger angle x; the other is x minus 4. x plus x minus 4 equals 90.",
+   "Two x's make 2x. 2x minus 4 equals 90.",
+   "Add 4 degrees on both sides. 2x equals 94.",
+   "Halve it. x equals 47."
+  ]
+ },
+ "G4D_ANGLES_043": {
+  "q": "Two angles are supplementary. One of them is 56 degrees more than the other. What is the smaller angle?",
+  "options": [
+   "118 degrees",
+   "90 degrees",
+   "62 degrees",
+   "124 degrees"
+  ],
+  "hints": [
+   "Supplementary angles add up to 180 degrees.",
+   "Take the difference away from 180 degrees. What is left is two equal angles.",
+   "A similar one: two supplementary angles differ by 40 degrees. 180 minus 40 equals 140, half is 70, so the angles are 70 degrees and 110 degrees."
+  ],
+  "steps": [
+   "The two angles add up to 180 degrees. Call the smaller angle x; the other is x plus 56. x plus x plus 56 equals 180.",
+   "Two x's make 2x. 2x plus 56 equals 180.",
+   "Take away 56 degrees on both sides. 2x equals 124.",
+   "Halve it. x equals 62."
+  ]
+ },
+ "G4D_ANGLES_044": {
+  "q": "Two angles are supplementary. One of them is 24 degrees more than the other. What is the larger angle?",
+  "options": [
+   "102 degrees",
+   "78 degrees",
+   "90 degrees",
+   "156 degrees"
+  ],
+  "hints": [
+   "Supplementary angles add up to 180 degrees.",
+   "Take the difference away from 180 degrees. What is left is two equal angles.",
+   "A similar one: two supplementary angles differ by 40 degrees. 180 minus 40 equals 140, half is 70, so the angles are 70 degrees and 110 degrees."
+  ],
+  "steps": [
+   "The two angles add up to 180 degrees. Call the larger angle x; the other is x minus 24. x plus x minus 24 equals 180.",
+   "Two x's make 2x. 2x minus 24 equals 180.",
+   "Add 24 degrees on both sides. 2x equals 204.",
+   "Halve it. x equals 102."
+  ]
+ },
+ "G4D_ANGLES_045": {
+  "q": "Two angles are complementary. One of them is 8 degrees more than the other. What is the smaller angle?",
+  "options": [
+   "49 degrees",
+   "45 degrees",
+   "82 degrees",
+   "41 degrees"
+  ],
+  "hints": [
+   "Complementary angles add up to 90 degrees.",
+   "Take the difference away from 90 degrees. What is left is two equal angles.",
+   "A similar one: two supplementary angles differ by 40 degrees. 180 minus 40 equals 140, half is 70, so the angles are 70 degrees and 110 degrees."
+  ],
+  "steps": [
+   "The two angles add up to 90 degrees. Call the smaller angle x; the other is x plus 8. x plus x plus 8 equals 90.",
+   "Two x's make 2x. 2x plus 8 equals 90.",
+   "Take away 8 degrees on both sides. 2x equals 82.",
+   "Halve it. x equals 41."
+  ]
+ },
+ "G4D_ANGLES_046": {
+  "q": "Three angles lie side by side on a straight line and are in the ratio 1 is to 2 is to 6. What is the smallest of the three angles?",
+  "options": [
+   "120 degrees",
+   "20 degrees",
+   "40 degrees",
+   "60 degrees"
+  ],
+  "hints": [
+   "First decide what the angles add up to: 90 degrees, 180 degrees or 360 degrees.",
+   "Add the numbers of the ratio to find how many equal parts there are.",
+   "A similar one: angles on a line in the ratio 1 is to 2 is to 3. That is 6 parts, so 1 part is 30 degrees and the largest angle is 90 degrees."
+  ],
+  "steps": [
+   "The angles add up to 180 degrees. Call the smallest angle x; the others are 2x and 6x. x plus 2x plus 6x equals 180.",
+   "Add the x's. 9x equals 180.",
+   "Divide by 9. x equals 20.",
+   "The smallest angle is 20 degrees."
+  ]
+ },
+ "G4D_ANGLES_047": {
+  "q": "Three angles fill the whole turn round a point and are in the ratio 1 is to 2 is to 3. What is the smallest of the three angles?",
+  "options": [
+   "180 degrees",
+   "60 degrees",
+   "30 degrees",
+   "120 degrees"
+  ],
+  "hints": [
+   "First decide what the angles add up to: 90 degrees, 180 degrees or 360 degrees.",
+   "Add the numbers of the ratio to find how many equal parts there are.",
+   "A similar one: angles on a line in the ratio 1 is to 2 is to 3. That is 6 parts, so 1 part is 30 degrees and the largest angle is 90 degrees."
+  ],
+  "steps": [
+   "The angles add up to 360 degrees. Call the smallest angle x; the others are 2x and 3x. x plus 2x plus 3x equals 360.",
+   "Add the x's. 6x equals 360.",
+   "Divide by 6. x equals 60.",
+   "The smallest angle is 60 degrees."
+  ]
+ },
+ "G4D_ANGLES_048": {
+  "q": "Two supplementary angles are in the ratio 1 is to 8. What is the larger angle?",
+  "options": [
+   "20 degrees",
+   "160 degrees",
+   "80 degrees",
+   "90 degrees"
+  ],
+  "hints": [
+   "First decide what the angles add up to: 90 degrees, 180 degrees or 360 degrees.",
+   "Add the numbers of the ratio to find how many equal parts there are.",
+   "A similar one: angles on a line in the ratio 1 is to 2 is to 3. That is 6 parts, so 1 part is 30 degrees and the largest angle is 90 degrees."
+  ],
+  "steps": [
+   "The angles add up to 180 degrees.",
+   "Add the parts of the ratio. 1 plus 8 equals 9.",
+   "One part is 180 degrees shared among them. 180 divided by 9 equals 20.",
+   "The larger angle has 8 parts. 8 times 20 equals 160."
+  ]
+ },
+ "G4D_ANGLES_049": {
+  "q": "Two complementary angles are in the ratio 2 is to 1. What is the larger angle?",
+  "options": [
+   "30 degrees",
+   "60 degrees",
+   "120 degrees",
+   "45 degrees"
+  ],
+  "hints": [
+   "First decide what the angles add up to: 90 degrees, 180 degrees or 360 degrees.",
+   "Add the numbers of the ratio to find how many equal parts there are.",
+   "A similar one: angles on a line in the ratio 1 is to 2 is to 3. That is 6 parts, so 1 part is 30 degrees and the largest angle is 90 degrees."
+  ],
+  "steps": [
+   "The angles add up to 90 degrees.",
+   "Add the parts of the ratio. 2 plus 1 equals 3.",
+   "One part is 90 degrees shared among them. 90 divided by 3 equals 30.",
+   "The larger angle has 2 parts. 2 times 30 equals 60."
+  ]
+ },
+ "G4D_ANGLES_050": {
+  "q": "Three angles lie side by side on a straight line and are in the ratio 1 is to 2 is to 7. What is the smallest of the three angles?",
+  "options": [
+   "126 degrees",
+   "36 degrees",
+   "60 degrees",
+   "18 degrees"
+  ],
+  "hints": [
+   "First decide what the angles add up to: 90 degrees, 180 degrees or 360 degrees.",
+   "Add the numbers of the ratio to find how many equal parts there are.",
+   "A similar one: angles on a line in the ratio 1 is to 2 is to 3. That is 6 parts, so 1 part is 30 degrees and the largest angle is 90 degrees."
+  ],
+  "steps": [
+   "The angles add up to 180 degrees. Call the smallest angle x; the others are 2x and 7x. x plus 2x plus 7x equals 180.",
+   "Add the x's. 10x equals 180.",
+   "Divide by 10. x equals 18.",
+   "The smallest angle is 18 degrees."
+  ]
+ },
+ "G4D_ANGLES_051": {
+  "q": "Three angles fill the whole turn round a point and are in the ratio 1 is to 4 is to 7. What is the smallest of the three angles?",
+  "options": [
+   "210 degrees",
+   "15 degrees",
+   "30 degrees",
+   "120 degrees"
+  ],
+  "hints": [
+   "First decide what the angles add up to: 90 degrees, 180 degrees or 360 degrees.",
+   "Add the numbers of the ratio to find how many equal parts there are.",
+   "A similar one: angles on a line in the ratio 1 is to 2 is to 3. That is 6 parts, so 1 part is 30 degrees and the largest angle is 90 degrees."
+  ],
+  "steps": [
+   "The angles add up to 360 degrees. Call the smallest angle x; the others are 4x and 7x. x plus 4x plus 7x equals 360.",
+   "Add the x's. 12x equals 360.",
+   "Divide by 12. x equals 30.",
+   "The smallest angle is 30 degrees."
+  ]
+ },
+ "G4D_ANGLES_052": {
+  "q": "Two supplementary angles are in the ratio 1 is to 4. What is the larger angle?",
+  "options": [
+   "36 degrees",
+   "144 degrees",
+   "72 degrees",
+   "90 degrees"
+  ],
+  "hints": [
+   "First decide what the angles add up to: 90 degrees, 180 degrees or 360 degrees.",
+   "Add the numbers of the ratio to find how many equal parts there are.",
+   "A similar one: angles on a line in the ratio 1 is to 2 is to 3. That is 6 parts, so 1 part is 30 degrees and the largest angle is 90 degrees."
+  ],
+  "steps": [
+   "The angles add up to 180 degrees.",
+   "Add the parts of the ratio. 1 plus 4 equals 5.",
+   "One part is 180 degrees shared among them. 180 divided by 5 equals 36.",
+   "The larger angle has 4 parts. 4 times 36 equals 144."
+  ]
+ },
+ "G4D_ANGLES_053": {
+  "q": "Which of these pairs of angles is supplementary?",
+  "options": [
+   "37 degrees and 143 degrees",
+   "140 degrees and 30 degrees",
+   "82 degrees and 108 degrees",
+   "119 degrees and 71 degrees"
+  ],
+  "hints": [
+   "Supplementary angles add up to 180 degrees.",
+   "Add the two angles in each pair.",
+   "A similar one: 65 degrees and 25 degrees add up to 90 degrees, so they are complementary; 65 degrees and 115 degrees make 180 degrees, so they are supplementary."
+  ],
+  "steps": [
+   "A supplementary pair adds up to 180 degrees.",
+   "Add 37 degrees and 143 degrees. 37 plus 143 equals 180.",
+   "Add 82 degrees and 108 degrees. 82 plus 108 equals 190.",
+   "Add 119 degrees and 71 degrees. 119 plus 71 equals 190.",
+   "Add 140 degrees and 30 degrees. 140 plus 30 equals 170.",
+   "Only 37 degrees and 143 degrees makes 180 degrees."
+  ]
+ },
+ "G4D_ANGLES_054": {
+  "q": "Ravi says he has drawn two complementary angles. Which of these pairs could they be?",
+  "options": [
+   "70 degrees and 30 degrees",
+   "16 degrees and 72 degrees",
+   "32 degrees and 58 degrees",
+   "37 degrees and 55 degrees"
+  ],
+  "hints": [
+   "Complementary angles add up to 90 degrees.",
+   "Add the two angles in each pair.",
+   "A similar one: 65 degrees and 25 degrees add up to 90 degrees, so they are complementary; 65 degrees and 115 degrees make 180 degrees, so they are supplementary."
+  ],
+  "steps": [
+   "A complementary pair adds up to 90 degrees.",
+   "Add 16 degrees and 72 degrees. 16 plus 72 equals 88.",
+   "Add 32 degrees and 58 degrees. 32 plus 58 equals 90.",
+   "Add 37 degrees and 55 degrees. 37 plus 55 equals 92.",
+   "Add 70 degrees and 30 degrees. 70 plus 30 equals 100.",
+   "Only 32 degrees and 58 degrees makes 90 degrees."
+  ]
+ },
+ "G4D_ANGLES_055": {
+  "q": "Two angles are supplementary. Which of these could the two angles be?",
+  "options": [
+   "74.5 degrees and 105.5 degrees",
+   "96.5 degrees and 84.5 degrees",
+   "100.5 degrees and 77.5 degrees",
+   "101.5 degrees and 77.5 degrees"
+  ],
+  "hints": [
+   "Supplementary angles add up to 180 degrees.",
+   "Add the two angles in each pair.",
+   "A similar one: 65 degrees and 25 degrees add up to 90 degrees, so they are complementary; 65 degrees and 115 degrees make 180 degrees, so they are supplementary."
+  ],
+  "steps": [
+   "A supplementary pair adds up to 180 degrees.",
+   "Add 74.5 degrees and 105.5 degrees. 74.5 plus 105.5 equals 180.",
+   "Add 96.5 degrees and 84.5 degrees. 96.5 plus 84.5 equals 181.",
+   "Add 100.5 degrees and 77.5 degrees. 100.5 plus 77.5 equals 178.",
+   "Add 101.5 degrees and 77.5 degrees. 101.5 plus 77.5 equals 179.",
+   "Only 74.5 degrees and 105.5 degrees makes 180 degrees."
+  ]
+ },
+ "G4D_ANGLES_056": {
+  "q": "Which pair of angles given below is complementary?",
+  "options": [
+   "64 degrees and 26 degrees",
+   "34 degrees and 58 degrees",
+   "45 degrees and 43 degrees",
+   "15 degrees and 73 degrees"
+  ],
+  "hints": [
+   "Complementary angles add up to 90 degrees.",
+   "Add the two angles in each pair.",
+   "A similar one: 65 degrees and 25 degrees add up to 90 degrees, so they are complementary; 65 degrees and 115 degrees make 180 degrees, so they are supplementary."
+  ],
+  "steps": [
+   "A complementary pair adds up to 90 degrees.",
+   "Add 15 degrees and 73 degrees. 15 plus 73 equals 88.",
+   "Add 34 degrees and 58 degrees. 34 plus 58 equals 92.",
+   "Add 45 degrees and 43 degrees. 45 plus 43 equals 88.",
+   "Add 64 degrees and 26 degrees. 64 plus 26 equals 90.",
+   "Only 64 degrees and 26 degrees makes 90 degrees."
+  ]
+ },
+ "G4D_ANGLES_057": {
+  "q": "Sana cuts a paper angle into two pieces, and the two pieces are supplementary. Which of these pairs could their sizes be?",
+  "options": [
+   "104.5 degrees and 75.5 degrees",
+   "93.5 degrees and 85.5 degrees",
+   "75.5 degrees and 105.5 degrees",
+   "127.5 degrees and 54.5 degrees"
+  ],
+  "hints": [
+   "Supplementary angles add up to 180 degrees.",
+   "Add the two angles in each pair.",
+   "A similar one: 65 degrees and 25 degrees add up to 90 degrees, so they are complementary; 65 degrees and 115 degrees make 180 degrees, so they are supplementary."
+  ],
+  "steps": [
+   "A supplementary pair adds up to 180 degrees.",
+   "Add 75.5 degrees and 105.5 degrees. 75.5 plus 105.5 equals 181.",
+   "Add 93.5 degrees and 85.5 degrees. 93.5 plus 85.5 equals 179.",
+   "Add 104.5 degrees and 75.5 degrees. 104.5 plus 75.5 equals 180.",
+   "Add 127.5 degrees and 54.5 degrees. 127.5 plus 54.5 equals 182.",
+   "Only 104.5 degrees and 75.5 degrees makes 180 degrees."
+  ]
+ },
+ "G4D_ANGLES_058": {
+  "q": "Meena looks at the wall clock at 11 is to 42. What is the smaller angle between its hour hand and its minute hand?",
+  "options": [
+   "99 degrees",
+   "78 degrees",
+   "261 degrees",
+   "104 degrees"
+  ],
+  "hints": [
+   "Measure each hand from the 12.",
+   "The minute hand moves 6 degrees a minute. The hour hand moves 30 degrees an hour, which is half a degree a minute.",
+   "A similar one: at 3 is to 20 the minute hand is at 120 degrees and the hour hand at 90 degrees plus 10 degrees equals 100 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "The minute hand turns 6 degrees each minute. 42 times 6 equals 252.",
+   "The hour hand turns 30 degrees each hour and half a degree each minute. 11 times 30 plus 42 divided by 2 equals 351.",
+   "Take the difference. 351 minus 252 equals 99.",
+   "The smaller angle is 99 degrees."
+  ]
+ },
+ "G4D_ANGLES_059": {
+  "q": "Meena looks at the wall clock at 2 is to 10. What is the smaller angle between its hour hand and its minute hand?",
+  "options": [
+   "0 degrees",
+   "5 degrees",
+   "355 degrees",
+   "10 degrees"
+  ],
+  "hints": [
+   "Measure each hand from the 12.",
+   "The minute hand moves 6 degrees a minute. The hour hand moves 30 degrees an hour, which is half a degree a minute.",
+   "A similar one: at 3 is to 20 the minute hand is at 120 degrees and the hour hand at 90 degrees plus 10 degrees equals 100 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "The minute hand turns 6 degrees each minute. 10 times 6 equals 60.",
+   "The hour hand turns 30 degrees each hour and half a degree each minute. 2 times 30 plus 10 divided by 2 equals 65.",
+   "Take the difference. 65 minus 60 equals 5.",
+   "The smaller angle is 5 degrees."
+  ]
+ },
+ "G4D_ANGLES_060": {
+  "q": "What is the smaller angle between the hour hand and the minute hand of a clock at 2 is to 42?",
+  "options": [
+   "171 degrees",
+   "168 degrees",
+   "189 degrees",
+   "176 degrees"
+  ],
+  "hints": [
+   "Measure each hand from the 12.",
+   "The minute hand moves 6 degrees a minute. The hour hand moves 30 degrees an hour, which is half a degree a minute.",
+   "A similar one: at 3 is to 20 the minute hand is at 120 degrees and the hour hand at 90 degrees plus 10 degrees equals 100 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "The minute hand turns 6 degrees each minute. 42 times 6 equals 252.",
+   "The hour hand turns 30 degrees each hour and half a degree each minute. 2 times 30 plus 42 divided by 2 equals 81.",
+   "Take the difference. 252 minus 81 equals 171.",
+   "The smaller angle is 171 degrees."
+  ]
+ },
+ "G4D_ANGLES_061": {
+  "q": "Meena looks at the wall clock at 11 is to 30. What is the smaller angle between its hour hand and its minute hand?",
+  "options": [
+   "150 degrees",
+   "165 degrees",
+   "195 degrees",
+   "170 degrees"
+  ],
+  "hints": [
+   "Measure each hand from the 12.",
+   "The minute hand moves 6 degrees a minute. The hour hand moves 30 degrees an hour, which is half a degree a minute.",
+   "A similar one: at 3 is to 20 the minute hand is at 120 degrees and the hour hand at 90 degrees plus 10 degrees equals 100 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "The minute hand turns 6 degrees each minute. 30 times 6 equals 180.",
+   "The hour hand turns 30 degrees each hour and half a degree each minute. 11 times 30 plus 30 divided by 2 equals 345.",
+   "Take the difference. 345 minus 180 equals 165.",
+   "The smaller angle is 165 degrees."
+  ]
+ },
+ "G4D_ANGLES_062": {
+  "q": "Meena looks at the wall clock at 10 is to 18. What is the smaller angle between its hour hand and its minute hand?",
+  "options": [
+   "168 degrees",
+   "201 degrees",
+   "159 degrees",
+   "164 degrees"
+  ],
+  "hints": [
+   "Measure each hand from the 12.",
+   "The minute hand moves 6 degrees a minute. The hour hand moves 30 degrees an hour, which is half a degree a minute.",
+   "A similar one: at 3 is to 20 the minute hand is at 120 degrees and the hour hand at 90 degrees plus 10 degrees equals 100 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "The minute hand turns 6 degrees each minute. 18 times 6 equals 108.",
+   "The hour hand turns 30 degrees each hour and half a degree each minute. 10 times 30 plus 18 divided by 2 equals 309.",
+   "Take the difference. 309 minus 108 equals 201.",
+   "That is more than 180 degrees, so take it from 360 degrees for the smaller angle. 360 minus 201 equals 159.",
+   "The smaller angle is 159 degrees."
+  ]
+ },
+ "G4D_ANGLES_063": {
+  "q": "Meena looks at the wall clock at 6 is to 50. What is the smaller angle between its hour hand and its minute hand?",
+  "options": [
+   "95 degrees",
+   "120 degrees",
+   "265 degrees",
+   "100 degrees"
+  ],
+  "hints": [
+   "Measure each hand from the 12.",
+   "The minute hand moves 6 degrees a minute. The hour hand moves 30 degrees an hour, which is half a degree a minute.",
+   "A similar one: at 3 is to 20 the minute hand is at 120 degrees and the hour hand at 90 degrees plus 10 degrees equals 100 degrees, so the angle is 20 degrees."
+  ],
+  "steps": [
+   "The minute hand turns 6 degrees each minute. 50 times 6 equals 300.",
+   "The hour hand turns 30 degrees each hour and half a degree each minute. 6 times 30 plus 50 divided by 2 equals 205.",
+   "Take the difference. 300 minus 205 equals 95.",
+   "The smaller angle is 95 degrees."
+  ]
+ },
+ "G4D_ANGLES_064": {
+  "q": "Through how many degrees does the minute hand of a clock turn in 900 seconds?",
+  "options": [
+   "7.5 degrees",
+   "90 degrees",
+   "450 degrees",
+   "96 degrees"
+  ],
+  "hints": [
+   "A full turn is 360 degrees. How long does this hand take to go all the way round?",
+   "The minute hand turns 6 degrees a minute; the hour hand turns 30 degrees an hour.",
+   "A similar one: in 10 minutes the minute hand turns 10 times 6 equals 60 degrees."
+  ],
+  "steps": [
+   "900 seconds is 15 minutes, because 60 seconds make a minute. 900 divided by 60 equals 15.",
+   "The minute hand turns 360 degrees in 60 minutes, which is 6 degrees each minute.",
+   "Multiply. 15 times 6 equals 90."
+  ]
+ },
+ "G4D_ANGLES_065": {
+  "q": "Through how many degrees does the minute hand of a clock turn in 45 minutes?",
+  "options": [
+   "22.5 degrees",
+   "90 degrees",
+   "270 degrees",
+   "276 degrees"
+  ],
+  "hints": [
+   "A full turn is 360 degrees. How long does this hand take to go all the way round?",
+   "The minute hand turns 6 degrees a minute; the hour hand turns 30 degrees an hour.",
+   "A similar one: in 10 minutes the minute hand turns 10 times 6 equals 60 degrees."
+  ],
+  "steps": [
+   "The minute hand turns all the way round, 360 degrees, in 60 minutes. 360 divided by 60 equals 6.",
+   "So it turns 6 degrees each minute.",
+   "Multiply. 45 times 6 equals 270."
+  ]
+ },
+ "G4D_ANGLES_066": {
+  "q": "Through how many degrees does the hour hand of a clock turn from 12 o'clock to 2 o'clock?",
+  "options": [
+   "12 degrees",
+   "60 degrees",
+   "300 degrees",
+   "90 degrees"
+  ],
+  "hints": [
+   "A full turn is 360 degrees. How long does this hand take to go all the way round?",
+   "The minute hand turns 6 degrees a minute; the hour hand turns 30 degrees an hour.",
+   "A similar one: in 10 minutes the minute hand turns 10 times 6 equals 60 degrees."
+  ],
+  "steps": [
+   "The hour hand goes all the way round, 360 degrees, in 12 hours. 360 divided by 12 equals 30.",
+   "So it turns 30 degrees each hour.",
+   "Multiply. 2 times 30 equals 60."
+  ]
+ },
+ "G4D_ANGLES_067": {
+  "q": "Through how many degrees does the hour hand of a clock turn in 90 minutes?",
+  "options": [
+   "180 degrees",
+   "270 degrees",
+   "50 degrees",
+   "45 degrees"
+  ],
+  "hints": [
+   "A full turn is 360 degrees. How long does this hand take to go all the way round?",
+   "The minute hand turns 6 degrees a minute; the hour hand turns 30 degrees an hour.",
+   "A similar one: in 10 minutes the minute hand turns 10 times 6 equals 60 degrees."
+  ],
+  "steps": [
+   "The hour hand turns 30 degrees, from one number to the next, in 60 minutes. 30 divided by 60 equals 1 over 2.",
+   "So each minute it turns half a degree.",
+   "Multiply. 90 divided by 2 equals 45."
+  ]
+ },
  "PH3_EXT_G4_FP_2016_021_02_b": {
   "q": "Two angles are supplementary. If one angle is 89 degrees, find the other.",
   "options": [

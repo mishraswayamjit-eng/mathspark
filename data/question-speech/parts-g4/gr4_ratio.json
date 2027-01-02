@@ -1074,6 +1074,446 @@
    "Bala still has 6 kilometres to go."
   ]
  },
+ "G4_C_RATIO_001": {
+  "q": "10 pens cost 70 rupees. At the same rate, how much will 14 pens cost, in rupees?",
+  "options": [
+   "98",
+   "980",
+   "110",
+   "105"
+  ],
+  "hints": [
+   "Find the price of 1 pen first.",
+   "70 divided by 10 gives the price of 1. Then multiply by 14.",
+   "A similar one: 4 pens cost 60, rupees so 1 costs 15 rupees and 7 cost 105 rupees."
+  ],
+  "steps": [
+   "1 pen costs 70 divided by 10 equals 7 rupees.",
+   "14 pens cost 14 times 7 equals 98 rupees."
+  ]
+ },
+ "G4_C_RATIO_002": {
+  "q": "3 notebooks cost 108 rupees. At the same rate, how much will 2 notebooks cost, in rupees?",
+  "options": [
+   "216",
+   "98",
+   "72",
+   "108"
+  ],
+  "hints": [
+   "Find the price of 1 notebook first.",
+   "108 divided by 3 gives the price of 1. Then multiply by 2.",
+   "A similar one: 4 pens cost 60, rupees so 1 costs 15 rupees and 7 cost 105 rupees."
+  ],
+  "steps": [
+   "1 notebook costs 108 divided by 3 equals 36 rupees.",
+   "2 notebooks cost 2 times 36 equals 72 rupees."
+  ]
+ },
+ "G4_C_RATIO_003": {
+  "q": "10 samosas cost 360 rupees. At the same rate, how much will 25 samosas cost, in rupees?",
+  "options": [
+   "9000",
+   "510",
+   "936",
+   "900"
+  ],
+  "hints": [
+   "Find the price of 1 samosa first.",
+   "360 divided by 10 gives the price of 1. Then multiply by 25.",
+   "A similar one: 4 pens cost 60, rupees so 1 costs 15 rupees and 7 cost 105 rupees."
+  ],
+  "steps": [
+   "1 samosa costs 360 divided by 10 equals 36 rupees.",
+   "25 samosas cost 25 times 36 equals 900 rupees."
+  ]
+ },
+ "G4_C_RATIO_004": {
+  "q": "5 mangoes cost 355 rupees. At the same rate, how much will 3 mangoes cost, in rupees?",
+  "options": [
+   "1065",
+   "213",
+   "335",
+   "284"
+  ],
+  "hints": [
+   "Find the price of 1 mango first.",
+   "355 divided by 5 gives the price of 1. Then multiply by 3.",
+   "A similar one: 4 pens cost 60, rupees so 1 costs 15 rupees and 7 cost 105 rupees."
+  ],
+  "steps": [
+   "1 mango costs 355 divided by 5 equals 71 rupees.",
+   "3 mangoes cost 3 times 71 equals 213 rupees."
+  ]
+ },
+ "G4_C_RATIO_005": {
+  "q": "7 erasers cost 161 rupees. At the same rate, how much will 23 erasers cost, in rupees?",
+  "options": [
+   "3703",
+   "321",
+   "552",
+   "529"
+  ],
+  "hints": [
+   "Find the price of 1 eraser first.",
+   "161 divided by 7 gives the price of 1. Then multiply by 23.",
+   "A similar one: 4 pens cost 60, rupees so 1 costs 15 rupees and 7 cost 105 rupees."
+  ],
+  "steps": [
+   "1 eraser costs 161 divided by 7 equals 23 rupees.",
+   "23 erasers cost 23 times 23 equals 529 rupees."
+  ]
+ },
+ "G4_C_RATIO_006": {
+  "q": "11 kilograms of rice costs 176 rupees. At the same price, how much do 9 kilograms of rice cost, in rupees?",
+  "options": [
+   "1584",
+   "156",
+   "144",
+   "160"
+  ],
+  "hints": [
+   "Find the price of 1 kilogram first.",
+   "176 divided by 11 gives the price of 1. Then multiply by 9.",
+   "A similar one: 4 pens cost 60, rupees so 1 costs 15 rupees and 7 cost 105 rupees."
+  ],
+  "steps": [
+   "1 kilogram costs 176 divided by 11 equals 16 rupees.",
+   "9 kilograms cost 9 times 16 equals 144 rupees."
+  ]
+ },
+ "G4_C_RATIO_007": {
+  "q": "On a map, 4 centimetres stands for 100 kilometres. Two towns are 15 centimetres apart on the map. How far apart are they really, in kilometres?",
+  "options": [
+   "1500",
+   "375",
+   "400",
+   "115"
+  ],
+  "hints": [
+   "Find what 1 centimetre stands for first.",
+   "100 divided by 4, then multiply by 15.",
+   "A similar one: 2 centimetres stands for 10 kilometres, so 1 centimetres is 5 kilometres and 7 centimetres is 35 kilometres."
+  ],
+  "steps": [
+   "1 centimetre: 100 divided by 4 equals 25 kilometres.",
+   "15 centimetres: 15 times 25 equals 375 kilometres."
+  ]
+ },
+ "G4_C_RATIO_008": {
+  "q": "A bus goes 65 kilometres in 5 hours. At the same speed, how far does it go in 8 hours, in kilometres?",
+  "options": [
+   "104",
+   "520",
+   "117",
+   "73"
+  ],
+  "hints": [
+   "Find what 1 hour stands for first.",
+   "65 divided by 5, then multiply by 8.",
+   "A similar one: 2 centimetres stands for 10 kilometres, so 1 centimetres is 5 kilometres and 7 centimetres is 35 kilometres."
+  ],
+  "steps": [
+   "1 hour: 65 divided by 5 equals 13 kilometres.",
+   "8 hours: 8 times 13 equals 104 kilometres."
+  ]
+ },
+ "G4_C_RATIO_009": {
+  "q": "On a map, 2 centimetres stands for 50 kilometres. Two towns are 7 centimetres apart on the map. How far apart are they really, in kilometres?",
+  "options": [
+   "175",
+   "350",
+   "200",
+   "57"
+  ],
+  "hints": [
+   "Find what 1 centimetre stands for first.",
+   "50 divided by 2, then multiply by 7.",
+   "A similar one: 2 centimetres stands for 10 kilometres, so 1 centimetres is 5 kilometres and 7 centimetres is 35 kilometres."
+  ],
+  "steps": [
+   "1 centimetre: 50 divided by 2 equals 25 kilometres.",
+   "7 centimetres: 7 times 25 equals 175 kilometres."
+  ]
+ },
+ "G4_C_RATIO_010": {
+  "q": "9 workers can paint a school in 29 days. How many days will 3 workers take to do the same work, working at the same rate?",
+  "options": [
+   "29",
+   "88",
+   "35",
+   "87"
+  ],
+  "hints": [
+   "Will the job take more days or fewer with 3 workers?",
+   "Total work: 9 times 29 days of work for one.",
+   "A similar one: 6 men take 10 days; 12 men take 60 divided by 12 equals 5 days."
+  ],
+  "steps": [
+   "Total work: 9 times 29 equals 261 days of work for one.",
+   "3 workers: 261 divided by 3 equals 87 days."
+  ]
+ },
+ "G4_C_RATIO_011": {
+  "q": "24 workers can build a wall in 8 days. How many days will 2 workers take to do the same work, working at the same rate?",
+  "options": [
+   "8",
+   "96",
+   "97",
+   "30"
+  ],
+  "hints": [
+   "Will the job take more days or fewer with 2 workers?",
+   "Total work: 24 times 8 days of work for one.",
+   "A similar one: 6 men take 10 days; 12 men take 60 divided by 12 equals 5 days."
+  ],
+  "steps": [
+   "Total work: 24 times 8 equals 192 days of work for one.",
+   "2 workers: 192 divided by 2 equals 96 days."
+  ]
+ },
+ "G4_C_RATIO_012": {
+  "q": "7 workers can paint a school in 10 days. How many days will 35 workers take to do the same work, working at the same rate?",
+  "options": [
+   "50",
+   "3",
+   "2",
+   "70"
+  ],
+  "hints": [
+   "Will the job take more days or fewer with 35 workers?",
+   "Total work: 7 times 10 days of work for one.",
+   "A similar one: 6 men take 10 days; 12 men take 60 divided by 12 equals 5 days."
+  ],
+  "steps": [
+   "Total work: 7 times 10 equals 70 days of work for one.",
+   "35 workers: 70 divided by 35 equals 2 days."
+  ]
+ },
+ "G4_C_RATIO_013": {
+  "q": "4 workers can paint a school in 13 days. How many days will 26 workers take to do the same work, working at the same rate?",
+  "options": [
+   "13",
+   "3",
+   "2",
+   "52"
+  ],
+  "hints": [
+   "Will the job take more days or fewer with 26 workers?",
+   "Total work: 4 times 13 days of work for one.",
+   "A similar one: 6 men take 10 days; 12 men take 60 divided by 12 equals 5 days."
+  ],
+  "steps": [
+   "Total work: 4 times 13 equals 52 days of work for one.",
+   "26 workers: 52 divided by 26 equals 2 days."
+  ]
+ },
+ "G4_C_RATIO_014": {
+  "q": "Riya and Isha share 330 rupees in the ratio 4 is to 7. How much does Riya get, in rupees?",
+  "options": [
+   "120",
+   "210",
+   "165",
+   "30"
+  ],
+  "hints": [
+   "How many equal parts are there in all?",
+   "4 plus 7 parts. Find one part, then Riya's parts.",
+   "A similar one: share 40 in the ratio 3 is to 5: 8 parts of 5, so the shares are 15 and 25."
+  ],
+  "steps": [
+   "Parts: 4 plus 7 equals 11.",
+   "One part: 330 divided by 11 equals 30.",
+   "Riya: 4 times 30 equals 120."
+  ]
+ },
+ "G4_C_RATIO_015": {
+  "q": "264 marbles are shared between Arjun and Dev in the ratio 3 is to 5. How many marbles does Dev get?",
+  "options": [
+   "99",
+   "165",
+   "132",
+   "33"
+  ],
+  "hints": [
+   "How many equal parts are there in all?",
+   "3 plus 5 parts. Find one part, then Dev's parts.",
+   "A similar one: share 40 in the ratio 3 is to 5: 8 parts of 5, so the shares are 15 and 25."
+  ],
+  "steps": [
+   "Parts: 3 plus 5 equals 8.",
+   "One part: 264 divided by 8 equals 33.",
+   "Dev: 5 times 33 equals 165."
+  ]
+ },
+ "G4_C_RATIO_016": {
+  "q": "Meera and Anaya share 162 rupees in the ratio 4 is to 5. How much does Anaya get, in rupees?",
+  "options": [
+   "72",
+   "81",
+   "18",
+   "90"
+  ],
+  "hints": [
+   "How many equal parts are there in all?",
+   "4 plus 5 parts. Find one part, then Anaya's parts.",
+   "A similar one: share 40 in the ratio 3 is to 5: 8 parts of 5, so the shares are 15 and 25."
+  ],
+  "steps": [
+   "Parts: 4 plus 5 equals 9.",
+   "One part: 162 divided by 9 equals 18.",
+   "Anaya: 5 times 18 equals 90."
+  ]
+ },
+ "G4_C_RATIO_017": {
+  "q": "539 marbles are shared between Kabir and Rohan in the ratio 2 is to 5. How many marbles does Kabir get?",
+  "options": [
+   "385",
+   "154",
+   "231",
+   "77"
+  ],
+  "hints": [
+   "How many equal parts are there in all?",
+   "2 plus 5 parts. Find one part, then Kabir's parts.",
+   "A similar one: share 40 in the ratio 3 is to 5: 8 parts of 5, so the shares are 15 and 25."
+  ],
+  "steps": [
+   "Parts: 2 plus 5 equals 7.",
+   "One part: 539 divided by 7 equals 77.",
+   "Kabir: 2 times 77 equals 154."
+  ]
+ },
+ "G4_C_RATIO_018": {
+  "q": "In a class, the ratio of boys to girls is 4 is to 7. There are 12 more girls than boys. How many children are there in the class?",
+  "options": [
+   "132",
+   "16",
+   "23",
+   "44"
+  ],
+  "hints": [
+   "The girls have 7 parts and the boys 4. How many parts more do the girls have?",
+   "Those extra parts are the 12 extra girls. Find one part.",
+   "A similar one: 2 is to 3 with 5 more girls: 1 part equals 5, so 10 boys and 15 girls."
+  ],
+  "steps": [
+   "The girls have 7 minus 4 equals 3 parts more than the boys.",
+   "3 parts equals 12, so one part equals 12 divided by 3 equals 4.",
+   "All 11 parts: 11 times 4 equals 44 children."
+  ]
+ },
+ "G4_C_RATIO_019": {
+  "q": "In a class, the ratio of boys to girls is 7 is to 9. There are 8 more girls than boys. How many girls are there?",
+  "options": [
+   "36",
+   "72",
+   "28",
+   "24"
+  ],
+  "hints": [
+   "The girls have 9 parts and the boys 7. How many parts more do the girls have?",
+   "Those extra parts are the 8 extra girls. Find one part.",
+   "A similar one: 2 is to 3 with 5 more girls: 1 part equals 5, so 10 boys and 15 girls."
+  ],
+  "steps": [
+   "The girls have 9 minus 7 equals 2 parts more than the boys.",
+   "2 parts equals 8, so one part equals 8 divided by 2 equals 4.",
+   "Girls: 9 times 4 equals 36."
+  ]
+ },
+ "G4_C_RATIO_020": {
+  "q": "In a class, the ratio of boys to girls is 7 is to 9. There are 24 more girls than boys. How many children are there in the class?",
+  "options": [
+   "384",
+   "84",
+   "192",
+   "40"
+  ],
+  "hints": [
+   "The girls have 9 parts and the boys 7. How many parts more do the girls have?",
+   "Those extra parts are the 24 extra girls. Find one part.",
+   "A similar one: 2 is to 3 with 5 more girls: 1 part equals 5, so 10 boys and 15 girls."
+  ],
+  "steps": [
+   "The girls have 9 minus 7 equals 2 parts more than the boys.",
+   "2 parts equals 24, so one part equals 24 divided by 2 equals 12.",
+   "All 16 parts: 16 times 12 equals 192 children."
+  ]
+ },
+ "G4_C_RATIO_021": {
+  "q": "In a class, the ratio of boys to girls is 4 is to 7. There are 9 more girls than boys. How many boys are there?",
+  "options": [
+   "36",
+   "21",
+   "20",
+   "12"
+  ],
+  "hints": [
+   "The girls have 7 parts and the boys 4. How many parts more do the girls have?",
+   "Those extra parts are the 9 extra girls. Find one part.",
+   "A similar one: 2 is to 3 with 5 more girls: 1 part equals 5, so 10 boys and 15 girls."
+  ],
+  "steps": [
+   "The girls have 7 minus 4 equals 3 parts more than the boys.",
+   "3 parts equals 9, so one part equals 9 divided by 3 equals 3.",
+   "Boys: 4 times 3 equals 12."
+  ]
+ },
+ "G4_C_RATIO_022": {
+  "q": "To make lemonade, 4 cups of juice are mixed with 16 cups of water. How many cups of water are needed for 8 cups of juice?",
+  "options": [
+   "32",
+   "20",
+   "128",
+   "36"
+  ],
+  "hints": [
+   "How many cups of water go with 1 cup of juice?",
+   "16 divided by 4, then multiply by 8.",
+   "A similar one: 2 cups rice with 6 cups water; 5 cups rice need 5 times 3 equals 15 cups water."
+  ],
+  "steps": [
+   "1 cup of juice goes with 16 divided by 4 equals 4 cups of water.",
+   "8 cups of juice need 8 times 4 equals 32 cups of water."
+  ]
+ },
+ "G4_C_RATIO_023": {
+  "q": "To make a mango drink, 2 cups of pulp are mixed with 6 cups of milk. How many cups of milk are needed for 11 cups of pulp?",
+  "options": [
+   "15",
+   "33",
+   "66",
+   "36"
+  ],
+  "hints": [
+   "How many cups of milk go with 1 cup of pulp?",
+   "6 divided by 2, then multiply by 11.",
+   "A similar one: 2 cups rice with 6 cups water; 5 cups rice need 5 times 3 equals 15 cups water."
+  ],
+  "steps": [
+   "1 cup of pulp goes with 6 divided by 2 equals 3 cups of milk.",
+   "11 cups of pulp need 11 times 3 equals 33 cups of milk."
+  ]
+ },
+ "G4_C_RATIO_024": {
+  "q": "To make lemonade, 3 cups of juice are mixed with 9 cups of water. How many cups of water are needed for 9 cups of juice?",
+  "options": [
+   "15",
+   "81",
+   "27",
+   "30"
+  ],
+  "hints": [
+   "How many cups of water go with 1 cup of juice?",
+   "9 divided by 3, then multiply by 9.",
+   "A similar one: 2 cups rice with 6 cups water; 5 cups rice need 5 times 3 equals 15 cups water."
+  ],
+  "steps": [
+   "1 cup of juice goes with 9 divided by 3 equals 3 cups of water.",
+   "9 cups of juice need 9 times 3 equals 27 cups of water."
+  ]
+ },
  "Q_CH09_018": {
   "q": "12 workers can build a wall in 10 days. How many days for 15 workers?",
   "options": [

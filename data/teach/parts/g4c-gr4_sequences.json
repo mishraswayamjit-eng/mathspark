@@ -1,0 +1,5972 @@
+{
+ "G4_C_SEQUENCES_001": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here is our series: 51, 57, 63, 69, 75, and then a question mark. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "51, 57, 63, 69, 75, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 57 minus 51 is 6, and 63 minus 57 is 6 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "57 − 51 = 6"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "63 − 57 = 6"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+6",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+6",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+6",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+6",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Every jump is the same. The series goes up by 6 each time. So what do we do to 75?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 6",
+      "add 12",
+      "add 6"
+     ],
+     "answer": 2,
+     "ifNot": "One step along is one jump. The series goes up, so we add 6 once."
+    }
+   },
+   {
+    "say": "So the next number is 81.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "75 + 6 = 81",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "81"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by going back. 81 take away 6 is 75. That is the last number we were given, so 81 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "81 − 6 = 75"
+     }
+    ]
+   },
+   {
+    "say": "For equal jumps: find the jump, check it on two pairs, then make one more jump."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_002": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here is our series: 559, 620, 681, 742, 803, and then a question mark. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "559, 620, 681, 742, 803, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 620 minus 559 is 61, and 681 minus 620 is 61 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "620 − 559 = 61"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "681 − 620 = 61"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+61",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+61",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+61",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+61",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Every jump is the same. The series goes up by 61 each time. So what do we do to 803?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 61",
+      "take away 61",
+      "add 122"
+     ],
+     "answer": 0,
+     "ifNot": "One step along is one jump. The series goes up, so we add 61 once."
+    }
+   },
+   {
+    "say": "Split the jump to make it easy. 803 plus 60 is 863. Then 863 plus 1 is 864.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "803 + 60 = 863"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "863 + 1 = 864"
+     }
+    ]
+   },
+   {
+    "say": "So the next number is 864.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "803 + 61 = 864",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "864"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by going back. 864 take away 61 is 803. That is the last number we were given, so 864 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "864 − 61 = 803"
+     }
+    ]
+   },
+   {
+    "say": "For equal jumps: find the jump, check it on two pairs, then make one more jump."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_003": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here is our series: 123, 107, 91, 75, 59, and then a question mark. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "123, 107, 91, 75, 59, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 123 minus 107 is 16, and 107 minus 91 is 16 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "123 − 107 = 16"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "107 − 91 = 16"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "−16",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "−16",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "−16",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "−16",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Every jump is the same. The series goes down by 16 each time. So what do we do to 59?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 16",
+      "take away 32",
+      "take away 16"
+     ],
+     "answer": 2,
+     "ifNot": "One step along is one jump. The series goes down, so we take away 16 once."
+    }
+   },
+   {
+    "say": "Split the jump to make it easy. 59 take away 10 is 49. Then 49 take away 6 is 43.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "59 − 10 = 49"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "49 − 6 = 43"
+     }
+    ]
+   },
+   {
+    "say": "So the next number is 43.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "59 − 16 = 43",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "43"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by going back. 43 plus 16 is 59. That is the last number we were given, so 43 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "43 + 16 = 59"
+     }
+    ]
+   },
+   {
+    "say": "For equal jumps: find the jump, check it on two pairs, then make one more jump."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_004": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here is our series: 280, 336, 392, 448, 504, and then a question mark. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "280, 336, 392, 448, 504, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 336 minus 280 is 56, and 392 minus 336 is 56 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "336 − 280 = 56"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "392 − 336 = 56"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+56",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+56",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+56",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+56",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "Every jump is the same. The series goes up by 56 each time. So what do we do to 504?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 112",
+      "add 56",
+      "take away 56"
+     ],
+     "answer": 1,
+     "ifNot": "One step along is one jump. The series goes up, so we add 56 once."
+    }
+   },
+   {
+    "say": "Split the jump to make it easy. 504 plus 50 is 554. Then 554 plus 6 is 560.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "504 + 50 = 554"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "554 + 6 = 560"
+     }
+    ]
+   },
+   {
+    "say": "So the next number is 560.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "504 + 56 = 560",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "560"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by going back. 560 take away 56 is 504. That is the last number we were given, so 560 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "560 − 56 = 504"
+     }
+    ]
+   },
+   {
+    "say": "For equal jumps: find the jump, check it on two pairs, then make one more jump."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_005": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series is 98, 110, 125, 143, 164, and then a letter A. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "98, 110, 125, 143, 164, A",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going up. Let's see how much they grow each time. The jumps are 12, 15, 18, 21.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+12",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+15",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+18",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+21",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is the next jump?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "24",
+      "21",
+      "27"
+     ],
+     "answer": 0,
+     "ifNot": "Each jump is 3 more than the one before. After 21 comes 24."
+    }
+   },
+   {
+    "say": "The jumps grow by 3 each time, so the next jump is 24. This is the trap: don't just use 21 again.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 5
+      },
+      "text": "+24",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "164 plus 24. First, 164 plus 20 is 184. Then 184 plus 4 is 188.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "164 + 20 = 184"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "184 + 4 = 188"
+     }
+    ]
+   },
+   {
+    "say": "So A is 188.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "164 + 24 = 188",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "188"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the whole chain of jumps: 12, 15, 18, 21, 24. It changes steadily, so 188 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "jumps: 12, 15, 18, 21, 24",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "When the jumps are not all the same, look at the jumps themselves. They often have a little pattern of their own."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_006": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series is 154, 151, 146, 139, 130, and then a question mark. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "154, 151, 146, 139, 130, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going down. Let's see how much they drop each time. The drops are 3, 5, 7, 9.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "−3",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "−5",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "−7",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "−9",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The drops are not the same. So what is the next drop?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "13",
+      "11",
+      "9"
+     ],
+     "answer": 1,
+     "ifNot": "Each drop is 2 more than the one before. After 9 comes 11."
+    }
+   },
+   {
+    "say": "The drops grow by 2 each time, so the next drop is 11. This is the trap: don't just use 9 again.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 5
+      },
+      "text": "−11",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "130 take away 11. First, 130 take away 10 is 120. Then 120 take away 1 is 119.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "130 − 10 = 120"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "120 − 1 = 119"
+     }
+    ]
+   },
+   {
+    "say": "So the missing number is 119.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "130 − 11 = 119",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "119"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the whole chain of drops: 3, 5, 7, 9, 11. It changes steadily, so 119 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "drops: 3, 5, 7, 9, 11",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "When the jumps are not all the same, look at the jumps themselves. They often have a little pattern of their own."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_007": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series is 256, 279, 298, 313, 324, and then a letter A. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "256, 279, 298, 313, 324, A",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going up. Let's see how much they grow each time. The jumps are 23, 19, 15, 11.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+23",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+19",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+15",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+11",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is the next jump?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "11",
+      "3",
+      "7"
+     ],
+     "answer": 2,
+     "ifNot": "Each jump is 4 less than the one before. After 11 comes 7."
+    }
+   },
+   {
+    "say": "The jumps shrink by 4 each time, so the next jump is 7. This is the trap: don't just use 11 again.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 5
+      },
+      "text": "+7",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "So A is 331.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "324 + 7 = 331",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "331"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the whole chain of jumps: 23, 19, 15, 11, 7. It changes steadily, so 331 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "jumps: 23, 19, 15, 11, 7",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "When the jumps are not all the same, look at the jumps themselves. They often have a little pattern of their own."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_008": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series is 274, 282, 292, 304, 318, and then a question mark. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "274, 282, 292, 304, 318, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going up. Let's see how much they grow each time. The jumps are 8, 10, 12, 14.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+8",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+10",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+12",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+14",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is the next jump?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "14",
+      "18",
+      "16"
+     ],
+     "answer": 2,
+     "ifNot": "Each jump is 2 more than the one before. After 14 comes 16."
+    }
+   },
+   {
+    "say": "The jumps grow by 2 each time, so the next jump is 16. This is the trap: don't just use 14 again.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 5
+      },
+      "text": "+16",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "318 plus 16. First, 318 plus 10 is 328. Then 328 plus 6 is 334.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "318 + 10 = 328"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "328 + 6 = 334"
+     }
+    ]
+   },
+   {
+    "say": "So the missing number is 334.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "318 + 16 = 334",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "334"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the whole chain of jumps: 8, 10, 12, 14, 16. It changes steadily, so 334 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "jumps: 8, 10, 12, 14, 16",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "When the jumps are not all the same, look at the jumps themselves. They often have a little pattern of their own."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_009": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series is 192, 184, 173, 159, 142, and then a star. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "192, 184, 173, 159, 142, ★",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going down. Let's see how much they drop each time. The drops are 8, 11, 14, 17.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "−8",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "−11",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "−14",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "−17",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The drops are not the same. So what is the next drop?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "20",
+      "17",
+      "23"
+     ],
+     "answer": 0,
+     "ifNot": "Each drop is 3 more than the one before. After 17 comes 20."
+    }
+   },
+   {
+    "say": "The drops grow by 3 each time, so the next drop is 20. This is the trap: don't just use 17 again.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 5
+      },
+      "text": "−20",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "So the star is 122.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "142 − 20 = 122",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "122"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the whole chain of drops: 8, 11, 14, 17, 20. It changes steadily, so 122 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "drops: 8, 11, 14, 17, 20",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "When the jumps are not all the same, look at the jumps themselves. They often have a little pattern of their own."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_010": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series is 542, 552, 568, 590, 618, and then a star. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "542, 552, 568, 590, 618, ★",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going up. Let's see how much they grow each time. The jumps are 10, 16, 22, 28.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+10",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+16",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+22",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+28",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is the next jump?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "28",
+      "40",
+      "34"
+     ],
+     "answer": 2,
+     "ifNot": "Each jump is 6 more than the one before. After 28 comes 34."
+    }
+   },
+   {
+    "say": "The jumps grow by 6 each time, so the next jump is 34. This is the trap: don't just use 28 again.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 5
+      },
+      "text": "+34",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "618 plus 34. First, 618 plus 30 is 648. Then 648 plus 4 is 652.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "618 + 30 = 648"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "648 + 4 = 652"
+     }
+    ]
+   },
+   {
+    "say": "So the star is 652.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "618 + 34 = 652",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "652"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the whole chain of jumps: 10, 16, 22, 28, 34. It changes steadily, so 652 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "jumps: 10, 16, 22, 28, 34",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "When the jumps are not all the same, look at the jumps themselves. They often have a little pattern of their own."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_011": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series is 231, 262, 286, 303, 313, and then a star. Let's find the number that belongs there.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "231, 262, 286, 303, 313, ★",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going up. Let's see how much they grow each time. The jumps are 31, 24, 17, 10.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+31",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+24",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+17",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+10",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is the next jump?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "10",
+      "-4"
+     ],
+     "answer": 0,
+     "ifNot": "Each jump is 7 less than the one before. After 10 comes 3."
+    }
+   },
+   {
+    "say": "The jumps shrink by 7 each time, so the next jump is 3. This is the trap: don't just use 10 again.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 5
+      },
+      "text": "+3",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "So the star is 316.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "313 + 3 = 316",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "316"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the whole chain of jumps: 31, 24, 17, 10, 3. It changes steadily, so 316 fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "jumps: 31, 24, 17, 10, 3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "When the jumps are not all the same, look at the jumps themselves. They often have a little pattern of their own."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_012": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 39, 47, 55, 63, 71, and keeps going. We want the 23rd number. That is a long way along!",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "39, 47, 55, 63, 71, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "23rd number = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 47 minus 39 is 8, and 55 minus 47 is 8 too. So each number is 8 more than the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "47 − 39 = 8"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "55 − 47 = 8"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+8",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+8",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+8",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+8",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From the 1st number to the 23rd, how many jumps do we make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "24",
+      "22",
+      "23"
+     ],
+     "answer": 1,
+     "ifNot": "The 1st number is there before any jump. So we make 1 fewer jump than 23."
+    }
+   },
+   {
+    "say": "Careful, this is the trap. The 1st number is there before any jump. So we make 1 fewer jump than 23. That is 22 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "23 − 1 = 22"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "22 jumps of 8",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "22 jumps of 8 is a big sum, so split it. 20 times 8 is 160, and 2 times 8 is 16.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "20 × 8 = 160"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "2 × 8 = 16"
+     }
+    ]
+   },
+   {
+    "say": "So 22 jumps of 8 cover 176.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m3",
+      "text": "22 × 8 = 176"
+     }
+    ]
+   },
+   {
+    "say": "The jumps cover 176. What do we do with the 176?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "use it as the answer",
+      "add it to 39",
+      "take it from 39"
+     ],
+     "answer": 1,
+     "ifNot": "We start at the 1st number, 39, and the series goes up. So we add the jumps on."
+    }
+   },
+   {
+    "say": "39 plus 176 is 215. So the 23rd number is 215.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "39 + 176 = 215",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "215"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test the idea on the 5th number, which we can see. 4 jumps of 8 make 32, and 39 plus 32 is 71. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "4 × 8 = 32"
+     },
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "39 + 32 = 71"
+     }
+    ]
+   },
+   {
+    "say": "For a number far along: find the jump, make 1 fewer jump than the number number, multiply, then add the 1st one."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_013": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 5, 17, 29, 41, 53, and keeps going. We want the 38th number. That is a long way along!",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "5, 17, 29, 41, 53, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "38th number = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 17 minus 5 is 12, and 29 minus 17 is 12 too. So each number is 12 more than the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "17 − 5 = 12"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "29 − 17 = 12"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+12",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+12",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+12",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+12",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From the 1st number to the 38th, how many jumps do we make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "37",
+      "38",
+      "39"
+     ],
+     "answer": 0,
+     "ifNot": "The 1st number is there before any jump. So we make 1 fewer jump than 38."
+    }
+   },
+   {
+    "say": "Careful, this is the trap. The 1st number is there before any jump. So we make 1 fewer jump than 38. That is 37 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "38 − 1 = 37"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "37 jumps of 12",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "37 jumps of 12 is a big sum, so split it. 30 times 12 is 360, and 7 times 12 is 84.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "30 × 12 = 360"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "7 × 12 = 84"
+     }
+    ]
+   },
+   {
+    "say": "So 37 jumps of 12 cover 444.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m3",
+      "text": "37 × 12 = 444"
+     }
+    ]
+   },
+   {
+    "say": "The jumps cover 444. What do we do with the 444?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take it from 5",
+      "use it as the answer",
+      "add it to 5"
+     ],
+     "answer": 2,
+     "ifNot": "We start at the 1st number, 5, and the series goes up. So we add the jumps on."
+    }
+   },
+   {
+    "say": "5 plus 444 is 449. So the 38th number is 449.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5 + 444 = 449",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "449"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test the idea on the 5th number, which we can see. 4 jumps of 12 make 48, and 5 plus 48 is 53. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "4 × 12 = 48"
+     },
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "5 + 48 = 53"
+     }
+    ]
+   },
+   {
+    "say": "For a number far along: find the jump, make 1 fewer jump than the number number, multiply, then add the 1st one."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_014": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 38, 43, 48, 53, 58, and keeps going. We want the 17th term. That is a long way along!",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "38, 43, 48, 53, 58, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "17th term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 43 minus 38 is 5, and 48 minus 43 is 5 too. So each term is 5 more than the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "43 − 38 = 5"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "48 − 43 = 5"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+5",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+5",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+5",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+5",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From the 1st term to the 17th, how many jumps do we make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "16",
+      "17",
+      "18"
+     ],
+     "answer": 0,
+     "ifNot": "The 1st term is there before any jump. So we make 1 fewer jump than 17."
+    }
+   },
+   {
+    "say": "Careful, this is the trap. The 1st term is there before any jump. So we make 1 fewer jump than 17. That is 16 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "17 − 1 = 16"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "16 jumps of 5",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "16 jumps of 5 is a big sum, so split it. 10 times 5 is 50, and 6 times 5 is 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "10 × 5 = 50"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "6 × 5 = 30"
+     }
+    ]
+   },
+   {
+    "say": "So 16 jumps of 5 cover 80.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m3",
+      "text": "16 × 5 = 80"
+     }
+    ]
+   },
+   {
+    "say": "The jumps cover 80. What do we do with the 80?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take it from 38",
+      "use it as the answer",
+      "add it to 38"
+     ],
+     "answer": 2,
+     "ifNot": "We start at the 1st term, 38, and the series goes up. So we add the jumps on."
+    }
+   },
+   {
+    "say": "38 plus 80 is 118. So the 17th term is 118.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "38 + 80 = 118",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "118"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test the idea on the 5th term, which we can see. 4 jumps of 5 make 20, and 38 plus 20 is 58. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "4 × 5 = 20"
+     },
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "38 + 20 = 58"
+     }
+    ]
+   },
+   {
+    "say": "For a term far along: find the jump, make 1 fewer jump than the term number, multiply, then add the 1st one."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_015": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 703, 689, 675, 661, 647, and keeps going. We want the 48th term. That is a long way along!",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "703, 689, 675, 661, 647, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "48th term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 703 minus 689 is 14, and 689 minus 675 is 14 too. So each term is 14 less than the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "703 − 689 = 14"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "689 − 675 = 14"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "−14",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "−14",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "−14",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "−14",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From the 1st term to the 48th, how many jumps do we make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "49",
+      "47",
+      "48"
+     ],
+     "answer": 1,
+     "ifNot": "The 1st term is there before any jump. So we make 1 fewer jump than 48."
+    }
+   },
+   {
+    "say": "Careful, this is the trap. The 1st term is there before any jump. So we make 1 fewer jump than 48. That is 47 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "48 − 1 = 47"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "47 jumps of 14",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "47 jumps of 14 is a big sum, so split it. 40 times 14 is 560, and 7 times 14 is 98.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "40 × 14 = 560"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "7 × 14 = 98"
+     }
+    ]
+   },
+   {
+    "say": "So 47 jumps of 14 cover 658.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m3",
+      "text": "47 × 14 = 658"
+     }
+    ]
+   },
+   {
+    "say": "The jumps cover 658. What do we do with the 658?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "use it as the answer",
+      "take it from 703",
+      "add it to 703"
+     ],
+     "answer": 1,
+     "ifNot": "We start at the 1st term, 703, and the series goes down. So we take the jumps away."
+    }
+   },
+   {
+    "say": "703 take away 658 is 45. So the 48th term is 45.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "703 − 658 = 45",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "45"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test the idea on the 5th term, which we can see. 4 jumps of 14 make 56, and 703 take away 56 is 647. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "4 × 14 = 56"
+     },
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "703 − 56 = 647"
+     }
+    ]
+   },
+   {
+    "say": "For a term far along: find the jump, make 1 fewer jump than the term number, multiply, then take that from the 1st one."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_016": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 12, 33, 54, 75, 96, and keeps going. We want the 46th term. That is a long way along!",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "12, 33, 54, 75, 96, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "46th term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 33 minus 12 is 21, and 54 minus 33 is 21 too. So each term is 21 more than the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "33 − 12 = 21"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "54 − 33 = 21"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+21",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+21",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+21",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+21",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From the 1st term to the 46th, how many jumps do we make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "45",
+      "46",
+      "47"
+     ],
+     "answer": 0,
+     "ifNot": "The 1st term is there before any jump. So we make 1 fewer jump than 46."
+    }
+   },
+   {
+    "say": "Careful, this is the trap. The 1st term is there before any jump. So we make 1 fewer jump than 46. That is 45 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "46 − 1 = 45"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "45 jumps of 21",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "45 jumps of 21 is a big sum, so split it. 40 times 21 is 840, and 5 times 21 is 105.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "40 × 21 = 840"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "5 × 21 = 105"
+     }
+    ]
+   },
+   {
+    "say": "So 45 jumps of 21 cover 945.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m3",
+      "text": "45 × 21 = 945"
+     }
+    ]
+   },
+   {
+    "say": "The jumps cover 945. What do we do with the 945?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add it to 12",
+      "take it from 12",
+      "use it as the answer"
+     ],
+     "answer": 0,
+     "ifNot": "We start at the 1st term, 12, and the series goes up. So we add the jumps on."
+    }
+   },
+   {
+    "say": "12 plus 945 is 957. So the 46th term is 957.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "12 + 945 = 957",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "957"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test the idea on the 5th term, which we can see. 4 jumps of 21 make 84, and 12 plus 84 is 96. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "4 × 21 = 84"
+     },
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "12 + 84 = 96"
+     }
+    ]
+   },
+   {
+    "say": "For a term far along: find the jump, make 1 fewer jump than the term number, multiply, then add the 1st one."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_017": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 39, 45, 51, 57, 63, and keeps going. We want the 21st term. That is a long way along!",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "39, 45, 51, 57, 63, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "21st term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 45 minus 39 is 6, and 51 minus 45 is 6 too. So each term is 6 more than the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "45 − 39 = 6"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "51 − 45 = 6"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+6",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+6",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+6",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+6",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From the 1st term to the 21st, how many jumps do we make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "20",
+      "21",
+      "22"
+     ],
+     "answer": 0,
+     "ifNot": "The 1st term is there before any jump. So we make 1 fewer jump than 21."
+    }
+   },
+   {
+    "say": "Careful, this is the trap. The 1st term is there before any jump. So we make 1 fewer jump than 21. That is 20 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "21 − 1 = 20"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "20 jumps of 6",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So 20 jumps of 6 cover 120.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m3",
+      "text": "20 × 6 = 120"
+     }
+    ]
+   },
+   {
+    "say": "The jumps cover 120. What do we do with the 120?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take it from 39",
+      "use it as the answer",
+      "add it to 39"
+     ],
+     "answer": 2,
+     "ifNot": "We start at the 1st term, 39, and the series goes up. So we add the jumps on."
+    }
+   },
+   {
+    "say": "39 plus 120 is 159. So the 21st term is 159.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "39 + 120 = 159",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "159"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test the idea on the 5th term, which we can see. 4 jumps of 6 make 24, and 39 plus 24 is 63. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "4 × 6 = 24"
+     },
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "39 + 24 = 63"
+     }
+    ]
+   },
+   {
+    "say": "For a term far along: find the jump, make 1 fewer jump than the term number, multiply, then add the 1st one."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_018": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 16, 39, 62, 85, 108, and keeps going. We want the 47th term. That is a long way along!",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "16, 39, 62, 85, 108, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "47th term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump. 39 minus 16 is 23, and 62 minus 39 is 23 too. So each term is 23 more than the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "39 − 16 = 23"
+     },
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "62 − 39 = 23"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+23",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+23",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+23",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+23",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From the 1st term to the 47th, how many jumps do we make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "46",
+      "47",
+      "48"
+     ],
+     "answer": 0,
+     "ifNot": "The 1st term is there before any jump. So we make 1 fewer jump than 47."
+    }
+   },
+   {
+    "say": "Careful, this is the trap. The 1st term is there before any jump. So we make 1 fewer jump than 47. That is 46 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "47 − 1 = 46"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "46 jumps of 23",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "46 jumps of 23 is a big sum, so split it. 40 times 23 is 920, and 6 times 23 is 138.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "40 × 23 = 920"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "6 × 23 = 138"
+     }
+    ]
+   },
+   {
+    "say": "So 46 jumps of 23 cover 1058.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m3",
+      "text": "46 × 23 = 1058"
+     }
+    ]
+   },
+   {
+    "say": "The jumps cover 1058. What do we do with the 1058?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add it to 16",
+      "take it from 16",
+      "use it as the answer"
+     ],
+     "answer": 0,
+     "ifNot": "We start at the 1st term, 16, and the series goes up. So we add the jumps on."
+    }
+   },
+   {
+    "say": "16 plus 1058 is 1074. So the 47th term is 1074.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "16 + 1058 = 1074",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "1074"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Test the idea on the 5th term, which we can see. 4 jumps of 23 make 92, and 16 plus 92 is 108. It matches.",
+    "board": [
+     {
+      "op": "write",
+      "id": "t1",
+      "text": "4 × 23 = 92"
+     },
+     {
+      "op": "write",
+      "id": "t2",
+      "text": "16 + 92 = 108"
+     }
+    ]
+   },
+   {
+    "say": "For a term far along: find the jump, make 1 fewer jump than the term number, multiply, then add the 1st one."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_019": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 68, 87, 104, 119, 132. We want the 9th term, so first we must find the rule.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "68, 87, 104, 119, 132, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "9th term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the jumps between neighbours. They are 19, then 17, then 15, then 13.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+19",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+17",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+15",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+13",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is happening to them?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "they stay the same",
+      "each jump is 2 bigger",
+      "each jump is 2 smaller"
+     ],
+     "answer": 2,
+     "ifNot": "Read the jumps again: 19, 17, 15, 13. Each one is 2 less than the one before."
+    }
+   },
+   {
+    "say": "So the next jumps are 11, 9, 7, 5. Count carefully: 132 is the 5th term, so we need 4 more jumps to reach the 9th.",
+    "board": [
+     {
+      "op": "write",
+      "id": "nj",
+      "text": "next jumps: 11, 9, 7, 5",
+      "label": true
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "132"
+      },
+      "text": "5th",
+      "place": "above"
+     }
+    ]
+   },
+   {
+    "say": "The 6th term is 132 plus 11, which is 143. The 7th term is 143 plus 9, which is 152.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w143",
+      "text": "132 + 11 = 143"
+     },
+     {
+      "op": "note",
+      "line": "w143",
+      "target": {
+       "text": "143"
+      },
+      "text": "6th",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "w152",
+      "text": "143 + 9 = 152"
+     },
+     {
+      "op": "note",
+      "line": "w152",
+      "target": {
+       "text": "152"
+      },
+      "text": "7th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The 8th term is 152 plus 7, which is 159.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w159",
+      "text": "152 + 7 = 159"
+     },
+     {
+      "op": "note",
+      "line": "w159",
+      "target": {
+       "text": "159"
+      },
+      "text": "8th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "One jump is left. Which jump takes us from the 8th term to the 9th?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "7",
+      "13"
+     ],
+     "answer": 0,
+     "ifNot": "The jumps we listed were 11, 9, 7, 5. We have used all but the last one, 5."
+    }
+   },
+   {
+    "say": "159 plus 5 is 164. So the 9th term is 164.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "159 + 5 = 164",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "164"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "When the jumps change, find how they change. Then walk forward one term at a time, and keep count of which term you are on."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_020": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 31, 35, 40, 46, 53. We want the 9th term, so first we must find the rule.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "31, 35, 40, 46, 53, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "9th term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the jumps between neighbours. They are 4, then 5, then 6, then 7.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+4",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+5",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+6",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+7",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is happening to them?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "each jump is 1 bigger",
+      "they stay the same",
+      "each jump is 1 smaller"
+     ],
+     "answer": 0,
+     "ifNot": "Read the jumps again: 4, 5, 6, 7. Each one is 1 more than the one before."
+    }
+   },
+   {
+    "say": "So the next jumps are 8, 9, 10, 11. Count carefully: 53 is the 5th term, so we need 4 more jumps to reach the 9th.",
+    "board": [
+     {
+      "op": "write",
+      "id": "nj",
+      "text": "next jumps: 8, 9, 10, 11",
+      "label": true
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "53"
+      },
+      "text": "5th",
+      "place": "above"
+     }
+    ]
+   },
+   {
+    "say": "The 6th term is 53 plus 8, which is 61. The 7th term is 61 plus 9, which is 70.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w61",
+      "text": "53 + 8 = 61"
+     },
+     {
+      "op": "note",
+      "line": "w61",
+      "target": {
+       "text": "61"
+      },
+      "text": "6th",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "w70",
+      "text": "61 + 9 = 70"
+     },
+     {
+      "op": "note",
+      "line": "w70",
+      "target": {
+       "text": "70"
+      },
+      "text": "7th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The 8th term is 70 plus 10, which is 80.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w80",
+      "text": "70 + 10 = 80"
+     },
+     {
+      "op": "note",
+      "line": "w80",
+      "target": {
+       "text": "80"
+      },
+      "text": "8th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "One jump is left. Which jump takes us from the 8th term to the 9th?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "11",
+      "10",
+      "7"
+     ],
+     "answer": 0,
+     "ifNot": "The jumps we listed were 8, 9, 10, 11. We have used all but the last one, 11."
+    }
+   },
+   {
+    "say": "80 plus 11 is 91. So the 9th term is 91.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "80 + 11 = 91",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "91"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "When the jumps change, find how they change. Then walk forward one term at a time, and keep count of which term you are on."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_021": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 32, 44, 55, 65, 74. We want the 10th term, so first we must find the rule.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "32, 44, 55, 65, 74, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "10th term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the jumps between neighbours. They are 12, then 11, then 10, then 9.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+12",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+11",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+10",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+9",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is happening to them?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "they stay the same",
+      "each jump is 1 bigger",
+      "each jump is 1 smaller"
+     ],
+     "answer": 2,
+     "ifNot": "Read the jumps again: 12, 11, 10, 9. Each one is 1 less than the one before."
+    }
+   },
+   {
+    "say": "So the next jumps are 8, 7, 6, 5, 4. Count carefully: 74 is the 5th term, so we need 5 more jumps to reach the 10th.",
+    "board": [
+     {
+      "op": "write",
+      "id": "nj",
+      "text": "next jumps: 8, 7, 6, 5, 4",
+      "label": true
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "74"
+      },
+      "text": "5th",
+      "place": "above"
+     }
+    ]
+   },
+   {
+    "say": "The 6th term is 74 plus 8, which is 82. The 7th term is 82 plus 7, which is 89.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w82",
+      "text": "74 + 8 = 82"
+     },
+     {
+      "op": "note",
+      "line": "w82",
+      "target": {
+       "text": "82"
+      },
+      "text": "6th",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "w89",
+      "text": "82 + 7 = 89"
+     },
+     {
+      "op": "note",
+      "line": "w89",
+      "target": {
+       "text": "89"
+      },
+      "text": "7th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The 8th term is 89 plus 6, which is 95. The 9th term is 95 plus 5, which is 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w95",
+      "text": "89 + 6 = 95"
+     },
+     {
+      "op": "note",
+      "line": "w95",
+      "target": {
+       "text": "95"
+      },
+      "text": "8th",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "w100",
+      "text": "95 + 5 = 100"
+     },
+     {
+      "op": "note",
+      "line": "w100",
+      "target": {
+       "text": "100"
+      },
+      "text": "9th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "One jump is left. Which jump takes us from the 9th term to the 10th?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "9",
+      "4"
+     ],
+     "answer": 2,
+     "ifNot": "The jumps we listed were 8, 7, 6, 5, 4. We have used all but the last one, 4."
+    }
+   },
+   {
+    "say": "100 plus 4 is 104. So the 10th term is 104.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "100 + 4 = 104",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "104"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "When the jumps change, find how they change. Then walk forward one term at a time, and keep count of which term you are on."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_022": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 25, 32, 41, 52, 65. We want the 10th term, so first we must find the rule.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "25, 32, 41, 52, 65, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "10th term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the jumps between neighbours. They are 7, then 9, then 11, then 13.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+7",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+9",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+11",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+13",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is happening to them?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "each jump is 2 smaller",
+      "each jump is 2 bigger",
+      "they stay the same"
+     ],
+     "answer": 1,
+     "ifNot": "Read the jumps again: 7, 9, 11, 13. Each one is 2 more than the one before."
+    }
+   },
+   {
+    "say": "So the next jumps are 15, 17, 19, 21, 23. Count carefully: 65 is the 5th term, so we need 5 more jumps to reach the 10th.",
+    "board": [
+     {
+      "op": "write",
+      "id": "nj",
+      "text": "next jumps: 15, 17, 19, 21, 23",
+      "label": true
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "65"
+      },
+      "text": "5th",
+      "place": "above"
+     }
+    ]
+   },
+   {
+    "say": "The 6th term is 65 plus 15, which is 80. The 7th term is 80 plus 17, which is 97.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w80",
+      "text": "65 + 15 = 80"
+     },
+     {
+      "op": "note",
+      "line": "w80",
+      "target": {
+       "text": "80"
+      },
+      "text": "6th",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "w97",
+      "text": "80 + 17 = 97"
+     },
+     {
+      "op": "note",
+      "line": "w97",
+      "target": {
+       "text": "97"
+      },
+      "text": "7th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The 8th term is 97 plus 19, which is 116. The 9th term is 116 plus 21, which is 137.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w116",
+      "text": "97 + 19 = 116"
+     },
+     {
+      "op": "note",
+      "line": "w116",
+      "target": {
+       "text": "116"
+      },
+      "text": "8th",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "w137",
+      "text": "116 + 21 = 137"
+     },
+     {
+      "op": "note",
+      "line": "w137",
+      "target": {
+       "text": "137"
+      },
+      "text": "9th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "One jump is left. Which jump takes us from the 9th term to the 10th?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "23",
+      "21",
+      "13"
+     ],
+     "answer": 0,
+     "ifNot": "The jumps we listed were 15, 17, 19, 21, 23. We have used all but the last one, 23."
+    }
+   },
+   {
+    "say": "137 plus 23 is 160. So the 10th term is 160.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "137 + 23 = 160",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "160"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "When the jumps change, find how they change. Then walk forward one term at a time, and keep count of which term you are on."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_023": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our series starts 32, 48, 63, 77, 90. We want the 10th term, so first we must find the rule.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "32, 48, 63, 77, 90, ...",
+      "tone": "given",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "g2",
+      "text": "10th term = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the jumps between neighbours. They are 16, then 15, then 14, then 13.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+16",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+15",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+14",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+13",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are not the same. So what is happening to them?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "each jump is 1 smaller",
+      "they stay the same",
+      "each jump is 1 bigger"
+     ],
+     "answer": 0,
+     "ifNot": "Read the jumps again: 16, 15, 14, 13. Each one is 1 less than the one before."
+    }
+   },
+   {
+    "say": "So the next jumps are 12, 11, 10, 9, 8. Count carefully: 90 is the 5th term, so we need 5 more jumps to reach the 10th.",
+    "board": [
+     {
+      "op": "write",
+      "id": "nj",
+      "text": "next jumps: 12, 11, 10, 9, 8",
+      "label": true
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": "90"
+      },
+      "text": "5th",
+      "place": "above"
+     }
+    ]
+   },
+   {
+    "say": "The 6th term is 90 plus 12, which is 102. The 7th term is 102 plus 11, which is 113.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w102",
+      "text": "90 + 12 = 102"
+     },
+     {
+      "op": "note",
+      "line": "w102",
+      "target": {
+       "text": "102"
+      },
+      "text": "6th",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "w113",
+      "text": "102 + 11 = 113"
+     },
+     {
+      "op": "note",
+      "line": "w113",
+      "target": {
+       "text": "113"
+      },
+      "text": "7th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The 8th term is 113 plus 10, which is 123. The 9th term is 123 plus 9, which is 132.",
+    "board": [
+     {
+      "op": "write",
+      "id": "w123",
+      "text": "113 + 10 = 123"
+     },
+     {
+      "op": "note",
+      "line": "w123",
+      "target": {
+       "text": "123"
+      },
+      "text": "8th",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "w132",
+      "text": "123 + 9 = 132"
+     },
+     {
+      "op": "note",
+      "line": "w132",
+      "target": {
+       "text": "132"
+      },
+      "text": "9th",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "One jump is left. Which jump takes us from the 9th term to the 10th?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8",
+      "9",
+      "13"
+     ],
+     "answer": 0,
+     "ifNot": "The jumps we listed were 12, 11, 10, 9, 8. We have used all but the last one, 8."
+    }
+   },
+   {
+    "say": "132 plus 8 is 140. So the 10th term is 140.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "132 + 8 = 140",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "140"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "When the jumps change, find how they change. Then walk forward one term at a time, and keep count of which term you are on."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_024": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The series is 23, 31, 41, 53, a gap, 83, 101, with the question mark in the middle. This time the hidden number is in the middle.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "23, 31, 41, 53, ?, 83, 101",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Find the jumps we can see. 23 to 31 is 8. 31 to 41 is 10. 41 to 53 is 12.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+8",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+10",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+12",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are 8, 10, 12. What is the next jump?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "16",
+      "14",
+      "12"
+     ],
+     "answer": 1,
+     "ifNot": "Each jump is 2 more than the one before. After 12 comes 14."
+    }
+   },
+   {
+    "say": "The jumps grow by 2, so the next one is 14. And 53 plus 14 is 67.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+14",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "53 + 14 = 67"
+     }
+    ]
+   },
+   {
+    "say": "Here is the good part. The numbers after the gap let us check. The next jumps should be 16 and 18.",
+    "board": [
+     {
+      "op": "write",
+      "id": "jl",
+      "text": "jumps: 8, 10, 12, 14, 16, 18",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "67 plus 16 is 83. And 83 plus 18 is 101. Both match the series!",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "67 + 16 = 83"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "83 + 18 = 101"
+     }
+    ]
+   },
+   {
+    "say": "So the question mark stands for 67.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "? = 67",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "67"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A number in the middle has to fit on both sides. Always test your answer against the numbers that come after it."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_025": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the numbers: 1048, 993, 938, a gap, 828, 773. Let's find the one that fell out.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "1048, 993, 938, ___, 828, 773",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going down. Find the drop from 1048 to 993. 1048 minus 993 is 55.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "1048 − 993 = 55"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "−55",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "One pair is not enough to be sure of the rule. Which other pair can we use to check?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "938 and 828",
+      "1048 and 773",
+      "828 and 773"
+     ],
+     "answer": 2,
+     "ifNot": "We need two numbers side by side, with no gap between them, like 828 and 773."
+    }
+   },
+   {
+    "say": "828 minus 773 is 55 as well. So every drop is 55.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "828 − 773 = 55"
+     }
+    ]
+   },
+   {
+    "say": "Now take away 55. Take away first: 938 take away 50 is 888. Then 888 take away 5 is 883.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "938 − 50 = 888"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "888 − 5 = 883"
+     }
+    ]
+   },
+   {
+    "say": "So the missing number is 883.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "938 − 55 = 883",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "883"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Does it fit after the gap too? 883 take away 55 is 828. Yes, that is the very next number in the list.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "883 − 55 = 828"
+     }
+    ]
+   },
+   {
+    "say": "So when a number is missing in the middle, use the neighbours you can see to find the jump, and test your answer on both sides."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_026": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The series is 7, 10, 17, 28, a gap, 62, 85, with the question mark in the middle. This time the hidden number is in the middle.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "7, 10, 17, 28, ?, 62, 85",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Find the jumps we can see. 7 to 10 is 3. 10 to 17 is 7. 17 to 28 is 11.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+3",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+7",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+11",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are 3, 7, 11. What is the next jump?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "11",
+      "19",
+      "15"
+     ],
+     "answer": 2,
+     "ifNot": "Each jump is 4 more than the one before. After 11 comes 15."
+    }
+   },
+   {
+    "say": "The jumps grow by 4, so the next one is 15. And 28 plus 15 is 43.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+15",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "28 + 15 = 43"
+     }
+    ]
+   },
+   {
+    "say": "Here is the good part. The numbers after the gap let us check. The next jumps should be 19 and 23.",
+    "board": [
+     {
+      "op": "write",
+      "id": "jl",
+      "text": "jumps: 3, 7, 11, 15, 19, 23",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "43 plus 19 is 62. And 62 plus 23 is 85. Both match the series!",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "43 + 19 = 62"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "62 + 23 = 85"
+     }
+    ]
+   },
+   {
+    "say": "So the question mark stands for 43.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "? = 43",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "43"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A number in the middle has to fit on both sides. Always test your answer against the numbers that come after it."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_027": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the numbers: 391, 436, 481, a gap, 571, 616. Let's find the one that fell out.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "391, 436, 481, ★, 571, 616",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going up. Find the jump from 391 to 436. 436 minus 391 is 45.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "436 − 391 = 45"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+45",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "One pair is not enough to be sure of the rule. Which other pair can we use to check?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "391 and 616",
+      "571 and 616",
+      "481 and 571"
+     ],
+     "answer": 1,
+     "ifNot": "We need two numbers side by side, with no gap between them, like 571 and 616."
+    }
+   },
+   {
+    "say": "616 minus 571 is 45 as well. So every jump is 45.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "616 − 571 = 45"
+     }
+    ]
+   },
+   {
+    "say": "Now add 45. Add first: 481 plus 40 is 521. Then 521 plus 5 is 526.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "481 + 40 = 521"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "521 + 5 = 526"
+     }
+    ]
+   },
+   {
+    "say": "So the missing number is 526.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "481 + 45 = 526",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "526"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Does it fit after the gap too? 526 plus 45 is 571. Yes, that is the very next number in the list.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "526 + 45 = 571"
+     }
+    ]
+   },
+   {
+    "say": "So when a number is missing in the middle, use the neighbours you can see to find the jump, and test your answer on both sides."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_028": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "The series is 41, 52, 66, 83, a gap, 126, 152, with the star in the middle. This time the hidden number is in the middle.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "41, 52, 66, 83, ★, 126, 152",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Find the jumps we can see. 41 to 52 is 11. 52 to 66 is 14. 66 to 83 is 17.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+11",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+14",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+17",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps are 11, 14, 17. What is the next jump?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "20",
+      "17",
+      "23"
+     ],
+     "answer": 0,
+     "ifNot": "Each jump is 3 more than the one before. After 17 comes 20."
+    }
+   },
+   {
+    "say": "The jumps grow by 3, so the next one is 20. And 83 plus 20 is 103.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 4
+      },
+      "text": "+20",
+      "place": "below"
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "83 + 20 = 103"
+     }
+    ]
+   },
+   {
+    "say": "Here is the good part. The numbers after the gap let us check. The next jumps should be 23 and 26.",
+    "board": [
+     {
+      "op": "write",
+      "id": "jl",
+      "text": "jumps: 11, 14, 17, 20, 23, 26",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "103 plus 23 is 126. And 126 plus 26 is 152. Both match the series!",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "103 + 23 = 126"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "126 + 26 = 152"
+     }
+    ]
+   },
+   {
+    "say": "So the star stands for 103.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "★ = 103",
+      "tone": "answer",
+      "label": true
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "103"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "A number in the middle has to fit on both sides. Always test your answer against the numbers that come after it."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_029": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Here are the numbers: 631, 605, a gap, 553, 527, 501. Let's find the one that fell out.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "631, 605, ?, 553, 527, 501",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The numbers are going down. Find the drop from 631 to 605. 631 minus 605 is 26.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j1",
+      "text": "631 − 605 = 26"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "−26",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "One pair is not enough to be sure of the rule. Which other pair can we use to check?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "631 and 527",
+      "553 and 527",
+      "605 and 553"
+     ],
+     "answer": 1,
+     "ifNot": "We need two numbers side by side, with no gap between them, like 553 and 527."
+    }
+   },
+   {
+    "say": "553 minus 527 is 26 as well. So every drop is 26.",
+    "board": [
+     {
+      "op": "write",
+      "id": "j2",
+      "text": "553 − 527 = 26"
+     }
+    ]
+   },
+   {
+    "say": "Now take away 26. Take away first: 605 take away 20 is 585. Then 585 take away 6 is 579.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p0",
+      "text": "605 − 20 = 585"
+     },
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "585 − 6 = 579"
+     }
+    ]
+   },
+   {
+    "say": "So the missing number is 579.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "605 − 26 = 579",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "579"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Does it fit after the gap too? 579 take away 26 is 553. Yes, that is the very next number in the list.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "579 − 26 = 553"
+     }
+    ]
+   },
+   {
+    "say": "So when a number is missing in the middle, use the neighbours you can see to find the jump, and test your answer on both sides."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_030": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We need to add odd numbers: 1, 3, 5, and so on. Adding them one by one is slow, so let's hunt for a short cut.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "Sum of the first 12 odd numbers = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Start small. The first 2 odd numbers are 1 and 3. They add to 4, and 4 is 2 times 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a1",
+      "text": "1 + 3 = 4"
+     },
+     {
+      "op": "write",
+      "id": "a2",
+      "text": "4 = 2 × 2"
+     }
+    ]
+   },
+   {
+    "say": "The first 3 odd numbers are 1, 3 and 5. They add to 9, and 9 is 3 times 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b1",
+      "text": "1 + 3 + 5 = 9"
+     },
+     {
+      "op": "write",
+      "id": "b2",
+      "text": "9 = 3 × 3"
+     }
+    ]
+   },
+   {
+    "say": "Can you see it coming? What do the first 4 odd numbers add up to?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 × 5 = 20",
+      "4 × 3 = 12",
+      "4 × 4 = 16"
+     ],
+     "answer": 2,
+     "ifNot": "2 odd numbers made 2 times 2. 3 odd numbers made 3 times 3. So 4 odd numbers make 4 times 4."
+    }
+   },
+   {
+    "say": "Yes: 1 plus 3 plus 5 plus 7 is 16. The sum is always the count, multiplied by itself.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "1 + 3 + 5 + 7 = 16"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "Sum = count × count",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So what is the sum of the first 12 odd numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "12 × 12",
+      "12 × 11",
+      "12 × 13"
+     ],
+     "answer": 0,
+     "ifNot": "The count is 12, and the rule is the count times itself."
+    }
+   },
+   {
+    "say": "12 times 12. 10 times 12 is 120, and 2 times 12 is 24. Together that makes 144.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "10 × 12 = 120"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "2 × 12 = 24"
+     },
+     {
+      "op": "write",
+      "id": "m3",
+      "text": "120 + 24 = 144"
+     }
+    ]
+   },
+   {
+    "say": "So the odd numbers add up to 144.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "12 × 12 = 144",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "144"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Keep this fact. Add the odd numbers starting from 1, and the total is always the count times itself."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_031": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must add 5, 10, 15, and so on, all the way to 60. First question: how many numbers are we adding?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "5 + 10 + 15 + ... + 60 = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The jump is 5 each time. From 5 to 60 is 55, and 55 divided by 5 is 11 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "60 − 5 = 55"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "55 ÷ 5 = 11"
+     }
+    ]
+   },
+   {
+    "say": "11 jumps. So how many numbers are in the list?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "12",
+      "11",
+      "13"
+     ],
+     "answer": 0,
+     "ifNot": "The first number is there before any jump, so there is 1 more number than jumps."
+    }
+   },
+   {
+    "say": "There is 1 more number than jumps, so we have 12 numbers.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "11 + 1 = 12"
+     }
+    ]
+   },
+   {
+    "say": "Now pair the ends. 5 and 60 make 65. 10 and 55 make 65 as well. Every pair makes 65.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "5 + 60 = 65"
+     },
+     {
+      "op": "write",
+      "id": "p2",
+      "text": "10 + 55 = 65"
+     }
+    ]
+   },
+   {
+    "say": "We have 12 numbers. How many pairs do they make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "12",
+      "24",
+      "6"
+     ],
+     "answer": 2,
+     "ifNot": "Each pair uses 2 numbers, so 12 numbers make 6 pairs."
+    }
+   },
+   {
+    "say": "Careful here: 12 numbers make 6 pairs, not 12 pairs. Counting each pair twice is the classic slip.",
+    "board": [
+     {
+      "op": "write",
+      "id": "h1",
+      "text": "12 ÷ 2 = 6"
+     }
+    ]
+   },
+   {
+    "say": "6 pairs of 65 make 390. So the sum is 390.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "6 × 65 = 390",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "390"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a long, evenly spaced sum: count the numbers, pair the ends, and multiply the pair total by the number of pairs."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_032": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must add 16, 22, 28, and so on, all the way to 130. First question: how many numbers are we adding?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "16 + 22 + 28 + ... + 130 = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The jump is 6 each time. From 16 to 130 is 114, and 114 divided by 6 is 19 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "130 − 16 = 114"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "114 ÷ 6 = 19"
+     }
+    ]
+   },
+   {
+    "say": "19 jumps. So how many numbers are in the list?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "19",
+      "21",
+      "20"
+     ],
+     "answer": 2,
+     "ifNot": "The first number is there before any jump, so there is 1 more number than jumps."
+    }
+   },
+   {
+    "say": "There is 1 more number than jumps, so we have 20 numbers.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "19 + 1 = 20"
+     }
+    ]
+   },
+   {
+    "say": "Now pair the ends. 16 and 130 make 146. 22 and 124 make 146 as well. Every pair makes 146.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "16 + 130 = 146"
+     },
+     {
+      "op": "write",
+      "id": "p2",
+      "text": "22 + 124 = 146"
+     }
+    ]
+   },
+   {
+    "say": "We have 20 numbers. How many pairs do they make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "20",
+      "40",
+      "10"
+     ],
+     "answer": 2,
+     "ifNot": "Each pair uses 2 numbers, so 20 numbers make 10 pairs."
+    }
+   },
+   {
+    "say": "Careful here: 20 numbers make 10 pairs, not 20 pairs. Counting each pair twice is the classic slip.",
+    "board": [
+     {
+      "op": "write",
+      "id": "h1",
+      "text": "20 ÷ 2 = 10"
+     }
+    ]
+   },
+   {
+    "say": "10 pairs of 146 make 1460. So the sum is 1460.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "10 × 146 = 1460",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "1460"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a long, evenly spaced sum: count the numbers, pair the ends, and multiply the pair total by the number of pairs."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_033": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We need to add odd numbers: 1, 3, 5, and so on. Adding them one by one is slow, so let's hunt for a short cut.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "1 + 3 + 5 + ... + 41 = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Start small. The first 2 odd numbers are 1 and 3. They add to 4, and 4 is 2 times 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "a1",
+      "text": "1 + 3 = 4"
+     },
+     {
+      "op": "write",
+      "id": "a2",
+      "text": "4 = 2 × 2"
+     }
+    ]
+   },
+   {
+    "say": "The first 3 odd numbers are 1, 3 and 5. They add to 9, and 9 is 3 times 3.",
+    "board": [
+     {
+      "op": "write",
+      "id": "b1",
+      "text": "1 + 3 + 5 = 9"
+     },
+     {
+      "op": "write",
+      "id": "b2",
+      "text": "9 = 3 × 3"
+     }
+    ]
+   },
+   {
+    "say": "Can you see it coming? What do the first 4 odd numbers add up to?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 × 3 = 12",
+      "4 × 4 = 16",
+      "4 × 5 = 20"
+     ],
+     "answer": 1,
+     "ifNot": "2 odd numbers made 2 times 2. 3 odd numbers made 3 times 3. So 4 odd numbers make 4 times 4."
+    }
+   },
+   {
+    "say": "Yes: 1 plus 3 plus 5 plus 7 is 16. The sum is always the count, multiplied by itself.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "1 + 3 + 5 + 7 = 16"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "Sum = count × count",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How many odd numbers go up to 41? Add 1 and halve it. 41 plus 1 is 42, and half of that is 21.",
+    "board": [
+     {
+      "op": "write",
+      "id": "n1",
+      "text": "41 + 1 = 42"
+     },
+     {
+      "op": "write",
+      "id": "n2",
+      "text": "42 ÷ 2 = 21"
+     }
+    ]
+   },
+   {
+    "say": "So what is the sum of the first 21 odd numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "21 × 21",
+      "21 × 20",
+      "21 × 22"
+     ],
+     "answer": 0,
+     "ifNot": "The count is 21, and the rule is the count times itself."
+    }
+   },
+   {
+    "say": "21 times 21. 20 times 21 is 420, and 1 times 21 is 21. Together that makes 441.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "20 × 21 = 420"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "1 × 21 = 21"
+     },
+     {
+      "op": "write",
+      "id": "m3",
+      "text": "420 + 21 = 441"
+     }
+    ]
+   },
+   {
+    "say": "So the odd numbers add up to 441.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "21 × 21 = 441",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "441"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Keep this fact. Add the odd numbers starting from 1, and the total is always the count times itself."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_034": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must add 6, 10, 14, and so on, all the way to 42. First question: how many numbers are we adding?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6 + 10 + 14 + ... + 42 = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The jump is 4 each time. From 6 to 42 is 36, and 36 divided by 4 is 9 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "42 − 6 = 36"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "36 ÷ 4 = 9"
+     }
+    ]
+   },
+   {
+    "say": "9 jumps. So how many numbers are in the list?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "11",
+      "10"
+     ],
+     "answer": 2,
+     "ifNot": "The first number is there before any jump, so there is 1 more number than jumps."
+    }
+   },
+   {
+    "say": "There is 1 more number than jumps, so we have 10 numbers.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "9 + 1 = 10"
+     }
+    ]
+   },
+   {
+    "say": "Now pair the ends. 6 and 42 make 48. 10 and 38 make 48 as well. Every pair makes 48.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "6 + 42 = 48"
+     },
+     {
+      "op": "write",
+      "id": "p2",
+      "text": "10 + 38 = 48"
+     }
+    ]
+   },
+   {
+    "say": "We have 10 numbers. How many pairs do they make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "10",
+      "20"
+     ],
+     "answer": 0,
+     "ifNot": "Each pair uses 2 numbers, so 10 numbers make 5 pairs."
+    }
+   },
+   {
+    "say": "Careful here: 10 numbers make 5 pairs, not 10 pairs. Counting each pair twice is the classic slip.",
+    "board": [
+     {
+      "op": "write",
+      "id": "h1",
+      "text": "10 ÷ 2 = 5"
+     }
+    ]
+   },
+   {
+    "say": "5 pairs of 48 make 240. So the sum is 240.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "5 × 48 = 240",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "240"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a long, evenly spaced sum: count the numbers, pair the ends, and multiply the pair total by the number of pairs."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_035": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "We must add 8, 12, 16, and so on, all the way to 84. First question: how many numbers are we adding?",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "8 + 12 + 16 + ... + 84 = ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The jump is 4 each time. From 8 to 84 is 76, and 76 divided by 4 is 19 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "84 − 8 = 76"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "76 ÷ 4 = 19"
+     }
+    ]
+   },
+   {
+    "say": "19 jumps. So how many numbers are in the list?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "19",
+      "21",
+      "20"
+     ],
+     "answer": 2,
+     "ifNot": "The first number is there before any jump, so there is 1 more number than jumps."
+    }
+   },
+   {
+    "say": "There is 1 more number than jumps, so we have 20 numbers.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "19 + 1 = 20"
+     }
+    ]
+   },
+   {
+    "say": "Now pair the ends. 8 and 84 make 92. 12 and 80 make 92 as well. Every pair makes 92.",
+    "board": [
+     {
+      "op": "write",
+      "id": "p1",
+      "text": "8 + 84 = 92"
+     },
+     {
+      "op": "write",
+      "id": "p2",
+      "text": "12 + 80 = 92"
+     }
+    ]
+   },
+   {
+    "say": "We have 20 numbers. How many pairs do they make?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "40",
+      "10",
+      "20"
+     ],
+     "answer": 1,
+     "ifNot": "Each pair uses 2 numbers, so 20 numbers make 10 pairs."
+    }
+   },
+   {
+    "say": "Careful here: 20 numbers make 10 pairs, not 20 pairs. Counting each pair twice is the classic slip.",
+    "board": [
+     {
+      "op": "write",
+      "id": "h1",
+      "text": "20 ÷ 2 = 10"
+     }
+    ]
+   },
+   {
+    "say": "10 pairs of 92 make 920. So the sum is 920.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "10 × 92 = 920",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "920"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "For a long, evenly spaced sum: count the numbers, pair the ends, and multiply the pair total by the number of pairs."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_036": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Look at these numbers. 6, 12, 24, 48, 96. They grow fast! One more is hiding at the end.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "6, 12, 24, 48, 96, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's try the jumps first. They are 6, then 12, then 24. The jump changes, so this is not a plain adding pattern.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+6",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+12",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+24",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps did not help. So let's think about multiplying. Which rule works for every step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 6",
+      "multiply by 3",
+      "multiply by 2"
+     ],
+     "answer": 2,
+     "ifNot": "6 times 2 is 12, and 12 times 2 is 24. The same rule works every time: multiply by 2."
+    }
+   },
+   {
+    "say": "6 times 2 is 12. 12 times 2 is 24. Each number is 2 times the one before, so the pattern keeps doubling.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "6 × 2 = 12"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "12 × 2 = 24"
+     }
+    ]
+   },
+   {
+    "say": "So we multiply the last number by 2. 96 times 2 is 192. The next number is 192.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "96 × 2 = 192",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "192"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check by going backwards. 192 divided by 2 takes us back to 96. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "192 ÷ 2 = 96"
+     }
+    ]
+   },
+   {
+    "say": "So when the jumps keep changing, try multiplying. Find what each number is multiplied by, then do it once more."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_037": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Look at these numbers. 4, 12, 36, 108, 324. They grow fast! One more is hiding at the end.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "4, 12, 36, 108, 324, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's try the jumps first. They are 8, then 24, then 72. The jump changes, so this is not a plain adding pattern.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+8",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+24",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+72",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps did not help. So let's think about multiplying. Which rule works for every step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply by 3",
+      "add 8",
+      "multiply by 4"
+     ],
+     "answer": 0,
+     "ifNot": "4 times 3 is 12, and 12 times 3 is 36. The same rule works every time: multiply by 3."
+    }
+   },
+   {
+    "say": "4 times 3 is 12. 12 times 3 is 36. Each number is 3 times the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "4 × 3 = 12"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "12 × 3 = 36"
+     }
+    ]
+   },
+   {
+    "say": "So we multiply the last number by 3. 324 times 3 is 972. The next number is 972.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "324 × 3 = 972",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "972"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check by going backwards. 972 divided by 3 takes us back to 324. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "972 ÷ 3 = 324"
+     }
+    ]
+   },
+   {
+    "say": "So when the jumps keep changing, try multiplying. Find what each number is multiplied by, then do it once more."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_038": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Look at these numbers. 9, 36, 144, 576. They grow fast! One more is hiding at the end.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "9, 36, 144, 576, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's try the jumps first. They are 27, then 108, then 432. The jump changes, so this is not a plain adding pattern.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+27",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+108",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+432",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps did not help. So let's think about multiplying. Which rule works for every step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 27",
+      "multiply by 5",
+      "multiply by 4"
+     ],
+     "answer": 2,
+     "ifNot": "9 times 4 is 36, and 36 times 4 is 144. The same rule works every time: multiply by 4."
+    }
+   },
+   {
+    "say": "9 times 4 is 36. 36 times 4 is 144. Each number is 4 times the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "9 × 4 = 36"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "36 × 4 = 144"
+     }
+    ]
+   },
+   {
+    "say": "So we multiply the last number by 4. 576 times 4 is 2304. The next number is 2304.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "576 × 4 = 2304",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2304"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check by going backwards. 2304 divided by 4 takes us back to 576. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "2304 ÷ 4 = 576"
+     }
+    ]
+   },
+   {
+    "say": "So when the jumps keep changing, try multiplying. Find what each number is multiplied by, then do it once more."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_039": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Look at these numbers. 2, 10, 50, 250. They grow fast! One more is hiding at the end.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "2, 10, 50, 250, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's try the jumps first. They are 8, then 40, then 200. The jump changes, so this is not a plain adding pattern.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+8",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+40",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+200",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps did not help. So let's think about multiplying. Which rule works for every step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply by 5",
+      "add 8",
+      "multiply by 6"
+     ],
+     "answer": 0,
+     "ifNot": "2 times 5 is 10, and 10 times 5 is 50. The same rule works every time: multiply by 5."
+    }
+   },
+   {
+    "say": "2 times 5 is 10. 10 times 5 is 50. Each number is 5 times the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "2 × 5 = 10"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "10 × 5 = 50"
+     }
+    ]
+   },
+   {
+    "say": "So we multiply the last number by 5. 250 times 5 is 1250. The next number is 1250.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "250 × 5 = 1250",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "1250"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check by going backwards. 1250 divided by 5 takes us back to 250. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "1250 ÷ 5 = 250"
+     }
+    ]
+   },
+   {
+    "say": "So when the jumps keep changing, try multiplying. Find what each number is multiplied by, then do it once more."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_040": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Look at these numbers. 8, 24, 72, 216, 648. They grow fast! One more is hiding at the end.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "8, 24, 72, 216, 648, ?",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Let's try the jumps first. They are 16, then 48, then 144. The jump changes, so this is not a plain adding pattern.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+16",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+48",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 3
+      },
+      "text": "+144",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "The jumps did not help. So let's think about multiplying. Which rule works for every step?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add 16",
+      "multiply by 4",
+      "multiply by 3"
+     ],
+     "answer": 2,
+     "ifNot": "8 times 3 is 24, and 24 times 3 is 72. The same rule works every time: multiply by 3."
+    }
+   },
+   {
+    "say": "8 times 3 is 24. 24 times 3 is 72. Each number is 3 times the one before.",
+    "board": [
+     {
+      "op": "write",
+      "id": "m1",
+      "text": "8 × 3 = 24"
+     },
+     {
+      "op": "write",
+      "id": "m2",
+      "text": "24 × 3 = 72"
+     }
+    ]
+   },
+   {
+    "say": "So we multiply the last number by 3. 648 times 3 is 1944. The next number is 1944.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "648 × 3 = 1944",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "1944"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Let's check by going backwards. 1944 divided by 3 takes us back to 648. It fits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "chk",
+      "text": "1944 ÷ 3 = 648"
+     }
+    ]
+   },
+   {
+    "say": "So when the jumps keep changing, try multiplying. Find what each number is multiplied by, then do it once more."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_041": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our list goes 8, 17, 26, and on up to 359. We must count the numbers without writing them all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "8, 17, 26, ..., 359",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The jump is 9 each time.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+9",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+9",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From 8 to 359 is a distance of 351.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "359 − 8 = 351"
+     }
+    ]
+   },
+   {
+    "say": "Each jump covers 9. So 351 divided by 9 is 39 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "351 ÷ 9 = 39"
+     }
+    ]
+   },
+   {
+    "say": "39 jumps. How many numbers is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "39",
+      "41",
+      "40"
+     ],
+     "answer": 2,
+     "ifNot": "Think of 3 numbers: they have only 2 jumps between them. There is always 1 more number than jumps."
+    }
+   },
+   {
+    "say": "There is always 1 more number than jumps, because the first number is there before any jump. So there are 40 numbers.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "39 + 1 = 40",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "40"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with a small list: 2, 4, 6 has 2 jumps and 3 numbers. The same idea gives 40 here."
+   },
+   {
+    "say": "To count a list: distance divided by the jump gives the jumps, and 1 more gives the numbers."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_042": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our list goes 11, 16, 21, and on up to 266. We must count the numbers without writing them all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "11, 16, 21, ..., 266",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The jump is 5 each time.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+5",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+5",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From 11 to 266 is a distance of 255.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "266 − 11 = 255"
+     }
+    ]
+   },
+   {
+    "say": "Each jump covers 5. So 255 divided by 5 is 51 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "255 ÷ 5 = 51"
+     }
+    ]
+   },
+   {
+    "say": "51 jumps. How many numbers is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "52",
+      "51",
+      "53"
+     ],
+     "answer": 0,
+     "ifNot": "Think of 3 numbers: they have only 2 jumps between them. There is always 1 more number than jumps."
+    }
+   },
+   {
+    "say": "There is always 1 more number than jumps, because the first number is there before any jump. So there are 52 numbers.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "51 + 1 = 52",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "52"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with a small list: 2, 4, 6 has 2 jumps and 3 numbers. The same idea gives 52 here."
+   },
+   {
+    "say": "To count a list: distance divided by the jump gives the jumps, and 1 more gives the numbers."
+   }
+  ]
+ },
+ "G4_C_SEQUENCES_043": {
+  "origin": "rule",
+  "beats": [
+   {
+    "say": "Our list goes 15, 19, 23, and on up to 259. We must count the numbers without writing them all.",
+    "board": [
+     {
+      "op": "write",
+      "id": "g",
+      "text": "15, 19, 23, ..., 259",
+      "tone": "given",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The jump is 4 each time.",
+    "board": [
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ","
+      },
+      "text": "+4",
+      "place": "below"
+     },
+     {
+      "op": "note",
+      "line": "g",
+      "target": {
+       "text": ",",
+       "nth": 2
+      },
+      "text": "+4",
+      "place": "below"
+     }
+    ]
+   },
+   {
+    "say": "From 15 to 259 is a distance of 244.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "259 − 15 = 244"
+     }
+    ]
+   },
+   {
+    "say": "Each jump covers 4. So 244 divided by 4 is 61 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "244 ÷ 4 = 61"
+     }
+    ]
+   },
+   {
+    "say": "61 jumps. How many numbers is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "61",
+      "63",
+      "62"
+     ],
+     "answer": 2,
+     "ifNot": "Think of 3 numbers: they have only 2 jumps between them. There is always 1 more number than jumps."
+    }
+   },
+   {
+    "say": "There is always 1 more number than jumps, because the first number is there before any jump. So there are 62 numbers.",
+    "board": [
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "61 + 1 = 62",
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "62"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with a small list: 2, 4, 6 has 2 jumps and 3 numbers. The same idea gives 62 here."
+   },
+   {
+    "say": "To count a list: distance divided by the jump gives the jumps, and 1 more gives the numbers."
+   }
+  ]
+ }
+}

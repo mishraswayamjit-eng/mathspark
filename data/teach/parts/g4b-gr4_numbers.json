@@ -1,0 +1,5258 @@
+{
+ "G4B_NUMBERS_001": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 8,36,421 we want the place value of the 3, the place value of the 2, and then the difference between them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "8,36,421: place value of 3 − place value of 2 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "836421",
+       "highlight": [
+        "d1",
+        "d4"
+       ],
+       "note": "Find the 3 and the 2"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Count the seats from the right. Which place is the 3 in?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "lakhs",
+      "ten-thousands",
+      "thousands"
+     ],
+     "answer": 1,
+     "ifNot": "Count from the right: ones, tens, hundreds, thousands, and on. The 3 is digit number 5 from the right, so it is in the ten-thousands place."
+    }
+   },
+   {
+    "say": "So the 3 is worth 3 times 10,000, which is 30,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "3 × 10,000 = 30,000"
+     }
+    ]
+   },
+   {
+    "say": "The 2 is in the tens place, so it is worth 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "2 × 10 = 20"
+     }
+    ]
+   },
+   {
+    "say": "Difference means take away. 30,000 minus 20 is 29,980.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "30,000 − 20 = 29,980"
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 29,980.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "29,980",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "29,980"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 30,020 is what you get by adding. The word difference always means take away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "30,000 + 20 = 30,020"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_002": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 5,79,034 we want the place value of the 7, the place value of the 3, and then the difference between them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "5,79,034: place value of 7 − place value of 3 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "579034",
+       "highlight": [
+        "d1",
+        "d4"
+       ],
+       "note": "Find the 7 and the 3"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Count the seats from the right. Which place is the 7 in?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "ten-thousands",
+      "lakhs",
+      "thousands"
+     ],
+     "answer": 0,
+     "ifNot": "Count from the right: ones, tens, hundreds, thousands, and on. The 7 is digit number 5 from the right, so it is in the ten-thousands place."
+    }
+   },
+   {
+    "say": "So the 7 is worth 7 times 10,000, which is 70,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "7 × 10,000 = 70,000"
+     }
+    ]
+   },
+   {
+    "say": "The 3 is in the tens place, so it is worth 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "3 × 10 = 30"
+     }
+    ]
+   },
+   {
+    "say": "Difference means take away. 70,000 minus 30 is 69,970.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "70,000 − 30 = 69,970"
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 69,970.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "69,970",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "69,970"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 70,030 is what you get by adding. The word difference always means take away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "70,000 + 30 = 70,030"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_003": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 4,18,296 we want the place value of the 8, the place value of the 9, and then the difference between them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "4,18,296: place value of 8 − place value of 9 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "418296",
+       "highlight": [
+        "d2",
+        "d4"
+       ],
+       "note": "Find the 8 and the 9"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Count the seats from the right. Which place is the 8 in?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "thousands",
+      "ten-thousands",
+      "hundreds"
+     ],
+     "answer": 0,
+     "ifNot": "Count from the right: ones, tens, hundreds, thousands, and on. The 8 is digit number 4 from the right, so it is in the thousands place."
+    }
+   },
+   {
+    "say": "So the 8 is worth 8 times 1,000, which is 8,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "8 × 1,000 = 8,000"
+     }
+    ]
+   },
+   {
+    "say": "The 9 is in the tens place, so it is worth 90.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "9 × 10 = 90"
+     }
+    ]
+   },
+   {
+    "say": "Difference means take away. 8,000 minus 90 is 7,910.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "8,000 − 90 = 7,910"
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 7,910.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "7,910",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "7,910"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 8,090 is what you get by adding. The word difference always means take away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "8,000 + 90 = 8,090"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_004": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 61,753 we want the place value of the 1, the place value of the 5, and then the difference between them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "61,753: place value of 1 − place value of 5 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "61753",
+       "highlight": [
+        "d1",
+        "d3"
+       ],
+       "note": "Find the 1 and the 5"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Count the seats from the right. Which place is the 1 in?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "ten-thousands",
+      "hundreds",
+      "thousands"
+     ],
+     "answer": 2,
+     "ifNot": "Count from the right: ones, tens, hundreds, thousands, and on. The 1 is digit number 4 from the right, so it is in the thousands place."
+    }
+   },
+   {
+    "say": "So the 1 is worth 1 times 1,000, which is 1,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "1 × 1,000 = 1,000"
+     }
+    ]
+   },
+   {
+    "say": "The 5 is in the tens place, so it is worth 50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "5 × 10 = 50"
+     }
+    ]
+   },
+   {
+    "say": "Difference means take away. 1,000 minus 50 is 950.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "1,000 − 50 = 950"
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 950.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "950",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "950"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 1,050 is what you get by adding. The word difference always means take away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "1,000 + 50 = 1,050"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_005": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 9,45,208 we want the place value of the 4, the place value of the 8, and then the difference between them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "9,45,208: place value of 4 − place value of 8 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "945208",
+       "highlight": [
+        "d1",
+        "d5"
+       ],
+       "note": "Find the 4 and the 8"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Count the seats from the right. Which place is the 4 in?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "ten-thousands",
+      "lakhs",
+      "thousands"
+     ],
+     "answer": 0,
+     "ifNot": "Count from the right: ones, tens, hundreds, thousands, and on. The 4 is digit number 5 from the right, so it is in the ten-thousands place."
+    }
+   },
+   {
+    "say": "So the 4 is worth 4 times 10,000, which is 40,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "4 × 10,000 = 40,000"
+     }
+    ]
+   },
+   {
+    "say": "The 8 is in the ones place, so it is worth 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "8 × 1 = 8"
+     }
+    ]
+   },
+   {
+    "say": "Difference means take away. 40,000 minus 8 is 39,992.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "40,000 − 8 = 39,992"
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 39,992.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "39,992",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "39,992"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 40,008 is what you get by adding. The word difference always means take away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "40,000 + 8 = 40,008"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_006": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 3,72,619 we want the place value of the 7, the place value of the 1, and then the difference between them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "3,72,619: place value of 7 − place value of 1 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "372619",
+       "highlight": [
+        "d1",
+        "d4"
+       ],
+       "note": "Find the 7 and the 1"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Count the seats from the right. Which place is the 7 in?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "lakhs",
+      "thousands",
+      "ten-thousands"
+     ],
+     "answer": 2,
+     "ifNot": "Count from the right: ones, tens, hundreds, thousands, and on. The 7 is digit number 5 from the right, so it is in the ten-thousands place."
+    }
+   },
+   {
+    "say": "So the 7 is worth 7 times 10,000, which is 70,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "7 × 10,000 = 70,000"
+     }
+    ]
+   },
+   {
+    "say": "The 1 is in the tens place, so it is worth 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "1 × 10 = 10"
+     }
+    ]
+   },
+   {
+    "say": "Difference means take away. 70,000 minus 10 is 69,990.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "70,000 − 10 = 69,990"
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 69,990.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "69,990",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "69,990"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 70,010 is what you get by adding. The word difference always means take away.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "70,000 + 10 = 70,010"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_007": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 38,472, the digit 8 has two values: a place value and a face value. We want the difference between them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "38,472: place value of 8 − face value of 8 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "38472",
+       "highlight": [
+        "d1"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which of these is the face value of the 8?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8",
+      "8,000",
+      "80,000"
+     ],
+     "answer": 0,
+     "ifNot": "Face value is the easy one. It is just the digit itself, wherever it sits. So the face value is 8."
+    }
+   },
+   {
+    "say": "The face value is simply 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "face value = 8",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "For the place value, find the seat. The 8 is in the thousands place. So it is 8 times 1,000, which is 8,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "8 × 1,000 = 8,000"
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "place value = 8,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the difference: 8,000 minus 8 is 7,992.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "8,000 − 8 = 7,992"
+     },
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "7,992",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "7,992"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 8,000 and 8 are the two values, but the question wants the difference between them."
+   },
+   {
+    "say": "So remember: place value uses the seat, and face value ignores it."
+   }
+  ]
+ },
+ "G4B_NUMBERS_008": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 6,05,193, the digit 5 has two values: a place value and a face value. We want the difference between them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "6,05,193: place value of 5 − face value of 5 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "605193",
+       "highlight": [
+        "d2"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which of these is the face value of the 5?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5,000",
+      "5",
+      "50,000"
+     ],
+     "answer": 1,
+     "ifNot": "Face value is the easy one. It is just the digit itself, wherever it sits. So the face value is 5."
+    }
+   },
+   {
+    "say": "The face value is simply 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "face value = 5",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "For the place value, find the seat. The 5 is in the thousands place. So it is 5 times 1,000, which is 5,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "5 × 1,000 = 5,000"
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "place value = 5,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the difference: 5,000 minus 5 is 4,995.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "5,000 − 5 = 4,995"
+     },
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "4,995",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "4,995"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 5,000 and 5 are the two values, but the question wants the difference between them."
+   },
+   {
+    "say": "So remember: place value uses the seat, and face value ignores it."
+   }
+  ]
+ },
+ "G4B_NUMBERS_009": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 74,916, the digit 4 has two values: a place value and a face value. We want the difference between them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "74,916: place value of 4 − face value of 4 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "74916",
+       "highlight": [
+        "d1"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "Which of these is the face value of the 4?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4",
+      "4,000",
+      "40,000"
+     ],
+     "answer": 0,
+     "ifNot": "Face value is the easy one. It is just the digit itself, wherever it sits. So the face value is 4."
+    }
+   },
+   {
+    "say": "The face value is simply 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "face value = 4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "For the place value, find the seat. The 4 is in the thousands place. So it is 4 times 1,000, which is 4,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "4 × 1,000 = 4,000"
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "place value = 4,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the difference: 4,000 minus 4 is 3,996.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "4,000 − 4 = 3,996"
+     },
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "3,996",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "3,996"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 4,000 and 4 are the two values, but the question wants the difference between them."
+   },
+   {
+    "say": "So remember: place value uses the seat, and face value ignores it."
+   }
+  ]
+ },
+ "G4B_NUMBERS_010": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 52,864 we need two things: the place value of the 5 and the face value of the 6. Then we multiply them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "52,864: (place value of 5) × (face value of 6) = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "52864",
+       "highlight": [
+        "d0",
+        "d3"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "The 5 is in the ten-thousands place. What is its place value?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5",
+      "5,00,000",
+      "50,000"
+     ],
+     "answer": 2,
+     "ifNot": "Place value is the digit times the value of its seat. The 5 sits in the ten-thousands place, so it is worth 50,000."
+    }
+   },
+   {
+    "say": "So its place value is 50,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "place value of 5 = 50,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Face value is just the digit itself. So the face value of 6 is 6, wherever it sits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "face value of 6 = 6",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Product means multiply. 5 times 6 is 30, so 50,000 times 6 is 3,00,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4a",
+      "text": "5 × 6 = 30"
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "50,000 × 6 = 3,00,000"
+     },
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "3,00,000",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "3,00,000"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: do not use 60 for the 6. The question asks for its face value, not its place value.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "place value of 6 = 60: not needed",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So: read which value is asked for each digit, and then do the sum."
+   }
+  ]
+ },
+ "G4B_NUMBERS_011": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 9,317 we need two things: the place value of the 9 and the face value of the 3. Then we multiply them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "9,317: (place value of 9) × (face value of 3) = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "9317",
+       "highlight": [
+        "d0",
+        "d1"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "The 9 is in the thousands place. What is its place value?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "90,000",
+      "9,000"
+     ],
+     "answer": 2,
+     "ifNot": "Place value is the digit times the value of its seat. The 9 sits in the thousands place, so it is worth 9,000."
+    }
+   },
+   {
+    "say": "So its place value is 9,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "place value of 9 = 9,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Face value is just the digit itself. So the face value of 3 is 3, wherever it sits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "face value of 3 = 3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Product means multiply. 9 times 3 is 27, so 9,000 times 3 is 27,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4a",
+      "text": "9 × 3 = 27"
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "9,000 × 3 = 27,000"
+     },
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "27,000",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "27,000"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: do not use 300 for the 3. The question asks for its face value, not its place value.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "place value of 3 = 300: not needed",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So: read which value is asked for each digit, and then do the sum."
+   }
+  ]
+ },
+ "G4B_NUMBERS_012": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 4,86,025 we need two things: the place value of the 8 and the face value of the 2. Then we multiply them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "4,86,025: (place value of 8) × (face value of 2) = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "486025",
+       "highlight": [
+        "d1",
+        "d4"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "say": "The 8 is in the ten-thousands place. What is its place value?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "80,000",
+      "8",
+      "8,00,000"
+     ],
+     "answer": 0,
+     "ifNot": "Place value is the digit times the value of its seat. The 8 sits in the ten-thousands place, so it is worth 80,000."
+    }
+   },
+   {
+    "say": "So its place value is 80,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "place value of 8 = 80,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Face value is just the digit itself. So the face value of 2 is 2, wherever it sits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "face value of 2 = 2",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Product means multiply. 8 times 2 is 16, so 80,000 times 2 is 1,60,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4a",
+      "text": "8 × 2 = 16"
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "80,000 × 2 = 1,60,000"
+     },
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "1,60,000",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "1,60,000"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: do not use 20 for the 2. The question asks for its face value, not its place value.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "place value of 2 = 20: not needed",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So: read which value is asked for each digit, and then do the sum."
+   }
+  ]
+ },
+ "G4B_NUMBERS_013": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Here is 6,04,731. We swap the 0 and the 3, and then find the difference between the new number and the old one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "6,04,731: swap the 0 and the 3. Difference = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "604731",
+       "highlight": [
+        "d1",
+        "d4"
+       ],
+       "note": "Swap the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "After the swap, the 3 sits in the ten-thousands place and the 0 sits in the tens place. The new number is 6,34,701.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "old: 6,04,731      new: 6,34,701",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is bigger, the new one or the old one?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6,34,701",
+      "6,04,731"
+     ],
+     "answer": 0,
+     "ifNot": "Compare the ten-thousands digits. The bigger one there makes the bigger number."
+    }
+   },
+   {
+    "say": "Here is a quick way. Only two seats changed. The ten-thousands seat went from 0 up to 3, so the number gained 30,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "ten-thousands: 0 → 3    gain 30,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "But the tens seat went from 3 down to 0, so the number lost 30. That is the part people forget!",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "tens: 3 → 0    lose 30",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 30,000 minus 30, which is 29,970.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "30,000 − 30 = 29,970"
+     },
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "29,970",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "29,970"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by subtracting the whole numbers. 6,34,701 minus 6,04,731 is 29,970 as well.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "6,34,701 − 6,04,731 = 29,970"
+     }
+    ]
+   },
+   {
+    "say": "So when two digits swap, just look at the seats that changed: what was gained, and what was lost."
+   }
+  ]
+ },
+ "G4B_NUMBERS_014": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Here is 47,285. We swap the 7 and the 8, and then find the difference between the new number and the old one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "47,285: swap the 7 and the 8. Difference = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "47285",
+       "highlight": [
+        "d1",
+        "d3"
+       ],
+       "note": "Swap the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "After the swap, the 8 sits in the thousands place and the 7 sits in the tens place. The new number is 48,275.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "old: 47,285      new: 48,275",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is bigger, the new one or the old one?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "48,275",
+      "47,285"
+     ],
+     "answer": 0,
+     "ifNot": "Compare the thousands digits. The bigger one there makes the bigger number."
+    }
+   },
+   {
+    "say": "Here is a quick way. Only two seats changed. The thousands seat went from 7 up to 8, so the number gained 1,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "thousands: 7 → 8    gain 1,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "But the tens seat went from 8 down to 7, so the number lost 10. That is the part people forget!",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "tens: 8 → 7    lose 10",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 1,000 minus 10, which is 990.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "1,000 − 10 = 990"
+     },
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "990",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "990"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by subtracting the whole numbers. 48,275 minus 47,285 is 990 as well.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "48,275 − 47,285 = 990"
+     }
+    ]
+   },
+   {
+    "say": "So when two digits swap, just look at the seats that changed: what was gained, and what was lost."
+   }
+  ]
+ },
+ "G4B_NUMBERS_015": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Here is 83,176. We swap the 3 and the 7, and then find the difference between the new number and the old one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "83,176: swap the 3 and the 7. Difference = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "83176",
+       "highlight": [
+        "d1",
+        "d3"
+       ],
+       "note": "Swap the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "After the swap, the 7 sits in the thousands place and the 3 sits in the tens place. The new number is 87,136.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "old: 83,176      new: 87,136",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is bigger, the new one or the old one?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "83,176",
+      "87,136"
+     ],
+     "answer": 1,
+     "ifNot": "Compare the thousands digits. The bigger one there makes the bigger number."
+    }
+   },
+   {
+    "say": "Here is a quick way. Only two seats changed. The thousands seat went from 3 up to 7, so the number gained 4,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "thousands: 3 → 7    gain 4,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "But the tens seat went from 7 down to 3, so the number lost 40. That is the part people forget!",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "tens: 7 → 3    lose 40",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 4,000 minus 40, which is 3,960.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "4,000 − 40 = 3,960"
+     },
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "3,960",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "3,960"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by subtracting the whole numbers. 87,136 minus 83,176 is 3,960 as well.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "87,136 − 83,176 = 3,960"
+     }
+    ]
+   },
+   {
+    "say": "So when two digits swap, just look at the seats that changed: what was gained, and what was lost."
+   }
+  ]
+ },
+ "G4B_NUMBERS_016": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Here is 5,92,614. We swap the 9 and the 1, and then find the difference between the new number and the old one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "5,92,614: swap the 9 and the 1. Difference = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "592614",
+       "highlight": [
+        "d1",
+        "d4"
+       ],
+       "note": "Swap the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "After the swap, the 1 sits in the ten-thousands place and the 9 sits in the tens place. The new number is 5,12,694.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "old: 5,92,614      new: 5,12,694",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is bigger, the new one or the old one?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5,12,694",
+      "5,92,614"
+     ],
+     "answer": 1,
+     "ifNot": "Compare the ten-thousands digits. The bigger one there makes the bigger number."
+    }
+   },
+   {
+    "say": "Here is a quick way. Only two seats changed. The ten-thousands seat went from 9 down to 1, so the number lost 80,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "ten-thousands: 9 → 1    lose 80,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "But the tens seat went from 1 up to 9, so it gained back 80. That is the part people forget!",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "tens: 1 → 9    gain 80",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 80,000 minus 80, which is 79,920.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "80,000 − 80 = 79,920"
+     },
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "79,920",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "79,920"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by subtracting the whole numbers. 5,92,614 minus 5,12,694 is 79,920 as well.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "5,92,614 − 5,12,694 = 79,920"
+     }
+    ]
+   },
+   {
+    "say": "So when two digits swap, just look at the seats that changed: what was gained, and what was lost."
+   }
+  ]
+ },
+ "G4B_NUMBERS_017": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Here is 71,436. We swap the 1 and the 6, and then find the difference between the new number and the old one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "71,436: swap the 1 and the 6. Difference = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "71436",
+       "highlight": [
+        "d1",
+        "d4"
+       ],
+       "note": "Swap the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "After the swap, the 6 sits in the thousands place and the 1 sits in the ones place. The new number is 76,431.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "old: 71,436      new: 76,431",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is bigger, the new one or the old one?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "76,431",
+      "71,436"
+     ],
+     "answer": 0,
+     "ifNot": "Compare the thousands digits. The bigger one there makes the bigger number."
+    }
+   },
+   {
+    "say": "Here is a quick way. Only two seats changed. The thousands seat went from 1 up to 6, so the number gained 5,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "thousands: 1 → 6    gain 5,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "But the ones seat went from 6 down to 1, so the number lost 5. That is the part people forget!",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "ones: 6 → 1    lose 5",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 5,000 minus 5, which is 4,995.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "5,000 − 5 = 4,995"
+     },
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "4,995",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "4,995"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by subtracting the whole numbers. 76,431 minus 71,436 is 4,995 as well.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "76,431 − 71,436 = 4,995"
+     }
+    ]
+   },
+   {
+    "say": "So when two digits swap, just look at the seats that changed: what was gained, and what was lost."
+   }
+  ]
+ },
+ "G4B_NUMBERS_018": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Here is 3,08,529. We swap the 8 and the 2, and then find the difference between the new number and the old one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "3,08,529: swap the 8 and the 2. Difference = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "308529",
+       "highlight": [
+        "d2",
+        "d4"
+       ],
+       "note": "Swap the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "After the swap, the 2 sits in the thousands place and the 8 sits in the tens place. The new number is 3,02,589.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "old: 3,08,529      new: 3,02,589",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Which number is bigger, the new one or the old one?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3,02,589",
+      "3,08,529"
+     ],
+     "answer": 1,
+     "ifNot": "Compare the thousands digits. The bigger one there makes the bigger number."
+    }
+   },
+   {
+    "say": "Here is a quick way. Only two seats changed. The thousands seat went from 8 down to 2, so the number lost 6,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "thousands: 8 → 2    lose 6,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "But the tens seat went from 2 up to 8, so it gained back 60. That is the part people forget!",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "tens: 2 → 8    gain 60",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the difference is 6,000 minus 60, which is 5,940.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "6,000 − 60 = 5,940"
+     },
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "5,940",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "5,940"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by subtracting the whole numbers. 3,08,529 minus 3,02,589 is 5,940 as well.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "3,08,529 − 3,02,589 = 5,940"
+     }
+    ]
+   },
+   {
+    "say": "So when two digits swap, just look at the seats that changed: what was gained, and what was lost."
+   }
+  ]
+ },
+ "G4B_NUMBERS_019": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 53,835 we compare two digits, the 5 and the 5. How many times the value of one is the value of the other?",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "53,835: (5 in ten-thousands) is ? times (5 in ones)",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "53835",
+       "highlight": [
+        "d0",
+        "d4"
+       ],
+       "note": "Compare the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Start with the 5 in the ten-thousands place. What is it worth?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "5,00,000",
+      "5",
+      "50,000"
+     ],
+     "answer": 2,
+     "ifNot": "Count the seats from the right. This 5 sits in the ten-thousands place, so it is worth 50,000."
+    }
+   },
+   {
+    "say": "5 times 10,000 is 50,000. And the 5 is in the ones place, so it is worth 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "5 × 10,000 = 50,000"
+     },
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "5 × 1 = 5"
+     }
+    ]
+   },
+   {
+    "say": "How many times asks how many lots of 5 fit into 50,000. Which sum tells us?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "50,000 ÷ 5",
+      "50,000 − 5",
+      "50,000 × 5"
+     ],
+     "answer": 0,
+     "ifNot": "Taking away tells us how much more. How many times is a division."
+    }
+   },
+   {
+    "say": "5 times 10,000 is 50,000. So 50,000 divided by 5 is 10,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "50,000 ÷ 5 = 10,000"
+     }
+    ]
+   },
+   {
+    "say": "So the first value is 10,000 times the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "10,000",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "10,000"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 5 times 10,000 takes us back to 50,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "5 × 10,000 = 50,000"
+     }
+    ]
+   },
+   {
+    "say": "So the plan: find what each digit is worth, then divide the first by the second."
+   }
+  ]
+ },
+ "G4B_NUMBERS_020": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 7,27,814 we compare two digits, the 7 and the 7. How many times the value of one is the value of the other?",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "7,27,814: (7 in lakhs) is ? times (7 in thousands)",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "727814",
+       "highlight": [
+        "d0",
+        "d2"
+       ],
+       "note": "Compare the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Start with the 7 in the lakhs place. What is it worth?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7,00,000",
+      "70,00,000",
+      "7"
+     ],
+     "answer": 0,
+     "ifNot": "Count the seats from the right. This 7 sits in the lakhs place, so it is worth 7,00,000."
+    }
+   },
+   {
+    "say": "7 times 1,00,000 is 7,00,000. And the 7 is in the thousands place, so it is worth 7,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "7 × 1,00,000 = 7,00,000"
+     },
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "7 × 1,000 = 7,000"
+     }
+    ]
+   },
+   {
+    "say": "How many times asks how many lots of 7,000 fit into 7,00,000. Which sum tells us?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "7,00,000 ÷ 7,000",
+      "7,00,000 − 7,000",
+      "7,00,000 × 7,000"
+     ],
+     "answer": 0,
+     "ifNot": "Taking away tells us how much more. How many times is a division."
+    }
+   },
+   {
+    "say": "A neat trick: cross off the same number of zeros from both. That leaves 700 divided by 7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "7,00,000 ÷ 7,000 = 700 ÷ 7"
+     }
+    ]
+   },
+   {
+    "say": "7 times 100 is 700. So 700 divided by 7 is 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "700 ÷ 7 = 100"
+     }
+    ]
+   },
+   {
+    "say": "So the first value is 100 times the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "100",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "100"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 7,000 times 100 takes us back to 7,00,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "7,000 × 100 = 7,00,000"
+     }
+    ]
+   },
+   {
+    "say": "So the plan: find what each digit is worth, then divide the first by the second."
+   }
+  ]
+ },
+ "G4B_NUMBERS_021": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 64,294 we compare two digits, the 4 and the 4. How many times the value of one is the value of the other?",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "64,294: (4 in thousands) is ? times (4 in ones)",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "64294",
+       "highlight": [
+        "d1",
+        "d4"
+       ],
+       "note": "Compare the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Start with the 4 in the thousands place. What is it worth?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "40,000",
+      "4,000",
+      "4"
+     ],
+     "answer": 1,
+     "ifNot": "Count the seats from the right. This 4 sits in the thousands place, so it is worth 4,000."
+    }
+   },
+   {
+    "say": "4 times 1,000 is 4,000. And the 4 is in the ones place, so it is worth 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "4 × 1,000 = 4,000"
+     },
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "4 × 1 = 4"
+     }
+    ]
+   },
+   {
+    "say": "How many times asks how many lots of 4 fit into 4,000. Which sum tells us?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4,000 ÷ 4",
+      "4,000 − 4",
+      "4,000 × 4"
+     ],
+     "answer": 0,
+     "ifNot": "Taking away tells us how much more. How many times is a division."
+    }
+   },
+   {
+    "say": "4 times 1,000 is 4,000. So 4,000 divided by 4 is 1,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "4,000 ÷ 4 = 1,000"
+     }
+    ]
+   },
+   {
+    "say": "So the first value is 1,000 times the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "1,000",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "1,000"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 4 times 1,000 takes us back to 4,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "4 × 1,000 = 4,000"
+     }
+    ]
+   },
+   {
+    "say": "So the plan: find what each digit is worth, then divide the first by the second."
+   }
+  ]
+ },
+ "G4B_NUMBERS_022": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 36,815 we compare two digits, the 6 and the 5. How many times the value of one is the value of the other?",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "36,815: (value of 6) is ? times (value of 5)",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "36815",
+       "highlight": [
+        "d1",
+        "d4"
+       ],
+       "note": "Compare the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Start with the 6 in the thousands place. What is it worth?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "60,000",
+      "6,000",
+      "6"
+     ],
+     "answer": 1,
+     "ifNot": "Count the seats from the right. This 6 sits in the thousands place, so it is worth 6,000."
+    }
+   },
+   {
+    "say": "6 times 1,000 is 6,000. And the 5 is in the ones place, so it is worth 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "6 × 1,000 = 6,000"
+     },
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "5 × 1 = 5"
+     }
+    ]
+   },
+   {
+    "say": "How many times asks how many lots of 5 fit into 6,000. Which sum tells us?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6,000 − 5",
+      "6,000 × 5",
+      "6,000 ÷ 5"
+     ],
+     "answer": 2,
+     "ifNot": "Taking away tells us how much more. How many times is a division."
+    }
+   },
+   {
+    "say": "5 times 1,200 is 6,000. So 6,000 divided by 5 is 1,200.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "6,000 ÷ 5 = 1,200"
+     }
+    ]
+   },
+   {
+    "say": "So the first value is 1,200 times the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "1,200",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "1,200"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 5 times 1,200 takes us back to 6,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "5 × 1,200 = 6,000"
+     }
+    ]
+   },
+   {
+    "say": "So the plan: find what each digit is worth, then divide the first by the second."
+   }
+  ]
+ },
+ "G4B_NUMBERS_023": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 4,90,827 we compare two digits, the 9 and the 2. How many times the value of one is the value of the other?",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "4,90,827: (value of 9) is ? times (value of 2)",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "490827",
+       "highlight": [
+        "d1",
+        "d4"
+       ],
+       "note": "Compare the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Start with the 9 in the ten-thousands place. What is it worth?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "90,000",
+      "9,00,000",
+      "9"
+     ],
+     "answer": 0,
+     "ifNot": "Count the seats from the right. This 9 sits in the ten-thousands place, so it is worth 90,000."
+    }
+   },
+   {
+    "say": "9 times 10,000 is 90,000. And the 2 is in the tens place, so it is worth 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "9 × 10,000 = 90,000"
+     },
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "2 × 10 = 20"
+     }
+    ]
+   },
+   {
+    "say": "How many times asks how many lots of 20 fit into 90,000. Which sum tells us?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "90,000 − 20",
+      "90,000 ÷ 20",
+      "90,000 × 20"
+     ],
+     "answer": 1,
+     "ifNot": "Taking away tells us how much more. How many times is a division."
+    }
+   },
+   {
+    "say": "A neat trick: cross off the same number of zeros from both. That leaves 9,000 divided by 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "90,000 ÷ 20 = 9,000 ÷ 2"
+     }
+    ]
+   },
+   {
+    "say": "2 times 4,500 is 9,000. So 9,000 divided by 2 is 4,500.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "9,000 ÷ 2 = 4,500"
+     }
+    ]
+   },
+   {
+    "say": "So the first value is 4,500 times the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "4,500",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "4,500"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 20 times 4,500 takes us back to 90,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "20 × 4,500 = 90,000"
+     }
+    ]
+   },
+   {
+    "say": "So the plan: find what each digit is worth, then divide the first by the second."
+   }
+  ]
+ },
+ "G4B_NUMBERS_024": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "In 18,452 we compare two digits, the 8 and the 5. How many times the value of one is the value of the other?",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "18,452: (value of 8) is ? times (value of 5)",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "18452",
+       "highlight": [
+        "d1",
+        "d3"
+       ],
+       "note": "Compare the two marked digits"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Start with the 8 in the thousands place. What is it worth?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "80,000",
+      "8",
+      "8,000"
+     ],
+     "answer": 2,
+     "ifNot": "Count the seats from the right. This 8 sits in the thousands place, so it is worth 8,000."
+    }
+   },
+   {
+    "say": "8 times 1,000 is 8,000. And the 5 is in the tens place, so it is worth 50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "8 × 1,000 = 8,000"
+     },
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "5 × 10 = 50"
+     }
+    ]
+   },
+   {
+    "say": "How many times asks how many lots of 50 fit into 8,000. Which sum tells us?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8,000 ÷ 50",
+      "8,000 − 50",
+      "8,000 × 50"
+     ],
+     "answer": 0,
+     "ifNot": "Taking away tells us how much more. How many times is a division."
+    }
+   },
+   {
+    "say": "A neat trick: cross off the same number of zeros from both. That leaves 800 divided by 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "8,000 ÷ 50 = 800 ÷ 5"
+     }
+    ]
+   },
+   {
+    "say": "5 times 160 is 800. So 800 divided by 5 is 160.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "800 ÷ 5 = 160"
+     }
+    ]
+   },
+   {
+    "say": "So the first value is 160 times the second.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "160",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "160"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 50 times 160 takes us back to 8,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "50 × 160 = 8,000"
+     }
+    ]
+   },
+   {
+    "say": "So the plan: find what each digit is worth, then divide the first by the second."
+   }
+  ]
+ },
+ "G4B_NUMBERS_025": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We use 6, 1, 8, 3, 4, once each. We want the greatest 5-digit number, and it must be even.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 6, 1, 8, 3, 4: greatest 5-digit EVEN number = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "An even number must end in an even digit. Which of our digits are even?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6, 8 and 4",
+      "1 and 3",
+      "6 and 8"
+     ],
+     "answer": 0,
+     "ifNot": "The even digits here are 6, 8 and 4."
+    }
+   },
+   {
+    "say": "To keep the number as big as we can, the smaller one, 4, goes at the end, so the bigger ones stay up front.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "_   _   _   _   4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the first seat. Which digit goes there?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8",
+      "1",
+      "3"
+     ],
+     "answer": 0,
+     "ifNot": "The first seat is the highest place, so it takes the biggest digit we can use there, 8."
+    }
+   },
+   {
+    "say": "The other digits fill the seats in between, biggest first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "8   6   3   1   4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the number is 86,314.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "86,314",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l4",
+      "target": {
+       "text": "86,314"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "86314"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: 86,431 is the greatest number from these digits, but it breaks the rule. The rule comes first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "86,431: breaks the rule",
+      "label": true
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_026": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We use 7, 2, 5, 0, 9, once each. We want the greatest 5-digit number, and it must be odd.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 7, 2, 5, 0, 9: greatest 5-digit ODD number = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "An odd number must end in an odd digit. Which of our digits are odd?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2 and 0",
+      "7, 5 and 9",
+      "0 and 2"
+     ],
+     "answer": 1,
+     "ifNot": "The odd digits here are 7, 5 and 9."
+    }
+   },
+   {
+    "say": "To keep the number as big as we can, the smaller one, 5, goes at the end, so the bigger ones stay up front.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "_   _   _   _   5",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the first seat. Which digit goes there?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "0",
+      "2"
+     ],
+     "answer": 0,
+     "ifNot": "The first seat is the highest place, so it takes the biggest digit we can use there, 9."
+    }
+   },
+   {
+    "say": "The other digits fill the seats in between, biggest first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "9   7   2   0   5",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the number is 97,205.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "97,205",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l4",
+      "target": {
+       "text": "97,205"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "97205"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: 97,520 is the greatest number from these digits, but it breaks the rule. The rule comes first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "97,520: breaks the rule",
+      "label": true
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_027": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We use 4, 0, 7, 3, 1, once each. We want the smallest 5-digit number, and it must be even.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 4, 0, 7, 3, 1: smallest 5-digit EVEN number = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "An even number must end in an even digit. Which of our digits are even?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 and 0",
+      "7, 3 and 1",
+      "0 and 1"
+     ],
+     "answer": 0,
+     "ifNot": "The even digits here are 4 and 0."
+    }
+   },
+   {
+    "say": "To keep the number as small as we can, the bigger one, 4, goes at the end, so the smaller ones lead.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "_   _   _   _   4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the first seat. Which digit goes there?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0",
+      "3",
+      "1"
+     ],
+     "answer": 2,
+     "ifNot": "A number cannot start with 0. So the first seat takes the smallest of the other digits, 1."
+    }
+   },
+   {
+    "say": "The other digits fill the seats in between, smallest first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "1   0   3   7   4",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the number is 10,374.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "10,374",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l4",
+      "target": {
+       "text": "10,374"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "10374"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: 10,347 is the smallest number from these digits, but it breaks the rule. The rule comes first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "10,347: breaks the rule",
+      "label": true
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_028": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We use 8, 0, 5, 2, 6, once each. We want the smallest 5-digit number.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 8, 0, 5, 2, 6: smallest 5-digit number = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Let us set out 5 empty seats.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "_   _   _   _   _",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the first seat. Which digit goes there?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0",
+      "2",
+      "5"
+     ],
+     "answer": 1,
+     "ifNot": "A number cannot start with 0. So the first seat takes the smallest of the other digits, 2."
+    }
+   },
+   {
+    "say": "The other digits fill the seats in between, smallest first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "2   0   5   6   8",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the number is 20,568.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "20,568",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l4",
+      "target": {
+       "text": "20,568"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "20568"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: 20,586 also fits, but 20,568 is smaller.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "20,568 < 20,586"
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_029": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We use 3, 9, 0, 5, 6, once each. We want the smallest 5-digit number, with the 6 in the thousands place.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 3, 9, 0, 5, 6: smallest number, 6 in thousands",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "In a 5-digit number, the thousands place is seat number 2 from the left. So the 6 goes there first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "_   6   _   _   _",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the first seat. Which digit goes there?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0",
+      "3",
+      "5"
+     ],
+     "answer": 1,
+     "ifNot": "A number cannot start with 0. So the first seat takes the smallest of the other digits, 3."
+    }
+   },
+   {
+    "say": "The other digits fill the seats in between, smallest first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "3   6   0   5   9",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the number is 36,059.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "36,059",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l4",
+      "target": {
+       "text": "36,059"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "36059"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: 30,569 is the smallest number from these digits, but it breaks the rule. The rule comes first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "30,569: breaks the rule",
+      "label": true
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_030": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We use 5, 1, 7, 2, 8, 4, once each. We want the greatest 6-digit number, with the 2 in the ten-thousands place.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 5, 1, 7, 2, 8, 4: greatest number, 2 in ten-thousands",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "In a 6-digit number, the ten-thousands place is seat number 2 from the left. So the 2 goes there first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "_   2   _   _   _   _",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the first seat. Which digit goes there?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1",
+      "8",
+      "2"
+     ],
+     "answer": 1,
+     "ifNot": "The first seat is the highest place, so it takes the biggest digit we can use there, 8."
+    }
+   },
+   {
+    "say": "The other digits fill the seats in between, biggest first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "8   2   7   5   4   1",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So the number is 8,27,541.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "8,27,541",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l4",
+      "target": {
+       "text": "8,27,541"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "827541"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: 8,75,421 is the greatest number from these digits, but it breaks the rule. The rule comes first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "8,75,421: breaks the rule",
+      "label": true
+     }
+    ]
+   }
+  ]
+ },
+ "G4B_NUMBERS_031": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two numbers to build from 7, 0, 4, 9, each digit once. Then we find their difference.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 7, 0, 4, 9: greatest − smallest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "For the greatest, start with the biggest digit and step down. That makes 9,740.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "greatest: 9,740",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "For the smallest, the first digit must be 4, because a number cannot start with 0. What is the best digit for the second seat?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0",
+      "4",
+      "7"
+     ],
+     "answer": 0,
+     "ifNot": "0 cannot go first, but it is welcome in the second seat, and it is the smallest digit there is."
+    }
+   },
+   {
+    "say": "This is the key idea. Zero cannot lead, but it can sit right behind the 4. So the smallest is 4,079.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "smallest: 4,079",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now subtract. 9,740 minus 4,079 is 5,661.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "9,740 − 4,079 = 5,661"
+     }
+    ]
+   },
+   {
+    "say": "The difference is 5,661.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "5,661",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "5,661"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 5,661 plus 4,079 is 9,740.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "5,661 + 4,079 = 9,740"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 4,079 is one of the choices, but that is only the smallest number. The question wants the difference."
+   }
+  ]
+ },
+ "G4B_NUMBERS_032": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two numbers to build from 6, 0, 3, 8, 1, each digit once. Then we find their difference.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 6, 0, 3, 8, 1: greatest − smallest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "For the greatest, start with the biggest digit and step down. That makes 86,310.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "greatest: 86,310",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "For the smallest, the first digit must be 1, because a number cannot start with 0. What is the best digit for the second seat?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1",
+      "0",
+      "3"
+     ],
+     "answer": 1,
+     "ifNot": "0 cannot go first, but it is welcome in the second seat, and it is the smallest digit there is."
+    }
+   },
+   {
+    "say": "This is the key idea. Zero cannot lead, but it can sit right behind the 1. So the smallest is 10,368.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "smallest: 10,368",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now subtract. 86,310 minus 10,368 is 75,942.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "86,310 − 10,368 = 75,942"
+     }
+    ]
+   },
+   {
+    "say": "The difference is 75,942.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "75,942",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "75,942"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 75,942 plus 10,368 is 86,310.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "75,942 + 10,368 = 86,310"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 10,368 is one of the choices, but that is only the smallest number. The question wants the difference."
+   }
+  ]
+ },
+ "G4B_NUMBERS_033": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two numbers to build from 2, 9, 5, 7, each digit once. Then we find their difference.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 2, 9, 5, 7: greatest − smallest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "For the greatest, start with the biggest digit and step down. That makes 9,752.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "greatest: 9,752",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "For the smallest, which digit goes first?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "5",
+      "2"
+     ],
+     "answer": 2,
+     "ifNot": "The smallest number starts with the smallest digit, 2."
+    }
+   },
+   {
+    "say": "Start with the smallest digit and step up. So the smallest is 2,579.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "smallest: 2,579",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now subtract. 9,752 minus 2,579 is 7,173.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "9,752 − 2,579 = 7,173"
+     }
+    ]
+   },
+   {
+    "say": "The difference is 7,173.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "7,173",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "7,173"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 7,173 plus 2,579 is 9,752.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "7,173 + 2,579 = 9,752"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 2,579 is one of the choices, but that is only the smallest number. The question wants the difference."
+   }
+  ]
+ },
+ "G4B_NUMBERS_034": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two numbers to build from 4, 0, 8, 2, 6, each digit once. Then we find their sum.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 4, 0, 8, 2, 6: greatest + smallest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "For the greatest, start with the biggest digit and step down. That makes 86,420.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "greatest: 86,420",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "For the smallest, the first digit must be 2, because a number cannot start with 0. What is the best digit for the second seat?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "2",
+      "4",
+      "0"
+     ],
+     "answer": 2,
+     "ifNot": "0 cannot go first, but it is welcome in the second seat, and it is the smallest digit there is."
+    }
+   },
+   {
+    "say": "This is the key idea. Zero cannot lead, but it can sit right behind the 2. So the smallest is 20,468.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "smallest: 20,468",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now add. 86,420 plus 20,468 is 1,06,888.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "86,420 + 20,468 = 1,06,888"
+     }
+    ]
+   },
+   {
+    "say": "The sum is 1,06,888.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "1,06,888",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "1,06,888"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by taking back: 1,06,888 minus 20,468 is 86,420.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "1,06,888 − 20,468 = 86,420"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 20,468 is one of the choices, but that is only the smallest number. The question wants the sum."
+   }
+  ]
+ },
+ "G4B_NUMBERS_035": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two numbers to build from 3, 5, 0, 1, each digit once. Then we find their difference.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 3, 5, 0, 1: greatest − smallest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "For the greatest, start with the biggest digit and step down. That makes 5,310.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "greatest: 5,310",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "For the smallest, the first digit must be 1, because a number cannot start with 0. What is the best digit for the second seat?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "1",
+      "0",
+      "3"
+     ],
+     "answer": 1,
+     "ifNot": "0 cannot go first, but it is welcome in the second seat, and it is the smallest digit there is."
+    }
+   },
+   {
+    "say": "This is the key idea. Zero cannot lead, but it can sit right behind the 1. So the smallest is 1,035.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "smallest: 1,035",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now subtract. 5,310 minus 1,035 is 4,275.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "5,310 − 1,035 = 4,275"
+     }
+    ]
+   },
+   {
+    "say": "The difference is 4,275.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "4,275",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "4,275"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 4,275 plus 1,035 is 5,310.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "4,275 + 1,035 = 5,310"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 1,035 is one of the choices, but that is only the smallest number. The question wants the difference."
+   }
+  ]
+ },
+ "G4B_NUMBERS_036": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two numbers to build from 9, 4, 0, 6, 5, each digit once. Then we find their difference.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Digits 9, 4, 0, 6, 5: greatest − smallest = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "For the greatest, start with the biggest digit and step down. That makes 96,540.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "greatest: 96,540",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "For the smallest, the first digit must be 4, because a number cannot start with 0. What is the best digit for the second seat?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0",
+      "4",
+      "5"
+     ],
+     "answer": 0,
+     "ifNot": "0 cannot go first, but it is welcome in the second seat, and it is the smallest digit there is."
+    }
+   },
+   {
+    "say": "This is the key idea. Zero cannot lead, but it can sit right behind the 4. So the smallest is 40,569.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "smallest: 40,569",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now subtract. 96,540 minus 40,569 is 55,971.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "96,540 − 40,569 = 55,971"
+     }
+    ]
+   },
+   {
+    "say": "The difference is 55,971.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "55,971",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "55,971"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by adding back: 55,971 plus 40,569 is 96,540.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "55,971 + 40,569 = 96,540"
+     }
+    ]
+   },
+   {
+    "say": "Careful: 40,569 is one of the choices, but that is only the smallest number. The question wants the difference."
+   }
+  ]
+ },
+ "G4B_NUMBERS_037": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are building a 5-digit number from clues. Let us set out 5 empty seats first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "5-digit number from the clues = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "TTh   Th   H   T   O",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "One clue talks about the greatest place. In a 5-digit number, which seat is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "ten-thousands",
+      "ones",
+      "thousands"
+     ],
+     "answer": 0,
+     "ifNot": "The greatest place is the seat furthest to the left. In a 5-digit number that is the ten-thousands place."
+    }
+   },
+   {
+    "say": "So the 8 goes in the ten-thousands seat. The least place is the ones, so the 7 goes at the far right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "8   _   _   _   7",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the other clues: 3 in the hundreds, 0 in the tens, 4 in the thousands. Read the seats from left to right: the number is 84,307.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "8   4   3   0   7",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "84,307",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l7",
+      "target": {
+       "text": "84,307"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "84307"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: the clues were not given in order. Always match each digit to its own seat."
+   },
+   {
+    "say": "Check with the clues: every digit sits in the seat its clue names. Every clue fits."
+   }
+  ]
+ },
+ "G4B_NUMBERS_038": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are building a 5-digit number from clues. Let us set out 5 empty seats first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "5-digit number from the clues = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "TTh   Th   H   T   O",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "One clue talks about the greatest place. In a 5-digit number, which seat is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "ten-thousands",
+      "ones",
+      "thousands"
+     ],
+     "answer": 0,
+     "ifNot": "The greatest place is the seat furthest to the left. In a 5-digit number that is the ten-thousands place."
+    }
+   },
+   {
+    "say": "So the 6 goes in the ten-thousands seat. The least place is the ones, so the 8 goes at the far right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "6   _   _   _   8",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the other clues: 5 in the tens, 2 in the thousands, 9 in the hundreds. Read the seats from left to right: the number is 62,958.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "6   2   9   5   8",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "62,958",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l7",
+      "target": {
+       "text": "62,958"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "62958"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: the clues were not given in order. Always match each digit to its own seat."
+   },
+   {
+    "say": "Check with the clues: every digit sits in the seat its clue names. Every clue fits."
+   }
+  ]
+ },
+ "G4B_NUMBERS_039": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are building a 6-digit number from clues. Let us set out 6 empty seats first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "6-digit number from the clues = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "L   TTh   Th   H   T   O",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "One clue talks about the greatest place. In a 6-digit number, which seat is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "ones",
+      "lakhs",
+      "ten-thousands"
+     ],
+     "answer": 1,
+     "ifNot": "The greatest place is the seat furthest to the left. In a 6-digit number that is the lakhs place."
+    }
+   },
+   {
+    "say": "So the 7 goes in the lakhs seat. The least place is the ones, so the 2 goes at the far right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "7   _   _   _   _   2",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the other clues: 0 in the thousands, 4 in the hundreds, 3 in the ten-thousands, 6 in the tens. Read the seats from left to right: the number is 7,30,462.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "7   3   0   4   6   2",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "7,30,462",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l7",
+      "target": {
+       "text": "7,30,462"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "730462"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: the clues were not given in order. Always match each digit to its own seat."
+   },
+   {
+    "say": "Check with the clues: every digit sits in the seat its clue names. Every clue fits."
+   }
+  ]
+ },
+ "G4B_NUMBERS_040": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are building a 5-digit number from clues. Let us set out 5 empty seats first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "5-digit number from the clues = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "TTh   Th   H   T   O",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "One clue talks about the greatest place. In a 5-digit number, which seat is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "ones",
+      "thousands",
+      "ten-thousands"
+     ],
+     "answer": 2,
+     "ifNot": "The greatest place is the seat furthest to the left. In a 5-digit number that is the ten-thousands place."
+    }
+   },
+   {
+    "say": "So the 5 goes in the ten-thousands seat. The least place is the ones, so the 3 goes at the far right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "5   _   _   _   3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the other clues: 1 in the hundreds, 9 in the thousands.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "5   9   1   _   3",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The last clue: the tens digit is 5 more than the ones digit. 3 plus 5 is 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "3 + 5 = 8"
+     }
+    ]
+   },
+   {
+    "say": "Every seat is filled. Read the seats from left to right: the number is 59,183.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "5   9   1   8   3",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "59,183",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l7",
+      "target": {
+       "text": "59,183"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "59183"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: the clues were not given in order. Always match each digit to its own seat."
+   },
+   {
+    "say": "Check with the clues: every digit sits in the seat its clue names. Every clue fits."
+   }
+  ]
+ },
+ "G4B_NUMBERS_041": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We are building a 5-digit number from clues. Let us set out 5 empty seats first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "5-digit number from the clues = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "TTh   Th   H   T   O",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "One clue talks about the greatest place. In a 5-digit number, which seat is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "ten-thousands",
+      "ones",
+      "thousands"
+     ],
+     "answer": 0,
+     "ifNot": "The greatest place is the seat furthest to the left. In a 5-digit number that is the ten-thousands place."
+    }
+   },
+   {
+    "say": "So the 4 goes in the ten-thousands seat. The least place is the ones, so the 6 goes at the far right.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "4   _   _   _   6",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the other clues: 1 in the thousands, 7 in the hundreds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "4   1   7   _   6",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The last clue: the tens digit is 3 more than the ones digit. 6 plus 3 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "6 + 3 = 9"
+     }
+    ]
+   },
+   {
+    "say": "Every seat is filled. Read the seats from left to right: the number is 41,796.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "4   1   7   9   6",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "l7",
+      "text": "41,796",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l7",
+      "target": {
+       "text": "41,796"
+      },
+      "shape": "circle"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "41796"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Careful: the clues were not given in order. Always match each digit to its own seat."
+   },
+   {
+    "say": "Check with the clues: every digit sits in the seat its clue names. Every clue fits."
+   }
+  ]
+ },
+ "G4B_NUMBERS_042": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two jobs here. First find the greatest of these numbers. Then find the place value of the 5 in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Greatest of 48,153, 48,531, 45,813, 41,538",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "Place value of its 5 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "All of them have 5 digits, so compare the first digits. The biggest first digit is 4.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "48,153"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "48,531"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "45,813"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "41,538"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Which of these is the greatest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "48,153",
+      "48,531",
+      "45,813"
+     ],
+     "answer": 1,
+     "ifNot": "They start the same, so look at the next digit, and the next, until one is different."
+    }
+   },
+   {
+    "say": "So 48,531 is the greatest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "48,531 > 48,153"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "48531",
+       "highlight": [
+        "d2"
+       ],
+       "note": "Where does the 5 sit?"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now find its 5. It is in the hundreds place. So its place value is 5 times 100, which is 500.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "5 × 100 = 500"
+     },
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "500",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "500"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: the 5 sits in a different seat in 41,538. That is why we choose the number first."
+   },
+   {
+    "say": "So: first choose the number, then find the seat, then multiply."
+   }
+  ]
+ },
+ "G4B_NUMBERS_043": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two jobs here. First find the smallest of these numbers. Then find the place value of the 6 in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Smallest of 73,624, 73,462, 76,342, 72,346",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "Place value of its 6 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "All of them have 5 digits, so compare the first digits. The smallest first digit is 7.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "73,624"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "73,462"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "76,342"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "72,346"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Which of these is the smallest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "72,346",
+      "73,624",
+      "73,462"
+     ],
+     "answer": 0,
+     "ifNot": "They start the same, so look at the next digit, and the next, until one is different."
+    }
+   },
+   {
+    "say": "So 72,346 is the smallest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "72,346 < 73,462"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "72346",
+       "highlight": [
+        "d4"
+       ],
+       "note": "Where does the 6 sit?"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now find its 6. It is in the ones place. So its place value is 6 times 1, which is 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "6 × 1 = 6"
+     },
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "6",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "6"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: the 6 sits in a different seat in 76,342. That is why we choose the number first."
+   },
+   {
+    "say": "So: first choose the number, then find the seat, then multiply."
+   }
+  ]
+ },
+ "G4B_NUMBERS_044": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two jobs here. First find the greatest of these numbers. Then find the place value of the 7 in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Greatest of 29,075, 29,750, 27,905, 20,579",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "Place value of its 7 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "All of them have 5 digits, so compare the first digits. The biggest first digit is 2.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "29,075"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "29,750"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "27,905"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "20,579"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Which of these is the greatest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "29,750",
+      "29,075",
+      "27,905"
+     ],
+     "answer": 0,
+     "ifNot": "They start the same, so look at the next digit, and the next, until one is different."
+    }
+   },
+   {
+    "say": "So 29,750 is the greatest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "29,750 > 29,075"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "29750",
+       "highlight": [
+        "d2"
+       ],
+       "note": "Where does the 7 sit?"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now find its 7. It is in the hundreds place. So its place value is 7 times 100, which is 700.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "7 × 100 = 700"
+     },
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "700",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "700"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: the 7 sits in a different seat in 20,579. That is why we choose the number first."
+   },
+   {
+    "say": "So: first choose the number, then find the seat, then multiply."
+   }
+  ]
+ },
+ "G4B_NUMBERS_045": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two jobs here. First find the greatest of these numbers. Then find the place value of the 3 in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Greatest of 6,15,432, 6,51,342, 6,53,142, 6,13,524",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "Place value of its 3 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "All of them have 6 digits, so compare the first digits. The biggest first digit is 6.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "6,15,432"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "6,51,342"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "6,53,142"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "6,13,524"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Which of these is the greatest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6,53,142",
+      "6,15,432",
+      "6,51,342"
+     ],
+     "answer": 0,
+     "ifNot": "They start the same, so look at the next digit, and the next, until one is different."
+    }
+   },
+   {
+    "say": "So 6,53,142 is the greatest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "6,53,142 > 6,51,342"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "653142",
+       "highlight": [
+        "d2"
+       ],
+       "note": "Where does the 3 sit?"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now find its 3. It is in the thousands place. So its place value is 3 times 1,000, which is 3,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "3 × 1,000 = 3,000"
+     },
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "3,000",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "3,000"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: the 3 sits in a different seat in 6,13,524. That is why we choose the number first."
+   },
+   {
+    "say": "So: first choose the number, then find the seat, then multiply."
+   }
+  ]
+ },
+ "G4B_NUMBERS_046": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two jobs here. First find the smallest of these numbers. Then find the place value of the 2 in it.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Smallest of 84,219, 82,914, 84,912, 89,124",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "Place value of its 2 = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "All of them have 5 digits, so compare the first digits. The smallest first digit is 8.",
+    "board": [
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "84,219"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "82,914"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "84,912"
+      },
+      "shape": "underline"
+     },
+     {
+      "op": "mark",
+      "line": "l1",
+      "target": {
+       "text": "89,124"
+      },
+      "shape": "underline"
+     }
+    ]
+   },
+   {
+    "say": "Which of these is the smallest?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "84,219",
+      "82,914",
+      "84,912"
+     ],
+     "answer": 1,
+     "ifNot": "They start the same, so look at the next digit, and the next, until one is different."
+    }
+   },
+   {
+    "say": "So 82,914 is the smallest.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "82,914 < 84,219"
+     },
+     {
+      "op": "figure",
+      "id": "f1",
+      "spec": {
+       "kind": "placeChart",
+       "number": "82914",
+       "highlight": [
+        "d1"
+       ],
+       "note": "Where does the 2 sit?"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Now find its 2. It is in the thousands place. So its place value is 2 times 1,000, which is 2,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "2 × 1,000 = 2,000"
+     },
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "2,000",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l5",
+      "target": {
+       "text": "2,000"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Careful: the 2 sits in a different seat in 89,124. That is why we choose the number first."
+   },
+   {
+    "say": "So: first choose the number, then find the seat, then multiply."
+   }
+  ]
+ },
+ "G4B_NUMBERS_047": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We need to write this number name in figures. Let us take it one piece at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Six lakh four thousand fifty = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Six lakh is 6,00,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "six lakh = 6,00,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Four thousand is 4,000. And fifty is 50.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "four thousand = 4,000",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "fifty = 50",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now add the three pieces together.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "6,00,000 + 4,000 + 50 = 6,04,050"
+     }
+    ]
+   },
+   {
+    "say": "Look at the thousands. They have 2 seats, but there are only 4 thousands. What goes in those 2 seats?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 and then 0",
+      "4 and then 4",
+      "0 and then 4"
+     ],
+     "answer": 2,
+     "ifNot": "The thousands digit goes in the thousands seat. The ten-thousands seat is empty, so it gets a 0 to hold the place."
+    }
+   },
+   {
+    "say": "So the number is 6,04,050. Without the commas, that is 604050.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "6,04,050",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "6,04,050"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: it has 6 digits, just as a lakh number should."
+   }
+  ]
+ },
+ "G4B_NUMBERS_048": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We need to write this number name in figures. Let us take it one piece at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Nine lakh eight thousand seventy = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Nine lakh is 9,00,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "nine lakh = 9,00,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Eight thousand is 8,000. And seventy is 70.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "eight thousand = 8,000",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "seventy = 70",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now add the three pieces together.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "9,00,000 + 8,000 + 70 = 9,08,070"
+     }
+    ]
+   },
+   {
+    "say": "Look at the thousands. They have 2 seats, but there are only 8 thousands. What goes in those 2 seats?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "8 and then 0",
+      "8 and then 8",
+      "0 and then 8"
+     ],
+     "answer": 2,
+     "ifNot": "The thousands digit goes in the thousands seat. The ten-thousands seat is empty, so it gets a 0 to hold the place."
+    }
+   },
+   {
+    "say": "So the number is 9,08,070. Without the commas, that is 908070.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "9,08,070",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "9,08,070"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: it has 6 digits, just as a lakh number should."
+   }
+  ]
+ },
+ "G4B_NUMBERS_049": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We need to write this number name in figures. Let us take it one piece at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Twelve lakh seven thousand nine = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Twelve lakh is 12,00,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "twelve lakh = 12,00,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Seven thousand is 7,000. And nine is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "seven thousand = 7,000",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "nine = 9",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now add the three pieces together.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "12,00,000 + 7,000 + 9 = 12,07,009"
+     }
+    ]
+   },
+   {
+    "say": "Look at the thousands. They have 2 seats, but there are only 7 thousands. What goes in those 2 seats?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "0 and then 7",
+      "7 and then 0",
+      "7 and then 7"
+     ],
+     "answer": 0,
+     "ifNot": "The thousands digit goes in the thousands seat. The ten-thousands seat is empty, so it gets a 0 to hold the place."
+    }
+   },
+   {
+    "say": "So the number is 12,07,009. Without the commas, that is 1207009.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "12,07,009",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "12,07,009"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: it has 7 digits, just as a lakh number should."
+   }
+  ]
+ },
+ "G4B_NUMBERS_050": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We need to write this number name in figures. Let us take it one piece at a time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l1",
+      "text": "Three lakh fifty thousand sixteen = ?",
+      "label": true,
+      "tone": "given"
+     }
+    ]
+   },
+   {
+    "say": "Three lakh is 3,00,000.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l2",
+      "text": "three lakh = 3,00,000",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Fifty thousand is 50,000. And sixteen is 16.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l3",
+      "text": "fifty thousand = 50,000",
+      "label": true
+     },
+     {
+      "op": "write",
+      "id": "l4",
+      "text": "sixteen = 16",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now add the three pieces together.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l5",
+      "text": "3,00,000 + 50,000 + 16 = 3,50,016"
+     }
+    ]
+   },
+   {
+    "say": "Look at the last group, sixteen. It needs 3 seats. How many digits does 16 have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "1",
+      "2"
+     ],
+     "answer": 2,
+     "ifNot": "Count the digits of 16. If there are fewer than 3, zeros hold the empty seats."
+    }
+   },
+   {
+    "say": "So the number is 3,50,016. Without the commas, that is 350016.",
+    "board": [
+     {
+      "op": "write",
+      "id": "l6",
+      "text": "3,50,016",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "l6",
+      "target": {
+       "text": "3,50,016"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: it has 6 digits, just as a lakh number should."
+   }
+  ]
+ }
+}

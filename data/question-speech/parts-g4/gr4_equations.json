@@ -1211,6 +1211,766 @@
    "The snail first reaches the top on the 8th day."
   ]
  },
+ "G4_C_EQUATIONS_001": {
+  "q": "Find the value of x: 4 x plus 14 equals 42",
+  "options": [
+   "7",
+   "14",
+   "28",
+   "8"
+  ],
+  "hints": [
+   "Work backwards. Undo the plus 14 first, then undo the times 4.",
+   "Take away 14 on both sides, so that only 4 x is left on the left.",
+   "A similar one: 4 x plus 6 equals 26 gives 4 x equals 20, so x equals 5."
+  ],
+  "steps": [
+   "Take away 14 on both sides: 4 x equals 42 minus 14 equals 28.",
+   "Divide both sides by 4: x equals 28 divided by 4 equals 7.",
+   "Check: 4 times 7 plus 14 equals 42. So x equals 7."
+  ]
+ },
+ "G4_C_EQUATIONS_002": {
+  "q": "Find the value of y: 2 y plus 29 equals 49",
+  "options": [
+   "39",
+   "20",
+   "11",
+   "10"
+  ],
+  "hints": [
+   "Work backwards. Undo the plus 29 first, then undo the times 2.",
+   "Take away 29 on both sides, so that only 2 y is left on the left.",
+   "A similar one: 4 y plus 6 equals 26 gives 4 y equals 20, so y equals 5."
+  ],
+  "steps": [
+   "Take away 29 on both sides: 2 y equals 49 minus 29 equals 20.",
+   "Divide both sides by 2: y equals 20 divided by 2 equals 10.",
+   "Check: 2 times 10 plus 29 equals 49. So y equals 10."
+  ]
+ },
+ "G4_C_EQUATIONS_003": {
+  "q": "Solve: 4 a minus 39 equals 37. What is a?",
+  "options": [
+   "76",
+   "20",
+   "19",
+   "21"
+  ],
+  "hints": [
+   "Work backwards. Undo the minus 39 first, then undo the times 4.",
+   "Add 39 on both sides, so that only 4 a is left on the left.",
+   "A similar one: 4 a minus 6 equals 26 gives 4 a equals 32, so a equals 8."
+  ],
+  "steps": [
+   "Add 39 on both sides: 4 a equals 37 plus 39 equals 76.",
+   "Divide both sides by 4: a equals 76 divided by 4 equals 19.",
+   "Check: 4 times 19 minus 39 equals 37. So a equals 19."
+  ]
+ },
+ "G4_C_EQUATIONS_004": {
+  "q": "Solve: 3 p minus 6 equals 30. What is p?",
+  "options": [
+   "8",
+   "12",
+   "36",
+   "13"
+  ],
+  "hints": [
+   "Work backwards. Undo the minus 6 first, then undo the times 3.",
+   "Add 6 on both sides, so that only 3 p is left on the left.",
+   "A similar one: 4 p minus 6 equals 26 gives 4 p equals 32, so p equals 8."
+  ],
+  "steps": [
+   "Add 6 on both sides: 3 p equals 30 plus 6 equals 36.",
+   "Divide both sides by 3: p equals 36 divided by 3 equals 12.",
+   "Check: 3 times 12 minus 6 equals 30. So p equals 12."
+  ]
+ },
+ "G4_C_EQUATIONS_005": {
+  "q": "Solve: 4 n minus 32 equals 28. What is n?",
+  "options": [
+   "60",
+   "16",
+   "17",
+   "15"
+  ],
+  "hints": [
+   "Work backwards. Undo the minus 32 first, then undo the times 4.",
+   "Add 32 on both sides, so that only 4 n is left on the left.",
+   "A similar one: 4 n minus 6 equals 26 gives 4 n equals 32, so n equals 8."
+  ],
+  "steps": [
+   "Add 32 on both sides: 4 n equals 28 plus 32 equals 60.",
+   "Divide both sides by 4: n equals 60 divided by 4 equals 15.",
+   "Check: 4 times 15 minus 32 equals 28. So n equals 15."
+  ]
+ },
+ "G4_C_EQUATIONS_006": {
+  "q": "Find the value of b: 5 b plus 7 equals 52",
+  "options": [
+   "45",
+   "9",
+   "10",
+   "11"
+  ],
+  "hints": [
+   "Work backwards. Undo the plus 7 first, then undo the times 5.",
+   "Take away 7 on both sides, so that only 5 b is left on the left.",
+   "A similar one: 4 b plus 6 equals 26 gives 4 b equals 20, so b equals 5."
+  ],
+  "steps": [
+   "Take away 7 on both sides: 5 b equals 52 minus 7 equals 45.",
+   "Divide both sides by 5: b equals 45 divided by 5 equals 9.",
+   "Check: 5 times 9 plus 7 equals 52. So b equals 9."
+  ]
+ },
+ "G4_C_EQUATIONS_007": {
+  "q": "Find the value of p in the equation 11 p minus 25 equals 3 p plus 39",
+  "options": [
+   "8",
+   "64",
+   "9",
+   "11"
+  ],
+  "hints": [
+   "There is p on both sides. First take 3 p away from both sides, so the letter is on one side only.",
+   "11 p take away 3 p leaves 8 p. Then clear the 25.",
+   "A similar one: 5 p plus 2 equals 3 p plus 12. Take 3 p from both sides: 2 p plus 2 equals 12, so 2 p equals 10 and p equals 5."
+  ],
+  "steps": [
+   "Take 3 p from both sides: 8 p minus 25 equals 39.",
+   "Add 25 on both sides: 8 p equals 64.",
+   "Divide by 8: p equals 8. Check: 11 times 8 minus 25 equals 63 and 3 times 8 plus 39 equals 63."
+  ]
+ },
+ "G4_C_EQUATIONS_008": {
+  "q": "Solve for n: 13 n minus 53 equals 5 n plus 19",
+  "options": [
+   "4",
+   "72",
+   "9",
+   "10"
+  ],
+  "hints": [
+   "There is n on both sides. First take 5 n away from both sides, so the letter is on one side only.",
+   "13 n take away 5 n leaves 8 n. Then clear the 53.",
+   "A similar one: 5 n plus 2 equals 3 n plus 12. Take 3 n from both sides: 2 n plus 2 equals 12, so 2 n equals 10 and n equals 5."
+  ],
+  "steps": [
+   "Take 5 n from both sides: 8 n minus 53 equals 19.",
+   "Add 53 on both sides: 8 n equals 72.",
+   "Divide by 8: n equals 9. Check: 13 times 9 minus 53 equals 64 and 5 times 9 plus 19 equals 64."
+  ]
+ },
+ "G4_C_EQUATIONS_009": {
+  "q": "Find the value of b in the equation 12 b plus 15 equals 6 b plus 33",
+  "options": [
+   "8",
+   "1",
+   "3",
+   "18"
+  ],
+  "hints": [
+   "There is b on both sides. First take 6 b away from both sides, so the letter is on one side only.",
+   "12 b take away 6 b leaves 6 b. Then clear the 15.",
+   "A similar one: 5 b plus 2 equals 3 b plus 12. Take 3 b from both sides: 2 b plus 2 equals 12, so 2 b equals 10 and b equals 5."
+  ],
+  "steps": [
+   "Take 6 b from both sides: 6 b plus 15 equals 33.",
+   "Take away 15 on both sides: 6 b equals 18.",
+   "Divide by 6: b equals 3. Check: 12 times 3 plus 15 equals 51 and 6 times 3 plus 33 equals 51."
+  ]
+ },
+ "G4_C_EQUATIONS_010": {
+  "q": "Find the value of t in the equation 7 t minus 44 equals 3 t plus 12",
+  "options": [
+   "14",
+   "56",
+   "15",
+   "17"
+  ],
+  "hints": [
+   "There is t on both sides. First take 3 t away from both sides, so the letter is on one side only.",
+   "7 t take away 3 t leaves 4 t. Then clear the 44.",
+   "A similar one: 5 t plus 2 equals 3 t plus 12. Take 3 t from both sides: 2 t plus 2 equals 12, so 2 t equals 10 and t equals 5."
+  ],
+  "steps": [
+   "Take 3 t from both sides: 4 t minus 44 equals 12.",
+   "Add 44 on both sides: 4 t equals 56.",
+   "Divide by 4: t equals 14. Check: 7 times 14 minus 44 equals 54 and 3 times 14 plus 12 equals 54."
+  ]
+ },
+ "G4_C_EQUATIONS_011": {
+  "q": "Find the value of k in the equation 11 k minus 48 equals 7 k plus 12",
+  "options": [
+   "60",
+   "16",
+   "18",
+   "15"
+  ],
+  "hints": [
+   "There is k on both sides. First take 7 k away from both sides, so the letter is on one side only.",
+   "11 k take away 7 k leaves 4 k. Then clear the 48.",
+   "A similar one: 5 k plus 2 equals 3 k plus 12. Take 3 k from both sides: 2 k plus 2 equals 12, so 2 k equals 10 and k equals 5."
+  ],
+  "steps": [
+   "Take 7 k from both sides: 4 k minus 48 equals 12.",
+   "Add 48 on both sides: 4 k equals 60.",
+   "Divide by 4: k equals 15. Check: 11 times 15 minus 48 equals 117 and 7 times 15 plus 12 equals 117."
+  ]
+ },
+ "G4_C_EQUATIONS_012": {
+  "q": "Solve for x: 7 x plus 4 equals 3 x plus 48",
+  "options": [
+   "13",
+   "11",
+   "44",
+   "12"
+  ],
+  "hints": [
+   "There is x on both sides. First take 3 x away from both sides, so the letter is on one side only.",
+   "7 x take away 3 x leaves 4 x. Then clear the 4.",
+   "A similar one: 5 x plus 2 equals 3 x plus 12. Take 3 x from both sides: 2 x plus 2 equals 12, so 2 x equals 10 and x equals 5."
+  ],
+  "steps": [
+   "Take 3 x from both sides: 4 x plus 4 equals 48.",
+   "Take away 4 on both sides: 4 x equals 44.",
+   "Divide by 4: x equals 11. Check: 7 times 11 plus 4 equals 81 and 3 times 11 plus 48 equals 81."
+  ]
+ },
+ "G4_C_EQUATIONS_013": {
+  "q": "Solve for y: 9 y minus 23 equals 3 y plus 43",
+  "options": [
+   "11",
+   "66",
+   "12",
+   "14"
+  ],
+  "hints": [
+   "There is y on both sides. First take 3 y away from both sides, so the letter is on one side only.",
+   "9 y take away 3 y leaves 6 y. Then clear the 23.",
+   "A similar one: 5 y plus 2 equals 3 y plus 12. Take 3 y from both sides: 2 y plus 2 equals 12, so 2 y equals 10 and y equals 5."
+  ],
+  "steps": [
+   "Take 3 y from both sides: 6 y minus 23 equals 43.",
+   "Add 23 on both sides: 6 y equals 66.",
+   "Divide by 6: y equals 11. Check: 9 times 11 minus 23 equals 76 and 3 times 11 plus 43 equals 76."
+  ]
+ },
+ "G4_C_EQUATIONS_014": {
+  "q": "Solve the equation 3 b plus 4 equals b plus 22. What is the value of b?",
+  "options": [
+   "9",
+   "10",
+   "6",
+   "5"
+  ],
+  "hints": [
+   "Open the bracket first: 3 times everything inside it.",
+   "3 times b is 3 b, and 3 times 4 is 12. Then take b away from both sides.",
+   "A similar one: 3 b plus 2 equals b plus 14 opens to 3 b plus 6 equals b plus 14, so 2 b equals 8 and b equals 4."
+  ],
+  "steps": [
+   "Open the bracket: 3 b plus 12 equals b plus 22.",
+   "Take b from both sides and take away 12 is to 2 b equals 10.",
+   "So b equals 5. Check: 3 times 9 equals 27 and 1 times 5 plus 22 equals 27."
+  ]
+ },
+ "G4_C_EQUATIONS_015": {
+  "q": "Solve the equation 2 t plus 5 equals t plus 22. What is the value of t?",
+  "options": [
+   "17",
+   "12",
+   "14",
+   "13"
+  ],
+  "hints": [
+   "Open the bracket first: 2 times everything inside it.",
+   "2 times t is 2 t, and 2 times 5 is 10. Then take t away from both sides.",
+   "A similar one: 3 t plus 2 equals t plus 14 opens to 3 t plus 6 equals t plus 14, so 2 t equals 8 and t equals 4."
+  ],
+  "steps": [
+   "Open the bracket: 2 t plus 10 equals t plus 22.",
+   "Take t from both sides and take away 10: t equals 12.",
+   "So t equals 12. Check: 2 times 17 equals 34 and 1 times 12 plus 22 equals 34."
+  ]
+ },
+ "G4_C_EQUATIONS_016": {
+  "q": "Solve the equation 6 k plus 3 equals 4 k plus 36. What is the value of k?",
+  "options": [
+   "18",
+   "10",
+   "9",
+   "13"
+  ],
+  "hints": [
+   "Open the bracket first: 6 times everything inside it.",
+   "6 times k is 6 k, and 6 times 3 is 18. Then take 4 k away from both sides.",
+   "A similar one: 3 k plus 2 equals k plus 14 opens to 3 k plus 6 equals k plus 14, so 2 k equals 8 and k equals 4."
+  ],
+  "steps": [
+   "Open the bracket: 6 k plus 18 equals 4 k plus 36.",
+   "Take 4 k from both sides and take away 18 is to 2 k equals 18.",
+   "So k equals 9. Check: 6 times 12 equals 72 and 4 times 9 plus 36 equals 72."
+  ]
+ },
+ "G4_C_EQUATIONS_017": {
+  "q": "Solve the equation 4 x minus 5 equals x plus 7. What is the value of x?",
+  "options": [
+   "9",
+   "4",
+   "27",
+   "10"
+  ],
+  "hints": [
+   "Open the bracket first: 4 times everything inside it.",
+   "4 times x is 4 x, and 4 times 5 is 20. Then take x away from both sides.",
+   "A similar one: 3 x plus 2 equals x plus 14 opens to 3 x plus 6 equals x plus 14, so 2 x equals 8 and x equals 4."
+  ],
+  "steps": [
+   "Open the bracket: 4 x minus 20 equals x plus 7.",
+   "Take x from both sides and add 20 is to 3 x equals 27.",
+   "So x equals 9. Check: 4 times 4 equals 16 and 1 times 9 plus 7 equals 16."
+  ]
+ },
+ "G4_C_EQUATIONS_018": {
+  "q": "Solve the equation 6 y minus 1 equals 2 y plus 38. What is the value of y?",
+  "options": [
+   "44",
+   "12",
+   "11",
+   "15"
+  ],
+  "hints": [
+   "Open the bracket first: 6 times everything inside it.",
+   "6 times y is 6 y, and 6 times 1 is 6. Then take 2 y away from both sides.",
+   "A similar one: 3 y plus 2 equals y plus 14 opens to 3 y plus 6 equals y plus 14, so 2 y equals 8 and y equals 4."
+  ],
+  "steps": [
+   "Open the bracket: 6 y minus 6 equals 2 y plus 38.",
+   "Take 2 y from both sides and add 6 is to 4 y equals 44.",
+   "So y equals 11. Check: 6 times 10 equals 60 and 2 times 11 plus 38 equals 60."
+  ]
+ },
+ "G4_C_EQUATIONS_019": {
+  "q": "Solve the equation 2 a minus 1 equals a plus 9. What is the value of a?",
+  "options": [
+   "10",
+   "11",
+   "13",
+   "12"
+  ],
+  "hints": [
+   "Open the bracket first: 2 times everything inside it.",
+   "2 times a is 2 a, and 2 times 1 is 2. Then take a away from both sides.",
+   "A similar one: 3 a plus 2 equals a plus 14 opens to 3 a plus 6 equals a plus 14, so 2 a equals 8 and a equals 4."
+  ],
+  "steps": [
+   "Open the bracket: 2 a minus 2 equals a plus 9.",
+   "Take a from both sides and add 2: a equals 11.",
+   "So a equals 11. Check: 2 times 10 equals 20 and 1 times 11 plus 9 equals 20."
+  ]
+ },
+ "G4_C_EQUATIONS_020": {
+  "q": "If 6 y minus 30 equals 48, what is the value of 9 y plus 34?",
+  "options": [
+   "13",
+   "83",
+   "160",
+   "151"
+  ],
+  "hints": [
+   "First find y from the equation. Then put it into 9 y plus 34.",
+   "Add 30 on both sides to get 6 y alone, then divide by 6.",
+   "A similar one: if 2 y plus 3 equals 11, then y equals 4, so 5 y plus 1 equals 21."
+  ],
+  "steps": [
+   "6 y equals 48 plus 30 equals 78, so y equals 78 divided by 6 equals 13.",
+   "9 y plus 34 equals 9 times 13 plus 34 equals 117 plus 34.",
+   "So 9 y plus 34 equals 151."
+  ]
+ },
+ "G4_C_EQUATIONS_021": {
+  "q": "If 8 a plus 3 equals 59, what is the value of 9 a plus 38?",
+  "options": [
+   "101",
+   "7",
+   "25",
+   "110"
+  ],
+  "hints": [
+   "First find a from the equation. Then put it into 9 a plus 38.",
+   "Take away 3 on both sides to get 8 a alone, then divide by 8.",
+   "A similar one: if 2 a plus 3 equals 11, then a equals 4, so 5 a plus 1 equals 21."
+  ],
+  "steps": [
+   "8 a equals 59 minus 3 equals 56, so a equals 56 divided by 8 equals 7.",
+   "9 a plus 38 equals 9 times 7 plus 38 equals 63 plus 38.",
+   "So 9 a plus 38 equals 101."
+  ]
+ },
+ "G4_C_EQUATIONS_022": {
+  "q": "If 9 p plus 29 equals 137, what is the value of 8 p plus 38?",
+  "options": [
+   "12",
+   "58",
+   "134",
+   "142"
+  ],
+  "hints": [
+   "First find p from the equation. Then put it into 8 p plus 38.",
+   "Take away 29 on both sides to get 9 p alone, then divide by 9.",
+   "A similar one: if 2 p plus 3 equals 11, then p equals 4, so 5 p plus 1 equals 21."
+  ],
+  "steps": [
+   "9 p equals 137 minus 29 equals 108, so p equals 108 divided by 9 equals 12.",
+   "8 p plus 38 equals 8 times 12 plus 38 equals 96 plus 38.",
+   "So 8 p plus 38 equals 134."
+  ]
+ },
+ "G4_C_EQUATIONS_023": {
+  "q": "If 11 n minus 18 equals 59, what is the value of 6 n plus 35?",
+  "options": [
+   "7",
+   "77",
+   "83",
+   "87"
+  ],
+  "hints": [
+   "First find n from the equation. Then put it into 6 n plus 35.",
+   "Add 18 on both sides to get 11 n alone, then divide by 11.",
+   "A similar one: if 2 n plus 3 equals 11, then n equals 4, so 5 n plus 1 equals 21."
+  ],
+  "steps": [
+   "11 n equals 59 plus 18 equals 77, so n equals 77 divided by 11 equals 7.",
+   "6 n plus 35 equals 6 times 7 plus 35 equals 42 plus 35.",
+   "So 6 n plus 35 equals 77."
+  ]
+ },
+ "G4_C_EQUATIONS_024": {
+  "q": "If 7 b plus 4 equals 88, what is the value of 9 b plus 18?",
+  "options": [
+   "12",
+   "90",
+   "135",
+   "126"
+  ],
+  "hints": [
+   "First find b from the equation. Then put it into 9 b plus 18.",
+   "Take away 4 on both sides to get 7 b alone, then divide by 7.",
+   "A similar one: if 2 b plus 3 equals 11, then b equals 4, so 5 b plus 1 equals 21."
+  ],
+  "steps": [
+   "7 b equals 88 minus 4 equals 84, so b equals 84 divided by 7 equals 12.",
+   "9 b plus 18 equals 9 times 12 plus 18 equals 108 plus 18.",
+   "So 9 b plus 18 equals 126."
+  ]
+ },
+ "G4_C_EQUATIONS_025": {
+  "q": "Given that 4 t plus 14 equals 50, find the value of 6 t plus 25.",
+  "options": [
+   "9",
+   "29",
+   "85",
+   "79"
+  ],
+  "hints": [
+   "First find t from the equation. Then put it into 6 t plus 25.",
+   "Take away 14 on both sides to get 4 t alone, then divide by 4.",
+   "A similar one: if 2 t plus 3 equals 11, then t equals 4, so 5 t plus 1 equals 21."
+  ],
+  "steps": [
+   "4 t equals 50 minus 14 equals 36, so t equals 36 divided by 4 equals 9.",
+   "6 t plus 25 equals 6 times 9 plus 25 equals 54 plus 25.",
+   "So 6 t plus 25 equals 79."
+  ]
+ },
+ "G4_C_EQUATIONS_026": {
+  "q": "Riya thinks of a number. She doubles it and then adds 15. The answer is 25. What number did Riya think of?",
+  "options": [
+   "20",
+   "10",
+   "5",
+   "7"
+  ],
+  "hints": [
+   "Call the number n. Write what Riya did as an equation.",
+   "n doubles gives 2 n, then plus 15 is to 2 n plus 15 equals 25.",
+   "A similar one: think of a number, multiply by 3 and add 4 to get 19. Then 3 n equals 15, so n equals 5."
+  ],
+  "steps": [
+   "Call the number n. Then 2 n plus 15 equals 25.",
+   "Take away 15 on both sides: 2 n equals 10.",
+   "Divide by 2: n equals 5. Check: 5 times 2 plus 15 equals 25."
+  ]
+ },
+ "G4_C_EQUATIONS_027": {
+  "q": "Arjun thinks of a number. He multiplies it by 3 and then adds 25. The answer is 100. What number did Arjun think of?",
+  "options": [
+   "25",
+   "75",
+   "27",
+   "24"
+  ],
+  "hints": [
+   "Call the number n. Write what Arjun did as an equation.",
+   "n multiplies by 3 gives 3 n, then plus 25 is to 3 n plus 25 equals 100.",
+   "A similar one: think of a number, multiply by 3 and add 4 to get 19. Then 3 n equals 15, so n equals 5."
+  ],
+  "steps": [
+   "Call the number n. Then 3 n plus 25 equals 100.",
+   "Take away 25 on both sides: 3 n equals 75.",
+   "Divide by 3: n equals 25. Check: 25 times 3 plus 25 equals 100."
+  ]
+ },
+ "G4_C_EQUATIONS_028": {
+  "q": "Meera thinks of a number. She multiplies it by 3 and then takes away 23. The answer is 52. What number did Meera think of?",
+  "options": [
+   "75",
+   "25",
+   "27",
+   "24"
+  ],
+  "hints": [
+   "Call the number n. Write what Meera did as an equation.",
+   "n multiplies by 3 gives 3 n, then minus 23 is to 3 n minus 23 equals 52.",
+   "A similar one: think of a number, multiply by 3 and add 4 to get 19. Then 3 n equals 15, so n equals 5."
+  ],
+  "steps": [
+   "Call the number n. Then 3 n minus 23 equals 52.",
+   "Add 23 on both sides: 3 n equals 75.",
+   "Divide by 3: n equals 25. Check: 25 times 3 minus 23 equals 52."
+  ]
+ },
+ "G4_C_EQUATIONS_029": {
+  "q": "Kabir thinks of a number. He multiplies it by 5 and then takes away 15. The answer is 60. What number did Kabir think of?",
+  "options": [
+   "9",
+   "75",
+   "27",
+   "15"
+  ],
+  "hints": [
+   "Call the number n. Write what Kabir did as an equation.",
+   "n multiplies by 5 gives 5 n, then minus 15 is to 5 n minus 15 equals 60.",
+   "A similar one: think of a number, multiply by 3 and add 4 to get 19. Then 3 n equals 15, so n equals 5."
+  ],
+  "steps": [
+   "Call the number n. Then 5 n minus 15 equals 60.",
+   "Add 15 on both sides: 5 n equals 75.",
+   "Divide by 5: n equals 15. Check: 15 times 5 minus 15 equals 60."
+  ]
+ },
+ "G4_C_EQUATIONS_030": {
+  "q": "Isha thinks of a number. She doubles it and then adds 10. The answer is 46. What number did Isha think of?",
+  "options": [
+   "18",
+   "28",
+   "36",
+   "13"
+  ],
+  "hints": [
+   "Call the number n. Write what Isha did as an equation.",
+   "n doubles gives 2 n, then plus 10 is to 2 n plus 10 equals 46.",
+   "A similar one: think of a number, multiply by 3 and add 4 to get 19. Then 3 n equals 15, so n equals 5."
+  ],
+  "steps": [
+   "Call the number n. Then 2 n plus 10 equals 46.",
+   "Take away 10 on both sides: 2 n equals 36.",
+   "Divide by 2: n equals 18. Check: 18 times 2 plus 10 equals 46."
+  ]
+ },
+ "G4_C_EQUATIONS_031": {
+  "q": "The sum of 3 even numbers that come one after another is 108. What is the greatest of them?",
+  "options": [
+   "34",
+   "38",
+   "36",
+   "44"
+  ],
+  "hints": [
+   "Call the smallest number n. The next ones are n plus 2, n plus 4.",
+   "Add them: 3 n plus 6 equals 108. Then find n.",
+   "A similar one: three numbers in a row add to 30. n plus n plus 1 plus n plus 2 equals 30 gives 3 n equals 27, so n equals 9 and the numbers are 9, 10, 11."
+  ],
+  "steps": [
+   "Call the smallest number n: n plus n plus 2 plus n plus 4 equals 108, so 3 n plus 6 equals 108.",
+   "3 n equals 102, so n equals 34.",
+   "The numbers are 34, 36, 38, and the greatest is 38."
+  ]
+ },
+ "G4_C_EQUATIONS_032": {
+  "q": "The sum of 3 even numbers that come one after another is 144. What is the smallest of them?",
+  "options": [
+   "50",
+   "48",
+   "46",
+   "52"
+  ],
+  "hints": [
+   "Call the smallest number n. The next ones are n plus 2, n plus 4.",
+   "Add them: 3 n plus 6 equals 144. Then find n.",
+   "A similar one: three numbers in a row add to 30. n plus n plus 1 plus n plus 2 equals 30 gives 3 n equals 27, so n equals 9 and the numbers are 9, 10, 11."
+  ],
+  "steps": [
+   "Call the smallest number n: n plus n plus 2 plus n plus 4 equals 144, so 3 n plus 6 equals 144.",
+   "3 n equals 138, so n equals 46.",
+   "The numbers are 46, 48, 50, and the smallest is 46."
+  ]
+ },
+ "G4_C_EQUATIONS_033": {
+  "q": "The sum of 3 odd numbers that come one after another is 111. What is the greatest of them?",
+  "options": [
+   "35",
+   "37",
+   "45",
+   "39"
+  ],
+  "hints": [
+   "Call the smallest number n. The next ones are n plus 2, n plus 4.",
+   "Add them: 3 n plus 6 equals 111. Then find n.",
+   "A similar one: three numbers in a row add to 30. n plus n plus 1 plus n plus 2 equals 30 gives 3 n equals 27, so n equals 9 and the numbers are 9, 10, 11."
+  ],
+  "steps": [
+   "Call the smallest number n: n plus n plus 2 plus n plus 4 equals 111, so 3 n plus 6 equals 111.",
+   "3 n equals 105, so n equals 35.",
+   "The numbers are 35, 37, 39, and the greatest is 39."
+  ]
+ },
+ "G4_C_EQUATIONS_034": {
+  "q": "The sum of 4 whole numbers that come one after another is 62. What is the smallest of them?",
+  "options": [
+   "17",
+   "15",
+   "14",
+   "13"
+  ],
+  "hints": [
+   "Call the smallest number n. The next ones are n plus 1, n plus 2, n plus 3.",
+   "Add them: 4 n plus 6 equals 62. Then find n.",
+   "A similar one: three numbers in a row add to 30. n plus n plus 1 plus n plus 2 equals 30 gives 3 n equals 27, so n equals 9 and the numbers are 9, 10, 11."
+  ],
+  "steps": [
+   "Call the smallest number n: n plus n plus 1 plus n plus 2 plus n plus 3 equals 62, so 4 n plus 6 equals 62.",
+   "4 n equals 56, so n equals 14.",
+   "The numbers are 14, 15, 16, 17, and the smallest is 14."
+  ]
+ },
+ "G4_C_EQUATIONS_035": {
+  "q": "The sum of 3 odd numbers that come one after another is 153. What is the greatest of them?",
+  "options": [
+   "53",
+   "49",
+   "51",
+   "59"
+  ],
+  "hints": [
+   "Call the smallest number n. The next ones are n plus 2, n plus 4.",
+   "Add them: 3 n plus 6 equals 153. Then find n.",
+   "A similar one: three numbers in a row add to 30. n plus n plus 1 plus n plus 2 equals 30 gives 3 n equals 27, so n equals 9 and the numbers are 9, 10, 11."
+  ],
+  "steps": [
+   "Call the smallest number n: n plus n plus 2 plus n plus 4 equals 153, so 3 n plus 6 equals 153.",
+   "3 n equals 147, so n equals 49.",
+   "The numbers are 49, 51, 53, and the greatest is 53."
+  ]
+ },
+ "G4_C_EQUATIONS_036": {
+  "q": "At a meeting there were 40 more women than men. There were 102 people in all. How many women were there?",
+  "options": [
+   "31",
+   "71",
+   "51",
+   "62"
+  ],
+  "hints": [
+   "Call the smaller number n. The bigger one is n plus 40.",
+   "Together they make 102: n plus n plus 40 equals 102.",
+   "A similar one: 30 sweets in two bags, one has 4 more. n plus n plus 4 equals 30 gives 2 n equals 26, so n equals 13 and the other bag has 17."
+  ],
+  "steps": [
+   "Call the smaller number n. Then n plus n plus 40 equals 102, so 2 n plus 40 equals 102.",
+   "2 n equals 102 minus 40 equals 62, so n equals 31.",
+   "The smaller number is 31 and the bigger is 71. The answer is 71."
+  ]
+ },
+ "G4_C_EQUATIONS_037": {
+  "q": "A box has 35 more red beads than blue beads. It has 67 beads in all, all red or blue. How many blue beads are there?",
+  "options": [
+   "51",
+   "32",
+   "18",
+   "16"
+  ],
+  "hints": [
+   "Call the smaller number n. The bigger one is n plus 35.",
+   "Together they make 67: n plus n plus 35 equals 67.",
+   "A similar one: 30 sweets in two bags, one has 4 more. n plus n plus 4 equals 30 gives 2 n equals 26, so n equals 13 and the other bag has 17."
+  ],
+  "steps": [
+   "Call the smaller number n. Then n plus n plus 35 equals 67, so 2 n plus 35 equals 67.",
+   "2 n equals 67 minus 35 equals 32, so n equals 16.",
+   "The smaller number is 16 and the bigger is 51. The answer is 16."
+  ]
+ },
+ "G4_C_EQUATIONS_038": {
+  "q": "In a class there are 40 fewer boys than girls. There are 70 children in all. How many girls are there?",
+  "options": [
+   "15",
+   "55",
+   "35",
+   "30"
+  ],
+  "hints": [
+   "Call the smaller number n. The bigger one is n plus 40.",
+   "Together they make 70: n plus n plus 40 equals 70.",
+   "A similar one: 30 sweets in two bags, one has 4 more. n plus n plus 4 equals 30 gives 2 n equals 26, so n equals 13 and the other bag has 17."
+  ],
+  "steps": [
+   "Call the smaller number n. Then n plus n plus 40 equals 70, so 2 n plus 40 equals 70.",
+   "2 n equals 70 minus 40 equals 30, so n equals 15.",
+   "The smaller number is 15 and the bigger is 55. The answer is 55."
+  ]
+ },
+ "G4_C_EQUATIONS_039": {
+  "q": "A farmer has 31 more hens than ducks. Together he has 83 birds. How many hens does he have?",
+  "options": [
+   "26",
+   "52",
+   "57",
+   "88"
+  ],
+  "hints": [
+   "Call the smaller number n. The bigger one is n plus 31.",
+   "Together they make 83: n plus n plus 31 equals 83.",
+   "A similar one: 30 sweets in two bags, one has 4 more. n plus n plus 4 equals 30 gives 2 n equals 26, so n equals 13 and the other bag has 17."
+  ],
+  "steps": [
+   "Call the smaller number n. Then n plus n plus 31 equals 83, so 2 n plus 31 equals 83.",
+   "2 n equals 83 minus 31 equals 52, so n equals 26.",
+   "The smaller number is 26 and the bigger is 57. The answer is 57."
+  ]
+ },
+ "G4_C_EQUATIONS_040": {
+  "q": "Two baskets hold 113 mangoes altogether. The big basket has 21 more mangoes than the small one. How many mangoes are in the small basket?",
+  "options": [
+   "46",
+   "67",
+   "92",
+   "48"
+  ],
+  "hints": [
+   "Call the smaller number n. The bigger one is n plus 21.",
+   "Together they make 113: n plus n plus 21 equals 113.",
+   "A similar one: 30 sweets in two bags, one has 4 more. n plus n plus 4 equals 30 gives 2 n equals 26, so n equals 13 and the other bag has 17."
+  ],
+  "steps": [
+   "Call the smaller number n. Then n plus n plus 21 equals 113, so 2 n plus 21 equals 113.",
+   "2 n equals 113 minus 21 equals 92, so n equals 46.",
+   "The smaller number is 46 and the bigger is 67. The answer is 46."
+  ]
+ },
  "PYQ_2016_Q07": {
   "q": "If m equals 21, and n equals 3, and m equals n times p, find the value of m divided by p.",
   "options": [

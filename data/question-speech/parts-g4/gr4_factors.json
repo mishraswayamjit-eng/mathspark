@@ -1382,6 +1382,1616 @@
    "Check: 50 equals 24 times 2 plus 2 and 74 equals 24 times 3 plus 2. The greatest such number is 24."
   ]
  },
+ "G4B_FACTORS_001": {
+  "q": "What is the H C F of 84 and 126?",
+  "options": [
+   "252",
+   "42",
+   "21",
+   "84"
+  ],
+  "hints": [
+   "The H C F is the biggest number that divides both numbers with nothing left over.",
+   "Write each number as a product of primes, then keep only the primes that both numbers have.",
+   "A similar one: 12 equals 2 times 2 times 3 and 18 equals 2 times 3 times 3 share 2 times 3, so the H C F of 12 and 18 is 6."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 84 equals 2 times 2 times 3 times 7 and 126 equals 2 times 3 times 3 times 7.",
+   "The primes both numbers share are 2 times 3 times 7.",
+   "Multiply them: 2 times 3 times 7 equals 42. So the H C F of 84 and 126 is 42."
+  ]
+ },
+ "G4B_FACTORS_002": {
+  "q": "What is the H C F of 60 and 96?",
+  "options": [
+   "480",
+   "6",
+   "60",
+   "12"
+  ],
+  "hints": [
+   "The H C F is the biggest number that divides both numbers with nothing left over.",
+   "Write each number as a product of primes, then keep only the primes that both numbers have.",
+   "A similar one: 20 equals 2 times 2 times 5 and 30 equals 2 times 3 times 5 share 2 times 5, so the H C F of 20 and 30 is 10."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 60 equals 2 times 2 times 3 times 5 and 96 equals 2 times 2 times 2 times 2 times 2 times 3.",
+   "The primes both numbers share are 2 times 2 times 3.",
+   "Multiply them: 2 times 2 times 3 equals 12. So the H C F of 60 and 96 is 12."
+  ]
+ },
+ "G4B_FACTORS_003": {
+  "q": "Find the highest common factor open bracket H C F close bracket of 72 and 108.",
+  "options": [
+   "36",
+   "216",
+   "18",
+   "72"
+  ],
+  "hints": [
+   "The H C F is the biggest number that divides both numbers with nothing left over.",
+   "Write each number as a product of primes, then keep only the primes that both numbers have.",
+   "A similar one: 12 equals 2 times 2 times 3 and 18 equals 2 times 3 times 3 share 2 times 3, so the H C F of 12 and 18 is 6."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 72 equals 2 times 2 times 2 times 3 times 3 and 108 equals 2 times 2 times 3 times 3 times 3.",
+   "The primes both numbers share are 2 times 2 times 3 times 3.",
+   "Multiply them: 2 times 2 times 3 times 3 equals 36. So the H C F of 72 and 108 is 36."
+  ]
+ },
+ "G4B_FACTORS_004": {
+  "q": "What is the H C F of 90 and 150?",
+  "options": [
+   "450",
+   "15",
+   "30",
+   "90"
+  ],
+  "hints": [
+   "The H C F is the biggest number that divides both numbers with nothing left over.",
+   "Write each number as a product of primes, then keep only the primes that both numbers have.",
+   "A similar one: 12 equals 2 times 2 times 3 and 18 equals 2 times 3 times 3 share 2 times 3, so the H C F of 12 and 18 is 6."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 90 equals 2 times 3 times 3 times 5 and 150 equals 2 times 3 times 5 times 5.",
+   "The primes both numbers share are 2 times 3 times 5.",
+   "Multiply them: 2 times 3 times 5 equals 30. So the H C F of 90 and 150 is 30."
+  ]
+ },
+ "G4B_FACTORS_005": {
+  "q": "What is the H C F of 48 and 80?",
+  "options": [
+   "240",
+   "16",
+   "8",
+   "48"
+  ],
+  "hints": [
+   "The H C F is the biggest number that divides both numbers with nothing left over.",
+   "Write each number as a product of primes, then keep only the primes that both numbers have.",
+   "A similar one: 12 equals 2 times 2 times 3 and 18 equals 2 times 3 times 3 share 2 times 3, so the H C F of 12 and 18 is 6."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 48 equals 2 times 2 times 2 times 2 times 3 and 80 equals 2 times 2 times 2 times 2 times 5.",
+   "The primes both numbers share are 2 times 2 times 2 times 2.",
+   "Multiply them: 2 times 2 times 2 times 2 equals 16. So the H C F of 48 and 80 is 16."
+  ]
+ },
+ "G4B_FACTORS_006": {
+  "q": "Find the highest common factor open bracket H C F close bracket of 144 and 180.",
+  "options": [
+   "720",
+   "18",
+   "36",
+   "72"
+  ],
+  "hints": [
+   "The H C F is the biggest number that divides both numbers with nothing left over.",
+   "Write each number as a product of primes, then keep only the primes that both numbers have.",
+   "A similar one: 12 equals 2 times 2 times 3 and 18 equals 2 times 3 times 3 share 2 times 3, so the H C F of 12 and 18 is 6."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 144 equals 2 times 2 times 2 times 2 times 3 times 3 and 180 equals 2 times 2 times 3 times 3 times 5.",
+   "The primes both numbers share are 2 times 2 times 3 times 3.",
+   "Multiply them: 2 times 2 times 3 times 3 equals 36. So the H C F of 144 and 180 is 36."
+  ]
+ },
+ "G4B_FACTORS_007": {
+  "q": "What is the H C F of 66 and 110?",
+  "options": [
+   "330",
+   "22",
+   "11",
+   "66"
+  ],
+  "hints": [
+   "The H C F is the biggest number that divides both numbers with nothing left over.",
+   "Write each number as a product of primes, then keep only the primes that both numbers have.",
+   "A similar one: 12 equals 2 times 2 times 3 and 18 equals 2 times 3 times 3 share 2 times 3, so the H C F of 12 and 18 is 6."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 66 equals 2 times 3 times 11 and 110 equals 2 times 5 times 11.",
+   "The primes both numbers share are 2 times 11.",
+   "Multiply them: 2 times 11 equals 22. So the H C F of 66 and 110 is 22."
+  ]
+ },
+ "G4B_FACTORS_008": {
+  "q": "Find the highest common factor open bracket H C F close bracket of 120 and 168.",
+  "options": [
+   "840",
+   "12",
+   "120",
+   "24"
+  ],
+  "hints": [
+   "The H C F is the biggest number that divides both numbers with nothing left over.",
+   "Write each number as a product of primes, then keep only the primes that both numbers have.",
+   "A similar one: 12 equals 2 times 2 times 3 and 18 equals 2 times 3 times 3 share 2 times 3, so the H C F of 12 and 18 is 6."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 120 equals 2 times 2 times 2 times 3 times 5 and 168 equals 2 times 2 times 2 times 3 times 7.",
+   "The primes both numbers share are 2 times 2 times 2 times 3.",
+   "Multiply them: 2 times 2 times 2 times 3 equals 24. So the H C F of 120 and 168 is 24."
+  ]
+ },
+ "G4B_FACTORS_009": {
+  "q": "What is the L C M of 18 and 24?",
+  "options": [
+   "432",
+   "72",
+   "6",
+   "144"
+  ],
+  "hints": [
+   "The L C M is the smallest number that both numbers divide exactly.",
+   "Write both numbers as products of primes. Take each prime the most times it appears in either number.",
+   "A similar one: 8 equals 2 times 2 times 2 and 12 equals 2 times 2 times 3, so the L C M is 2 times 2 times 2 times 3 equals 24."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 18 equals 2 times 3 times 3 and 24 equals 2 times 2 times 2 times 3.",
+   "Take each prime the most times it appears in either number: 2 times 2 times 2 times 3 times 3.",
+   "Multiply: 2 times 2 times 2 times 3 times 3 equals 72. So the L C M of 18 and 24 is 72."
+  ]
+ },
+ "G4B_FACTORS_010": {
+  "q": "Find the lowest common multiple open bracket L C M close bracket of 20 and 35.",
+  "options": [
+   "700",
+   "5",
+   "280",
+   "140"
+  ],
+  "hints": [
+   "The L C M is the smallest number that both numbers divide exactly.",
+   "Write both numbers as products of primes. Take each prime the most times it appears in either number.",
+   "A similar one: 8 equals 2 times 2 times 2 and 12 equals 2 times 2 times 3, so the L C M is 2 times 2 times 2 times 3 equals 24."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 20 equals 2 times 2 times 5 and 35 equals 5 times 7.",
+   "Take each prime the most times it appears in either number: 2 times 2 times 5 times 7.",
+   "Multiply: 2 times 2 times 5 times 7 equals 140. So the L C M of 20 and 35 is 140."
+  ]
+ },
+ "G4B_FACTORS_011": {
+  "q": "Find the lowest common multiple open bracket L C M close bracket of 28 and 42.",
+  "options": [
+   "1176",
+   "84",
+   "14",
+   "168"
+  ],
+  "hints": [
+   "The L C M is the smallest number that both numbers divide exactly.",
+   "Write both numbers as products of primes. Take each prime the most times it appears in either number.",
+   "A similar one: 8 equals 2 times 2 times 2 and 12 equals 2 times 2 times 3, so the L C M is 2 times 2 times 2 times 3 equals 24."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 28 equals 2 times 2 times 7 and 42 equals 2 times 3 times 7.",
+   "Take each prime the most times it appears in either number: 2 times 2 times 3 times 7.",
+   "Multiply: 2 times 2 times 3 times 7 equals 84. So the L C M of 28 and 42 is 84."
+  ]
+ },
+ "G4B_FACTORS_012": {
+  "q": "What is the L C M of 36 and 48?",
+  "options": [
+   "1728",
+   "12",
+   "144",
+   "288"
+  ],
+  "hints": [
+   "The L C M is the smallest number that both numbers divide exactly.",
+   "Write both numbers as products of primes. Take each prime the most times it appears in either number.",
+   "A similar one: 8 equals 2 times 2 times 2 and 12 equals 2 times 2 times 3, so the L C M is 2 times 2 times 2 times 3 equals 24."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 36 equals 2 times 2 times 3 times 3 and 48 equals 2 times 2 times 2 times 2 times 3.",
+   "Take each prime the most times it appears in either number: 2 times 2 times 2 times 2 times 3 times 3.",
+   "Multiply: 2 times 2 times 2 times 2 times 3 times 3 equals 144. So the L C M of 36 and 48 is 144."
+  ]
+ },
+ "G4B_FACTORS_013": {
+  "q": "Find the lowest common multiple open bracket L C M close bracket of 15 and 25.",
+  "options": [
+   "375",
+   "5",
+   "75",
+   "150"
+  ],
+  "hints": [
+   "The L C M is the smallest number that both numbers divide exactly.",
+   "Write both numbers as products of primes. Take each prime the most times it appears in either number.",
+   "A similar one: 8 equals 2 times 2 times 2 and 12 equals 2 times 2 times 3, so the L C M is 2 times 2 times 2 times 3 equals 24."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 15 equals 3 times 5 and 25 equals 5 times 5.",
+   "Take each prime the most times it appears in either number: 3 times 5 times 5.",
+   "Multiply: 3 times 5 times 5 equals 75. So the L C M of 15 and 25 is 75."
+  ]
+ },
+ "G4B_FACTORS_014": {
+  "q": "What is the L C M of 45 and 60?",
+  "options": [
+   "2700",
+   "15",
+   "180",
+   "360"
+  ],
+  "hints": [
+   "The L C M is the smallest number that both numbers divide exactly.",
+   "Write both numbers as products of primes. Take each prime the most times it appears in either number.",
+   "A similar one: 8 equals 2 times 2 times 2 and 12 equals 2 times 2 times 3, so the L C M is 2 times 2 times 2 times 3 equals 24."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 45 equals 3 times 3 times 5 and 60 equals 2 times 2 times 3 times 5.",
+   "Take each prime the most times it appears in either number: 2 times 2 times 3 times 3 times 5.",
+   "Multiply: 2 times 2 times 3 times 3 times 5 equals 180. So the L C M of 45 and 60 is 180."
+  ]
+ },
+ "G4B_FACTORS_015": {
+  "q": "What is the L C M of 32 and 40?",
+  "options": [
+   "1280",
+   "8",
+   "320",
+   "160"
+  ],
+  "hints": [
+   "The L C M is the smallest number that both numbers divide exactly.",
+   "Write both numbers as products of primes. Take each prime the most times it appears in either number.",
+   "A similar one: 8 equals 2 times 2 times 2 and 12 equals 2 times 2 times 3, so the L C M is 2 times 2 times 2 times 3 equals 24."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 32 equals 2 times 2 times 2 times 2 times 2 and 40 equals 2 times 2 times 2 times 5.",
+   "Take each prime the most times it appears in either number: 2 times 2 times 2 times 2 times 2 times 5.",
+   "Multiply: 2 times 2 times 2 times 2 times 2 times 5 equals 160. So the L C M of 32 and 40 is 160."
+  ]
+ },
+ "G4B_FACTORS_016": {
+  "q": "Find the lowest common multiple open bracket L C M close bracket of 54 and 72.",
+  "options": [
+   "3888",
+   "18",
+   "216",
+   "432"
+  ],
+  "hints": [
+   "The L C M is the smallest number that both numbers divide exactly.",
+   "Write both numbers as products of primes. Take each prime the most times it appears in either number.",
+   "A similar one: 8 equals 2 times 2 times 2 and 12 equals 2 times 2 times 3, so the L C M is 2 times 2 times 2 times 3 equals 24."
+  ],
+  "steps": [
+   "Write each number as a product of primes: 54 equals 2 times 3 times 3 times 3 and 72 equals 2 times 2 times 2 times 3 times 3.",
+   "Take each prime the most times it appears in either number: 2 times 2 times 2 times 3 times 3 times 3.",
+   "Multiply: 2 times 2 times 2 times 3 times 3 times 3 equals 216. So the L C M of 54 and 72 is 216."
+  ]
+ },
+ "G4B_FACTORS_017": {
+  "q": "What is the difference between the L C M and the H C F of 36 and 60?",
+  "options": [
+   "192",
+   "180",
+   "24",
+   "168"
+  ],
+  "hints": [
+   "Two jobs first: find the H C F of the two numbers, then find their L C M.",
+   "Write both numbers as products of primes. Shared primes give the H C F; each prime the most times gives the L C M.",
+   "A similar one: for 6 and 9 the H C F is 3 and the L C M is 18, so the L C M minus the H C F is 15."
+  ],
+  "steps": [
+   "36 equals 2 times 2 times 3 times 3 and 60 equals 2 times 2 times 3 times 5.",
+   "H C F equals 2 times 2 times 3 equals 12, and L C M equals 2 times 2 times 3 times 3 times 5 equals 180.",
+   "So the difference is 180 minus 12 equals 168."
+  ]
+ },
+ "G4B_FACTORS_018": {
+  "q": "What is the sum of the L C M and the H C F of 42 and 56?",
+  "options": [
+   "154",
+   "182",
+   "168",
+   "2366"
+  ],
+  "hints": [
+   "Two jobs first: find the H C F of the two numbers, then find their L C M.",
+   "Write both numbers as products of primes. Shared primes give the H C F; each prime the most times gives the L C M.",
+   "A similar one: for 6 and 9 the H C F is 3 and the L C M is 18, so the L C M minus the H C F is 15."
+  ],
+  "steps": [
+   "42 equals 2 times 3 times 7 and 56 equals 2 times 2 times 2 times 7.",
+   "H C F equals 2 times 7 equals 14, and L C M equals 2 times 2 times 2 times 3 times 7 equals 168.",
+   "So the sum is 168 plus 14 equals 182."
+  ]
+ },
+ "G4B_FACTORS_019": {
+  "q": "The L C M of 48 and 72 is divided by their H C F. What is the answer?",
+  "options": [
+   "6",
+   "144",
+   "120",
+   "24"
+  ],
+  "hints": [
+   "Two jobs first: find the H C F of the two numbers, then find their L C M.",
+   "Write both numbers as products of primes. Shared primes give the H C F; each prime the most times gives the L C M.",
+   "A similar one: for 6 and 9 the H C F is 3 and the L C M is 18, so the L C M minus the H C F is 15."
+  ],
+  "steps": [
+   "48 equals 2 times 2 times 2 times 2 times 3 and 72 equals 2 times 2 times 2 times 3 times 3.",
+   "H C F equals 2 times 2 times 2 times 3 equals 24, and L C M equals 2 times 2 times 2 times 2 times 3 times 3 equals 144.",
+   "So the quotient is 144 divided by 24 equals 6."
+  ]
+ },
+ "G4B_FACTORS_020": {
+  "q": "What is the difference between the L C M and the H C F of 30 and 75?",
+  "options": [
+   "165",
+   "150",
+   "135",
+   "45"
+  ],
+  "hints": [
+   "Two jobs first: find the H C F of the two numbers, then find their L C M.",
+   "Write both numbers as products of primes. Shared primes give the H C F; each prime the most times gives the L C M.",
+   "A similar one: for 6 and 9 the H C F is 3 and the L C M is 18, so the L C M minus the H C F is 15."
+  ],
+  "steps": [
+   "30 equals 2 times 3 times 5 and 75 equals 3 times 5 times 5.",
+   "H C F equals 3 times 5 equals 15, and L C M equals 2 times 3 times 5 times 5 equals 150.",
+   "So the difference is 150 minus 15 equals 135."
+  ]
+ },
+ "G4B_FACTORS_021": {
+  "q": "What is the sum of the L C M and the H C F of 27 and 63?",
+  "options": [
+   "180",
+   "189",
+   "198",
+   "1710"
+  ],
+  "hints": [
+   "Two jobs first: find the H C F of the two numbers, then find their L C M.",
+   "Write both numbers as products of primes. Shared primes give the H C F; each prime the most times gives the L C M.",
+   "A similar one: for 6 and 9 the H C F is 3 and the L C M is 18, so the L C M minus the H C F is 15."
+  ],
+  "steps": [
+   "27 equals 3 times 3 times 3 and 63 equals 3 times 3 times 7.",
+   "H C F equals 3 times 3 equals 9, and L C M equals 3 times 3 times 3 times 7 equals 189.",
+   "So the sum is 189 plus 9 equals 198."
+  ]
+ },
+ "G4B_FACTORS_022": {
+  "q": "The L C M of 40 and 60 is divided by their H C F. What is the answer?",
+  "options": [
+   "6",
+   "120",
+   "100",
+   "20"
+  ],
+  "hints": [
+   "Two jobs first: find the H C F of the two numbers, then find their L C M.",
+   "Write both numbers as products of primes. Shared primes give the H C F; each prime the most times gives the L C M.",
+   "A similar one: for 6 and 9 the H C F is 3 and the L C M is 18, so the L C M minus the H C F is 15."
+  ],
+  "steps": [
+   "40 equals 2 times 2 times 2 times 5 and 60 equals 2 times 2 times 3 times 5.",
+   "H C F equals 2 times 2 times 5 equals 20, and L C M equals 2 times 2 times 2 times 3 times 5 equals 120.",
+   "So the quotient is 120 divided by 20 equals 6."
+  ]
+ },
+ "G4B_FACTORS_023": {
+  "q": "What is the difference between the L C M and the H C F of 28 and 70?",
+  "options": [
+   "154",
+   "126",
+   "140",
+   "42"
+  ],
+  "hints": [
+   "Two jobs first: find the H C F of the two numbers, then find their L C M.",
+   "Write both numbers as products of primes. Shared primes give the H C F; each prime the most times gives the L C M.",
+   "A similar one: for 6 and 9 the H C F is 3 and the L C M is 18, so the L C M minus the H C F is 15."
+  ],
+  "steps": [
+   "28 equals 2 times 2 times 7 and 70 equals 2 times 5 times 7.",
+   "H C F equals 2 times 7 equals 14, and L C M equals 2 times 2 times 5 times 7 equals 140.",
+   "So the difference is 140 minus 14 equals 126."
+  ]
+ },
+ "G4B_FACTORS_024": {
+  "q": "What is the sum of the L C M and the H C F of 44 and 66?",
+  "options": [
+   "110",
+   "132",
+   "2926",
+   "154"
+  ],
+  "hints": [
+   "Two jobs first: find the H C F of the two numbers, then find their L C M.",
+   "Write both numbers as products of primes. Shared primes give the H C F; each prime the most times gives the L C M.",
+   "A similar one: for 6 and 9 the H C F is 3 and the L C M is 18, so the L C M minus the H C F is 15."
+  ],
+  "steps": [
+   "44 equals 2 times 2 times 11 and 66 equals 2 times 3 times 11.",
+   "H C F equals 2 times 11 equals 22, and L C M equals 2 times 2 times 3 times 11 equals 132.",
+   "So the sum is 132 plus 22 equals 154."
+  ]
+ },
+ "G4B_FACTORS_025": {
+  "q": "Two ribbons are 96 centimetres and 120 centimetres long. Meena cuts both into pieces of the same length, as long as possible, with nothing left over. How long is each piece?",
+  "options": [
+   "12 centimetres",
+   "480 centimetres",
+   "24 centimetres",
+   "48 centimetres"
+  ],
+  "hints": [
+   "The answer must divide both amounts exactly. Which kind of number is that: a common factor or a common multiple?",
+   "We want the greatest number that divides both amounts: the H C F.",
+   "A similar one: 12 metres and 18 metres of rope cut into equal pieces, as long as possible, gives pieces of 6 metres, the H C F of 12 and 18."
+  ],
+  "steps": [
+   "The size must divide both 96 and 120 exactly, and be as big as possible. That is the H C F.",
+   "96 equals 2 times 2 times 2 times 2 times 2 times 3 and 120 equals 2 times 2 times 2 times 3 times 5. They share 2 times 2 times 2 times 3 equals 24.",
+   "So the answer is 24 centimetres."
+  ]
+ },
+ "G4B_FACTORS_026": {
+  "q": "A shopkeeper has 84 pencils and 140 erasers. He packs them into gift packs, each pack with the same number of pencils and the same number of erasers, and nothing left over. What is the greatest number of packs he can make?",
+  "options": [
+   "28",
+   "14",
+   "420",
+   "56"
+  ],
+  "hints": [
+   "The answer must divide both amounts exactly. Which kind of number is that: a common factor or a common multiple?",
+   "We want the greatest number that divides both amounts: the H C F.",
+   "A similar one: 12 metres and 18 metres of rope cut into equal pieces, as long as possible, gives pieces of 6 metres, the H C F of 12 and 18."
+  ],
+  "steps": [
+   "The size must divide both 84 and 140 exactly, and be as big as possible. That is the H C F.",
+   "84 equals 2 times 2 times 3 times 7 and 140 equals 2 times 2 times 5 times 7. They share 2 times 2 times 7 equals 28.",
+   "So the answer is 28."
+  ]
+ },
+ "G4B_FACTORS_027": {
+  "q": "Two iron rods are 60 metres and 84 metres long. They are cut into pieces that are all the same length, with no rod left over. What is the greatest possible length of each piece?",
+  "options": [
+   "6 metres",
+   "12 metres",
+   "420 metres",
+   "24 metres"
+  ],
+  "hints": [
+   "The answer must divide both amounts exactly. Which kind of number is that: a common factor or a common multiple?",
+   "We want the greatest number that divides both amounts: the H C F.",
+   "A similar one: 20 metres and 30 metres of rope cut into equal pieces, as long as possible, gives pieces of 10 metres, the H C F of 20 and 30."
+  ],
+  "steps": [
+   "The size must divide both 60 and 84 exactly, and be as big as possible. That is the H C F.",
+   "60 equals 2 times 2 times 3 times 5 and 84 equals 2 times 2 times 3 times 7. They share 2 times 2 times 3 equals 12.",
+   "So the answer is 12 metres."
+  ]
+ },
+ "G4B_FACTORS_028": {
+  "q": "A school has 126 boys and 162 girls. They stand in rows, all rows the same size, each row only boys or only girls. What is the greatest number of children in each row?",
+  "options": [
+   "18",
+   "9",
+   "1134",
+   "36"
+  ],
+  "hints": [
+   "The answer must divide both amounts exactly. Which kind of number is that: a common factor or a common multiple?",
+   "We want the greatest number that divides both amounts: the H C F.",
+   "A similar one: 20 metres and 30 metres of rope cut into equal pieces, as long as possible, gives pieces of 10 metres, the H C F of 20 and 30."
+  ],
+  "steps": [
+   "The size must divide both 126 and 162 exactly, and be as big as possible. That is the H C F.",
+   "126 equals 2 times 3 times 3 times 7 and 162 equals 2 times 3 times 3 times 3 times 3. They share 2 times 3 times 3 equals 18.",
+   "So the answer is 18."
+  ]
+ },
+ "G4B_FACTORS_029": {
+  "q": "A farmer has 72 kilograms of rice and 120 kilograms of wheat. He fills bags that all hold the same weight, with no grain left over. What is the greatest weight each bag can hold?",
+  "options": [
+   "24 kilograms",
+   "12 kilograms",
+   "360 kilograms",
+   "48 kilograms"
+  ],
+  "hints": [
+   "The answer must divide both amounts exactly. Which kind of number is that: a common factor or a common multiple?",
+   "We want the greatest number that divides both amounts: the H C F.",
+   "A similar one: 12 metres and 18 metres of rope cut into equal pieces, as long as possible, gives pieces of 6 metres, the H C F of 12 and 18."
+  ],
+  "steps": [
+   "The size must divide both 72 and 120 exactly, and be as big as possible. That is the H C F.",
+   "72 equals 2 times 2 times 2 times 3 times 3 and 120 equals 2 times 2 times 2 times 3 times 5. They share 2 times 2 times 2 times 3 equals 24.",
+   "So the answer is 24 kilograms."
+  ]
+ },
+ "G4B_FACTORS_030": {
+  "q": "Two ribbons are 90 centimetres and 126 centimetres long. Meena cuts both into pieces of the same length, as long as possible, with nothing left over. How long is each piece?",
+  "options": [
+   "9 centimetres",
+   "18 centimetres",
+   "630 centimetres",
+   "36 centimetres"
+  ],
+  "hints": [
+   "The answer must divide both amounts exactly. Which kind of number is that: a common factor or a common multiple?",
+   "We want the greatest number that divides both amounts: the H C F.",
+   "A similar one: 20 metres and 30 metres of rope cut into equal pieces, as long as possible, gives pieces of 10 metres, the H C F of 20 and 30."
+  ],
+  "steps": [
+   "The size must divide both 90 and 126 exactly, and be as big as possible. That is the H C F.",
+   "90 equals 2 times 3 times 3 times 5 and 126 equals 2 times 3 times 3 times 7. They share 2 times 3 times 3 equals 18.",
+   "So the answer is 18 centimetres."
+  ]
+ },
+ "G4B_FACTORS_031": {
+  "q": "Two iron rods are 108 metres and 144 metres long. They are cut into pieces that are all the same length, with no rod left over. What is the greatest possible length of each piece?",
+  "options": [
+   "36 metres",
+   "18 metres",
+   "432 metres",
+   "72 metres"
+  ],
+  "hints": [
+   "The answer must divide both amounts exactly. Which kind of number is that: a common factor or a common multiple?",
+   "We want the greatest number that divides both amounts: the H C F.",
+   "A similar one: 12 metres and 18 metres of rope cut into equal pieces, as long as possible, gives pieces of 6 metres, the H C F of 12 and 18."
+  ],
+  "steps": [
+   "The size must divide both 108 and 144 exactly, and be as big as possible. That is the H C F.",
+   "108 equals 2 times 2 times 3 times 3 times 3 and 144 equals 2 times 2 times 2 times 2 times 3 times 3. They share 2 times 2 times 3 times 3 equals 36.",
+   "So the answer is 36 metres."
+  ]
+ },
+ "G4B_FACTORS_032": {
+  "q": "A shopkeeper has 48 pencils and 84 erasers. He packs them into gift packs, each pack with the same number of pencils and the same number of erasers, and nothing left over. What is the greatest number of packs he can make?",
+  "options": [
+   "12",
+   "6",
+   "336",
+   "36"
+  ],
+  "hints": [
+   "The answer must divide both amounts exactly. Which kind of number is that: a common factor or a common multiple?",
+   "We want the greatest number that divides both amounts: the H C F.",
+   "A similar one: 20 metres and 30 metres of rope cut into equal pieces, as long as possible, gives pieces of 10 metres, the H C F of 20 and 30."
+  ],
+  "steps": [
+   "The size must divide both 48 and 84 exactly, and be as big as possible. That is the H C F.",
+   "48 equals 2 times 2 times 2 times 2 times 3 and 84 equals 2 times 2 times 3 times 7. They share 2 times 2 times 3 equals 12.",
+   "So the answer is 12."
+  ]
+ },
+ "G4B_FACTORS_033": {
+  "q": "Two bells ring together. After that, one rings every 15 minutes and the other every 20 minutes. After how many minutes will they next ring together?",
+  "options": [
+   "300",
+   "35",
+   "60",
+   "5"
+  ],
+  "hints": [
+   "Each one repeats at the multiples of its own number. When are both at a multiple at the same time?",
+   "Find the smallest number that is in both times tables: the L C M.",
+   "A similar one: things that repeat every 4 and every 6 minutes meet again after 12 minutes, the L C M of 4 and 6."
+  ],
+  "steps": [
+   "Multiples of 15: 15, 30, 45, 60.",
+   "Multiples of 20: 20, 40, 60.",
+   "The first number in both lists is 60, the L C M. So the answer is 60 minutes."
+  ]
+ },
+ "G4B_FACTORS_034": {
+  "q": "At a crossing, one light blinks every 12 seconds and another every 16 seconds. They blink together now. After how many seconds will they next blink together?",
+  "options": [
+   "192",
+   "48",
+   "28",
+   "4"
+  ],
+  "hints": [
+   "Each one repeats at the multiples of its own number. When are both at a multiple at the same time?",
+   "Find the smallest number that is in both times tables: the L C M.",
+   "A similar one: things that repeat every 4 and every 6 minutes meet again after 12 minutes, the L C M of 4 and 6."
+  ],
+  "steps": [
+   "Multiples of 12: 12, 24, 36, 48.",
+   "Multiples of 16: 16, 32, 48.",
+   "The first number in both lists is 48, the L C M. So the answer is 48 seconds."
+  ]
+ },
+ "G4B_FACTORS_035": {
+  "q": "Riya can pack her marbles in bags of 18 or in bags of 24, with none left over either way. What is the smallest number of marbles she can have?",
+  "options": [
+   "432",
+   "42",
+   "6",
+   "72"
+  ],
+  "hints": [
+   "Each one repeats at the multiples of its own number. When are both at a multiple at the same time?",
+   "Find the smallest number that is in both times tables: the L C M.",
+   "A similar one: things that repeat every 4 and every 6 minutes meet again after 12 minutes, the L C M of 4 and 6."
+  ],
+  "steps": [
+   "Multiples of 18: 18, 36, 54, 72.",
+   "Multiples of 24: 24, 48, 72.",
+   "The first number in both lists is 72, the L C M. So the answer is 72 marbles."
+  ]
+ },
+ "G4B_FACTORS_036": {
+  "q": "Two buses leave a depot together. One comes back every 20 minutes and the other every 30 minutes. After how many minutes are they at the depot together again?",
+  "options": [
+   "60",
+   "600",
+   "50",
+   "10"
+  ],
+  "hints": [
+   "Each one repeats at the multiples of its own number. When are both at a multiple at the same time?",
+   "Find the smallest number that is in both times tables: the L C M.",
+   "A similar one: things that repeat every 4 and every 6 minutes meet again after 12 minutes, the L C M of 4 and 6."
+  ],
+  "steps": [
+   "Multiples of 20: 20, 40, 60.",
+   "Multiples of 30: 30, 60.",
+   "The first number in both lists is 60, the L C M. So the answer is 60 minutes."
+  ]
+ },
+ "G4B_FACTORS_037": {
+  "q": "Two bells ring together. After that, one rings every 24 minutes and the other every 36 minutes. After how many minutes will they next ring together?",
+  "options": [
+   "864",
+   "60",
+   "12",
+   "72"
+  ],
+  "hints": [
+   "Each one repeats at the multiples of its own number. When are both at a multiple at the same time?",
+   "Find the smallest number that is in both times tables: the L C M.",
+   "A similar one: things that repeat every 4 and every 6 minutes meet again after 12 minutes, the L C M of 4 and 6."
+  ],
+  "steps": [
+   "Multiples of 24: 24, 48, 72.",
+   "Multiples of 36: 36, 72.",
+   "The first number in both lists is 72, the L C M. So the answer is 72 minutes."
+  ]
+ },
+ "G4B_FACTORS_038": {
+  "q": "At a crossing, one light blinks every 10 seconds and another every 25 seconds. They blink together now. After how many seconds will they next blink together?",
+  "options": [
+   "250",
+   "50",
+   "35",
+   "5"
+  ],
+  "hints": [
+   "Each one repeats at the multiples of its own number. When are both at a multiple at the same time?",
+   "Find the smallest number that is in both times tables: the L C M.",
+   "A similar one: things that repeat every 4 and every 6 minutes meet again after 12 minutes, the L C M of 4 and 6."
+  ],
+  "steps": [
+   "Multiples of 10: 10, 20, 30, 40, 50.",
+   "Multiples of 25: 25, 50.",
+   "The first number in both lists is 50, the L C M. So the answer is 50 seconds."
+  ]
+ },
+ "G4B_FACTORS_039": {
+  "q": "Riya can pack her marbles in bags of 16 or in bags of 24, with none left over either way. What is the smallest number of marbles she can have?",
+  "options": [
+   "48",
+   "384",
+   "40",
+   "8"
+  ],
+  "hints": [
+   "Each one repeats at the multiples of its own number. When are both at a multiple at the same time?",
+   "Find the smallest number that is in both times tables: the L C M.",
+   "A similar one: things that repeat every 4 and every 6 minutes meet again after 12 minutes, the L C M of 4 and 6."
+  ],
+  "steps": [
+   "Multiples of 16: 16, 32, 48.",
+   "Multiples of 24: 24, 48.",
+   "The first number in both lists is 48, the L C M. So the answer is 48 marbles."
+  ]
+ },
+ "G4B_FACTORS_040": {
+  "q": "Two buses leave a depot together. One comes back every 14 minutes and the other every 21 minutes. After how many minutes are they at the depot together again?",
+  "options": [
+   "294",
+   "35",
+   "7",
+   "42"
+  ],
+  "hints": [
+   "Each one repeats at the multiples of its own number. When are both at a multiple at the same time?",
+   "Find the smallest number that is in both times tables: the L C M.",
+   "A similar one: things that repeat every 4 and every 6 minutes meet again after 12 minutes, the L C M of 4 and 6."
+  ],
+  "steps": [
+   "Multiples of 14: 14, 28, 42.",
+   "Multiples of 21: 21, 42.",
+   "The first number in both lists is 42, the L C M. So the answer is 42 minutes."
+  ]
+ },
+ "G4B_FACTORS_041": {
+  "q": "The number 7 star 5 star is divisible by 9. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "3",
+   "6",
+   "1",
+   "2"
+  ],
+  "hints": [
+   "A number is divisible by 9 when its digits add up to a number in the 9 times table.",
+   "Add the digits you know. The two stars add the same digit twice.",
+   "A similar one: in 4 star 1 star the known digits make 5, and 5 plus 4 plus 4 equals 13 is not in the table, but 5 plus 2 plus 2 equals 9 is, so the star is 2."
+  ],
+  "steps": [
+   "The known digits add up to 7 plus 5 equals 12.",
+   "The two stars add 3 plus 3 equals 6, giving 12 plus 6 equals 18, which is in the 9 times table.",
+   "So the star is 3, and the number is 7353."
+  ]
+ },
+ "G4B_FACTORS_042": {
+  "q": "The number 4 star 7 star is divisible by 9. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "8",
+   "7",
+   "1",
+   "2"
+  ],
+  "hints": [
+   "A number is divisible by 9 when its digits add up to a number in the 9 times table.",
+   "Add the digits you know. The two stars add the same digit twice.",
+   "A similar one: in 4 star 1 star the known digits make 5, and 5 plus 4 plus 4 equals 13 is not in the table, but 5 plus 2 plus 2 equals 9 is, so the star is 2."
+  ],
+  "steps": [
+   "The known digits add up to 4 plus 7 equals 11.",
+   "The two stars add 8 plus 8 equals 16, giving 11 plus 16 equals 27, which is in the 9 times table.",
+   "So the star is 8, and the number is 4878."
+  ]
+ },
+ "G4B_FACTORS_043": {
+  "q": "The number 5 star 1 star 2 is divisible by 9. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "5",
+   "1",
+   "2",
+   "3"
+  ],
+  "hints": [
+   "A number is divisible by 9 when its digits add up to a number in the 9 times table.",
+   "Add the digits you know. The two stars add the same digit twice.",
+   "A similar one: in 4 star 1 star the known digits make 5, and 5 plus 4 plus 4 equals 13 is not in the table, but 5 plus 2 plus 2 equals 9 is, so the star is 2."
+  ],
+  "steps": [
+   "The known digits add up to 5 plus 1 plus 2 equals 8.",
+   "The two stars add 5 plus 5 equals 10, giving 8 plus 10 equals 18, which is in the 9 times table.",
+   "So the star is 5, and the number is 55152."
+  ]
+ },
+ "G4B_FACTORS_044": {
+  "q": "The number star 47 star is divisible by 9. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "7",
+   "8",
+   "1",
+   "2"
+  ],
+  "hints": [
+   "A number is divisible by 9 when its digits add up to a number in the 9 times table.",
+   "Add the digits you know. The two stars add the same digit twice.",
+   "A similar one: in 4 star 1 star the known digits make 5, and 5 plus 4 plus 4 equals 13 is not in the table, but 5 plus 2 plus 2 equals 9 is, so the star is 2."
+  ],
+  "steps": [
+   "The known digits add up to 4 plus 7 equals 11.",
+   "The two stars add 8 plus 8 equals 16, giving 11 plus 16 equals 27, which is in the 9 times table.",
+   "So the star is 8, and the number is 8478."
+  ]
+ },
+ "G4B_FACTORS_045": {
+  "q": "The number 9 star 4 star 2 is divisible by 9. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "3",
+   "6",
+   "1",
+   "2"
+  ],
+  "hints": [
+   "A number is divisible by 9 when its digits add up to a number in the 9 times table.",
+   "Add the digits you know. The two stars add the same digit twice.",
+   "A similar one: in 4 star 1 star the known digits make 5, and 5 plus 4 plus 4 equals 13 is not in the table, but 5 plus 2 plus 2 equals 9 is, so the star is 2."
+  ],
+  "steps": [
+   "The known digits add up to 9 plus 4 plus 2 equals 15.",
+   "The two stars add 6 plus 6 equals 12, giving 15 plus 12 equals 27, which is in the 9 times table.",
+   "So the star is 6, and the number is 96462."
+  ]
+ },
+ "G4B_FACTORS_046": {
+  "q": "The number 2 star 9 star is divisible by 9. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "7",
+   "1",
+   "8",
+   "2"
+  ],
+  "hints": [
+   "A number is divisible by 9 when its digits add up to a number in the 9 times table.",
+   "Add the digits you know. The two stars add the same digit twice.",
+   "A similar one: in 4 star 1 star the known digits make 5, and 5 plus 4 plus 4 equals 13 is not in the table, but 5 plus 2 plus 2 equals 9 is, so the star is 2."
+  ],
+  "steps": [
+   "The known digits add up to 2 plus 9 equals 11.",
+   "The two stars add 8 plus 8 equals 16, giving 11 plus 16 equals 27, which is in the 9 times table.",
+   "So the star is 8, and the number is 2898."
+  ]
+ },
+ "G4B_FACTORS_047": {
+  "q": "The number 8 star 3 star 1 is divisible by 9. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "6",
+   "1",
+   "3",
+   "2"
+  ],
+  "hints": [
+   "A number is divisible by 9 when its digits add up to a number in the 9 times table.",
+   "Add the digits you know. The two stars add the same digit twice.",
+   "A similar one: in 4 star 1 star the known digits make 5, and 5 plus 4 plus 4 equals 13 is not in the table, but 5 plus 2 plus 2 equals 9 is, so the star is 2."
+  ],
+  "steps": [
+   "The known digits add up to 8 plus 3 plus 1 equals 12.",
+   "The two stars add 3 plus 3 equals 6, giving 12 plus 6 equals 18, which is in the 9 times table.",
+   "So the star is 3, and the number is 83331."
+  ]
+ },
+ "G4B_FACTORS_048": {
+  "q": "The number 4 star 2 star is divisible by 11. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "6",
+   "2",
+   "3",
+   "4"
+  ],
+  "hints": [
+   "Test for 11: add the digits in the odd places, then the digits in the even places. The two sums must be equal or differ by 11.",
+   "The stars are both in even places, so their sum is double one digit: an even number.",
+   "A similar one: 3 star 5 star has odd-place digits 3 plus 5 equals 8, so the stars add up to 8 and each is 4: 3454 equals 11 times 314."
+  ],
+  "steps": [
+   "The digits in the 1st and 3rd places add up to 4 plus 2 equals 6.",
+   "The two stars must add up to 6, so each star is 3.",
+   "Check: 4323 equals 11 times 393. So the star is 3."
+  ]
+ },
+ "G4B_FACTORS_049": {
+  "q": "The number 7 star 1 star is divisible by 11. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "8",
+   "3",
+   "5",
+   "4"
+  ],
+  "hints": [
+   "Test for 11: add the digits in the odd places, then the digits in the even places. The two sums must be equal or differ by 11.",
+   "The stars are both in even places, so their sum is double one digit: an even number.",
+   "A similar one: 3 star 5 star has odd-place digits 3 plus 5 equals 8, so the stars add up to 8 and each is 4: 3454 equals 11 times 314."
+  ],
+  "steps": [
+   "The digits in the 1st and 3rd places add up to 7 plus 1 equals 8.",
+   "The two stars must add up to 8, so each star is 4.",
+   "Check: 7414 equals 11 times 674. So the star is 4."
+  ]
+ },
+ "G4B_FACTORS_050": {
+  "q": "The number 5 star 3 star is divisible by 11. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "8",
+   "3",
+   "5",
+   "4"
+  ],
+  "hints": [
+   "Test for 11: add the digits in the odd places, then the digits in the even places. The two sums must be equal or differ by 11.",
+   "The stars are both in even places, so their sum is double one digit: an even number.",
+   "A similar one: 3 star 5 star has odd-place digits 3 plus 5 equals 8, so the stars add up to 8 and each is 4: 3454 equals 11 times 314."
+  ],
+  "steps": [
+   "The digits in the 1st and 3rd places add up to 5 plus 3 equals 8.",
+   "The two stars must add up to 8, so each star is 4.",
+   "Check: 5434 equals 11 times 494. So the star is 4."
+  ]
+ },
+ "G4B_FACTORS_051": {
+  "q": "The number 2 star 0 star 3 is divisible by 11. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "5",
+   "2",
+   "9",
+   "8"
+  ],
+  "hints": [
+   "Test for 11: add the digits in the odd places, then the digits in the even places. The two sums must be equal or differ by 11.",
+   "The stars are both in even places, so their sum is double one digit: an even number.",
+   "A similar one: 3 star 5 star has odd-place digits 3 plus 5 equals 8, so the stars add up to 8 and each is 4: 3454 equals 11 times 314."
+  ],
+  "steps": [
+   "The digits in the 1st, 3rd and 5th places add up to 2 plus 0 plus 3 equals 5.",
+   "The two stars must add up to 16, so each star is 8.",
+   "Check: 28083 equals 11 times 2553. So the star is 8."
+  ]
+ },
+ "G4B_FACTORS_052": {
+  "q": "The number 9 star 1 star is divisible by 11. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "0",
+   "5",
+   "4",
+   "6"
+  ],
+  "hints": [
+   "Test for 11: add the digits in the odd places, then the digits in the even places. The two sums must be equal or differ by 11.",
+   "The stars are both in even places, so their sum is double one digit: an even number.",
+   "A similar one: 3 star 5 star has odd-place digits 3 plus 5 equals 8, so the stars add up to 8 and each is 4: 3454 equals 11 times 314."
+  ],
+  "steps": [
+   "The digits in the 1st and 3rd places add up to 9 plus 1 equals 10.",
+   "The two stars must add up to 10, so each star is 5.",
+   "Check: 9515 equals 11 times 865. So the star is 5."
+  ]
+ },
+ "G4B_FACTORS_053": {
+  "q": "The number 8 star 6 star is divisible by 11. Both stars stand for the same digit. Which digit is it?",
+  "options": [
+   "7",
+   "4",
+   "6",
+   "8"
+  ],
+  "hints": [
+   "Test for 11: add the digits in the odd places, then the digits in the even places. The two sums must be equal or differ by 11.",
+   "The stars are both in even places, so their sum is double one digit: an even number.",
+   "A similar one: 3 star 5 star has odd-place digits 3 plus 5 equals 8, so the stars add up to 8 and each is 4: 3454 equals 11 times 314."
+  ],
+  "steps": [
+   "The digits in the 1st and 3rd places add up to 8 plus 6 equals 14.",
+   "The two stars must add up to 14, so each star is 7.",
+   "Check: 8767 equals 11 times 797. So the star is 7."
+  ]
+ },
+ "G4B_FACTORS_054": {
+  "q": "Which of these numbers can be divided exactly by 9, with nothing left over?",
+  "options": [
+   "5824",
+   "6131",
+   "7424",
+   "4716"
+  ],
+  "hints": [
+   "You do not need long division: use the divisibility tests.",
+   "For 9, add the digits: the total must be in the 9 times table.",
+   "A similar one: 4,356 has digits adding up to 18, which is in the 9 times table, so 9 divides 4,356."
+  ],
+  "steps": [
+   "Use the test for 9: add the digits: the total must be in the 9 times table.",
+   "None of the other three numbers passes every test.",
+   "4716 passes, so 4716 is divisible by 9."
+  ]
+ },
+ "G4B_FACTORS_055": {
+  "q": "Only one of these numbers is a multiple of 6. Which one is it?",
+  "options": [
+   "3412",
+   "5571",
+   "2315",
+   "4734"
+  ],
+  "hints": [
+   "You do not need long division: use the divisibility tests.",
+   "For 6, it must pass the test for 2 open bracket even close bracket and the test for 3 open bracket digit sum in the 3 times table close bracket.",
+   "A similar one: 4,356 has digits adding up to 18, which is in the 9 times table, so 9 divides 4,356."
+  ],
+  "steps": [
+   "6 equals 2 times 3, and the two parts share no factor, so the number must pass both tests.",
+   "None of the other three numbers passes every test.",
+   "4734 passes, so 4734 is divisible by 6."
+  ]
+ },
+ "G4B_FACTORS_056": {
+  "q": "Which one of these numbers does 18 divide exactly?",
+  "options": [
+   "6834",
+   "5391",
+   "8216",
+   "7452"
+  ],
+  "hints": [
+   "You do not need long division: use the divisibility tests.",
+   "For 18, it must pass the test for 2 open bracket even close bracket and the test for 9 open bracket digit sum in the 9 times table close bracket.",
+   "A similar one: 4,356 has digits adding up to 18, which is in the 9 times table, so 9 divides 4,356."
+  ],
+  "steps": [
+   "18 equals 2 times 9, and the two parts share no factor, so the number must pass both tests.",
+   "None of the other three numbers passes every test.",
+   "7452 passes, so 7452 is divisible by 18."
+  ]
+ },
+ "G4B_FACTORS_057": {
+  "q": "Which one of these numbers does 12 divide exactly?",
+  "options": [
+   "5314",
+   "6732",
+   "4518",
+   "3390"
+  ],
+  "hints": [
+   "You do not need long division: use the divisibility tests.",
+   "For 12, it must pass the test for 4 open bracket last two digits close bracket and the test for 3 open bracket digit sum close bracket.",
+   "A similar one: 4,356 has digits adding up to 18, which is in the 9 times table, so 9 divides 4,356."
+  ],
+  "steps": [
+   "12 equals 4 times 3, and the two parts share no factor, so the number must pass both tests.",
+   "None of the other three numbers passes every test.",
+   "6732 passes, so 6732 is divisible by 12."
+  ]
+ },
+ "G4B_FACTORS_058": {
+  "q": "Which one of these numbers does 4 divide exactly?",
+  "options": [
+   "7124",
+   "6358",
+   "5442",
+   "9018"
+  ],
+  "hints": [
+   "You do not need long division: use the divisibility tests.",
+   "For 4, look at the last two digits: they must make a number in the 4 times table.",
+   "A similar one: 4,356 has digits adding up to 18, which is in the 9 times table, so 9 divides 4,356."
+  ],
+  "steps": [
+   "Use the test for 4: look at the last two digits: they must make a number in the 4 times table.",
+   "None of the other three numbers passes every test.",
+   "7124 passes, so 7124 is divisible by 4."
+  ]
+ },
+ "G4B_FACTORS_059": {
+  "q": "Which one of these numbers does 8 divide exactly?",
+  "options": [
+   "3524",
+   "7416",
+   "6260",
+   "5130"
+  ],
+  "hints": [
+   "You do not need long division: use the divisibility tests.",
+   "For 8, look at the last three digits: they must make a number in the 8 times table.",
+   "A similar one: 4,356 has digits adding up to 18, which is in the 9 times table, so 9 divides 4,356."
+  ],
+  "steps": [
+   "Use the test for 8: look at the last three digits: they must make a number in the 8 times table.",
+   "None of the other three numbers passes every test.",
+   "7416 passes, so 7416 is divisible by 8."
+  ]
+ },
+ "G4B_FACTORS_060": {
+  "q": "Which one of these numbers does 15 divide exactly?",
+  "options": [
+   "7425",
+   "4330",
+   "5105",
+   "6035"
+  ],
+  "hints": [
+   "You do not need long division: use the divisibility tests.",
+   "For 15, it must pass the test for 3 open bracket digit sum close bracket and the test for 5 open bracket ends in 0 or 5 close bracket.",
+   "A similar one: 4,356 has digits adding up to 18, which is in the 9 times table, so 9 divides 4,356."
+  ],
+  "steps": [
+   "15 equals 3 times 5, and the two parts share no factor, so the number must pass both tests.",
+   "None of the other three numbers passes every test.",
+   "7425 passes, so 7425 is divisible by 15."
+  ]
+ },
+ "G4B_FACTORS_061": {
+  "q": "Which of these numbers can be divided exactly by 3, with nothing left over?",
+  "options": [
+   "4916",
+   "5723",
+   "6052",
+   "3807"
+  ],
+  "hints": [
+   "You do not need long division: use the divisibility tests.",
+   "For 3, add the digits: the total must be in the 3 times table.",
+   "A similar one: 4,356 has digits adding up to 18, which is in the 9 times table, so 9 divides 4,356."
+  ],
+  "steps": [
+   "Use the test for 3: add the digits: the total must be in the 3 times table.",
+   "None of the other three numbers passes every test.",
+   "3807 passes, so 3807 is divisible by 3."
+  ]
+ },
+ "G4B_FACTORS_062": {
+  "q": "How many numbers from 100 to 250 are divisible by 7?",
+  "options": [
+   "21",
+   "20",
+   "35",
+   "22"
+  ],
+  "hints": [
+   "Numbers divisible by 7 are in the 7 times table. Find the first one and the last one in the range.",
+   "If the first is 7 times a and the last is 7 times b, the count is b minus a plus 1.",
+   "A similar one: from 10 to 30, the multiples of 4 go from 4 times 3 equals 12 to 4 times 7 equals 28, so there are 7 minus 3 plus 1 equals 5."
+  ],
+  "steps": [
+   "The first multiple of 7 from 100 is 7 times 15 equals 105.",
+   "The last multiple of 7 up to 250 is 7 times 35 equals 245.",
+   "So there are 35 minus 15 plus 1 equals 21 numbers."
+  ]
+ },
+ "G4B_FACTORS_063": {
+  "q": "How many numbers from 50 to 300 are divisible by 11?",
+  "options": [
+   "22",
+   "27",
+   "23",
+   "24"
+  ],
+  "hints": [
+   "Numbers divisible by 11 are in the 11 times table. Find the first one and the last one in the range.",
+   "If the first is 11 times a and the last is 11 times b, the count is b minus a plus 1.",
+   "A similar one: from 10 to 30, the multiples of 4 go from 4 times 3 equals 12 to 4 times 7 equals 28, so there are 7 minus 3 plus 1 equals 5."
+  ],
+  "steps": [
+   "The first multiple of 11 from 50 is 11 times 5 equals 55.",
+   "The last multiple of 11 up to 300 is 11 times 27 equals 297.",
+   "So there are 27 minus 5 plus 1 equals 23 numbers."
+  ]
+ },
+ "G4B_FACTORS_064": {
+  "q": "How many numbers from 200 to 400 are divisible by 9?",
+  "options": [
+   "21",
+   "44",
+   "23",
+   "22"
+  ],
+  "hints": [
+   "Numbers divisible by 9 are in the 9 times table. Find the first one and the last one in the range.",
+   "If the first is 9 times a and the last is 9 times b, the count is b minus a plus 1.",
+   "A similar one: from 10 to 30, the multiples of 4 go from 4 times 3 equals 12 to 4 times 7 equals 28, so there are 7 minus 3 plus 1 equals 5."
+  ],
+  "steps": [
+   "The first multiple of 9 from 200 is 9 times 23 equals 207.",
+   "The last multiple of 9 up to 400 is 9 times 44 equals 396.",
+   "So there are 44 minus 23 plus 1 equals 22 numbers."
+  ]
+ },
+ "G4B_FACTORS_065": {
+  "q": "How many numbers from 30 to 150 are divisible by 8?",
+  "options": [
+   "15",
+   "14",
+   "18",
+   "16"
+  ],
+  "hints": [
+   "Numbers divisible by 8 are in the 8 times table. Find the first one and the last one in the range.",
+   "If the first is 8 times a and the last is 8 times b, the count is b minus a plus 1.",
+   "A similar one: from 10 to 30, the multiples of 4 go from 4 times 3 equals 12 to 4 times 7 equals 28, so there are 7 minus 3 plus 1 equals 5."
+  ],
+  "steps": [
+   "The first multiple of 8 from 30 is 8 times 4 equals 32.",
+   "The last multiple of 8 up to 150 is 8 times 18 equals 144.",
+   "So there are 18 minus 4 plus 1 equals 15 numbers."
+  ]
+ },
+ "G4B_FACTORS_066": {
+  "q": "How many numbers from 100 to 500 are divisible by 12?",
+  "options": [
+   "33",
+   "32",
+   "41",
+   "34"
+  ],
+  "hints": [
+   "Numbers divisible by 12 are in the 12 times table. Find the first one and the last one in the range.",
+   "If the first is 12 times a and the last is 12 times b, the count is b minus a plus 1.",
+   "A similar one: from 10 to 30, the multiples of 4 go from 4 times 3 equals 12 to 4 times 7 equals 28, so there are 7 minus 3 plus 1 equals 5."
+  ],
+  "steps": [
+   "The first multiple of 12 from 100 is 12 times 9 equals 108.",
+   "The last multiple of 12 up to 500 is 12 times 41 equals 492.",
+   "So there are 41 minus 9 plus 1 equals 33 numbers."
+  ]
+ },
+ "G4B_FACTORS_067": {
+  "q": "How many numbers from 70 to 250 are divisible by 6?",
+  "options": [
+   "30",
+   "29",
+   "41",
+   "31"
+  ],
+  "hints": [
+   "Numbers divisible by 6 are in the 6 times table. Find the first one and the last one in the range.",
+   "If the first is 6 times a and the last is 6 times b, the count is b minus a plus 1.",
+   "A similar one: from 20 to 50, the multiples of 6 go from 6 times 4 equals 24 to 6 times 8 equals 48, so there are 8 minus 4 plus 1 equals 5."
+  ],
+  "steps": [
+   "The first multiple of 6 from 70 is 6 times 12 equals 72.",
+   "The last multiple of 6 up to 250 is 6 times 41 equals 246.",
+   "So there are 41 minus 12 plus 1 equals 30 numbers."
+  ]
+ },
+ "G4B_FACTORS_068": {
+  "q": "How many numbers from 150 to 350 are divisible by 13?",
+  "options": [
+   "14",
+   "26",
+   "15",
+   "16"
+  ],
+  "hints": [
+   "Numbers divisible by 13 are in the 13 times table. Find the first one and the last one in the range.",
+   "If the first is 13 times a and the last is 13 times b, the count is b minus a plus 1.",
+   "A similar one: from 10 to 30, the multiples of 4 go from 4 times 3 equals 12 to 4 times 7 equals 28, so there are 7 minus 3 plus 1 equals 5."
+  ],
+  "steps": [
+   "The first multiple of 13 from 150 is 13 times 12 equals 156.",
+   "The last multiple of 13 up to 350 is 13 times 26 equals 338.",
+   "So there are 26 minus 12 plus 1 equals 15 numbers."
+  ]
+ },
+ "G4B_FACTORS_069": {
+  "q": "How many different whole numbers divide 60 exactly, with nothing left over?",
+  "options": [
+   "12",
+   "6",
+   "10",
+   "13"
+  ],
+  "hints": [
+   "Factors come in pairs that multiply to make the number.",
+   "Try 1, 2, 3,... in order and write each pair. Stop when the pairs start to repeat.",
+   "A similar one: 18 equals 1 times 18 equals 2 times 9 equals 3 times 6, so 18 has 6 factors."
+  ],
+  "steps": [
+   "The factor pairs of 60 are 1 times 60, 2 times 30, 3 times 20, 4 times 15, 5 times 12, 6 times 10.",
+   "So the factors are 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60.",
+   "That is 12 factors."
+  ]
+ },
+ "G4B_FACTORS_070": {
+  "q": "How many factors does the number 72 have, counting 1 and 72 too?",
+  "options": [
+   "6",
+   "10",
+   "13",
+   "12"
+  ],
+  "hints": [
+   "Factors come in pairs that multiply to make the number.",
+   "Try 1, 2, 3,... in order and write each pair. Stop when the pairs start to repeat.",
+   "A similar one: 18 equals 1 times 18 equals 2 times 9 equals 3 times 6, so 18 has 6 factors."
+  ],
+  "steps": [
+   "The factor pairs of 72 are 1 times 72, 2 times 36, 3 times 24, 4 times 18, 6 times 12, 8 times 9.",
+   "So the factors are 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72.",
+   "That is 12 factors."
+  ]
+ },
+ "G4B_FACTORS_071": {
+  "q": "How many factors does the number 96 have, counting 1 and 96 too?",
+  "options": [
+   "6",
+   "12",
+   "10",
+   "13"
+  ],
+  "hints": [
+   "Factors come in pairs that multiply to make the number.",
+   "Try 1, 2, 3,... in order and write each pair. Stop when the pairs start to repeat.",
+   "A similar one: 18 equals 1 times 18 equals 2 times 9 equals 3 times 6, so 18 has 6 factors."
+  ],
+  "steps": [
+   "The factor pairs of 96 are 1 times 96, 2 times 48, 3 times 32, 4 times 24, 6 times 16, 8 times 12.",
+   "So the factors are 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 96.",
+   "That is 12 factors."
+  ]
+ },
+ "G4B_FACTORS_072": {
+  "q": "How many different whole numbers divide 100 exactly, with nothing left over?",
+  "options": [
+   "5",
+   "7",
+   "9",
+   "8"
+  ],
+  "hints": [
+   "Factors come in pairs that multiply to make the number.",
+   "Try 1, 2, 3,... in order and write each pair. Stop when the pairs start to repeat.",
+   "A similar one: 18 equals 1 times 18 equals 2 times 9 equals 3 times 6, so 18 has 6 factors."
+  ],
+  "steps": [
+   "The factor pairs of 100 are 1 times 100, 2 times 50, 4 times 25, 5 times 20, 10 times 10.",
+   "So the factors are 1, 2, 4, 5, 10, 20, 25, 50, 100.",
+   "That is 9 factors."
+  ]
+ },
+ "G4B_FACTORS_073": {
+  "q": "How many different whole numbers divide 90 exactly, with nothing left over?",
+  "options": [
+   "6",
+   "10",
+   "12",
+   "13"
+  ],
+  "hints": [
+   "Factors come in pairs that multiply to make the number.",
+   "Try 1, 2, 3,... in order and write each pair. Stop when the pairs start to repeat.",
+   "A similar one: 18 equals 1 times 18 equals 2 times 9 equals 3 times 6, so 18 has 6 factors."
+  ],
+  "steps": [
+   "The factor pairs of 90 are 1 times 90, 2 times 45, 3 times 30, 5 times 18, 6 times 15, 9 times 10.",
+   "So the factors are 1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45, 90.",
+   "That is 12 factors."
+  ]
+ },
+ "G4B_FACTORS_074": {
+  "q": "How many different whole numbers divide 48 exactly, with nothing left over?",
+  "options": [
+   "5",
+   "8",
+   "10",
+   "11"
+  ],
+  "hints": [
+   "Factors come in pairs that multiply to make the number.",
+   "Try 1, 2, 3,... in order and write each pair. Stop when the pairs start to repeat.",
+   "A similar one: 18 equals 1 times 18 equals 2 times 9 equals 3 times 6, so 18 has 6 factors."
+  ],
+  "steps": [
+   "The factor pairs of 48 are 1 times 48, 2 times 24, 3 times 16, 4 times 12, 6 times 8.",
+   "So the factors are 1, 2, 3, 4, 6, 8, 12, 16, 24, 48.",
+   "That is 10 factors."
+  ]
+ },
+ "G4B_FACTORS_075": {
+  "q": "How many different whole numbers divide 144 exactly, with nothing left over?",
+  "options": [
+   "8",
+   "13",
+   "15",
+   "14"
+  ],
+  "hints": [
+   "Factors come in pairs that multiply to make the number.",
+   "Try 1, 2, 3,... in order and write each pair. Stop when the pairs start to repeat.",
+   "A similar one: 18 equals 1 times 18 equals 2 times 9 equals 3 times 6, so 18 has 6 factors."
+  ],
+  "steps": [
+   "The factor pairs of 144 are 1 times 144, 2 times 72, 3 times 48, 4 times 36, 6 times 24, 8 times 18, 9 times 16, 12 times 12.",
+   "So the factors are 1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48, 72, 144.",
+   "That is 15 factors."
+  ]
+ },
+ "G4B_FACTORS_076": {
+  "q": "The H C F of two numbers is 24 and their L C M is 144. One of the numbers is 48. What is the other number?",
+  "options": [
+   "6",
+   "72",
+   "96",
+   "3456"
+  ],
+  "hints": [
+   "For two numbers, H C F times L C M equals the product of the two numbers.",
+   "Multiply the H C F by the L C M, then divide by the number you know.",
+   "A similar one: H C F 4, L C M 24, one number 8. Then 4 times 24 equals 96 and 96 divided by 8 equals 12 is the other number."
+  ],
+  "steps": [
+   "H C F times L C M equals 24 times 144 equals 3456.",
+   "This is the product of the two numbers, so the other number is 3456 divided by 48 equals 72."
+  ]
+ },
+ "G4B_FACTORS_077": {
+  "q": "The H C F of two numbers is 12 and their L C M is 420. One of the numbers is 60. What is the other number?",
+  "options": [
+   "35",
+   "360",
+   "5040",
+   "84"
+  ],
+  "hints": [
+   "For two numbers, H C F times L C M equals the product of the two numbers.",
+   "Multiply the H C F by the L C M, then divide by the number you know.",
+   "A similar one: H C F 4, L C M 24, one number 8. Then 4 times 24 equals 96 and 96 divided by 8 equals 12 is the other number."
+  ],
+  "steps": [
+   "H C F times L C M equals 12 times 420 equals 5040.",
+   "This is the product of the two numbers, so the other number is 5040 divided by 60 equals 84."
+  ]
+ },
+ "G4B_FACTORS_078": {
+  "q": "The H C F of two numbers is 15 and their L C M is 225. One of the numbers is 45. What is the other number?",
+  "options": [
+   "75",
+   "15",
+   "180",
+   "3375"
+  ],
+  "hints": [
+   "For two numbers, H C F times L C M equals the product of the two numbers.",
+   "Multiply the H C F by the L C M, then divide by the number you know.",
+   "A similar one: H C F 4, L C M 24, one number 8. Then 4 times 24 equals 96 and 96 divided by 8 equals 12 is the other number."
+  ],
+  "steps": [
+   "H C F times L C M equals 15 times 225 equals 3375.",
+   "This is the product of the two numbers, so the other number is 3375 divided by 45 equals 75."
+  ]
+ },
+ "G4B_FACTORS_079": {
+  "q": "The H C F of two numbers is 18 and their L C M is 180. One of the numbers is 36. What is the other number?",
+  "options": [
+   "10",
+   "90",
+   "144",
+   "3240"
+  ],
+  "hints": [
+   "For two numbers, H C F times L C M equals the product of the two numbers.",
+   "Multiply the H C F by the L C M, then divide by the number you know.",
+   "A similar one: H C F 4, L C M 24, one number 8. Then 4 times 24 equals 96 and 96 divided by 8 equals 12 is the other number."
+  ],
+  "steps": [
+   "H C F times L C M equals 18 times 180 equals 3240.",
+   "This is the product of the two numbers, so the other number is 3240 divided by 36 equals 90."
+  ]
+ },
+ "G4B_FACTORS_080": {
+  "q": "The H C F of two numbers is 14 and their L C M is 392. One of the numbers is 56. What is the other number?",
+  "options": [
+   "98",
+   "28",
+   "336",
+   "5488"
+  ],
+  "hints": [
+   "For two numbers, H C F times L C M equals the product of the two numbers.",
+   "Multiply the H C F by the L C M, then divide by the number you know.",
+   "A similar one: H C F 4, L C M 24, one number 8. Then 4 times 24 equals 96 and 96 divided by 8 equals 12 is the other number."
+  ],
+  "steps": [
+   "H C F times L C M equals 14 times 392 equals 5488.",
+   "This is the product of the two numbers, so the other number is 5488 divided by 56 equals 98."
+  ]
+ },
+ "G4B_FACTORS_081": {
+  "q": "What is the greatest 3-digit number that is divisible by both 15 and 20?",
+  "options": [
+   "900",
+   "960",
+   "990",
+   "980"
+  ],
+  "hints": [
+   "A number divisible by both 15 and 20 is a multiple of their L C M.",
+   "Find the L C M, then find its biggest multiple with 3 digits.",
+   "A similar one: divisible by 4 and 6 means a multiple of 12. The greatest 2-digit multiple of 12 is 12 times 8 equals 96."
+  ],
+  "steps": [
+   "The L C M of 15 and 20 is 60.",
+   "999 divided by 60 equals 16 remainder 39.",
+   "So the greatest is 60 times 16 equals 960."
+  ]
+ },
+ "G4B_FACTORS_082": {
+  "q": "What is the greatest 3-digit number that is divisible by both 16 and 24?",
+  "options": [
+   "912",
+   "992",
+   "984",
+   "960"
+  ],
+  "hints": [
+   "A number divisible by both 16 and 24 is a multiple of their L C M.",
+   "Find the L C M, then find its biggest multiple with 3 digits.",
+   "A similar one: divisible by 4 and 6 means a multiple of 12. The greatest 2-digit multiple of 12 is 12 times 8 equals 96."
+  ],
+  "steps": [
+   "The L C M of 16 and 24 is 48.",
+   "999 divided by 48 equals 20 remainder 39.",
+   "So the greatest is 48 times 20 equals 960."
+  ]
+ },
+ "G4B_FACTORS_083": {
+  "q": "What is the greatest 3-digit number that is divisible by both 18 and 30?",
+  "options": [
+   "900",
+   "990",
+   "540",
+   "810"
+  ],
+  "hints": [
+   "A number divisible by both 18 and 30 is a multiple of their L C M.",
+   "Find the L C M, then find its biggest multiple with 3 digits.",
+   "A similar one: divisible by 4 and 6 means a multiple of 12. The greatest 2-digit multiple of 12 is 12 times 8 equals 96."
+  ],
+  "steps": [
+   "The L C M of 18 and 30 is 90.",
+   "999 divided by 90 equals 11 remainder 9.",
+   "So the greatest is 90 times 11 equals 990."
+  ]
+ },
+ "G4B_FACTORS_084": {
+  "q": "What is the greatest 4-digit number that is divisible by both 25 and 40?",
+  "options": [
+   "9800",
+   "9600",
+   "9975",
+   "9960"
+  ],
+  "hints": [
+   "A number divisible by both 25 and 40 is a multiple of their L C M.",
+   "Find the L C M, then find its biggest multiple with 4 digits.",
+   "A similar one: divisible by 4 and 6 means a multiple of 12. The greatest 2-digit multiple of 12 is 12 times 8 equals 96."
+  ],
+  "steps": [
+   "The L C M of 25 and 40 is 200.",
+   "9999 divided by 200 equals 49 remainder 199.",
+   "So the greatest is 200 times 49 equals 9800."
+  ]
+ },
+ "G4B_FACTORS_085": {
+  "q": "What is the greatest 3-digit number that is divisible by both 14 and 21?",
+  "options": [
+   "966",
+   "924",
+   "994",
+   "987"
+  ],
+  "hints": [
+   "A number divisible by both 14 and 21 is a multiple of their L C M.",
+   "Find the L C M, then find its biggest multiple with 3 digits.",
+   "A similar one: divisible by 4 and 6 means a multiple of 12. The greatest 2-digit multiple of 12 is 12 times 8 equals 96."
+  ],
+  "steps": [
+   "The L C M of 14 and 21 is 42.",
+   "999 divided by 42 equals 23 remainder 33.",
+   "So the greatest is 42 times 23 equals 966."
+  ]
+ },
  "PH3_EXT_G4_FP_2016_003_01": {
   "q": "How many numbers from 100 to 300 are divisible by 9?",
   "options": [

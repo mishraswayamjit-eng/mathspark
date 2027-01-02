@@ -864,6 +864,1248 @@
    "So the perimeter of the card that is left is 40 centimetres."
   ]
  },
+ "G4D_QUADS_001": {
+  "q": "A rectangular classroom floor is 41 metres long and 6 metres wide. What is the area of the floor?",
+  "options": [
+   "94 square metres",
+   "246 square metres",
+   "47 square metres",
+   "306 square metres"
+  ],
+  "hints": [
+   "Area is the space inside the rectangle.",
+   "Area of a rectangle equals length times breadth.",
+   "A similar one: 12 metres by 5 metres gives 12 times 5 equals 60 square metres."
+  ],
+  "steps": [
+   "Area equals length times breadth. 41 times 6 equals 246.",
+   "The area is 246 square metres."
+  ]
+ },
+ "G4D_QUADS_002": {
+  "q": "A rectangular greeting card is 28 centimetres long and 16 centimetres wide. What is its area?",
+  "options": [
+   "88 square centimetres",
+   "448 square centimetres",
+   "44 square centimetres",
+   "608 square centimetres"
+  ],
+  "hints": [
+   "Area is the space inside the rectangle.",
+   "Area of a rectangle equals length times breadth.",
+   "A similar one: 12 metres by 5 metres gives 12 times 5 equals 60 square metres."
+  ],
+  "steps": [
+   "Area equals length times breadth. 28 times 16 equals 448.",
+   "The area is 448 square centimetres."
+  ]
+ },
+ "G4D_QUADS_003": {
+  "q": "Mohan's vegetable garden is a rectangle 27 metres long and 9 metres wide. What area does it cover?",
+  "options": [
+   "72 square metres",
+   "36 square metres",
+   "243 square metres",
+   "333 square metres"
+  ],
+  "hints": [
+   "Area is the space inside the rectangle.",
+   "Area of a rectangle equals length times breadth.",
+   "A similar one: 12 metres by 5 metres gives 12 times 5 equals 60 square metres."
+  ],
+  "steps": [
+   "Area equals length times breadth. 27 times 9 equals 243.",
+   "The area is 243 square metres."
+  ]
+ },
+ "G4D_QUADS_004": {
+  "q": "A rectangular photo frame is 33 centimetres long and 18 centimetres broad. What is the area of the frame's face?",
+  "options": [
+   "594 square centimetres",
+   "102 square centimetres",
+   "51 square centimetres",
+   "774 square centimetres"
+  ],
+  "hints": [
+   "Area is the space inside the rectangle.",
+   "Area of a rectangle equals length times breadth.",
+   "A similar one: 12 metres by 5 metres gives 12 times 5 equals 60 square metres."
+  ],
+  "steps": [
+   "Area equals length times breadth. 33 times 18 equals 594.",
+   "The area is 594 square centimetres."
+  ]
+ },
+ "G4D_QUADS_005": {
+  "q": "A rectangular classroom floor is 12 metres long and 8 metres wide. What is the area of the floor?",
+  "options": [
+   "40 square metres",
+   "20 square metres",
+   "96 square metres",
+   "176 square metres"
+  ],
+  "hints": [
+   "Area is the space inside the rectangle.",
+   "Area of a rectangle equals length times breadth.",
+   "A similar one: 12 metres by 5 metres gives 12 times 5 equals 60 square metres."
+  ],
+  "steps": [
+   "Area equals length times breadth. 12 times 8 equals 96.",
+   "The area is 96 square metres."
+  ]
+ },
+ "G4D_QUADS_006": {
+  "q": "A rectangular greeting card is 36 centimetres long and 16 centimetres wide. What is its area?",
+  "options": [
+   "104 square centimetres",
+   "52 square centimetres",
+   "576 square centimetres",
+   "736 square centimetres"
+  ],
+  "hints": [
+   "Area is the space inside the rectangle.",
+   "Area of a rectangle equals length times breadth.",
+   "A similar one: 12 metres by 5 metres gives 12 times 5 equals 60 square metres."
+  ],
+  "steps": [
+   "Area equals length times breadth. 36 times 16 equals 576.",
+   "The area is 576 square centimetres."
+  ]
+ },
+ "G4D_QUADS_007": {
+  "q": "A farmer puts one row of wire all around a rectangular field 86 metres long and 24 metres wide. How long is the wire?",
+  "options": [
+   "110 metres",
+   "2064 metres",
+   "196 metres",
+   "220 metres"
+  ],
+  "hints": [
+   "The fence goes all the way round the edge.",
+   "Perimeter equals 2 times, length plus breadth.",
+   "A similar one: 20 metres by 15 metres gives 2 times 35 equals 70 metres."
+  ],
+  "steps": [
+   "Add one length and one breadth. 86 plus 24 equals 110.",
+   "Double it. 2 times 110 equals 220.",
+   "The perimeter is 220 metres."
+  ]
+ },
+ "G4D_QUADS_008": {
+  "q": "What is the perimeter of a rectangular school ground 56 metres long and 27 metres wide?",
+  "options": [
+   "83 metres",
+   "1512 metres",
+   "166 metres",
+   "139 metres"
+  ],
+  "hints": [
+   "The fence goes all the way round the edge.",
+   "Perimeter equals 2 times, length plus breadth.",
+   "A similar one: 20 metres by 15 metres gives 2 times 35 equals 70 metres."
+  ],
+  "steps": [
+   "Add one length and one breadth. 56 plus 27 equals 83.",
+   "Double it. 2 times 83 equals 166.",
+   "The perimeter is 166 metres."
+  ]
+ },
+ "G4D_QUADS_009": {
+  "q": "Vikram walks 3 rounds of a rectangular park 86 metres long and 15 metres wide. How far does he walk in all?",
+  "options": [
+   "202 metres",
+   "606 metres",
+   "303 metres",
+   "3870 metres"
+  ],
+  "hints": [
+   "One round of the park is its perimeter.",
+   "Perimeter equals 2 times, length plus breadth. Then multiply by the number of rounds.",
+   "A similar one: a park 30 metres by 20 metres has perimeter 100 metres, so 3 rounds are 300 metres."
+  ],
+  "steps": [
+   "One round is the perimeter. 2 times, 86 plus 15, equals 202.",
+   "Multiply by the rounds. 3 times 202 equals 606.",
+   "The distance is 606 metres."
+  ]
+ },
+ "G4D_QUADS_010": {
+  "q": "What is the perimeter of a rectangular school ground 53 metres long and 41 metres wide?",
+  "options": [
+   "188 metres",
+   "94 metres",
+   "2173 metres",
+   "147 metres"
+  ],
+  "hints": [
+   "The fence goes all the way round the edge.",
+   "Perimeter equals 2 times, length plus breadth.",
+   "A similar one: 20 metres by 15 metres gives 2 times 35 equals 70 metres."
+  ],
+  "steps": [
+   "Add one length and one breadth. 53 plus 41 equals 94.",
+   "Double it. 2 times 94 equals 188.",
+   "The perimeter is 188 metres."
+  ]
+ },
+ "G4D_QUADS_011": {
+  "q": "A farmer puts one row of wire all around a rectangular field 41 metres long and 39 metres wide. How long is the wire?",
+  "options": [
+   "160 metres",
+   "80 metres",
+   "1599 metres",
+   "121 metres"
+  ],
+  "hints": [
+   "The fence goes all the way round the edge.",
+   "Perimeter equals 2 times, length plus breadth.",
+   "A similar one: 20 metres by 15 metres gives 2 times 35 equals 70 metres."
+  ],
+  "steps": [
+   "Add one length and one breadth. 41 plus 39 equals 80.",
+   "Double it. 2 times 80 equals 160.",
+   "The perimeter is 160 metres."
+  ]
+ },
+ "G4D_QUADS_012": {
+  "q": "Vikram walks 5 rounds of a rectangular park 47 metres long and 12 metres wide. How far does he walk in all?",
+  "options": [
+   "590 metres",
+   "118 metres",
+   "295 metres",
+   "2820 metres"
+  ],
+  "hints": [
+   "One round of the park is its perimeter.",
+   "Perimeter equals 2 times, length plus breadth. Then multiply by the number of rounds.",
+   "A similar one: a park 30 metres by 20 metres has perimeter 100 metres, so 3 rounds are 300 metres."
+  ],
+  "steps": [
+   "One round is the perimeter. 2 times, 47 plus 12, equals 118.",
+   "Multiply by the rounds. 5 times 118 equals 590.",
+   "The distance is 590 metres."
+  ]
+ },
+ "G4D_QUADS_013": {
+  "q": "The perimeter of a square is 24 centimetres. What is its area?",
+  "options": [
+   "12 square centimetres",
+   "36 square centimetres",
+   "144 square centimetres",
+   "24 square centimetres"
+  ],
+  "hints": [
+   "Find the side of the square first.",
+   "Side equals perimeter divided by 4. Then area equals side times side.",
+   "A similar one: perimeter 20 centimetres gives side 5 centimetres, so the area is 5 times 5 equals 25 square centimetres."
+  ],
+  "steps": [
+   "Side equals perimeter divided by 4. 24 divided by 4 equals 6.",
+   "Area equals side times side. 6 times 6 equals 36.",
+   "The area is 36 square centimetres."
+  ]
+ },
+ "G4D_QUADS_014": {
+  "q": "A square garden has a fence 96 metres long all round it. What is the area of the garden?",
+  "options": [
+   "48 square metres",
+   "576 square metres",
+   "2304 square metres",
+   "96 square metres"
+  ],
+  "hints": [
+   "Find the side of the square first.",
+   "Side equals perimeter divided by 4. Then area equals side times side.",
+   "A similar one: perimeter 20 centimetres gives side 5 centimetres, so the area is 5 times 5 equals 25 square centimetres."
+  ],
+  "steps": [
+   "Side equals perimeter divided by 4. 96 divided by 4 equals 24.",
+   "Area equals side times side. 24 times 24 equals 576.",
+   "The area is 576 square metres."
+  ]
+ },
+ "G4D_QUADS_015": {
+  "q": "A square garden has a fence 76 metres long all round it. What is the area of the garden?",
+  "options": [
+   "38 square metres",
+   "361 square metres",
+   "1444 square metres",
+   "76 square metres"
+  ],
+  "hints": [
+   "Find the side of the square first.",
+   "Side equals perimeter divided by 4. Then area equals side times side.",
+   "A similar one: perimeter 20 centimetres gives side 5 centimetres, so the area is 5 times 5 equals 25 square centimetres."
+  ],
+  "steps": [
+   "Side equals perimeter divided by 4. 76 divided by 4 equals 19.",
+   "Area equals side times side. 19 times 19 equals 361.",
+   "The area is 361 square metres."
+  ]
+ },
+ "G4D_QUADS_016": {
+  "q": "A square garden has a fence 40 metres long all round it. What is the area of the garden?",
+  "options": [
+   "20 square metres",
+   "400 square metres",
+   "40 square metres",
+   "100 square metres"
+  ],
+  "hints": [
+   "Find the side of the square first.",
+   "Side equals perimeter divided by 4. Then area equals side times side.",
+   "A similar one: perimeter 20 centimetres gives side 5 centimetres, so the area is 5 times 5 equals 25 square centimetres."
+  ],
+  "steps": [
+   "Side equals perimeter divided by 4. 40 divided by 4 equals 10.",
+   "Area equals side times side. 10 times 10 equals 100.",
+   "The area is 100 square metres."
+  ]
+ },
+ "G4D_QUADS_017": {
+  "q": "A square handkerchief has a perimeter of 36 centimetres. What is its area?",
+  "options": [
+   "81 square centimetres",
+   "18 square centimetres",
+   "324 square centimetres",
+   "36 square centimetres"
+  ],
+  "hints": [
+   "Find the side of the square first.",
+   "Side equals perimeter divided by 4. Then area equals side times side.",
+   "A similar one: perimeter 20 centimetres gives side 5 centimetres, so the area is 5 times 5 equals 25 square centimetres."
+  ],
+  "steps": [
+   "Side equals perimeter divided by 4. 36 divided by 4 equals 9.",
+   "Area equals side times side. 9 times 9 equals 81.",
+   "The area is 81 square centimetres."
+  ]
+ },
+ "G4D_QUADS_018": {
+  "q": "The perimeter of a square is 60 centimetres. What is its area?",
+  "options": [
+   "225 square centimetres",
+   "30 square centimetres",
+   "900 square centimetres",
+   "60 square centimetres"
+  ],
+  "hints": [
+   "Find the side of the square first.",
+   "Side equals perimeter divided by 4. Then area equals side times side.",
+   "A similar one: perimeter 20 centimetres gives side 5 centimetres, so the area is 5 times 5 equals 25 square centimetres."
+  ],
+  "steps": [
+   "Side equals perimeter divided by 4. 60 divided by 4 equals 15.",
+   "Area equals side times side. 15 times 15 equals 225.",
+   "The area is 225 square centimetres."
+  ]
+ },
+ "G4D_QUADS_019": {
+  "q": "The perimeter of a rectangle is 70 centimetres. Its length is 21 centimetres. What is its breadth?",
+  "options": [
+   "49 centimetres",
+   "14 centimetres",
+   "28 centimetres",
+   "35 centimetres"
+  ],
+  "hints": [
+   "The perimeter is two lengths and two breadths.",
+   "Halve the perimeter to get length plus breadth, then take away the length.",
+   "A similar one: perimeter 30 centimetres, length 9 centimetres. 30 divided by 2 equals 15, and 15 minus 9 equals 6 centimetres."
+  ],
+  "steps": [
+   "Half the perimeter is length plus breadth. 70 divided by 2 equals 35.",
+   "Take away the length. 35 minus 21 equals 14.",
+   "The breadth is 14 centimetres."
+  ]
+ },
+ "G4D_QUADS_020": {
+  "q": "A rectangular photo has a border 100 centimetres long all round it. The photo is 27 centimetres long. How wide is it?",
+  "options": [
+   "73 centimetres",
+   "46 centimetres",
+   "50 centimetres",
+   "23 centimetres"
+  ],
+  "hints": [
+   "The perimeter is two lengths and two breadths.",
+   "Halve the perimeter to get length plus breadth, then take away the length.",
+   "A similar one: perimeter 30 centimetres, length 9 centimetres. 30 divided by 2 equals 15, and 15 minus 9 equals 6 centimetres."
+  ],
+  "steps": [
+   "Half the perimeter is length plus breadth. 100 divided by 2 equals 50.",
+   "Take away the length. 50 minus 27 equals 23.",
+   "The breadth is 23 centimetres."
+  ]
+ },
+ "G4D_QUADS_021": {
+  "q": "A rectangular photo has a border 74 centimetres long all round it. The photo is 20 centimetres long. How wide is it?",
+  "options": [
+   "17 centimetres",
+   "54 centimetres",
+   "34 centimetres",
+   "37 centimetres"
+  ],
+  "hints": [
+   "The perimeter is two lengths and two breadths.",
+   "Halve the perimeter to get length plus breadth, then take away the length.",
+   "A similar one: perimeter 30 centimetres, length 9 centimetres. 30 divided by 2 equals 15, and 15 minus 9 equals 6 centimetres."
+  ],
+  "steps": [
+   "Half the perimeter is length plus breadth. 74 divided by 2 equals 37.",
+   "Take away the length. 37 minus 20 equals 17.",
+   "The breadth is 17 centimetres."
+  ]
+ },
+ "G4D_QUADS_022": {
+  "q": "The perimeter of a rectangle is 118 centimetres. Its length is 35 centimetres. What is its breadth?",
+  "options": [
+   "83 centimetres",
+   "48 centimetres",
+   "24 centimetres",
+   "59 centimetres"
+  ],
+  "hints": [
+   "The perimeter is two lengths and two breadths.",
+   "Halve the perimeter to get length plus breadth, then take away the length.",
+   "A similar one: perimeter 30 centimetres, length 9 centimetres. 30 divided by 2 equals 15, and 15 minus 9 equals 6 centimetres."
+  ],
+  "steps": [
+   "Half the perimeter is length plus breadth. 118 divided by 2 equals 59.",
+   "Take away the length. 59 minus 35 equals 24.",
+   "The breadth is 24 centimetres."
+  ]
+ },
+ "G4D_QUADS_023": {
+  "q": "The area of a rectangle is 1008 square centimetres and its length is 36 centimetres. What is its breadth?",
+  "options": [
+   "972 centimetres",
+   "468 centimetres",
+   "28 centimetres",
+   "29 centimetres"
+  ],
+  "hints": [
+   "Area equals length times breadth.",
+   "Divide the area by the length.",
+   "A similar one: area 48 square centimetres, length 8 centimetres, so breadth equals 48 divided by 8 equals 6 centimetres."
+  ],
+  "steps": [
+   "Area equals length times breadth, so breadth equals area divided by length. 1008 divided by 36 equals 28.",
+   "The breadth is 28 centimetres."
+  ]
+ },
+ "G4D_QUADS_024": {
+  "q": "The area of a rectangle is 68 square centimetres and its length is 17 centimetres. What is its breadth?",
+  "options": [
+   "51 centimetres",
+   "17 centimetres",
+   "4 centimetres",
+   "5 centimetres"
+  ],
+  "hints": [
+   "Area equals length times breadth.",
+   "Divide the area by the length.",
+   "A similar one: area 48 square centimetres, length 8 centimetres, so breadth equals 48 divided by 8 equals 6 centimetres."
+  ],
+  "steps": [
+   "Area equals length times breadth, so breadth equals area divided by length. 68 divided by 17 equals 4.",
+   "The breadth is 4 centimetres."
+  ]
+ },
+ "G4D_QUADS_025": {
+  "q": "The area of a rectangle is 312 square centimetres and its length is 24 centimetres. What is its breadth?",
+  "options": [
+   "288 centimetres",
+   "13 centimetres",
+   "132 centimetres",
+   "14 centimetres"
+  ],
+  "hints": [
+   "Area equals length times breadth.",
+   "Divide the area by the length.",
+   "A similar one: area 48 square centimetres, length 8 centimetres, so breadth equals 48 divided by 8 equals 6 centimetres."
+  ],
+  "steps": [
+   "Area equals length times breadth, so breadth equals area divided by length. 312 divided by 24 equals 13.",
+   "The breadth is 13 centimetres."
+  ]
+ },
+ "G4D_QUADS_026": {
+  "q": "A wire is bent into a rectangle 33 centimetres long and 23 centimetres wide. The same wire is then bent into a square. What is the side of the square?",
+  "options": [
+   "56 centimetres",
+   "112 centimetres",
+   "28 centimetres",
+   "32 centimetres"
+  ],
+  "hints": [
+   "The length of the wire is the perimeter of the rectangle.",
+   "Find the perimeter, then divide it by 4 for the square.",
+   "A similar one: a 16 centimetres by 12 centimetres rectangle uses 56 centimetres of wire, so the square's side is 56 divided by 4 equals 14 centimetres."
+  ],
+  "steps": [
+   "The wire is the rectangle's perimeter. 2 times, 33 plus 23, equals 112.",
+   "A square shares it among 4 sides. 112 divided by 4 equals 28.",
+   "Each side is 28 centimetres."
+  ]
+ },
+ "G4D_QUADS_027": {
+  "q": "A wire is bent into a rectangle 17 centimetres long and 9 centimetres wide. The same wire is then bent into a square. What is the side of the square?",
+  "options": [
+   "26 centimetres",
+   "52 centimetres",
+   "17 centimetres",
+   "13 centimetres"
+  ],
+  "hints": [
+   "The length of the wire is the perimeter of the rectangle.",
+   "Find the perimeter, then divide it by 4 for the square.",
+   "A similar one: a 16 centimetres by 12 centimetres rectangle uses 56 centimetres of wire, so the square's side is 56 divided by 4 equals 14 centimetres."
+  ],
+  "steps": [
+   "The wire is the rectangle's perimeter. 2 times, 17 plus 9, equals 52.",
+   "A square shares it among 4 sides. 52 divided by 4 equals 13.",
+   "Each side is 13 centimetres."
+  ]
+ },
+ "G4D_QUADS_028": {
+  "q": "Asha bends a wire into a rectangle of length 37 centimetres and breadth 7 centimetres. She opens it out and bends it into a square. How long is each side of the square?",
+  "options": [
+   "22 centimetres",
+   "44 centimetres",
+   "88 centimetres",
+   "26 centimetres"
+  ],
+  "hints": [
+   "The length of the wire is the perimeter of the rectangle.",
+   "Find the perimeter, then divide it by 4 for the square.",
+   "A similar one: a 16 centimetres by 12 centimetres rectangle uses 56 centimetres of wire, so the square's side is 56 divided by 4 equals 14 centimetres."
+  ],
+  "steps": [
+   "The wire is the rectangle's perimeter. 2 times, 37 plus 7, equals 88.",
+   "A square shares it among 4 sides. 88 divided by 4 equals 22.",
+   "Each side is 22 centimetres."
+  ]
+ },
+ "G4D_QUADS_029": {
+  "q": "A wire is bent into a square of side 10 centimetres. The same wire is then bent into a rectangle 18 centimetres long. How wide is the rectangle?",
+  "options": [
+   "22 centimetres",
+   "4 centimetres",
+   "2 centimetres",
+   "10 centimetres"
+  ],
+  "hints": [
+   "The wire is the perimeter of the square.",
+   "The rectangle has the same perimeter. Halve it, then take away the length.",
+   "A similar one: a square of side 10 centimetres uses 40 centimetres. A rectangle 12 centimetres long is 20 minus 12 equals 8 centimetres wide."
+  ],
+  "steps": [
+   "The wire is the square's perimeter. 4 times 10 equals 40.",
+   "Half of it is length plus breadth. 40 divided by 2 equals 20.",
+   "Take away the length. 20 minus 18 equals 2."
+  ]
+ },
+ "G4D_QUADS_030": {
+  "q": "A wire is bent into a square of side 18 centimetres. The same wire is then bent into a rectangle 22 centimetres long. How wide is the rectangle?",
+  "options": [
+   "50 centimetres",
+   "28 centimetres",
+   "18 centimetres",
+   "14 centimetres"
+  ],
+  "hints": [
+   "The wire is the perimeter of the square.",
+   "The rectangle has the same perimeter. Halve it, then take away the length.",
+   "A similar one: a square of side 10 centimetres uses 40 centimetres. A rectangle 12 centimetres long is 20 minus 12 equals 8 centimetres wide."
+  ],
+  "steps": [
+   "The wire is the square's perimeter. 4 times 18 equals 72.",
+   "Half of it is length plus breadth. 72 divided by 2 equals 36.",
+   "Take away the length. 36 minus 22 equals 14."
+  ]
+ },
+ "G4D_QUADS_031": {
+  "q": "Kabir makes a square of side 27 centimetres with a piece of wire. He then uses the same wire to make a rectangle of length 35 centimetres. What is the breadth of the rectangle?",
+  "options": [
+   "73 centimetres",
+   "38 centimetres",
+   "27 centimetres",
+   "19 centimetres"
+  ],
+  "hints": [
+   "The wire is the perimeter of the square.",
+   "The rectangle has the same perimeter. Halve it, then take away the length.",
+   "A similar one: a square of side 10 centimetres uses 40 centimetres. A rectangle 12 centimetres long is 20 minus 12 equals 8 centimetres wide."
+  ],
+  "steps": [
+   "The wire is the square's perimeter. 4 times 27 equals 108.",
+   "Half of it is length plus breadth. 108 divided by 2 equals 54.",
+   "Take away the length. 54 minus 35 equals 19."
+  ]
+ },
+ "G4D_QUADS_032": {
+  "q": "The perimeter of a square is equal to the perimeter of a rectangle 13 centimetres long and 9 centimetres wide. What is the area of the square?",
+  "options": [
+   "117 square centimetres",
+   "44 square centimetres",
+   "484 square centimetres",
+   "121 square centimetres"
+  ],
+  "hints": [
+   "Both shapes have the same perimeter. Find that perimeter first.",
+   "Divide the perimeter by 4 for the square's side, then multiply side times side.",
+   "A similar one: a rectangle 16 centimetres by 4 centimetres has perimeter 40 centimetres, so the square's side is 10 centimetres and its area is 100 square centimetres."
+  ],
+  "steps": [
+   "The rectangle's perimeter. 2 times, 13 plus 9, equals 44.",
+   "The square's side. 44 divided by 4 equals 11.",
+   "The square's area. 11 times 11 equals 121."
+  ]
+ },
+ "G4D_QUADS_033": {
+  "q": "The perimeter of a square is equal to the perimeter of a rectangle 30 centimetres long and 20 centimetres wide. What is the area of the square?",
+  "options": [
+   "600 square centimetres",
+   "100 square centimetres",
+   "2500 square centimetres",
+   "625 square centimetres"
+  ],
+  "hints": [
+   "Both shapes have the same perimeter. Find that perimeter first.",
+   "Divide the perimeter by 4 for the square's side, then multiply side times side.",
+   "A similar one: a rectangle 16 centimetres by 4 centimetres has perimeter 40 centimetres, so the square's side is 10 centimetres and its area is 100 square centimetres."
+  ],
+  "steps": [
+   "The rectangle's perimeter. 2 times, 30 plus 20, equals 100.",
+   "The square's side. 100 divided by 4 equals 25.",
+   "The square's area. 25 times 25 equals 625."
+  ]
+ },
+ "G4D_QUADS_034": {
+  "q": "A square and a rectangle have the same perimeter. The rectangle is 40 centimetres by 18 centimetres. Find the area of the square.",
+  "options": [
+   "720 square centimetres",
+   "116 square centimetres",
+   "3364 square centimetres",
+   "841 square centimetres"
+  ],
+  "hints": [
+   "Both shapes have the same perimeter. Find that perimeter first.",
+   "Divide the perimeter by 4 for the square's side, then multiply side times side.",
+   "A similar one: a rectangle 16 centimetres by 4 centimetres has perimeter 40 centimetres, so the square's side is 10 centimetres and its area is 100 square centimetres."
+  ],
+  "steps": [
+   "The rectangle's perimeter. 2 times, 40 plus 18, equals 116.",
+   "The square's side. 116 divided by 4 equals 29.",
+   "The square's area. 29 times 29 equals 841."
+  ]
+ },
+ "G4D_QUADS_035": {
+  "q": "A square has the same perimeter as an equilateral triangle of side 8 centimetres. What is the area of the square?",
+  "options": [
+   "64 square centimetres",
+   "24 square centimetres",
+   "144 square centimetres",
+   "36 square centimetres"
+  ],
+  "hints": [
+   "Both shapes have the same perimeter. Find that perimeter first.",
+   "Divide the perimeter by 4 for the square's side, then multiply side times side.",
+   "A similar one: a triangle of side 8 centimetres has perimeter 24 centimetres, so the square's side is 6 centimetres and its area is 36 square centimetres."
+  ],
+  "steps": [
+   "The triangle's perimeter. 3 times 8 equals 24.",
+   "The square's side. 24 divided by 4 equals 6.",
+   "The square's area. 6 times 6 equals 36."
+  ]
+ },
+ "G4D_QUADS_036": {
+  "q": "A wire is bent into an equilateral triangle of side 24 centimetres. The same wire is then bent into a square. What is the area of the square?",
+  "options": [
+   "576 square centimetres",
+   "72 square centimetres",
+   "1296 square centimetres",
+   "324 square centimetres"
+  ],
+  "hints": [
+   "Both shapes have the same perimeter. Find that perimeter first.",
+   "Divide the perimeter by 4 for the square's side, then multiply side times side.",
+   "A similar one: a triangle of side 8 centimetres has perimeter 24 centimetres, so the square's side is 6 centimetres and its area is 36 square centimetres."
+  ],
+  "steps": [
+   "The triangle's perimeter. 3 times 24 equals 72.",
+   "The square's side. 72 divided by 4 equals 18.",
+   "The square's area. 18 times 18 equals 324."
+  ]
+ },
+ "G4D_QUADS_037": {
+  "q": "A square has the same perimeter as an equilateral triangle of side 12 centimetres. What is the area of the square?",
+  "options": [
+   "81 square centimetres",
+   "144 square centimetres",
+   "36 square centimetres",
+   "324 square centimetres"
+  ],
+  "hints": [
+   "Both shapes have the same perimeter. Find that perimeter first.",
+   "Divide the perimeter by 4 for the square's side, then multiply side times side.",
+   "A similar one: a triangle of side 8 centimetres has perimeter 24 centimetres, so the square's side is 6 centimetres and its area is 36 square centimetres."
+  ],
+  "steps": [
+   "The triangle's perimeter. 3 times 12 equals 36.",
+   "The square's side. 36 divided by 4 equals 9.",
+   "The square's area. 9 times 9 equals 81."
+  ]
+ },
+ "G4D_QUADS_038": {
+  "q": "A strip of card 8 centimetres long and 2 centimetres wide is cut into 4 equal squares. How much more is the sum of the perimeters of the squares than the perimeter of the strip?",
+  "options": [
+   "32 centimetres",
+   "12 centimetres",
+   "20 centimetres",
+   "6 centimetres"
+  ],
+  "hints": [
+   "Each square has a side equal to the width of the rectangle.",
+   "Find the total perimeter of the squares and the perimeter of the rectangle, then subtract.",
+   "A similar one: a 4 centimetres by 1 centimetres strip cut into 4 squares: 16 centimetres minus 10 centimetres equals 6 centimetres more."
+  ],
+  "steps": [
+   "Perimeter of all the squares. 4 times 4 times 2 equals 32.",
+   "Perimeter of the rectangle. 2 times, 8 plus 2, equals 20.",
+   "Subtract. 32 minus 20 equals 12."
+  ]
+ },
+ "G4D_QUADS_039": {
+  "q": "Meena puts 5 square tiles of side 2 centimetres in one straight row, edge to edge. What is the perimeter of the long rectangle they make?",
+  "options": [
+   "24 centimetres",
+   "40 centimetres",
+   "12 centimetres",
+   "20 centimetres"
+  ],
+  "hints": [
+   "The squares make one long rectangle.",
+   "Find the length and the breadth of the long rectangle first, then use 2 times, length plus breadth.",
+   "A similar one: 5 squares of side 2 centimetres make a 10 centimetres by 2 centimetres rectangle, perimeter 24 centimetres."
+  ],
+  "steps": [
+   "Length of the rectangle. 5 times 2 equals 10.",
+   "Perimeter. 2 times, 10 plus 2, equals 24.",
+   "The perimeter is 24 centimetres."
+  ]
+ },
+ "G4D_QUADS_040": {
+  "q": "A rectangle 24 centimetres long and 6 centimetres wide is cut into 4 equal squares. By how much is the total perimeter of the 4 squares more than the perimeter of the rectangle?",
+  "options": [
+   "96 centimetres",
+   "60 centimetres",
+   "18 centimetres",
+   "36 centimetres"
+  ],
+  "hints": [
+   "Each square has a side equal to the width of the rectangle.",
+   "Find the total perimeter of the squares and the perimeter of the rectangle, then subtract.",
+   "A similar one: a 4 centimetres by 1 centimetres strip cut into 4 squares: 16 centimetres minus 10 centimetres equals 6 centimetres more."
+  ],
+  "steps": [
+   "Perimeter of all the squares. 4 times 4 times 6 equals 96.",
+   "Perimeter of the rectangle. 2 times, 24 plus 6, equals 60.",
+   "Subtract. 96 minus 60 equals 36."
+  ]
+ },
+ "G4D_QUADS_041": {
+  "q": "Meena puts 5 square tiles of side 9 centimetres in one straight row, edge to edge. What is the perimeter of the long rectangle they make?",
+  "options": [
+   "180 centimetres",
+   "54 centimetres",
+   "108 centimetres",
+   "90 centimetres"
+  ],
+  "hints": [
+   "The squares make one long rectangle.",
+   "Find the length and the breadth of the long rectangle first, then use 2 times, length plus breadth.",
+   "A similar one: 5 squares of side 2 centimetres make a 10 centimetres by 2 centimetres rectangle, perimeter 24 centimetres."
+  ],
+  "steps": [
+   "Length of the rectangle. 5 times 9 equals 45.",
+   "Perimeter. 2 times, 45 plus 9, equals 108.",
+   "The perimeter is 108 centimetres."
+  ]
+ },
+ "G4D_QUADS_042": {
+  "q": "A strip of card 20 centimetres long and 4 centimetres wide is cut into 5 equal squares. How much more is the sum of the perimeters of the squares than the perimeter of the strip?",
+  "options": [
+   "32 centimetres",
+   "80 centimetres",
+   "48 centimetres",
+   "16 centimetres"
+  ],
+  "hints": [
+   "Each square has a side equal to the width of the rectangle.",
+   "Find the total perimeter of the squares and the perimeter of the rectangle, then subtract.",
+   "A similar one: a 4 centimetres by 1 centimetres strip cut into 4 squares: 16 centimetres minus 10 centimetres equals 6 centimetres more."
+  ],
+  "steps": [
+   "Perimeter of all the squares. 5 times 4 times 4 equals 80.",
+   "Perimeter of the rectangle. 2 times, 20 plus 4, equals 48.",
+   "Subtract. 80 minus 48 equals 32."
+  ]
+ },
+ "G4D_QUADS_043": {
+  "q": "Meena puts 7 square tiles of side 12 centimetres in one straight row, edge to edge. What is the perimeter of the long rectangle they make?",
+  "options": [
+   "336 centimetres",
+   "96 centimetres",
+   "168 centimetres",
+   "192 centimetres"
+  ],
+  "hints": [
+   "The squares make one long rectangle.",
+   "Find the length and the breadth of the long rectangle first, then use 2 times, length plus breadth.",
+   "A similar one: 5 squares of side 2 centimetres make a 10 centimetres by 2 centimetres rectangle, perimeter 24 centimetres."
+  ],
+  "steps": [
+   "Length of the rectangle. 7 times 12 equals 84.",
+   "Perimeter. 2 times, 84 plus 12, equals 192.",
+   "The perimeter is 192 centimetres."
+  ]
+ },
+ "G4D_QUADS_044": {
+  "q": "A rectangular garden is 2 times as long as it is wide. The fence round it is 48 centimetres long. What is the area of the garden?",
+  "options": [
+   "144 square centimetres",
+   "128 square centimetres",
+   "256 square centimetres",
+   "48 square centimetres"
+  ],
+  "hints": [
+   "Half the perimeter is length plus breadth.",
+   "If the breadth is 1 part, the length is 2 parts: 3 parts share half the perimeter.",
+   "A similar one: length 2 times breadth, perimeter 36 centimetres. Half is 18 equals 3 parts, so breadth 6, length 12, area 72 square centimetres."
+  ],
+  "steps": [
+   "Half the perimeter. 48 divided by 2 equals 24.",
+   "3 parts share it, so the breadth is 1 part. 24 divided by 3 equals 8.",
+   "The length. 2 times 8 equals 16.",
+   "The area. 16 times 8 equals 128."
+  ]
+ },
+ "G4D_QUADS_045": {
+  "q": "The length of a rectangle is 3 times its breadth. Its perimeter is 32 metres. What is its area?",
+  "options": [
+   "64 square metres",
+   "96 square metres",
+   "32 square metres",
+   "48 square metres"
+  ],
+  "hints": [
+   "Half the perimeter is length plus breadth.",
+   "If the breadth is 1 part, the length is 3 parts: 4 parts share half the perimeter.",
+   "A similar one: length 2 times breadth, perimeter 36 centimetres. Half is 18 equals 3 parts, so breadth 6, length 12, area 72 square centimetres."
+  ],
+  "steps": [
+   "Half the perimeter. 32 divided by 2 equals 16.",
+   "4 parts share it, so the breadth is 1 part. 16 divided by 4 equals 4.",
+   "The length. 3 times 4 equals 12.",
+   "The area. 12 times 4 equals 48."
+  ]
+ },
+ "G4D_QUADS_046": {
+  "q": "A rectangular garden is 2 times as long as it is wide. The fence round it is 42 centimetres long. What is the area of the garden?",
+  "options": [
+   "392 square centimetres",
+   "196 square centimetres",
+   "98 square centimetres",
+   "42 square centimetres"
+  ],
+  "hints": [
+   "Half the perimeter is length plus breadth.",
+   "If the breadth is 1 part, the length is 2 parts: 3 parts share half the perimeter.",
+   "A similar one: length 2 times breadth, perimeter 36 centimetres. Half is 18 equals 3 parts, so breadth 6, length 12, area 72 square centimetres."
+  ],
+  "steps": [
+   "Half the perimeter. 42 divided by 2 equals 21.",
+   "3 parts share it, so the breadth is 1 part. 21 divided by 3 equals 7.",
+   "The length. 2 times 7 equals 14.",
+   "The area. 14 times 7 equals 98."
+  ]
+ },
+ "G4D_QUADS_047": {
+  "q": "The length of a rectangle is 4 times its breadth. Its perimeter is 40 metres. What is its area?",
+  "options": [
+   "64 square metres",
+   "100 square metres",
+   "128 square metres",
+   "40 square metres"
+  ],
+  "hints": [
+   "Half the perimeter is length plus breadth.",
+   "If the breadth is 1 part, the length is 4 parts: 5 parts share half the perimeter.",
+   "A similar one: length 2 times breadth, perimeter 36 centimetres. Half is 18 equals 3 parts, so breadth 6, length 12, area 72 square centimetres."
+  ],
+  "steps": [
+   "Half the perimeter. 40 divided by 2 equals 20.",
+   "5 parts share it, so the breadth is 1 part. 20 divided by 5 equals 4.",
+   "The length. 4 times 4 equals 16.",
+   "The area. 16 times 4 equals 64."
+  ]
+ },
+ "G4D_QUADS_048": {
+  "q": "The length of a rectangle is 3 times its breadth. Its perimeter is 120 centimetres. What is its area?",
+  "options": [
+   "900 square centimetres",
+   "1350 square centimetres",
+   "675 square centimetres",
+   "120 square centimetres"
+  ],
+  "hints": [
+   "Half the perimeter is length plus breadth.",
+   "If the breadth is 1 part, the length is 3 parts: 4 parts share half the perimeter.",
+   "A similar one: length 2 times breadth, perimeter 36 centimetres. Half is 18 equals 3 parts, so breadth 6, length 12, area 72 square centimetres."
+  ],
+  "steps": [
+   "Half the perimeter. 120 divided by 2 equals 60.",
+   "4 parts share it, so the breadth is 1 part. 60 divided by 4 equals 15.",
+   "The length. 3 times 15 equals 45.",
+   "The area. 45 times 15 equals 675."
+  ]
+ },
+ "G4D_QUADS_049": {
+  "q": "The length of a rectangle is 5 times its breadth. Its perimeter is 144 metres. What is its area?",
+  "options": [
+   "1296 square metres",
+   "1440 square metres",
+   "720 square metres",
+   "144 square metres"
+  ],
+  "hints": [
+   "Half the perimeter is length plus breadth.",
+   "If the breadth is 1 part, the length is 5 parts: 6 parts share half the perimeter.",
+   "A similar one: length 2 times breadth, perimeter 36 centimetres. Half is 18 equals 3 parts, so breadth 6, length 12, area 72 square centimetres."
+  ],
+  "steps": [
+   "Half the perimeter. 144 divided by 2 equals 72.",
+   "6 parts share it, so the breadth is 1 part. 72 divided by 6 equals 12.",
+   "The length. 5 times 12 equals 60.",
+   "The area. 60 times 12 equals 720."
+  ]
+ },
+ "G4D_QUADS_050": {
+  "q": "A rectangular plot is 22 metres long and 8 metres wide. Fencing costs 10 rupees for each metre. What is the cost of fencing the plot all round?",
+  "options": [
+   "1,760 rupees",
+   "300 rupees",
+   "60 rupees",
+   "600 rupees"
+  ],
+  "hints": [
+   "The fence goes all the way round the plot.",
+   "Find the perimeter, then multiply by the cost of one metre.",
+   "A similar one: a 10 metres by 5 metres plot has perimeter 30 metres. At 4 rupees a metre, fencing costs 120 rupees."
+  ],
+  "steps": [
+   "The fence is the perimeter. 2 times, 22 plus 8, equals 60.",
+   "Multiply by the cost of 1 metres. 60 times 10 equals 600.",
+   "The cost is 600 rupees."
+  ]
+ },
+ "G4D_QUADS_051": {
+  "q": "A rectangular wall is 39 metres long and 9 metres high. Painting it costs 6 rupees for each square metre. What does it cost to paint the wall?",
+  "options": [
+   "2,106 rupees",
+   "576 rupees",
+   "351 rupees",
+   "288 rupees"
+  ],
+  "hints": [
+   "Covering the surface needs its area.",
+   "Find length times breadth, then multiply by the cost of one square metre.",
+   "A similar one: a 5 metres by 4 metres floor has area 20 square metres. At 3 rupees a square metre, it costs 60 rupees."
+  ],
+  "steps": [
+   "The area. 39 times 9 equals 351.",
+   "Multiply by the cost of 1 square metres. 351 times 6 equals 2106.",
+   "The cost is 2,106 rupees."
+  ]
+ },
+ "G4D_QUADS_052": {
+  "q": "A rectangular plot is 29 metres long and 9 metres wide. Fencing costs 15 rupees for each metre. What is the cost of fencing the plot all round?",
+  "options": [
+   "3,915 rupees",
+   "1,140 rupees",
+   "570 rupees",
+   "76 rupees"
+  ],
+  "hints": [
+   "The fence goes all the way round the plot.",
+   "Find the perimeter, then multiply by the cost of one metre.",
+   "A similar one: a 10 metres by 5 metres plot has perimeter 30 metres. At 4 rupees a metre, fencing costs 120 rupees."
+  ],
+  "steps": [
+   "The fence is the perimeter. 2 times, 29 plus 9, equals 76.",
+   "Multiply by the cost of 1 metres. 76 times 15 equals 1140.",
+   "The cost is 1,140 rupees."
+  ]
+ },
+ "G4D_QUADS_053": {
+  "q": "A rectangular room is 25 metres long and 10 metres wide. Tiling the floor costs 10 rupees for each square metre. What is the cost of tiling the whole floor?",
+  "options": [
+   "2,500 rupees",
+   "700 rupees",
+   "250 rupees",
+   "350 rupees"
+  ],
+  "hints": [
+   "Covering the surface needs its area.",
+   "Find length times breadth, then multiply by the cost of one square metre.",
+   "A similar one: a 5 metres by 4 metres floor has area 20 square metres. At 3 rupees a square metre, it costs 60 rupees."
+  ],
+  "steps": [
+   "The area. 25 times 10 equals 250.",
+   "Multiply by the cost of 1 square metres. 250 times 10 equals 2500.",
+   "The cost is 2,500 rupees."
+  ]
+ },
+ "G4D_QUADS_054": {
+  "q": "A school puts a wire all round its rectangular garden, 25 metres by 21 metres. The wire costs 10 rupees a metre. What is the total cost?",
+  "options": [
+   "5,250 rupees",
+   "460 rupees",
+   "92 rupees",
+   "920 rupees"
+  ],
+  "hints": [
+   "The fence goes all the way round the plot.",
+   "Find the perimeter, then multiply by the cost of one metre.",
+   "A similar one: a 10 metres by 5 metres plot has perimeter 30 metres. At 4 rupees a metre, fencing costs 120 rupees."
+  ],
+  "steps": [
+   "The fence is the perimeter. 2 times, 25 plus 21, equals 92.",
+   "Multiply by the cost of 1 metres. 92 times 10 equals 920.",
+   "The cost is 920 rupees."
+  ]
+ },
+ "G4D_QUADS_055": {
+  "q": "A rectangular room is 25 metres long and 7 metres wide. Tiling the floor costs 5 rupees for each square metre. What is the cost of tiling the whole floor?",
+  "options": [
+   "320 rupees",
+   "875 rupees",
+   "175 rupees",
+   "160 rupees"
+  ],
+  "hints": [
+   "Covering the surface needs its area.",
+   "Find length times breadth, then multiply by the cost of one square metre.",
+   "A similar one: a 5 metres by 4 metres floor has area 20 square metres. At 3 rupees a square metre, it costs 60 rupees."
+  ],
+  "steps": [
+   "The area. 25 times 7 equals 175.",
+   "Multiply by the cost of 1 square metres. 175 times 5 equals 875.",
+   "The cost is 875 rupees."
+  ]
+ },
+ "G4D_QUADS_056": {
+  "q": "Three angles of a quadrilateral are 63 degrees, 84 degrees and 83 degrees. What is the fourth angle?",
+  "options": [
+   "230 degrees",
+   "50 degrees",
+   "130 degrees",
+   "140 degrees"
+  ],
+  "hints": [
+   "What do the four angles of a quadrilateral add up to?",
+   "They make 360 degrees. Add the three angles you know and take the total from 360 degrees.",
+   "A similar one: angles 90 degrees, 80 degrees and 100 degrees make 270 degrees, so the fourth angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "The angles of a quadrilateral add up to 360 degrees.",
+   "Add the three angles we know. 63 plus 84 plus 83 equals 230.",
+   "Take this away from 360 degrees. 360 minus 230 equals 130.",
+   "The fourth angle is 130 degrees."
+  ]
+ },
+ "G4D_QUADS_057": {
+  "q": "In quadrilateral ABCD, angle A equals 64 degrees, angle B equals 118 degrees and angle C equals 84 degrees. What is angle D?",
+  "options": [
+   "266 degrees",
+   "94 degrees",
+   "86 degrees",
+   "104 degrees"
+  ],
+  "hints": [
+   "What do the four angles of a quadrilateral add up to?",
+   "They make 360 degrees. Add the three angles you know and take the total from 360 degrees.",
+   "A similar one: angles 90 degrees, 80 degrees and 100 degrees make 270 degrees, so the fourth angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "The angles of a quadrilateral add up to 360 degrees.",
+   "Add the three angles we know. 64 plus 118 plus 84 equals 266.",
+   "Take this away from 360 degrees. 360 minus 266 equals 94.",
+   "The fourth angle is 94 degrees."
+  ]
+ },
+ "G4D_QUADS_058": {
+  "q": "A field has four straight sides. Three of its corner angles are 64 degrees, 91 degrees and 112 degrees. What is the fourth corner angle?",
+  "options": [
+   "93 degrees",
+   "267 degrees",
+   "87 degrees",
+   "103 degrees"
+  ],
+  "hints": [
+   "What do the four angles of a quadrilateral add up to?",
+   "They make 360 degrees. Add the three angles you know and take the total from 360 degrees.",
+   "A similar one: angles 90 degrees, 80 degrees and 100 degrees make 270 degrees, so the fourth angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "The angles of a quadrilateral add up to 360 degrees.",
+   "Add the three angles we know. 64 plus 91 plus 112 equals 267.",
+   "Take this away from 360 degrees. 360 minus 267 equals 93.",
+   "The fourth angle is 93 degrees."
+  ]
+ },
+ "G4D_QUADS_059": {
+  "q": "Three angles of a quadrilateral are 122 degrees, 104 degrees and 53 degrees. What is the fourth angle?",
+  "options": [
+   "81 degrees",
+   "279 degrees",
+   "99 degrees",
+   "91 degrees"
+  ],
+  "hints": [
+   "What do the four angles of a quadrilateral add up to?",
+   "They make 360 degrees. Add the three angles you know and take the total from 360 degrees.",
+   "A similar one: angles 90 degrees, 80 degrees and 100 degrees make 270 degrees, so the fourth angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "The angles of a quadrilateral add up to 360 degrees.",
+   "Add the three angles we know. 122 plus 104 plus 53 equals 279.",
+   "Take this away from 360 degrees. 360 minus 279 equals 81.",
+   "The fourth angle is 81 degrees."
+  ]
+ },
+ "G4D_QUADS_060": {
+  "q": "A field has four straight sides. Three of its corner angles are 72 degrees, 52 degrees and 81 degrees. What is the fourth corner angle?",
+  "options": [
+   "205 degrees",
+   "25 degrees",
+   "155 degrees",
+   "165 degrees"
+  ],
+  "hints": [
+   "What do the four angles of a quadrilateral add up to?",
+   "They make 360 degrees. Add the three angles you know and take the total from 360 degrees.",
+   "A similar one: angles 90 degrees, 80 degrees and 100 degrees make 270 degrees, so the fourth angle is 360 degrees minus 270 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "The angles of a quadrilateral add up to 360 degrees.",
+   "Add the three angles we know. 72 plus 52 plus 81 equals 205.",
+   "Take this away from 360 degrees. 360 minus 205 equals 155.",
+   "The fourth angle is 155 degrees."
+  ]
+ },
+ "G4D_QUADS_061": {
+  "q": "A rectangular verandah 8 metres long and 4 metres wide is paved with square stones of side 20 centimetres. How many stones are used?",
+  "options": [
+   "32",
+   "800",
+   "60",
+   "120"
+  ],
+  "hints": [
+   "Change the floor's length and width into centimetres, or find how many tiles fit in 1 metres.",
+   "Count the tiles along the length and across the width, then multiply.",
+   "A similar one: a 2 metres by 1 metres floor with 50 centimetres tiles: 4 along, 2 across, so 8 tiles."
+  ],
+  "steps": [
+   "Tiles in 1 metres. 100 divided by 20 equals 5.",
+   "Tiles along the length and the width. 8 times 5 equals 40.",
+   "Tiles across the width. 4 times 5 equals 20.",
+   "Total tiles. 40 times 20 equals 800."
+  ]
+ },
+ "G4D_QUADS_062": {
+  "q": "A rectangular floor is 5 metres long and 3 metres wide. It is covered with square tiles of side 25 centimetres, with no gaps. How many tiles are needed?",
+  "options": [
+   "240",
+   "15",
+   "32",
+   "64"
+  ],
+  "hints": [
+   "Change the floor's length and width into centimetres, or find how many tiles fit in 1 metres.",
+   "Count the tiles along the length and across the width, then multiply.",
+   "A similar one: a 2 metres by 1 metres floor with 50 centimetres tiles: 4 along, 2 across, so 8 tiles."
+  ],
+  "steps": [
+   "Tiles in 1 metres. 100 divided by 25 equals 4.",
+   "Tiles along the length and the width. 5 times 4 equals 20.",
+   "Tiles across the width. 3 times 4 equals 12.",
+   "Total tiles. 20 times 12 equals 240."
+  ]
+ },
+ "G4D_QUADS_063": {
+  "q": "A rectangular verandah 8 metres long and 5 metres wide is paved with square stones of side 25 centimetres. How many stones are used?",
+  "options": [
+   "40",
+   "640",
+   "52",
+   "104"
+  ],
+  "hints": [
+   "Change the floor's length and width into centimetres, or find how many tiles fit in 1 metres.",
+   "Count the tiles along the length and across the width, then multiply.",
+   "A similar one: a 2 metres by 1 metres floor with 50 centimetres tiles: 4 along, 2 across, so 8 tiles."
+  ],
+  "steps": [
+   "Tiles in 1 metres. 100 divided by 25 equals 4.",
+   "Tiles along the length and the width. 8 times 4 equals 32.",
+   "Tiles across the width. 5 times 4 equals 20.",
+   "Total tiles. 32 times 20 equals 640."
+  ]
+ },
+ "G4D_QUADS_064": {
+  "q": "A rectangular floor is 6 metres long and 3 metres wide. It is covered with square tiles of side 25 centimetres, with no gaps. How many tiles are needed?",
+  "options": [
+   "18",
+   "36",
+   "288",
+   "72"
+  ],
+  "hints": [
+   "Change the floor's length and width into centimetres, or find how many tiles fit in 1 metres.",
+   "Count the tiles along the length and across the width, then multiply.",
+   "A similar one: a 2 metres by 1 metres floor with 50 centimetres tiles: 4 along, 2 across, so 8 tiles."
+  ],
+  "steps": [
+   "Tiles in 1 metres. 100 divided by 25 equals 4.",
+   "Tiles along the length and the width. 6 times 4 equals 24.",
+   "Tiles across the width. 3 times 4 equals 12.",
+   "Total tiles. 24 times 12 equals 288."
+  ]
+ },
+ "G4D_QUADS_065": {
+  "q": "A rectangular floor is 8 metres long and 3 metres wide. It is covered with square tiles of side 50 centimetres, with no gaps. How many tiles are needed?",
+  "options": [
+   "24",
+   "96",
+   "22",
+   "44"
+  ],
+  "hints": [
+   "Change the floor's length and width into centimetres, or find how many tiles fit in 1 metres.",
+   "Count the tiles along the length and across the width, then multiply.",
+   "A similar one: a 2 metres by 1 metres floor with 50 centimetres tiles: 4 along, 2 across, so 8 tiles."
+  ],
+  "steps": [
+   "Tiles in 1 metres. 100 divided by 50 equals 2.",
+   "Tiles along the length and the width. 8 times 2 equals 16.",
+   "Tiles across the width. 3 times 2 equals 6.",
+   "Total tiles. 16 times 6 equals 96."
+  ]
+ },
  "PH3_EXT_G4_FP_2017_035_02_b": {
   "q": "Find the area of a rectangle with length 26 centimetres and breadth 20 centimetres.",
   "options": [
