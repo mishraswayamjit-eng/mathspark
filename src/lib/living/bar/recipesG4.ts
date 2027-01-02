@@ -176,6 +176,82 @@ export function buildAverageRun(p: AverageRunParams): BarScene | null {
   return sc;
 }
 
+// ── The missing part of a table's total (round 43) ───────────────────────────
+
+export interface MissingPartParams extends Base {
+  /** The bar's name: what is counted ("Children", "Glasses"). */
+  name: string;
+  /** The known parts, in the table's order, with their names as the table writes them ("Mon"). */
+  items: Array<{ name: string; value: Q }>;
+  /** The missing part's name ("Fri", "Kabaddi"). */
+  missing: string;
+  total: Q;
+  /** The lesson's running total over the known parts, as in averageRun. */
+  steps: Array<{ terms: Q[]; total: Q }>;
+}
+
+/**
+ * A total and all its parts but one ("Total 139. Mon 41, Tue 29, Wed 25, Thu 24, Fri ?"): the
+ * parts laid end to end under the total, the known ones added in the lesson's own running sums,
+ * and the missing part is the total take away what we know.
+ */
+export function buildMissingPart(p: MissingPartParams): BarScene | null {
+  const values = p.items.map((x) => x.value);
+  const known = values.reduce((s, x) => R.add(s, x), R.ZERO);
+  const missing = R.sub(p.total, known);
+  if (p.items.length < 2 || p.items.length + 1 > MAX_DRAWN || !fitsName(p.name)) return null;
+  if (![p.total, ...values, missing].every(whole) || [...values, missing].some((x) => R.sign(x) <= 0)) return null;
+  if (p.steps.length === 0 || p.steps.length > 6 || !runningTotal(values, p.steps)) return null;
+  const itemParts = values.map((x, i) => ({ id: 'i' + i, units: x }));
+  const parts = [...itemParts, { id: 'miss', units: missing }];
+  const bars: BarDef[] = [{ id: 'N', name: p.name, parts }];
+  const braces: BraceDef[] = [
+    { id: 'tot', bar: 'N', parts: parts.map((x) => x.id), place: 'above' },
+    { id: 'sum', bar: 'N', parts: itemParts.map((x) => x.id), place: 'below2' },
+    { id: 'miss', bar: 'N', parts: ['miss'], place: 'below' },
+  ];
+  const chain = p.steps.length > 1;
+  const sc: BarScene = {
+    board: 'bar', id: p.id, title: 'The missing part of a total',
+    unit: COUNT, perUnit: R.ONE, bars, braces, givens: p.givens, answer: { brace: 'miss', value: missing }, lines: [], large: true,
+    ...(chain ? { chips: [RUN] } : {}),
+  };
+  const tots = n(p.total);
+  const ks = n(known);
+  const ms = n(missing);
+  const totW = braceWrite('tot', p.total, COUNT);
+  const sumW = braceWrite('sum', known, COUNT);
+  const missW = braceWrite('miss', missing, COUNT);
+  if (!totW || !sumW || !missW) return null;
+  const solve: BarFrame[] = [];
+  solve.push({
+    say: `All the parts together make ${tots}. Lay them end to end: ${listSaid(p.items.map((x) => `${x.name} ${n(x.value)}`))}, and ${p.missing} is missing.`,
+    show: ['N'], cut: ['N'], write: [totW, ...values.map((x, i) => partWrite('i' + i, x)), unknown('miss')],
+  });
+  p.steps.forEach((s, i) => {
+    const text = s.terms.map(n).join(' + ');
+    const last = i === p.steps.length - 1;
+    const f: BarFrame = {
+      say: last && chain
+        ? `${s.terms.map(n).join(' and ')} make ${n(s.total)}. The parts we know add up to ${ks}.`
+        : `${s.terms.map(n).join(' and ')} make ${n(s.total)}.`,
+      note: { text }, ledger: `${text} = ${n(s.total)}`,
+    };
+    if (chain) f.chip = { id: RUN.id, value: s.total, text: RUN.prefix + n(s.total) + RUN.suffix };
+    if (last) f.write = [sumW];
+    solve.push(f);
+  });
+  solve.push({
+    say: `${tots} take away ${ks} is ${ms}. So ${p.missing} is ${ms}.`,
+    note: { text: `${tots} − ${ks}`, from: ['brace:tot', 'brace:sum'] }, write: [missW], ledger: `${tots} − ${ks} = ${ms}`, ring: 'miss',
+    ask: turn(p.id, `How do we find the missing part?`, [`${tots} − ${ks}`, `${tots} + ${ks}`],
+      `The parts we know and the missing part make ${tots} together, so we take ${ks} away from ${tots}.`),
+  });
+  const check: BarFrame = { say: `Check: ${ks} and ${ms} make ${tots} again. It works.`, ledger: `${ks} + ${ms} = ${tots}`, tick: true };
+  sc.lines = [{ kind: 'solve', frames: solve }, { kind: 'check', frames: [check] }];
+  return sc;
+}
+
 // ── One age a number of times another ────────────────────────────────────────
 
 export interface TimesParams extends Base {
