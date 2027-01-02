@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import { C } from '@/components/visuals/parts';
-import { arcPath, boxPath, inkBase, inkTop, linePath, midX, ringPath, stemPath, strikePath } from './geometry';
+import { arcPath, boxPath, inkBase, inkTop, linePath, midX, ringPath, smallPx, stemPath, strikePath } from './geometry';
 import type { BoardMark, Rect, Timing } from './model';
 
 const PEN = C.action;
@@ -231,7 +231,7 @@ export interface RowMarksProps {
 /** Everything drawn on one line: an overlay the size of the row, in the row's own pixel coordinates. */
 export default function RowMarks({ marks, rects, f, base, timing }: RowMarksProps) {
   if (!rects || marks.length === 0) return null;
-  const m = Math.max(13, Math.round(base * 0.6));
+  const m = smallPx(base);
   const items: ReactNode[] = [];
   for (let i = 0; i < marks.length; i++) {
     const mark = marks[i];
