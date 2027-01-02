@@ -10,7 +10,7 @@ import { TEST_STUDENTS } from '../fixtures/test-students';
 // is titled with the topic and opens on every question.
 //
 // Starting a test is limited to 5 per child per 10 minutes, so this file starts one
-// timed set and plays it through; the refusals below create nothing.
+// timed set and plays it through; the refusals (as another child) create nothing.
 
 const BASE = 'http://localhost:3000';
 
@@ -63,20 +63,6 @@ test.describe('Timed set — Grade 5', () => {
     await waitForDataLoad(page);
     await expect(page.locator('[data-testid="topic-group-do"]')).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('[data-testid="topic-timed-set"]')).toHaveCount(0);
-  });
-
-  test('anything unexpected is refused kindly, and nothing is started', async ({ authenticatedPage: page }) => {
-    for (const data of [
-      { type: 'timed' },
-      { type: 'timed', topic: 'gr5_mixed' },
-      { type: 'timed', topic: 'not-a-topic' },
-      { type: 'timed', topic: 'gr5_fractions', year: 2019 },
-      { type: 'quick', topic: 'gr5_fractions' },
-    ]) {
-      const { status, body } = await startBody(page, data);
-      expect(status, JSON.stringify(data)).toBe(400);
-      expect(body?.error ?? '', JSON.stringify(data)).not.toMatch(/wrong|incorrect|failed/i);
-    }
   });
 
   test('start a timed set, sit it calmly, then review it', async ({ authenticatedPage: page }) => {
@@ -134,5 +120,26 @@ test.describe('Timed set — another grade', () => {
     const { status, body } = await startBody(page, { type: 'timed', topic: 'gr5_fractions' });
     expect(status).toBe(400);
     expect(body?.error).toBe('Timed sets are for the topics of your own grade.');
+  });
+});
+
+// Each start, refused or not, counts towards the child's 5 starts per 10 minutes, so the
+// refusals run as another child and leave the Grade 5 child's allowance for the real set.
+// Every one of them is refused before the child's grade is read.
+test.describe('Timed set — refusals', () => {
+  test.use({ studentProfile: TEST_STUDENTS.student_test_gr9 });
+
+  test('anything unexpected is refused kindly, and nothing is started', async ({ authenticatedPage: page }) => {
+    for (const data of [
+      { type: 'timed' },
+      { type: 'timed', topic: 'gr5_mixed' },
+      { type: 'timed', topic: 'not-a-topic' },
+      { type: 'timed', topic: 'gr5_fractions', year: 2019 },
+      { type: 'quick', topic: 'gr5_fractions' },
+    ]) {
+      const { status, body } = await startBody(page, data);
+      expect(status, JSON.stringify(data)).toBe(400);
+      expect(body?.error ?? '', JSON.stringify(data)).not.toMatch(/wrong|incorrect|failed/i);
+    }
   });
 });
