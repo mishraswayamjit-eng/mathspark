@@ -41,32 +41,32 @@
     },
     "gr5_operations1": {
       "questions": {
-        "real": 21,
+        "real": 33,
         "ai": 34,
         "textbook": 27
       },
       "served": {
-        "real": 16,
+        "real": 28,
         "ai": 33,
         "textbook": 21
       },
       "boards": {
-        "place": 67,
+        "place": 79,
         "expr": 3
       },
       "chapters": {
         "gr5_operations1.calc": {
-          "real": 5,
+          "real": 6,
           "ai": 0,
           "textbook": 11
         },
         "gr5_operations1.word": {
-          "real": 3,
+          "real": 9,
           "ai": 33,
           "textbook": 6
         },
         "gr5_operations1.puzzles": {
-          "real": 8,
+          "real": 13,
           "ai": 0,
           "textbook": 4
         }
@@ -139,26 +139,26 @@
     },
     "gr5_integers": {
       "questions": {
-        "real": 20,
+        "real": 55,
         "ai": 26,
         "textbook": 0
       },
       "served": {
-        "real": 14,
+        "real": 44,
         "ai": 20,
         "textbook": 0
       },
       "boards": {
-        "expr": 34
+        "expr": 64
       },
       "chapters": {
         "gr5_integers.numberline": {
-          "real": 7,
+          "real": 15,
           "ai": 7,
           "textbook": 0
         },
         "gr5_integers.calc": {
-          "real": 7,
+          "real": 29,
           "ai": 13,
           "textbook": 0
         }
@@ -392,21 +392,22 @@
     },
     "gr5_decimals": {
       "questions": {
-        "real": 33,
+        "real": 78,
         "ai": 39,
         "textbook": 2
       },
       "served": {
-        "real": 23,
+        "real": 60,
         "ai": 30,
         "textbook": 1
       },
       "boards": {
-        "place": 54
+        "place": 85,
+        "expr": 6
       },
       "chapters": {
         "gr5_decimals.basics": {
-          "real": 8,
+          "real": 13,
           "ai": 0,
           "textbook": 0
         },
@@ -416,7 +417,7 @@
           "textbook": 0
         },
         "gr5_decimals.word": {
-          "real": 3,
+          "real": 35,
           "ai": 30,
           "textbook": 1
         }
@@ -499,24 +500,24 @@
     },
     "gr5_percentage": {
       "questions": {
-        "real": 210,
+        "real": 245,
         "ai": 21,
         "textbook": 0
       },
       "served": {
-        "real": 197,
+        "real": 227,
         "ai": 21,
         "textbook": 0
       },
       "boards": {
-        "bar": 154,
+        "bar": 182,
         "ratio": 61,
-        "flow": 2,
-        "ledger": 1
+        "ledger": 3,
+        "flow": 2
       },
       "chapters": {
         "gr5_percentage.of": {
-          "real": 50,
+          "real": 56,
           "ai": 0,
           "textbook": 0
         },
@@ -526,12 +527,12 @@
           "textbook": 0
         },
         "gr5_percentage.profit": {
-          "real": 58,
+          "real": 65,
           "ai": 4,
           "textbook": 0
         },
         "gr5_percentage.word": {
-          "real": 8,
+          "real": 25,
           "ai": 17,
           "textbook": 0
         }
@@ -567,31 +568,31 @@
     },
     "gr5_interest": {
       "questions": {
-        "real": 110,
+        "real": 125,
         "ai": 43,
         "textbook": 0
       },
       "served": {
-        "real": 81,
+        "real": 94,
         "ai": 37,
         "textbook": 0
       },
       "boards": {
-        "bar": 118
+        "bar": 131
       },
       "chapters": {
         "gr5_interest.find": {
-          "real": 67,
+          "real": 69,
           "ai": 0,
           "textbook": 0
         },
         "gr5_interest.missing": {
-          "real": 7,
+          "real": 11,
           "ai": 0,
           "textbook": 0
         },
         "gr5_interest.word": {
-          "real": 7,
+          "real": 14,
           "ai": 37,
           "textbook": 0
         }
@@ -631,37 +632,37 @@
     },
     "gr5_angles": {
       "questions": {
-        "real": 110,
+        "real": 160,
         "ai": 21,
         "textbook": 25
       },
       "served": {
-        "real": 86,
+        "real": 119,
         "ai": 20,
         "textbook": 15
       },
       "boards": {
-        "geometry": 118,
-        "flow": 3
+        "geometry": 128,
+        "flow": 26
       },
       "chapters": {
         "gr5_angles.types": {
-          "real": 2,
+          "real": 4,
           "ai": 0,
           "textbook": 4
         },
         "gr5_angles.compsupp": {
-          "real": 75,
+          "real": 79,
           "ai": 1,
           "textbook": 11
         },
         "gr5_angles.lines": {
-          "real": 8,
+          "real": 32,
           "ai": 17,
           "textbook": 0
         },
         "gr5_angles.clock": {
-          "real": 1,
+          "real": 4,
           "ai": 2,
           "textbook": 0
         }
@@ -669,21 +670,21 @@
     },
     "gr5_triangles": {
       "questions": {
-        "real": 13,
+        "real": 60,
         "ai": 28,
         "textbook": 0
       },
       "served": {
-        "real": 7,
+        "real": 41,
         "ai": 22,
         "textbook": 0
       },
       "boards": {
-        "geometry": 29
+        "geometry": 63
       },
       "chapters": {
         "gr5_triangles.all": {
-          "real": 7,
+          "real": 41,
           "ai": 22,
           "textbook": 0
         }
@@ -691,17 +692,17 @@
     },
     "gr5_area": {
       "questions": {
-        "real": 138,
+        "real": 183,
         "ai": 36,
         "textbook": 43
       },
       "served": {
-        "real": 115,
+        "real": 156,
         "ai": 28,
         "textbook": 33
       },
       "boards": {
-        "geometry": 175,
+        "geometry": 216,
         "flow": 1
       },
       "chapters": {
@@ -711,7 +712,7 @@
           "textbook": 18
         },
         "gr5_area.area": {
-          "real": 31,
+          "real": 32,
           "ai": 0,
           "textbook": 9
         },
@@ -721,7 +722,7 @@
           "textbook": 3
         },
         "gr5_area.word": {
-          "real": 28,
+          "real": 68,
           "ai": 28,
           "textbook": 3
         }
