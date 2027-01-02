@@ -277,10 +277,15 @@ SUBTOPIC = {
     "gr5_integers": "Grade 5 — Integers",
     "gr5_percentage": "Grade 5 — Percentage & Money",
     "gr5_operations1": "Grade 5 — Addition & Subtraction",
+    # The Easy round (G5D). Each label contains its node's subTopicKey: counting, sequence, square.
+    "gr5_counting": "Grade 5 — Counting and number formation",
+    "gr5_sequences": "Grade 5 — Sequences & Series",
+    "gr5_squares": "Grade 5 — Squares and square roots",
 }
 PREFIX = {"gr5_speed": "SPEED", "gr5_profitloss": "PROFITLOSS", "gr5_interest": "INTEREST", "gr5_area": "AREA",
           "gr5_angles": "ANGLES", "gr5_triangles": "TRIANGLES", "gr5_decimals": "DECIMALS",
-          "gr5_integers": "INTEGERS", "gr5_percentage": "PERCENTAGE", "gr5_operations1": "OPERATIONS1"}
+          "gr5_integers": "INTEGERS", "gr5_percentage": "PERCENTAGE", "gr5_operations1": "OPERATIONS1",
+          "gr5_counting": "COUNTING", "gr5_sequences": "SEQUENCES", "gr5_squares": "SQUARES"}
 ID_PREFIX = "G5B_"
 SOURCE = "g5_authored"
 
