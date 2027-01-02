@@ -6,6 +6,7 @@ import { eq, q } from '@/lib/living/build/rational';
 import { g4GateProblems } from '@/lib/living/g4Gate';
 import { geometryProblems } from '@/lib/living/geometry/checks';
 import { GEOMETRY_NODES } from '@/lib/living/geometry/fromLesson';
+import { g4SideFromPerimeter } from '@/lib/living/geometry/fromLessonG4Side';
 import { g4Continued, questionRules, readRow } from '@/lib/living/geometry/fromLessonG4Then';
 import { beatReaching } from '@/lib/living/geometry/lessonRead';
 import { withThenRows } from '@/lib/living/geometry/thenRows';
@@ -30,7 +31,12 @@ const NEW_IDS = [
   'G4D_QUADS_030', 'G4D_QUADS_031', 'G4D_QUADS_032', 'G4D_QUADS_033', 'G4D_QUADS_034', 'G4D_QUADS_050', 'G4D_QUADS_051',
   'G4D_QUADS_053', 'G4D_QUADS_055', 'G4D_TRIANGLES_041', 'G4D_TRIANGLES_042', 'Q_CH18_007', 'Q_CH20_011', 'Q_CH20_014', 'Q_CH20_016',
   'EXT_G4_FP_2021_016', 'EXT_G4_FP_2023_008', 'EXT_G4_FP_2024_003', 'G4A_CIRCLE_016', 'G4A_QUADS_010', 'PYQ_2018_Q29', 'Q_CH18_006',
+  // The triangle's perimeter as the first step (a square with the same perimeter).
+  'EXT_G4_FP_2023_012', 'EXT_G4_FP_2024_011', 'G4D_QUADS_035', 'G4D_QUADS_036', 'G4D_QUADS_037',
 ];
+
+/** A side of a triangle back from the stated perimeter (fromLessonG4Side.ts): the scene ends on the keyed answer. */
+const SIDE_IDS = ['G4A_TRIANGLES_008', 'G4D_TRIANGLES_045', 'G4D_TRIANGLES_046', 'Q_CH19_018'];
 
 interface BankRow { id: string; node?: string; options: Array<{ id: string; text: string }>; correctAnswer: string }
 
@@ -91,6 +97,48 @@ describe('Grade 4 geometry scenes that go on past the stage (R4.3 A)', () => {
   it('without the registry\'s Grade 4 accept it gives nothing', () => {
     const lesson = teachFor('G4D_QUADS_009')!;
     expect(g4Continued('G4D_QUADS_009', lesson.beats, '606 m', [])).toBeNull();
+  });
+
+  for (const id of SIDE_IDS) {
+    it(`${id}: a side back from the perimeter, true, through the Grade 4 gate, ending on the keyed answer`, () => {
+      const row = rows.get(id)!;
+      const lesson = teachFor(id)!;
+      const keyed = keyedText(row);
+      const living = livingLessonFor(row.node ?? row.topic, id, lesson.beats, keyed, [4, 5]);
+      expect(living, id).not.toBeNull();
+      const scene = living!.scene as GeoScene;
+      expect(scene.kind).toBe('sideBack');
+      expect(geometryProblems(scene)).toEqual([]);
+      expect(g4GateProblems(living!, lesson.beats)).toEqual([]);
+      expect(living!.after).toEqual([]);
+      const k = numbersIn(keyed);
+      expect(k.length, keyed).toBe(1);
+      expect(scene.result.value.n / scene.result.value.d).toBe(k[0]);
+      // Both of the scene's rows are lines the lesson writes.
+      const written = lesson.beats.flatMap((b) => (b.board ?? []).flatMap((o) => (o.op === 'write' ? [o.text.replace(/\s+/g, ' ')] : [])));
+      for (const ln of scene.lines.filter((l) => l.work?.kind === 'calc')) {
+        const text = ln.work!.text.replace(/\s+/g, ' ');
+        expect(written, text).toContain(text);
+      }
+    });
+  }
+
+  it('the side back from the perimeter gives nothing for any Grade 5 question, or without the Grade 4 accept', () => {
+    let seen = 0;
+    for (const topic of getTopicsForGrade(5)) {
+      const file = path.join(process.cwd(), 'data', 'bank', 'grade5', `${topic.id}.json`);
+      for (const row of JSON.parse(readFileSync(file, 'utf8')) as BankRow[]) {
+        if (!GEOMETRY_NODES.has(row.node ?? topic.id)) continue;
+        const lesson = teachFor(row.id);
+        if (!lesson) continue;
+        seen++;
+        expect(g4SideFromPerimeter(row.id, lesson.beats, keyedText(row), () => true), row.id).toBeNull();
+      }
+    }
+    expect(seen).toBeGreaterThan(300);
+    const lesson = teachFor('Q_CH19_018')!;
+    expect(g4SideFromPerimeter('Q_CH19_018', lesson.beats, '15 cm')).toBeNull();
+    expect(g4SideFromPerimeter('Q_CH19_018', lesson.beats, '15 cm', () => true)).not.toBeNull();
   });
 });
 
