@@ -242,7 +242,24 @@ const containersG4: Reader = (ctx) => {
     else if (R.eq(x[0], g)) k = x[1];
     if (k) break;
   }
-  if (!k) return [];
+  if (!k) {
+    // With some left over: "20000 ÷ 300 = 200 ÷ 3", then "300 × 66 = 19800", "20000 − 19800 = 200".
+    const X = down[2];
+    const cancelRe = re(`${lit(t(X))} ÷ ${lit(t(g))} = ${N} ÷ ${N}`);
+    const cancel = after.find((l) => cancelRe.test(l.text));
+    if (!cancel) return [];
+    const cm = cancelRe.exec(cancel.text) as RegExpExecArray;
+    const usedLine = after.find((l) => { const x = sum(l.text, '×'); return x && R.eq(x[0], g) && l.beat >= cancel.beat; });
+    if (!usedLine) return [];
+    const [, qv, used] = sum(usedLine.text, '×') as [Q, Q, Q];
+    const leftRe = re(`${lit(t(X))} − ${lit(t(used))} = ${N}`);
+    const leftLine = after.find((l) => leftRe.test(l.text) && ledgerValue(l.text) !== null);
+    if (!leftLine) return [];
+    const r = q((leftRe.exec(leftLine.text) as RegExpExecArray)[1]);
+    const scene = buildContainers({ ...base, route: 'leftover', simpler: [q(cm[1]), q(cm[2])] });
+    const ok = scene && R.eq(scene.answer.value, qv) && scene.fill && R.eq(scene.fill.left, r);
+    return [{ name: 'containers with some left over (Grade 4 words)', scene: ok ? scene : null, from: first, reached: leftLine, value: qv }];
+  }
   const per = k;
   const tot = after.find((l) => { const x = sum(l.text, '×'); return x && R.eq(x[0], L) && R.eq(x[1], per); });
   if (tot) {

@@ -19,7 +19,8 @@ import { censusQuestions, type CensusQuestion } from '../../../scripts/living/ce
  * way to the next reader). New shapes, each in the lesson's own route:
  *   mixed → one unit   "18 kg 84 g = ? kg": 84 ÷ 1000 = 0.084, 18 + 0.084 = 18.084 (ends on the key)
  *   one unit → mixed   "2.5 kg = ? kg ? g": 2.5 = 2 + 0.5, 0.5 × 1000 = 500 (ends on "2 kg 500 g")
- *   glasses, shared    "10 litres. Glasses of 125 ml": per litre, then 10000 ÷ 125 = 80; cups too
+ *   glasses, shared    "10 litres. Glasses of 125 ml": per litre, then 10000 ÷ 125 = 80; cups too;
+ *                      and with some left over (20000 ÷ 300 = 200 ÷ 3, 300 × 66, 20000 − 19800)
  *   join, change first "3 kg 450 g": 3 × 1000 = 3000, 3000 + 450 = 3450, then the lesson carries on
  *   convert, later     the conversion sum after other lines ("800 ÷ 1000 = ?" first)
  *   convert, two steps "2 hours = ? seconds": 2 × 60 = 120, 120 × 60 = 7200
@@ -51,6 +52,7 @@ const NEW: Record<string, 'joinUp' | 'split' | 'glasses' | 'join' | 'convert' | 
   G4_C_UNITS_022: 'glasses',
   G4_C_UNITS_023: 'glasses',
   G4_C_UNITS_024: 'glasses',
+  VAR2_EXT_G4_FP_2016_021_02: 'glasses',
   G4_C_UNITS_031: 'join',
   G4_C_UNITS_032: 'join',
   G4_C_UNITS_033: 'join',
