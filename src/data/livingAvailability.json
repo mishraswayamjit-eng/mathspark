@@ -248,12 +248,13 @@
         "textbook": 0
       },
       "served": {
-        "real": 223,
+        "real": 224,
         "ai": 25,
         "textbook": 0
       },
       "boards": {
-        "factors": 248
+        "factors": 248,
+        "time": 1
       },
       "chapters": {
         "gr5_hcflcm.hcf": {
@@ -272,7 +273,7 @@
           "textbook": 0
         },
         "gr5_hcflcm.word": {
-          "real": 10,
+          "real": 11,
           "ai": 25,
           "textbook": 0
         }
@@ -761,13 +762,14 @@
         "textbook": 0
       },
       "served": {
-        "real": 64,
+        "real": 65,
         "ai": 0,
         "textbook": 0
       },
       "boards": {
         "ladder": 33,
-        "bar": 31
+        "bar": 31,
+        "time": 1
       },
       "chapters": {
         "gr5_measurement.convert": {
@@ -781,7 +783,7 @@
           "textbook": 0
         },
         "gr5_measurement.puzzles": {
-          "real": 5,
+          "real": 6,
           "ai": 0,
           "textbook": 0
         }

@@ -44,6 +44,7 @@ import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
  * gr5_operations1 borrowing for Time, Data and Counting of the same round brought it to 977.
  * Raised 1 Jan 2027 to the counts after the 923 authored questions (G4B_, G4_C_, G4D_), measured
  * with the gate in place: 1,646 served (977 of the older questions, unchanged, and 669 new).
+ * The time board (clocks and calendars, through gr5_measurement) then brought Time from 8 to 89: 1,727.
  * Raise a floor when it grows; lower one only with a gate change like that one, said here.
  */
 const FLOORS: Record<string, number> = {
@@ -57,7 +58,7 @@ const FLOORS: Record<string, number> = {
   gr4_equations: 136,
   gr4_puzzles: 70,
   gr4_sequences: 97,
-  gr4_time: 8,
+  gr4_time: 89,
   gr4_angles: 100,
   gr4_triangles: 92,
   gr4_quads: 87,
@@ -69,8 +70,8 @@ const FLOORS: Record<string, number> = {
   gr4_counting: 41,
 };
 
-/** Grade 4 served with Grade 4 open (1 Jan 2027, with the Grade 4 gate; 977 before the authored questions). */
-const TOTAL_FLOOR = 1646;
+/** Grade 4 served with Grade 4 open (1 Jan 2027, with the Grade 4 gate; 977 before the authored questions, 1,646 before the time board). */
+const TOTAL_FLOOR = 1727;
 
 const OPEN = [4, 5] as const;
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G4-CENSUS.md');

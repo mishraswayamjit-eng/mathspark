@@ -30,7 +30,7 @@ const FLOORS: Record<string, number> = {
   gr5_integers: 34,
   gr5_bodmas: 209,
   gr5_squares: 136,
-  gr5_hcflcm: 248,
+  gr5_hcflcm: 249,
   gr5_algebra: 74,
   gr5_equations: 284,
   gr5_fractions: 260,
@@ -49,7 +49,7 @@ const FLOORS: Record<string, number> = {
   gr5_triangles: 29,
   gr5_area: 176,
   gr5_counting: 89,
-  gr5_measurement: 64,
+  gr5_measurement: 65,
   gr5_mixed: 48,
 };
 

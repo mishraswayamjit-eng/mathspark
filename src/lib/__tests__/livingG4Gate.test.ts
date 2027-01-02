@@ -117,10 +117,20 @@ describe('the extensions of the same round', () => {
     }
   });
 
-  it('Time, Data and Counting borrow gr5_operations1, where the working is one expression', () => {
+  it('days between two dates in Grade 4 Time now play on the time board (gr5_measurement, tried before gr5_operations1)', () => {
+    // These two were served by the expressions board as one sum; the time board's calendar
+    // (src/lib/living/time/) teaches them month by month and now takes them first.
+    for (const id of ['G4A_TIME_012', 'Q_CH17_020']) {
+      const lesson = served(id, 'gr4_time');
+      expect(lesson?.scene.board, id).toBe('time');
+      if (!lesson) continue;
+      expect(lesson.after, id).toEqual([]);
+      expect(boardOf(lesson.scene)?.problems(lesson.scene), id).toEqual([]);
+    }
+  });
+
+  it('Data and Counting borrow gr5_operations1, where the working is one expression', () => {
     const cases: Array<[string, string, string]> = [
-      ['G4A_TIME_012', 'gr4_time', '29 − 20 + 5'],
-      ['Q_CH17_020', 'gr4_time', '16 + 30 + 2'],
       ['BOOST_EXT_G4_FP_2016_032_06', 'gr4_data', '(44 + 26 + 51 + 56 + 48) ÷ 5'],
       ['G4A_COUNTING_003', 'gr4_counting', '40 ÷ 5 + 1'],
       ['G4A_COUNTING_023', 'gr4_counting', '(200 − 100) ÷ 10 + 1'],
