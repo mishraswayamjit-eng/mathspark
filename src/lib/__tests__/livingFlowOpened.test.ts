@@ -208,6 +208,43 @@ function fromText(text: string): Reading | null {
   return null;
 }
 
+/**
+ * Angle questions that give their angles in words (Grade 5 round two, Jan 2027): "Three angles
+ * lie side by side along a straight line. They are x degrees, (x + 35) degrees and 25°." The
+ * angles are read from the text ("(2x − 5) degrees", "4x degrees", "60°", "a right angle" = 90),
+ * and the rule from the figure the words name: vertically opposite or alternate angles are
+ * equal; angles on a straight line, or between parallel lines on the same side of the crossing
+ * line, make 180; angles at a point and the angles of a four-sided figure make 360. The number
+ * of angles must be the number the text says. "What is the fourth angle?" is the letter a.
+ */
+function fromAngleWords(text: string): Reading | null {
+  const angles: string[] = [];
+  const re = /\(([^()]+)\) degrees|\b(\d*[a-z]) degrees|(\d+(?:\.\d+)?)°|\ba right angle\b/g;
+  for (let m = re.exec(text); m; m = re.exec(text)) angles.push(m[1] ? '(' + m[1] + ')' : m[2] ?? m[3] ?? '90');
+  const letters = new Set((angles.join(' ').match(/[a-z]/g) ?? []));
+  let letter = letters.size === 1 ? Array.from(letters)[0] : null;
+  if (letters.size > 1) return null;
+  if (!letter && /What is the fourth angle\?$/.test(text)) {
+    letter = 'a';
+    angles.push('a');
+  }
+  if (!letter) return null;
+  const count = /\bTwo (?:vertically opposite |alternate )?angles\b/.test(text) ? 2
+    : /\bThree angles\b/.test(text) ? 3
+    : /\b(?:Four angles|four angles|quadrilateral|four-sided|kite)\b/.test(text) ? 4 : 0;
+  if (/vertically opposite|alternate angles/.test(text)) {
+    return angles.length === 2 && count === 2 ? { equation: `${angles[0]} = ${angles[1]}`, letter } : null;
+  }
+  let whole = 0;
+  if (/\bat a point\b|whole turn|quadrilateral|four-sided|kite/.test(text)) whole = 360;
+  else if (/straight line|straight angle|on the same side of the third line/.test(text)) whole = 180;
+  if (!whole) return null;
+  // Two crossing lines with "the angle next to it, on the same straight line": a pair on a line.
+  const want = count || (/angle next to it, on the same straight line/.test(text) ? 2 : 0);
+  if (angles.length !== want) return null;
+  return { equation: `${angles.join(' + ')} = ${whole}`, letter };
+}
+
 // ── Over the bank ────────────────────────────────────────────────────────────────────────
 
 interface Served {
@@ -269,7 +306,7 @@ describe('equations board in more chapters', () => {
   it('every new scene agrees with the question, read independently, and ends on the keyed answer', () => {
     for (const s of flowNew) {
       const scene = s.lesson.scene as FlowScene;
-      const reading = fromText(s.row.questionText ?? '') ?? FROM_WORDS[s.id];
+      const reading = fromText(s.row.questionText ?? '') ?? FROM_WORDS[s.id] ?? fromAngleWords(s.row.questionText ?? '');
       expect(reading, s.id + ': the question\'s equation is read').toBeDefined();
       if (!reading) continue;
       const found = fromNumber(scene.check.value);
@@ -303,5 +340,13 @@ describe('equations board in more chapters', () => {
     expect(holds('15 + 7/17 + 10 + n/17 + 7 + n/17 + n/17 = 34', { n: fr(BigInt(9)) })).toBe(true);
     expect(() => value('√2', {})).toThrow();
     expect(keyedNumbers('x = 25°, smallest angle = 75°').map((f) => Number(f.n))).toEqual([25, 75]);
+    expect(fromAngleWords('Three angles lie side by side along a straight line. They are x degrees, (x + 35) degrees and 25°. What is the value of x?'))
+      .toEqual({ equation: 'x + (x + 35) + 25 = 180', letter: 'x' });
+    expect(fromAngleWords('Two straight lines cross each other. Two vertically opposite angles are (4x + 10) degrees and (2x + 80) degrees. What is the value of x?'))
+      .toEqual({ equation: '(4x + 10) = (2x + 80)', letter: 'x' });
+    expect(fromAngleWords('Vivaan draws a quadrilateral. One of its angles is a right angle, and two others are 110° and 65°. What is the fourth angle?'))
+      .toEqual({ equation: '90 + 110 + 65 + a = 360', letter: 'a' });
+    // The wrong number of angles for the figure is not read.
+    expect(fromAngleWords('Four angles meet at a point. They are x degrees and 2x degrees. What is the value of x?')).toBeNull();
   });
 });
