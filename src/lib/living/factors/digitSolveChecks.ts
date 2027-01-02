@@ -23,7 +23,11 @@
  * pairs
  *   - the pairs are exactly the factor pairs, from 1 up, each true; every number tried in
  *     between that is not a factor is said to not divide exactly, and it doesn't; the pairs
- *     stop where they meet; a square number is refused;
+ *     stop where they meet; a square number is refused unless the scene says it counts one
+ *     (Grade 4, 'count' only), and then its count row is "k × 2 − 1 = S" and its list holds
+ *     the number paired with itself once;
+ *   - ways (Grade 4): the answer is the number of pairs, "k ways", ringed; the check is the
+ *     list of every factor, from its pair; no count, pick or less rows;
  *   - "6 × 2 = 12" counts the pairs; the lists hold exactly the factors (or the even ones,
  *     or the ones in range, or the odd ones), each copied from its pair;
  *   - the answer is the count a plain search gives; it is ringed; the scene ends on a tick;
@@ -419,8 +423,10 @@ export function pairsChecks(scene: DigitScene, seen: WalkSeen, bad: Bad): void {
   const small = divisors.filter((d) => d * d <= N);
   const lastA = small[small.length - 1];
   const lastB = N / lastA;
-  if (lastA === lastB) { bad('a square number'); return; }
+  const square = lastA === lastB;
   const ask = scene.factorAsk;
+  if (square !== !!scene.square) { bad(square ? 'a square number' : 'said to be a square, but it is not'); return; }
+  if (square && ask?.kind !== 'count') { bad('a square number is only counted'); return; }
   const odd = divisors.filter((d) => d % 2 === 1);
   const even = divisors.filter((d) => d % 2 === 0);
   let truth = NaN;
@@ -428,6 +434,7 @@ export function pairsChecks(scene: DigitScene, seen: WalkSeen, bad: Bad): void {
   if (ask?.kind === 'count') truth = divisors.length;
   else if (ask?.kind === 'even') truth = even.length;
   else if (ask?.kind === 'between') { range = divisors.filter((d) => d > ask.above && d < ask.below); truth = range.length; }
+  else if (ask?.kind === 'ways') truth = small.length;
   else if (ask?.kind === 'most') {
     if (!Number.isInteger(ask.more) || ask.more < 1) { bad('no whole number each must be more than'); return; }
     // The greatest number of groups whose share is still more than the rule.
@@ -452,8 +459,10 @@ export function pairsChecks(scene: DigitScene, seen: WalkSeen, bad: Bad): void {
   const misses = seen.frames.flatMap((f) => f.misses ?? []);
   for (const m of misses) if (N % m === 0) bad(`${m} is said not to divide ${N}, but it does`);
   const tried = [...small, ...misses].sort((a, b) => a - b);
-  const want = Array.from({ length: lastB - 1 }, (_, i) => i + 1);
-  if (tried.join() !== want.join()) bad(`the numbers tried are not every number from 1 to ${lastB - 1}, once`);
+  // Up to the square's own root, or up to the last pair's partner (not included).
+  const upTo = square ? lastA : lastB - 1;
+  const want = Array.from({ length: upTo }, (_, i) => i + 1);
+  if (tried.join() !== want.join()) bad(`the numbers tried are not every number from 1 to ${upTo}, once`);
 
   const listOf = (prefix: string): { values: number[]; rows: DigitRow[] } => {
     const rs = shown.filter((r) => r.kind === 'list' && r.id.startsWith(prefix));
@@ -464,7 +473,11 @@ export function pairsChecks(scene: DigitScene, seen: WalkSeen, bad: Bad): void {
     return s.length === 1 && (factorTok.get(numOf(t)) ?? []).includes(s[0]);
   });
   const dbl = shown.find((r) => r.kind === 'double');
-  if (dbl && (numOf(dbl.tokens[0]) !== pairs.length || numOf(dbl.tokens[2]) !== 2 || numOf(dbl.tokens[4]) !== divisors.length)) bad('the pairs are not counted, two factors in each');
+  if (dbl && !square && (numOf(dbl.tokens[0]) !== pairs.length || numOf(dbl.tokens[2]) !== 2 || numOf(dbl.tokens[4]) !== divisors.length)) bad('the pairs are not counted, two factors in each');
+  if (dbl && square) {
+    const t = dbl.tokens;
+    if (t.length !== 7 || numOf(t[0]) !== pairs.length || t[1].text !== '×' || numOf(t[2]) !== 2 || t[3].text !== '−' || numOf(t[4]) !== 1 || numOf(t[6]) !== divisors.length) bad('the pairs are not counted, two factors in each, less 1 for the pair that is one number twice');
+  }
   const res = shown.filter((r) => r.kind === 'result');
   const rings = seen.frames.map((f) => f.ringRow).filter(Boolean);
   const shownValue = ask.kind === 'most' ? numOf(res[0]?.tokens[4]) : numOf(res[0]?.tokens[0]);
@@ -477,6 +490,13 @@ export function pairsChecks(scene: DigitScene, seen: WalkSeen, bad: Bad): void {
     const L = listOf('L');
     if (!dbl) bad('the pairs are not counted');
     if (L.values.join() !== divisors.join() || L.rows.some((r) => !fromPair(r))) bad('the list is not every factor, from its pair');
+    if (lastFrame?.tick !== L.rows[L.rows.length - 1]?.id) bad('the check is not the list of factors');
+  } else if (ask.kind === 'ways') {
+    const L = listOf('L');
+    const r = res[0];
+    if (!r || r.tokens.length !== 2 || r.tokens[1].text !== (truth === 1 ? 'way' : 'ways')) bad(`the answer row is not "${truth} ways"`);
+    if (dbl || shown.some((x) => x.kind === 'pick' || x.kind === 'less' || x.kind === 'check')) bad('count, pick or less rows on a ways board');
+    if (L.values.join() !== divisors.join() || L.rows.some((x) => !fromPair(x))) bad('the list is not every factor, from its pair');
     if (lastFrame?.tick !== L.rows[L.rows.length - 1]?.id) bad('the check is not the list of factors');
   } else if (ask.kind === 'most') {
     const fromPairTok = (r: DigitRow, t: RowToken | undefined) => {
