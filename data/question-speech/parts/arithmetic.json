@@ -3105,25 +3105,6 @@
    "So the answer is 6."
   ]
  },
- "BOOST_EXT_G5_WS_B4_023_07": {
-  "q": "Simplify: 10 times 10 plus 6.",
-  "options": [
-   "26",
-   "106",
-   "120",
-   "160"
-  ],
-  "hints": [
-   "Remember BODMAS! Do multiplication and division before addition and subtraction.",
-   "Work from left to right for operations of the same level.",
-   "Don't just go left to right. Check for multiplication and division first!"
-  ],
-  "steps": [
-   "Multiplication comes before addition and subtraction: 10 times 10 equals 100.",
-   "Now add: 100 plus 6 equals 106.",
-   "So the answer is 106."
-  ]
- },
  "BOOST_EXT_G5_WS_B4_023_08": {
   "q": "Simplify: 48 plus 5 times 10.",
   "options": [

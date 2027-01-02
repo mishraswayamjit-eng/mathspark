@@ -56,7 +56,8 @@ describe('fractions board: scenes served before the extension are unchanged', ()
     const now = servedHashes();
     if (process.env.FRACTIONS_GUARD_WRITE === '1') writeFileSync(FIXTURE, JSON.stringify(now, null, 1) + '\n');
     const before = JSON.parse(readFileSync(FIXTURE, 'utf8')) as Record<string, string>;
-    expect(Object.keys(before).length).toBe(220);
+    // 220 (92 removed from the fixture by id) until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(Object.keys(before).length).toBe(128);
     const changed = Object.keys(before).filter((id) => now[id] !== before[id]);
     expect(changed).toEqual([]);
   }, 60000);

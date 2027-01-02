@@ -84,24 +84,6 @@
    "Multiply by 3. 9 times 3 equals 27."
   ]
  },
- "BOOST_EXT_G5_WS_B7_001_06": {
-  "q": "Simplify: 7 over 9, plus 1 over 9.",
-  "options": [
-   "8 over 18",
-   "7 over 9",
-   "1",
-   "8 over 9"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 7 and 1, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 7 plus 1, all over 9, equals 8 over 9.",
-   "8 and 9 have no common factor other than 1, so 8 over 9 is already in its simplest form."
-  ]
- },
  "BOOST_EXT_G5_WS_B7_001_07": {
   "q": "Dev has 24 marbles. Dev gives 1 over 6 of them to a friend. How many marbles does Dev have left?",
   "options": [
@@ -211,24 +193,6 @@
    "Compare the numerators: 14 and 24. So 3 over 7 is greater."
   ]
  },
- "BOOST_EXT_G5_WS_B7_004_07": {
-  "q": "Simplify: 5 over 9, plus 6 over 9.",
-  "options": [
-   "10 over 3",
-   "4 over 3",
-   "11 over 9",
-   "11 over 18"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 5 and 6, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 5 plus 6, all over 9, equals 11 over 9.",
-   "11 and 9 have no common factor other than 1, so 11 over 9 is already in its simplest form."
-  ]
- },
  "BOOST_EXT_G5_WS_B7_005_05": {
   "q": "What is 4 over 6 of 60?",
   "options": [
@@ -284,24 +248,6 @@
    "9 divided by 9 equals 1, so 9 over 9 is the whole number 1."
   ]
  },
- "BOOST_EXT_G5_WS_B7_006_05": {
-  "q": "What is 1 over 8 of 48?",
-  "options": [
-   "6",
-   "42",
-   "49",
-   "384"
-  ],
-  "hints": [
-   "To find 1 over 8 of 48, first find one eighth of 48: divide 48 by 8.",
-   "1 over 8 means just one eighth, so that single division gives you the answer.",
-   "Try a smaller one: one third of 12. One third of 12 is 12 divided by 3, which is 4."
-  ],
-  "steps": [
-   "Divide 48 by 8. 48 divided by 8 equals 6.",
-   "Multiply by 1. 6 times 1 equals 6."
-  ]
- },
  "BOOST_EXT_G5_WS_B7_006_06": {
   "q": "Diya has 24 marbles. Diya gives 4 over 6 of them to a friend. How many marbles does Diya have left?",
   "options": [
@@ -318,62 +264,6 @@
   "steps": [
    "The marbles given are 4 over 6 of 24, which is 16.",
    "What remains is 24 minus 16, which is 8."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_006_07": {
-  "q": "Which is greater: 1 over 4, or 4 over 7?",
-  "options": [
-   "They are equal",
-   "5 over 11",
-   "4 over 7",
-   "1 over 4"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 4 and 7 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 4 and 7 is 28.",
-   "Convert. 1 over 4 equals 7 over 28. And 4 over 7 equals 16 over 28.",
-   "Compare the numerators: 7 and 16. So 4 over 7 is greater."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_008_05": {
-  "q": "What is two thirds of 90?",
-  "options": [
-   "30",
-   "92",
-   "60",
-   "135"
-  ],
-  "hints": [
-   "To find two thirds of 90, first find one third of 90: divide 90 by 3.",
-   "That gives you one third of 90. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: three quarters of 20. One quarter of 20 is 20 divided by 4, which is 5, so three quarters is 3 times 5, which is 15."
-  ],
-  "steps": [
-   "Divide 90 by 3. 90 divided by 3 equals 30.",
-   "Multiply by 2. 30 times 2 equals 60."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_008_06": {
-  "q": "Which is greater: 5 over 6, or 1 over 5?",
-  "options": [
-   "6 over 11",
-   "They are equal",
-   "1 over 5",
-   "5 over 6"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 6 and 5 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 6 and 5 is 30.",
-   "Convert. 5 over 6 equals 25 over 30. And 1 over 5 equals 6 over 30.",
-   "Compare the numerators: 25 and 6. So 5 over 6 is greater."
   ]
  },
  "BOOST_EXT_G5_WS_B7_008_07": {
@@ -411,24 +301,6 @@
    "Find a common denominator. The L C M of 8 and 3 is 24.",
    "Convert. 3 over 8 equals 9 over 24. And 1 over 3 equals 8 over 24.",
    "Compare the numerators: 9 and 8. So 3 over 8 is greater."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_009_06": {
-  "q": "Simplify: 9 over 12, plus 2 over 12.",
-  "options": [
-   "3 over 2",
-   "1",
-   "11 over 24",
-   "11 over 12"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 9 and 2, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 9 plus 2, all over 12, equals 11 over 12.",
-   "11 and 12 have no common factor other than 1, so 11 over 12 is already in its simplest form."
   ]
  },
  "BOOST_EXT_G5_WS_B7_009_07": {
@@ -503,24 +375,6 @@
    "So multiply the numerator by 5 as well. 5 times 5 equals 25."
   ]
  },
- "BOOST_EXT_G5_WS_B7_012_05": {
-  "q": "What is one half of 24?",
-  "options": [
-   "25",
-   "13",
-   "48",
-   "12"
-  ],
-  "hints": [
-   "To find one half of 24, first find one half of 24: divide 24 by 2.",
-   "1 over 2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: one quarter of 20. One quarter of 20 is 20 divided by 4, which is 5."
-  ],
-  "steps": [
-   "Divide 24 by 2. 24 divided by 2 equals 12.",
-   "Multiply by 1. 12 times 1 equals 12."
-  ]
- },
  "BOOST_EXT_G5_WS_B7_012_06": {
   "q": "Add, and give the answer in its simplest form: 1 over 4, plus 3 over 4.",
   "options": [
@@ -555,24 +409,6 @@
   "steps": [
    "The marbles given are three quarters of 60, which is 45.",
    "What remains is 60 minus 45, which is 15."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_013_05": {
-  "q": "What is one half of 56?",
-  "options": [
-   "28",
-   "29",
-   "57",
-   "112"
-  ],
-  "hints": [
-   "To find one half of 56, first find one half of 56: divide 56 by 2.",
-   "1 over 2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: one third of 12. One third of 12 is 12 divided by 3, which is 4."
-  ],
-  "steps": [
-   "Divide 56 by 2. 56 divided by 2 equals 28.",
-   "Multiply by 1. 28 times 1 equals 28."
   ]
  },
  "BOOST_EXT_G5_WS_B7_013_06": {
@@ -646,42 +482,6 @@
   "steps": [
    "The marbles given are three quarters of 24, which is 18.",
    "What remains is 24 minus 18, which is 6."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_014_07": {
-  "q": "What is 4 over 8 of 56?",
-  "options": [
-   "112",
-   "60",
-   "29",
-   "28"
-  ],
-  "hints": [
-   "To find 4 over 8 of 56, first find one eighth of 56: divide 56 by 8.",
-   "That gives you one eighth of 56. You need 4 of them, so multiply your result by 4.",
-   "Try a smaller one: two thirds of 12. One third of 12 is 12 divided by 3, which is 4, so two thirds is 2 times 4, which is 8."
-  ],
-  "steps": [
-   "Divide 56 by 8. 56 divided by 8 equals 7.",
-   "Multiply by 4. 7 times 4 equals 28."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_015_05": {
-  "q": "What is one half of 60?",
-  "options": [
-   "30",
-   "120",
-   "61",
-   "31"
-  ],
-  "hints": [
-   "To find one half of 60, first find one half of 60: divide 60 by 2.",
-   "1 over 2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: one third of 12. One third of 12 is 12 divided by 3, which is 4."
-  ],
-  "steps": [
-   "Divide 60 by 2. 60 divided by 2 equals 30.",
-   "Multiply by 1. 30 times 1 equals 30."
   ]
  },
  "BOOST_EXT_G5_WS_B7_015_06": {
@@ -758,24 +558,6 @@
    "Simplify by dividing the top and the bottom by 4: 16 over 12 equals 4 over 3."
   ]
  },
- "BOOST_EXT_G5_WS_B7_016_07": {
-  "q": "Find the missing number. 1 over 6 equals what, over 30?",
-  "options": [
-   "7",
-   "5",
-   "4",
-   "6"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 6 became 30, it was multiplied by 5.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 5. 6 times 5 equals 30.",
-   "So multiply the numerator by 5 as well. 1 times 5 equals 5."
-  ]
- },
  "BOOST_EXT_G5_WS_B7_017_05": {
   "q": "Which is greater: 1 over 7, or 3 over 8?",
   "options": [
@@ -793,24 +575,6 @@
    "Find a common denominator. The L C M of 7 and 8 is 56.",
    "Convert. 1 over 7 equals 8 over 56. And 3 over 8 equals 21 over 56.",
    "Compare the numerators: 8 and 21. So 3 over 8 is greater."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_017_06": {
-  "q": "Simplify: 4 over 9, plus 6 over 9.",
-  "options": [
-   "8 over 3",
-   "11 over 9",
-   "10 over 18",
-   "10 over 9"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 6, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 4 plus 6, all over 9, equals 10 over 9.",
-   "10 and 9 have no common factor other than 1, so 10 over 9 is already in its simplest form."
   ]
  },
  "BOOST_EXT_G5_WS_B7_017_07": {
@@ -849,43 +613,6 @@
    "Multiply by 2. 8 times 2 equals 16."
   ]
  },
- "BOOST_EXT_G5_WS_B7_018_06": {
-  "q": "Which is greater: 1 over 6, or 2 over 3?",
-  "options": [
-   "1 over 6",
-   "3 over 9",
-   "2 over 3",
-   "They are equal"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 6 and 3 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 6 and 3 is 6.",
-   "1 over 6 already has the denominator 6. Convert the other one: 2 over 3 equals 4 over 6.",
-   "Compare the numerators: 1 and 4. So 2 over 3 is greater."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_018_07": {
-  "q": "Simplify: 10 over 12, plus 3 over 12.",
-  "options": [
-   "13 over 12",
-   "7 over 6",
-   "5 over 2",
-   "13 over 24"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 10 and 3, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 10 plus 3, all over 12, equals 13 over 12.",
-   "13 and 12 have no common factor other than 1, so 13 over 12 is already in its simplest form."
-  ]
- },
  "BOOST_EXT_G5_WS_B7_019_05": {
   "q": "What is one quarter of 56?",
   "options": [
@@ -902,24 +629,6 @@
   "steps": [
    "Divide 56 by 4. 56 divided by 4 equals 14.",
    "Multiply by 1. 14 times 1 equals 14."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_019_06": {
-  "q": "Simplify: 2 over 9, plus 5 over 9.",
-  "options": [
-   "8 over 9",
-   "7 over 18",
-   "10 over 9",
-   "7 over 9"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 5, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 2 plus 5, all over 9, equals 7 over 9.",
-   "7 and 9 have no common factor other than 1, so 7 over 9 is already in its simplest form."
   ]
  },
  "BOOST_EXT_G5_WS_B7_019_07": {
@@ -977,24 +686,6 @@
    "What remains is 80 minus 20, which is 60."
   ]
  },
- "BOOST_EXT_G5_WS_B7_020_07": {
-  "q": "What is 1 over 5 of 80?",
-  "options": [
-   "81",
-   "16",
-   "400",
-   "64"
-  ],
-  "hints": [
-   "To find 1 over 5 of 80, first find one fifth of 80: divide 80 by 5.",
-   "1 over 5 means just one fifth, so that single division gives you the answer.",
-   "Try a smaller one: one third of 12. One third of 12 is 12 divided by 3, which is 4."
-  ],
-  "steps": [
-   "Divide 80 by 5. 80 divided by 5 equals 16.",
-   "Multiply by 1. 16 times 1 equals 16."
-  ]
- },
  "BOOST_EXT_G5_WS_B7_022_05": {
   "q": "Karan has 72 marbles. Karan gives one quarter of them to a friend. How many marbles does Karan have left?",
   "options": [
@@ -1011,24 +702,6 @@
   "steps": [
    "The marbles given are one quarter of 72, which is 18.",
    "What remains is 72 minus 18, which is 54."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_022_06": {
-  "q": "What is three quarters of 48?",
-  "options": [
-   "36",
-   "51",
-   "12",
-   "64"
-  ],
-  "hints": [
-   "To find three quarters of 48, first find one quarter of 48: divide 48 by 4.",
-   "That gives you one quarter of 48. You need 3 of them, so multiply your result by 3.",
-   "Try a smaller one: 2 over 5 of 15. One fifth of 15 is 15 divided by 5, which is 3, so two fifths is 2 times 3, which is 6."
-  ],
-  "steps": [
-   "Divide 48 by 4. 48 divided by 4 equals 12.",
-   "Multiply by 3. 12 times 3 equals 36."
   ]
  },
  "BOOST_EXT_G5_WS_B7_022_07": {
@@ -1102,43 +775,6 @@
   "steps": [
    "The marbles given are one third of 24, which is 8.",
    "What remains is 24 minus 8, which is 16."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_028_05": {
-  "q": "What is 2 over 7 of 84?",
-  "options": [
-   "24",
-   "60",
-   "86",
-   "294"
-  ],
-  "hints": [
-   "To find 2 over 7 of 84, first find one seventh of 84: divide 84 by 7.",
-   "That gives you one seventh of 84. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: three quarters of 20. One quarter of 20 is 20 divided by 4, which is 5, so three quarters is 3 times 5, which is 15."
-  ],
-  "steps": [
-   "Divide 84 by 7. 84 divided by 7 equals 12.",
-   "Multiply by 2. 12 times 2 equals 24."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_028_06": {
-  "q": "Which is greater: 1 over 4, or 1 over 6?",
-  "options": [
-   "1 over 4",
-   "2 over 10",
-   "They are equal",
-   "1 over 6"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 4 and 6 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 4 and 6 is 12.",
-   "Convert. 1 over 4 equals 3 over 12. And 1 over 6 equals 2 over 12.",
-   "Compare the numerators: 3 and 2. So 1 over 4 is greater."
   ]
  },
  "BOOST_EXT_G5_WS_B7_028_07": {
@@ -1324,24 +960,6 @@
    "So multiply the numerator by 6 as well. 3 times 6 equals 18."
   ]
  },
- "BOOST_EXT_G5_WS_B7_033_05": {
-  "q": "What is 2 over 5 of 90?",
-  "options": [
-   "225",
-   "92",
-   "54",
-   "36"
-  ],
-  "hints": [
-   "To find 2 over 5 of 90, first find one fifth of 90: divide 90 by 5.",
-   "That gives you one fifth of 90. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: two thirds of 12. One third of 12 is 12 divided by 3, which is 4, so two thirds is 2 times 4, which is 8."
-  ],
-  "steps": [
-   "Divide 90 by 5. 90 divided by 5 equals 18.",
-   "Multiply by 2. 18 times 2 equals 36."
-  ]
- },
  "BOOST_EXT_G5_WS_B7_033_06": {
   "q": "Which is greater: 2 over 3, or 3 over 5?",
   "options": [
@@ -1379,24 +997,6 @@
    "What remains is 24 minus 4, which is 20."
   ]
  },
- "BOOST_EXT_G5_WS_B7_034_05": {
-  "q": "What is 1 over 6 of 84?",
-  "options": [
-   "504",
-   "14",
-   "70",
-   "85"
-  ],
-  "hints": [
-   "To find 1 over 6 of 84, first find one sixth of 84: divide 84 by 6.",
-   "1 over 6 means just one sixth, so that single division gives you the answer.",
-   "Try a smaller one: one third of 12. One third of 12 is 12 divided by 3, which is 4."
-  ],
-  "steps": [
-   "Divide 84 by 6. 84 divided by 6 equals 14.",
-   "Multiply by 1. 14 times 1 equals 14."
-  ]
- },
  "BOOST_EXT_G5_WS_B7_034_06": {
   "q": "Isha has 72 marbles. Isha gives three quarters of them to a friend. How many marbles does Isha have left?",
   "options": [
@@ -1431,25 +1031,6 @@
   "steps": [
    "The marbles given are 5 over 8 of 72, which is 45.",
    "What remains is 72 minus 45, which is 27."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_035_05": {
-  "q": "Which is greater: 3 over 5, or 3 over 4?",
-  "options": [
-   "3 over 5",
-   "They are equal",
-   "3 over 4",
-   "6 over 9"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 5 and 4 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 5 and 4 is 20.",
-   "Convert. 3 over 5 equals 12 over 20. And 3 over 4 equals 15 over 20.",
-   "Compare the numerators: 12 and 15. So 3 over 4 is greater."
   ]
  },
  "BOOST_EXT_G5_WS_B7_035_06": {
@@ -1505,24 +1086,6 @@
    "Find a common denominator. The L C M of 4 and 5 is 20.",
    "Convert. 2 over 4 equals 10 over 20. And 4 over 5 equals 16 over 20.",
    "Compare the numerators: 10 and 16. So 4 over 5 is greater."
-  ]
- },
- "BOOST_EXT_G5_WS_B7_036_06": {
-  "q": "Simplify: 1 over 5, plus 2 over 5.",
-  "options": [
-   "2 over 5",
-   "3 over 5",
-   "4 over 5",
-   "3 over 10"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 5. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 1 and 2, and keep the bottom number 5. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 1 plus 2, all over 5, equals 3 over 5.",
-   "3 and 5 have no common factor other than 1, so 3 over 5 is already in its simplest form."
   ]
  },
  "BOOST_EXT_G5_WS_B7_036_07": {
@@ -2655,43 +2218,6 @@
    "Left with the grocer: 216 minus 54 equals 162 kilograms."
   ]
  },
- "VAR2_EXT_G5_WS_B7_001_01": {
-  "q": "Which is greater: 2 over 5, or 5 over 6?",
-  "options": [
-   "5 over 6",
-   "They are equal",
-   "2 over 5",
-   "7 over 11"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 5 and 6 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 5 and 6 is 30.",
-   "Convert. 2 over 5 equals 12 over 30. And 5 over 6 equals 25 over 30.",
-   "Compare the numerators: 12 and 25. So 5 over 6 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_001_02": {
-  "q": "Simplify: 3 over 9, plus 4 over 9.",
-  "options": [
-   "4 over 3",
-   "7 over 9",
-   "8 over 9",
-   "7 over 18"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 3 and 4, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 3 plus 4, all over 9, equals 7 over 9.",
-   "7 and 9 have no common factor other than 1, so 7 over 9 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_001_03": {
   "q": "Rohan has 80 marbles. Rohan gives 5 over 8 of them to a friend. How many marbles does Rohan have left?",
   "options": [
@@ -2708,43 +2234,6 @@
   "steps": [
    "The marbles given are 5 over 8 of 80, which is 50.",
    "What remains is 80 minus 50, which is 30."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_001_04": {
-  "q": "Find the missing number. 1 over 4 equals what, over 12?",
-  "options": [
-   "4",
-   "5",
-   "2",
-   "3"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 4 became 12, it was multiplied by 3.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 3. 4 times 3 equals 12.",
-   "So multiply the numerator by 3 as well. 1 times 3 equals 3."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_002_01": {
-  "q": "Which is greater: 2 over 3, or 1 over 6?",
-  "options": [
-   "They are equal",
-   "3 over 9",
-   "1 over 6",
-   "2 over 3"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 3 and 6 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 3 and 6 is 6.",
-   "Convert 2 over 3 to 4 over 6. The other fraction, 1 over 6, already has the denominator 6.",
-   "Compare the numerators: 4 and 1. So 2 over 3 is greater."
   ]
  },
  "VAR2_EXT_G5_WS_B7_002_03": {
@@ -2781,24 +2270,6 @@
   "steps": [
    "The denominator was multiplied by 4. 2 times 4 equals 8.",
    "So multiply the numerator by 4 as well. 1 times 4 equals 4."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_002_04_p2b": {
-  "q": "What is 4 over 7 of 42?",
-  "options": [
-   "73",
-   "24",
-   "18",
-   "46"
-  ],
-  "hints": [
-   "To find 4 over 7 of 42, first find one seventh of 42: divide 42 by 7.",
-   "That gives you one seventh of 42. You need 4 of them, so multiply your result by 4.",
-   "Try a smaller one: two thirds of 12. One third of 12 is 12 divided by 3, which is 4, so two thirds is 2 times 4, which is 8."
-  ],
-  "steps": [
-   "Divide 42 by 7. 42 divided by 7 equals 6.",
-   "Multiply by 4. 6 times 4 equals 24."
   ]
  },
  "VAR2_EXT_G5_WS_B7_003_01": {
@@ -2856,24 +2327,6 @@
    "What remains is 36 minus 27, which is 9."
   ]
  },
- "VAR2_EXT_G5_WS_B7_003_04": {
-  "q": "Find the missing number. 3 over 4 equals what, over 24?",
-  "options": [
-   "18",
-   "12",
-   "9",
-   "6"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 4 became 24, it was multiplied by 6.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 6. 4 times 6 equals 24.",
-   "So multiply the numerator by 6 as well. 3 times 6 equals 18."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_004_01": {
   "q": "Which is greater: 3 over 8, or 2 over 5?",
   "options": [
@@ -2893,24 +2346,6 @@
    "Compare the numerators: 15 and 16. So 2 over 5 is greater."
   ]
  },
- "VAR2_EXT_G5_WS_B7_004_02": {
-  "q": "Simplify: 7 over 12, plus 10 over 12.",
-  "options": [
-   "17 over 12",
-   "35 over 6",
-   "17 over 24",
-   "3 over 2"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 7 and 10, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 7 plus 10, all over 12, equals 17 over 12.",
-   "17 and 12 have no common factor other than 1, so 17 over 12 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_004_03": {
   "q": "Rohan has 80 marbles. Rohan gives 7 over 8 of them to a friend. How many marbles does Rohan have left?",
   "options": [
@@ -2927,43 +2362,6 @@
   "steps": [
    "The marbles given are 7 over 8 of 80, which is 70.",
    "What remains is 80 minus 70, which is 10."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_004_04": {
-  "q": "Find the missing number. 1 over 3 equals what, over 6?",
-  "options": [
-   "3",
-   "2",
-   "4",
-   "1"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 3 became 6, it was multiplied by 2.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 2. 3 times 2 equals 6.",
-   "So multiply the numerator by 2 as well. 1 times 2 equals 2."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_005_01": {
-  "q": "Which is greater: 3 over 6, or 1 over 3?",
-  "options": [
-   "They are equal",
-   "3 over 6",
-   "4 over 9",
-   "1 over 3"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 6 and 3 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 6 and 3 is 6.",
-   "3 over 6 already has the denominator 6. Convert the other one: 1 over 3 equals 2 over 6.",
-   "Compare the numerators: 3 and 2. So 3 over 6 is greater."
   ]
  },
  "VAR2_EXT_G5_WS_B7_005_02": {
@@ -3002,61 +2400,6 @@
    "What remains is 48 minus 12, which is 36."
   ]
  },
- "VAR2_EXT_G5_WS_B7_005_04": {
-  "q": "Find the missing number. 5 over 8 equals what, over 24?",
-  "options": [
-   "40",
-   "3",
-   "15",
-   "8"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 8 became 24, it was multiplied by 3.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 3. 8 times 3 equals 24.",
-   "So multiply the numerator by 3 as well. 5 times 3 equals 15."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_006_01": {
-  "q": "Which is greater: 3 over 8, or 2 over 4?",
-  "options": [
-   "3 over 8",
-   "2 over 4",
-   "5 over 12",
-   "They are equal"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 8 and 4 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 8 and 4 is 8.",
-   "3 over 8 already has the denominator 8. Convert the other one: 2 over 4 equals 4 over 8.",
-   "Compare the numerators: 3 and 4. So 2 over 4 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_006_02": {
-  "q": "Simplify: 2 over 10, plus 9 over 10.",
-  "options": [
-   "11 over 10",
-   "11 over 20",
-   "6 over 5",
-   "9 over 5"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 9, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 2 plus 9, all over 10, equals 11 over 10.",
-   "11 and 10 have no common factor other than 1, so 11 over 10 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_006_03": {
   "q": "Rohan has 48 marbles. Rohan gives 2 over 6 of them to a friend. How many marbles does Rohan have left?",
   "options": [
@@ -3073,24 +2416,6 @@
   "steps": [
    "The marbles given are 2 over 6 of 48, which is 16.",
    "What remains is 48 minus 16, which is 32."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_006_04": {
-  "q": "Find the missing number. 1 over 2 equals what, over 4?",
-  "options": [
-   "3",
-   "1",
-   "2",
-   "4"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 2 became 4, it was multiplied by 2.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 2. 2 times 2 equals 4.",
-   "So multiply the numerator by 2 as well. 1 times 2 equals 2."
   ]
  },
  "VAR2_EXT_G5_WS_B7_007_01": {
@@ -3110,24 +2435,6 @@
    "Find a common denominator. The L C M of 3 and 8 is 24.",
    "Convert. 2 over 3 equals 16 over 24. And 5 over 8 equals 15 over 24.",
    "Compare the numerators: 16 and 15. So 2 over 3 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_007_02": {
-  "q": "Simplify: 6 over 10, plus 7 over 10.",
-  "options": [
-   "13 over 20",
-   "21 over 5",
-   "13 over 10",
-   "7 over 5"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 6 and 7, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 6 plus 7, all over 10, equals 13 over 10.",
-   "13 and 10 have no common factor other than 1, so 13 over 10 is already in its simplest form."
   ]
  },
  "VAR2_EXT_G5_WS_B7_007_03": {
@@ -3166,43 +2473,6 @@
    "So multiply the numerator by 6 as well. 1 times 6 equals 6."
   ]
  },
- "VAR2_EXT_G5_WS_B7_008_01": {
-  "q": "Which is greater: 2 over 7, or 2 over 5?",
-  "options": [
-   "2 over 7",
-   "2 over 5",
-   "They are equal",
-   "4 over 12"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 7 and 5 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 7 and 5 is 35.",
-   "Convert. 2 over 7 equals 10 over 35. And 2 over 5 equals 14 over 35.",
-   "Compare the numerators: 10 and 14. So 2 over 5 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_008_02": {
-  "q": "Simplify: 2 over 9, plus 8 over 9.",
-  "options": [
-   "16 over 9",
-   "11 over 9",
-   "10 over 18",
-   "10 over 9"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 8, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 2 plus 8, all over 9, equals 10 over 9.",
-   "10 and 9 have no common factor other than 1, so 10 over 9 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_008_03": {
   "q": "Neha has 90 marbles. Neha gives two thirds of them to a friend. How many marbles does Neha have left?",
   "options": [
@@ -3219,24 +2489,6 @@
   "steps": [
    "The marbles given are two thirds of 90, which is 60.",
    "What remains is 90 minus 60, which is 30."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_008_04": {
-  "q": "Find the missing number. 1 over 6 equals what, over 18?",
-  "options": [
-   "2",
-   "3",
-   "4",
-   "6"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 6 became 18, it was multiplied by 3.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 3. 6 times 3 equals 18.",
-   "So multiply the numerator by 3 as well. 1 times 3 equals 3."
   ]
  },
  "VAR2_EXT_G5_WS_B7_009_01": {
@@ -3258,24 +2510,6 @@
    "Compare the numerators: 8 and 3. So 2 over 3 is greater."
   ]
  },
- "VAR2_EXT_G5_WS_B7_009_02": {
-  "q": "Simplify: 4 over 10, plus 7 over 10.",
-  "options": [
-   "6 over 5",
-   "11 over 20",
-   "14 over 5",
-   "11 over 10"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 7, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 4 plus 7, all over 10, equals 11 over 10.",
-   "11 and 10 have no common factor other than 1, so 11 over 10 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_009_03": {
   "q": "Aarav has 40 marbles. Aarav gives 4 over 8 of them to a friend. How many marbles does Aarav have left?",
   "options": [
@@ -3292,24 +2526,6 @@
   "steps": [
    "The marbles given are 4 over 8 of 40, which is 20.",
    "What remains is 40 minus 20, which is 20."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_009_04": {
-  "q": "Find the missing number. 4 over 7 equals what, over 28?",
-  "options": [
-   "16",
-   "4",
-   "8",
-   "28"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 7 became 28, it was multiplied by 4.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 4. 7 times 4 equals 28.",
-   "So multiply the numerator by 4 as well. 4 times 4 equals 16."
   ]
  },
  "VAR2_EXT_G5_WS_B7_010_01": {
@@ -3331,24 +2547,6 @@
    "Compare the numerators: 2 and 7. So 7 over 8 is greater."
   ]
  },
- "VAR2_EXT_G5_WS_B7_010_02": {
-  "q": "Simplify: 8 over 9, plus 2 over 9.",
-  "options": [
-   "11 over 9",
-   "10 over 9",
-   "10 over 18",
-   "16 over 9"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 8 and 2, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 8 plus 2, all over 9, equals 10 over 9.",
-   "10 and 9 have no common factor other than 1, so 10 over 9 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_010_03": {
   "q": "Neha has 90 marbles. Neha gives 4 over 5 of them to a friend. How many marbles does Neha have left?",
   "options": [
@@ -3365,24 +2563,6 @@
   "steps": [
    "The marbles given are 4 over 5 of 90, which is 72.",
    "What remains is 90 minus 72, which is 18."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_010_04_p2b": {
-  "q": "What is 2 over 7 of 42?",
-  "options": [
-   "30",
-   "12",
-   "44",
-   "147"
-  ],
-  "hints": [
-   "To find 2 over 7 of 42, first find one seventh of 42: divide 42 by 7.",
-   "That gives you one seventh of 42. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: three quarters of 20. One quarter of 20 is 20 divided by 4, which is 5, so three quarters is 3 times 5, which is 15."
-  ],
-  "steps": [
-   "Divide 42 by 7. 42 divided by 7 equals 6.",
-   "Multiply by 2. 6 times 2 equals 12."
   ]
  },
  "VAR2_EXT_G5_WS_B7_012_01": {
@@ -3458,25 +2638,6 @@
    "Multiply by 2. 10 times 2 equals 20."
   ]
  },
- "VAR2_EXT_G5_WS_B7_013_01": {
-  "q": "Which is greater: 4 over 5, or 1 over 3?",
-  "options": [
-   "1 over 3",
-   "They are equal",
-   "5 over 8",
-   "4 over 5"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 5 and 3 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 5 and 3 is 15.",
-   "Convert. 4 over 5 equals 12 over 15. And 1 over 3 equals 5 over 15.",
-   "Compare the numerators: 12 and 5. So 4 over 5 is greater."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_013_03": {
   "q": "Siddharth has 90 marbles. Siddharth gives 4 over 6 of them to a friend. How many marbles does Siddharth have left?",
   "options": [
@@ -3493,42 +2654,6 @@
   "steps": [
    "The marbles given are 4 over 6 of 90, which is 60.",
    "What remains is 90 minus 60, which is 30."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_013_04": {
-  "q": "Find the missing number. 5 over 6 equals what, over 18?",
-  "options": [
-   "30",
-   "15",
-   "3",
-   "8"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 6 became 18, it was multiplied by 3.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 3. 6 times 3 equals 18.",
-   "So multiply the numerator by 3 as well. 5 times 3 equals 15."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_013_04_p2b": {
-  "q": "What is 2 over 4 of 72?",
-  "options": [
-   "36",
-   "74",
-   "144",
-   "37"
-  ],
-  "hints": [
-   "To find 2 over 4 of 72, first find one quarter of 72: divide 72 by 4.",
-   "That gives you one quarter of 72. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: two thirds of 12. One third of 12 is 12 divided by 3, which is 4, so two thirds is 2 times 4, which is 8."
-  ],
-  "steps": [
-   "Divide 72 by 4. 72 divided by 4 equals 18.",
-   "Multiply by 2. 18 times 2 equals 36."
   ]
  },
  "VAR2_EXT_G5_WS_B7_014_02": {
@@ -3567,24 +2692,6 @@
    "What remains is 60 minus 20, which is 40."
   ]
  },
- "VAR2_EXT_G5_WS_B7_014_03_p2b": {
-  "q": "What is 2 over 7 of 56?",
-  "options": [
-   "16",
-   "58",
-   "40",
-   "196"
-  ],
-  "hints": [
-   "To find 2 over 7 of 56, first find one seventh of 56: divide 56 by 7.",
-   "That gives you one seventh of 56. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: two thirds of 12. One third of 12 is 12 divided by 3, which is 4, so two thirds is 2 times 4, which is 8."
-  ],
-  "steps": [
-   "Divide 56 by 7. 56 divided by 7 equals 8.",
-   "Multiply by 2. 8 times 2 equals 16."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_014_04_p2b": {
   "q": "Which is greater: 2 over 6, or 4 over 8?",
   "options": [
@@ -3602,25 +2709,6 @@
    "Find a common denominator. The L C M of 6 and 8 is 24.",
    "Convert. 2 over 6 equals 8 over 24. And 4 over 8 equals 12 over 24.",
    "Compare the numerators: 8 and 12. So 4 over 8 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_015_01": {
-  "q": "Which is greater: 2 over 5, or 1 over 8?",
-  "options": [
-   "2 over 5",
-   "3 over 13",
-   "They are equal",
-   "1 over 8"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 5 and 8 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 5 and 8 is 40.",
-   "Convert. 2 over 5 equals 16 over 40. And 1 over 8 equals 5 over 40.",
-   "Compare the numerators: 16 and 5. So 2 over 5 is greater."
   ]
  },
  "VAR2_EXT_G5_WS_B7_015_02": {
@@ -3657,24 +2745,6 @@
   "steps": [
    "The marbles given are 1 over 5 of 30, which is 6.",
    "What remains is 30 minus 6, which is 24."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_015_04_p2b": {
-  "q": "What is 4 over 5 of 60?",
-  "options": [
-   "12",
-   "64",
-   "75",
-   "48"
-  ],
-  "hints": [
-   "To find 4 over 5 of 60, first find one fifth of 60: divide 60 by 5.",
-   "That gives you one fifth of 60. You need 4 of them, so multiply your result by 4.",
-   "Try a smaller one: three quarters of 20. One quarter of 20 is 20 divided by 4, which is 5, so three quarters is 3 times 5, which is 15."
-  ],
-  "steps": [
-   "Divide 60 by 5. 60 divided by 5 equals 12.",
-   "Multiply by 4. 12 times 4 equals 48."
   ]
  },
  "VAR2_EXT_G5_WS_B7_016_01": {
@@ -3732,43 +2802,6 @@
    "What remains is 90 minus 30, which is 60."
   ]
  },
- "VAR2_EXT_G5_WS_B7_016_04_p2b": {
-  "q": "What is one half of 96?",
-  "options": [
-   "192",
-   "48",
-   "49",
-   "97"
-  ],
-  "hints": [
-   "To find one half of 96, first find one half of 96: divide 96 by 2.",
-   "1 over 2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: one third of 12. One third of 12 is 12 divided by 3, which is 4."
-  ],
-  "steps": [
-   "Divide 96 by 2. 96 divided by 2 equals 48.",
-   "Multiply by 1. 48 times 1 equals 48."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_017_01": {
-  "q": "Which is greater: 5 over 7, or 2 over 5?",
-  "options": [
-   "2 over 5",
-   "7 over 12",
-   "They are equal",
-   "5 over 7"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 7 and 5 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 7 and 5 is 35.",
-   "Convert. 5 over 7 equals 25 over 35. And 2 over 5 equals 14 over 35.",
-   "Compare the numerators: 25 and 14. So 5 over 7 is greater."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_017_03": {
   "q": "Isha has 30 marbles. Isha gives two thirds of them to a friend. How many marbles does Isha have left?",
   "options": [
@@ -3805,24 +2838,6 @@
    "So multiply the numerator by 3 as well. 2 times 3 equals 6."
   ]
  },
- "VAR2_EXT_G5_WS_B7_017_04_p2b": {
-  "q": "What is 5 over 9 of 90?",
-  "options": [
-   "162",
-   "40",
-   "50",
-   "95"
-  ],
-  "hints": [
-   "To find 5 over 9 of 90, first find one ninth of 90: divide 90 by 9.",
-   "That gives you one ninth of 90. You need 5 of them, so multiply your result by 5.",
-   "Try a smaller one: two thirds of 12. One third of 12 is 12 divided by 3, which is 4, so two thirds is 2 times 4, which is 8."
-  ],
-  "steps": [
-   "Divide 90 by 9. 90 divided by 9 equals 10.",
-   "Multiply by 5. 10 times 5 equals 50."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_018_01": {
   "q": "Which is greater: 4 over 5, or 2 over 3?",
   "options": [
@@ -3840,24 +2855,6 @@
    "Find a common denominator. The L C M of 5 and 3 is 15.",
    "Convert. 4 over 5 equals 12 over 15. And 2 over 3 equals 10 over 15.",
    "Compare the numerators: 12 and 10. So 4 over 5 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_018_02": {
-  "q": "Simplify: 9 over 10, plus 2 over 10.",
-  "options": [
-   "6 over 5",
-   "11 over 10",
-   "11 over 20",
-   "9 over 5"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 9 and 2, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 9 plus 2, all over 10, equals 11 over 10.",
-   "11 and 10 have no common factor other than 1, so 11 over 10 is already in its simplest form."
   ]
  },
  "VAR2_EXT_G5_WS_B7_018_03": {
@@ -3896,24 +2893,6 @@
    "So multiply the numerator by 2 as well. 7 times 2 equals 14."
   ]
  },
- "VAR2_EXT_G5_WS_B7_019_02": {
-  "q": "Simplify: 4 over 5, plus 4 over 5.",
-  "options": [
-   "8 over 10",
-   "8 over 5",
-   "9 over 5",
-   "16 over 5"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 5. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 4, and keep the bottom number 5. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 4 plus 4, all over 5, equals 8 over 5.",
-   "8 and 5 have no common factor other than 1, so 8 over 5 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_019_03": {
   "q": "Vivek has 40 marbles. Vivek gives three quarters of them to a friend. How many marbles does Vivek have left?",
   "options": [
@@ -3932,24 +2911,6 @@
    "What remains is 40 minus 30, which is 10."
   ]
  },
- "VAR2_EXT_G5_WS_B7_019_04": {
-  "q": "Find the missing number. 1 over 4 equals what, over 20?",
-  "options": [
-   "4",
-   "5",
-   "7",
-   "6"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 4 became 20, it was multiplied by 5.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 5. 4 times 5 equals 20.",
-   "So multiply the numerator by 5 as well. 1 times 5 equals 5."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_019_04_p2b": {
   "q": "What is 5 over 8 of 48?",
   "options": [
@@ -3966,25 +2927,6 @@
   "steps": [
    "Divide 48 by 8. 48 divided by 8 equals 6.",
    "Multiply by 5. 6 times 5 equals 30."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_020_01": {
-  "q": "Which is greater: 1 over 3, or 1 over 8?",
-  "options": [
-   "1 over 3",
-   "2 over 11",
-   "They are equal",
-   "1 over 8"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 3 and 8 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 3 and 8 is 24.",
-   "Convert. 1 over 3 equals 8 over 24. And 1 over 8 equals 3 over 24.",
-   "Compare the numerators: 8 and 3. So 1 over 3 is greater."
   ]
  },
  "VAR2_EXT_G5_WS_B7_020_02": {
@@ -4096,24 +3038,6 @@
    "What remains is 40 minus 32, which is 8."
   ]
  },
- "VAR2_EXT_G5_WS_B7_021_04": {
-  "q": "Find the missing number. 3 over 4 equals what, over 8?",
-  "options": [
-   "6",
-   "12",
-   "2",
-   "5"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 4 became 8, it was multiplied by 2.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 2. 4 times 2 equals 8.",
-   "So multiply the numerator by 2 as well. 3 times 2 equals 6."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_022_01": {
   "q": "Which is greater: 7 over 8, or 2 over 5?",
   "options": [
@@ -4131,24 +3055,6 @@
    "Find a common denominator. The L C M of 8 and 5 is 40.",
    "Convert. 7 over 8 equals 35 over 40. And 2 over 5 equals 16 over 40.",
    "Compare the numerators: 35 and 16. So 7 over 8 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_022_02": {
-  "q": "Simplify: 4 over 9, plus 7 over 9.",
-  "options": [
-   "28 over 9",
-   "4 over 3",
-   "11 over 18",
-   "11 over 9"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 7, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 4 plus 7, all over 9, equals 11 over 9.",
-   "11 and 9 have no common factor other than 1, so 11 over 9 is already in its simplest form."
   ]
  },
  "VAR2_EXT_G5_WS_B7_022_03": {
@@ -4224,79 +3130,6 @@
    "What remains is 40 minus 8, which is 32."
   ]
  },
- "VAR2_EXT_G5_WS_B7_023_04": {
-  "q": "Find the missing number. 2 over 5 equals what, over 25?",
-  "options": [
-   "10",
-   "11",
-   "7",
-   "5"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 5 became 25, it was multiplied by 5.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 5. 5 times 5 equals 25.",
-   "So multiply the numerator by 5 as well. 2 times 5 equals 10."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_023_04_p2b": {
-  "q": "What is one quarter of 24?",
-  "options": [
-   "96",
-   "6",
-   "25",
-   "18"
-  ],
-  "hints": [
-   "To find one quarter of 24, first find one quarter of 24: divide 24 by 4.",
-   "1 over 4 means just one quarter, so that single division gives you the answer.",
-   "Try a smaller one: one third of 12. One third of 12 is 12 divided by 3, which is 4."
-  ],
-  "steps": [
-   "Divide 24 by 4. 24 divided by 4 equals 6.",
-   "Multiply by 1. 6 times 1 equals 6."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_024_01": {
-  "q": "Which is greater: 1 over 8, or 4 over 6?",
-  "options": [
-   "5 over 14",
-   "4 over 6",
-   "1 over 8",
-   "They are equal"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 8 and 6 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 8 and 6 is 24.",
-   "Convert. 1 over 8 equals 3 over 24. And 4 over 6 equals 16 over 24.",
-   "Compare the numerators: 3 and 16. So 4 over 6 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_024_02": {
-  "q": "Simplify: 2 over 4, plus 1 over 4.",
-  "options": [
-   "1 over 2",
-   "1",
-   "3 over 4",
-   "3 over 8"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 4. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 1, and keep the bottom number 4. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 2 plus 1, all over 4, equals 3 over 4.",
-   "3 and 4 have no common factor other than 1, so 3 over 4 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_024_03": {
   "q": "Aditya has 60 marbles. Aditya gives one third of them to a friend. How many marbles does Aditya have left?",
   "options": [
@@ -4331,25 +3164,6 @@
   "steps": [
    "The denominator was multiplied by 6. 6 times 6 equals 36.",
    "So multiply the numerator by 6 as well. 1 times 6 equals 6."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_025_01": {
-  "q": "Which is greater: 2 over 3, or 3 over 6?",
-  "options": [
-   "3 over 6",
-   "2 over 3",
-   "5 over 9",
-   "They are equal"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 3 and 6 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 3 and 6 is 6.",
-   "Convert 2 over 3 to 4 over 6. The other fraction, 3 over 6, already has the denominator 6.",
-   "Compare the numerators: 4 and 3. So 2 over 3 is greater."
   ]
  },
  "VAR2_EXT_G5_WS_B7_025_02": {
@@ -4406,43 +3220,6 @@
    "So multiply the numerator by 6 as well. 7 times 6 equals 42."
   ]
  },
- "VAR2_EXT_G5_WS_B7_026_01": {
-  "q": "Which is greater: 2 over 3, or 2 over 7?",
-  "options": [
-   "2 over 7",
-   "They are equal",
-   "4 over 10",
-   "2 over 3"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 3 and 7 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 3 and 7 is 21.",
-   "Convert. 2 over 3 equals 14 over 21. And 2 over 7 equals 6 over 21.",
-   "Compare the numerators: 14 and 6. So 2 over 3 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_026_02": {
-  "q": "Simplify: 1 over 4, plus 2 over 4.",
-  "options": [
-   "3 over 4",
-   "3 over 8",
-   "1",
-   "1 over 2"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 4. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 1 and 2, and keep the bottom number 4. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 1 plus 2, all over 4, equals 3 over 4.",
-   "3 and 4 have no common factor other than 1, so 3 over 4 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_026_03": {
   "q": "Meera has 80 marbles. Meera gives 2 over 5 of them to a friend. How many marbles does Meera have left?",
   "options": [
@@ -4459,24 +3236,6 @@
   "steps": [
    "The marbles given are 2 over 5 of 80, which is 32.",
    "What remains is 80 minus 32, which is 48."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_026_04_p2b": {
-  "q": "What is 2 over 4 of 40?",
-  "options": [
-   "20",
-   "80",
-   "21",
-   "42"
-  ],
-  "hints": [
-   "To find 2 over 4 of 40, first find one quarter of 40: divide 40 by 4.",
-   "That gives you one quarter of 40. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: two thirds of 12. One third of 12 is 12 divided by 3, which is 4, so two thirds is 2 times 4, which is 8."
-  ],
-  "steps": [
-   "Divide 40 by 4. 40 divided by 4 equals 10.",
-   "Multiply by 2. 10 times 2 equals 20."
   ]
  },
  "VAR2_EXT_G5_WS_B7_027_01": {
@@ -4498,24 +3257,6 @@
    "Compare the numerators: 16 and 12. So 2 over 3 is greater."
   ]
  },
- "VAR2_EXT_G5_WS_B7_027_02": {
-  "q": "Simplify: 4 over 12, plus 9 over 12.",
-  "options": [
-   "7 over 6",
-   "13 over 12",
-   "3",
-   "13 over 24"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 9, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 4 plus 9, all over 12, equals 13 over 12.",
-   "13 and 12 have no common factor other than 1, so 13 over 12 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_027_03": {
   "q": "Sahil has 90 marbles. Sahil gives 4 over 5 of them to a friend. How many marbles does Sahil have left?",
   "options": [
@@ -4532,24 +3273,6 @@
   "steps": [
    "The marbles given are 4 over 5 of 90, which is 72.",
    "What remains is 90 minus 72, which is 18."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_027_04": {
-  "q": "Find the missing number. 5 over 6 equals what, over 36?",
-  "options": [
-   "6",
-   "30",
-   "31",
-   "11"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 6 became 36, it was multiplied by 6.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 6. 6 times 6 equals 36.",
-   "So multiply the numerator by 6 as well. 5 times 6 equals 30."
   ]
  },
  "VAR2_EXT_G5_WS_B7_028_01": {
@@ -4607,24 +3330,6 @@
    "What remains is 24 minus 18, which is 6."
   ]
  },
- "VAR2_EXT_G5_WS_B7_028_04": {
-  "q": "Find the missing number. 2 over 5 equals what, over 15?",
-  "options": [
-   "5",
-   "10",
-   "3",
-   "6"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 5 became 15, it was multiplied by 3.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 3. 5 times 3 equals 15.",
-   "So multiply the numerator by 3 as well. 2 times 3 equals 6."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_029_01": {
   "q": "Which is greater: 2 over 4, or 3 over 7?",
   "options": [
@@ -4642,24 +3347,6 @@
    "Find a common denominator. The L C M of 4 and 7 is 28.",
    "Convert. 2 over 4 equals 14 over 28. And 3 over 7 equals 12 over 28.",
    "Compare the numerators: 14 and 12. So 2 over 4 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_029_02": {
-  "q": "Simplify: 10 over 12, plus 1 over 12.",
-  "options": [
-   "1",
-   "5 over 6",
-   "11 over 12",
-   "11 over 24"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 10 and 1, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 10 plus 1, all over 12, equals 11 over 12.",
-   "11 and 12 have no common factor other than 1, so 11 over 12 is already in its simplest form."
   ]
  },
  "VAR2_EXT_G5_WS_B7_029_03": {
@@ -4680,24 +3367,6 @@
    "What remains is 60 minus 50, which is 10."
   ]
  },
- "VAR2_EXT_G5_WS_B7_029_04": {
-  "q": "Find the missing number. 7 over 8 equals what, over 40?",
-  "options": [
-   "56",
-   "12",
-   "5",
-   "35"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 8 became 40, it was multiplied by 5.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 5. 8 times 5 equals 40.",
-   "So multiply the numerator by 5 as well. 7 times 5 equals 35."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_030_01": {
   "q": "Which is greater: 4 over 6, or 5 over 7?",
   "options": [
@@ -4715,24 +3384,6 @@
    "Find a common denominator. The L C M of 6 and 7 is 42.",
    "Convert. 4 over 6 equals 28 over 42. And 5 over 7 equals 30 over 42.",
    "Compare the numerators: 28 and 30. So 5 over 7 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_030_02": {
-  "q": "Simplify: 3 over 5, plus 3 over 5.",
-  "options": [
-   "6 over 10",
-   "9 over 5",
-   "6 over 5",
-   "7 over 5"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 5. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 3 and 3, and keep the bottom number 5. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 3 plus 3, all over 5, equals 6 over 5.",
-   "6 and 5 have no common factor other than 1, so 6 over 5 is already in its simplest form."
   ]
  },
  "VAR2_EXT_G5_WS_B7_030_03": {
@@ -4789,42 +3440,6 @@
    "What remains is 48 minus 8, which is 40."
   ]
  },
- "VAR2_EXT_G5_WS_B7_032_03_p2b": {
-  "q": "What is one half of 30?",
-  "options": [
-   "60",
-   "16",
-   "31",
-   "15"
-  ],
-  "hints": [
-   "To find one half of 30, first find one half of 30: divide 30 by 2.",
-   "1 over 2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: one third of 12. One third of 12 is 12 divided by 3, which is 4."
-  ],
-  "steps": [
-   "Divide 30 by 2. 30 divided by 2 equals 15.",
-   "Multiply by 1. 15 times 1 equals 15."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_032_04": {
-  "q": "Find the missing number. 2 over 3 equals what, over 18?",
-  "options": [
-   "8",
-   "6",
-   "13",
-   "12"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 3 became 18, it was multiplied by 6.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 6. 3 times 6 equals 18.",
-   "So multiply the numerator by 6 as well. 2 times 6 equals 12."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_032_04_p2b": {
   "q": "Which is greater: 3 over 7, or 1 over 4?",
   "options": [
@@ -4878,24 +3493,6 @@
   "steps": [
    "The marbles given are 5 over 6 of 48, which is 40.",
    "What remains is 48 minus 40, which is 8."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_033_03_p2b": {
-  "q": "What is 5 over 7 of 56?",
-  "options": [
-   "78",
-   "61",
-   "40",
-   "16"
-  ],
-  "hints": [
-   "To find 5 over 7 of 56, first find one seventh of 56: divide 56 by 7.",
-   "That gives you one seventh of 56. You need 5 of them, so multiply your result by 5.",
-   "Try a smaller one: two thirds of 12. One third of 12 is 12 divided by 3, which is 4, so two thirds is 2 times 4, which is 8."
-  ],
-  "steps": [
-   "Divide 56 by 7. 56 divided by 7 equals 8.",
-   "Multiply by 5. 8 times 5 equals 40."
   ]
  },
  "VAR2_EXT_G5_WS_B7_033_04_p2b": {
@@ -4971,25 +3568,6 @@
    "Multiply by 2. 12 times 2 equals 24."
   ]
  },
- "VAR2_EXT_G5_WS_B7_034_04_p2b": {
-  "q": "Which is greater: 1 over 6, or 6 over 8?",
-  "options": [
-   "7 over 14",
-   "They are equal",
-   "6 over 8",
-   "1 over 6"
-  ],
-  "hints": [
-   "To compare fractions, find a common denominator.",
-   "Convert both fractions to the same denominator, then compare numerators.",
-   "The L C M of 6 and 8 will help."
-  ],
-  "steps": [
-   "Find a common denominator. The L C M of 6 and 8 is 24.",
-   "Convert. 1 over 6 equals 4 over 24. And 6 over 8 equals 18 over 24.",
-   "Compare the numerators: 4 and 18. So 6 over 8 is greater."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_035_01": {
   "q": "Which is greater: 4 over 8, or 1 over 5?",
   "options": [
@@ -5007,24 +3585,6 @@
    "Find a common denominator. The L C M of 8 and 5 is 40.",
    "Convert. 4 over 8 equals 20 over 40. And 1 over 5 equals 8 over 40.",
    "Compare the numerators: 20 and 8. So 4 over 8 is greater."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_035_02": {
-  "q": "Simplify: 5 over 10, plus 6 over 10.",
-  "options": [
-   "11 over 10",
-   "11 over 20",
-   "6 over 5",
-   "3"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 5 and 6, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 5 plus 6, all over 10, equals 11 over 10.",
-   "11 and 10 have no common factor other than 1, so 11 over 10 is already in its simplest form."
   ]
  },
  "VAR2_EXT_G5_WS_B7_035_03": {
@@ -5082,24 +3642,6 @@
    "Compare the numerators: 24 and 35. So 5 over 6 is greater."
   ]
  },
- "VAR2_EXT_G5_WS_B7_036_02": {
-  "q": "Simplify: 2 over 5, plus 1 over 5.",
-  "options": [
-   "3 over 5",
-   "3 over 10",
-   "2 over 5",
-   "4 over 5"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 5. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 1, and keep the bottom number 5. Then see whether the result can be simplified.",
-   "Try a smaller one: 1 over 7, plus 2 over 7, equals 3 over 7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   "The denominators are the same, so add the numerators: 2 plus 1, all over 5, equals 3 over 5.",
-   "3 and 5 have no common factor other than 1, so 3 over 5 is already in its simplest form."
-  ]
- },
  "VAR2_EXT_G5_WS_B7_036_03": {
   "q": "Priya has 36 marbles. Priya gives three quarters of them to a friend. How many marbles does Priya have left?",
   "options": [
@@ -5116,24 +3658,6 @@
   "steps": [
    "The marbles given are three quarters of 36, which is 27.",
    "What remains is 36 minus 27, which is 9."
-  ]
- },
- "VAR2_EXT_G5_WS_B7_036_04": {
-  "q": "Find the missing number. 1 over 2 equals what, over 6?",
-  "options": [
-   "3",
-   "5",
-   "4",
-   "2"
-  ],
-  "hints": [
-   "What was the denominator multiplied by?",
-   "If 2 became 6, it was multiplied by 3.",
-   "Apply the same multiplication to the numerator."
-  ],
-  "steps": [
-   "The denominator was multiplied by 3. 2 times 3 equals 6.",
-   "So multiply the numerator by 3 as well. 1 times 3 equals 3."
   ]
  },
  "VAR_EXT_G5_WS_B7_007_01": {
@@ -5421,116 +3945,6 @@
    "Check: 6 times 8, minus 8, equals 40. So x equals 8."
   ]
  },
- "VAR_G5_vary_fraction_arithmetic_V10": {
-  "q": "What is 1 over 11, plus 8 over 11?",
-  "options": [
-   "8 over 11",
-   "9 over 11",
-   "9 over 22",
-   "7 over 11"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 11. That means all the pieces are the same size, so adding them is just like counting pieces.",
-   "Keep the bottom number as 11. For the top, work out 1 plus 8. That tells you how many pieces there are altogether.",
-   "Try another one: 4 over 13, plus 2 over 13. The bottom number stays 13. On top, 4 plus 2 equals 6. So the answer is 6 over 13."
-  ],
-  "steps": [
-   "Both fractions have 11 at the bottom, so every piece is the same size. You only need to add the top numbers.",
-   "1 plus 8 equals 9, and the bottom number stays 11. So the answer is 9 over 11."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V122": {
-  "q": "What is 5 over 17, plus 7 over 17?",
-  "options": [
-   "35 over 17",
-   "12 over 17",
-   "6 over 17",
-   "2 over 17"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so adding them is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 5 plus 7. That tells you how many pieces there are altogether.",
-   "Try another one: 3 over 11, plus 1 over 11. The bottom number stays 11. On top, 3 plus 1 equals 4. So the answer is 4 over 11."
-  ],
-  "steps": [
-   "Both fractions have 17 at the bottom, so every piece is the same size. You only need to add the top numbers.",
-   "5 plus 7 equals 12, and the bottom number stays 17. So the answer is 12 over 17."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V128": {
-  "q": "What is 13 over 15, minus 2 over 3?",
-  "options": [
-   "23 over 30",
-   "2",
-   "26 over 3",
-   "1 over 5"
-  ],
-  "hints": [
-   "The bottom numbers, 15 and 3, are different, so the pieces are not the same size. Before you can subtract, both fractions need the same bottom number.",
-   "15 is in the 3 times table, so change 2 over 3 into a fraction with 15 on the bottom: multiply its top and its bottom by 5. Then subtract the top numbers. Last, see if the fraction can be made simpler.",
-   "Try another one: 9 over 10, minus 2 over 5. Multiply the top and bottom of 2 over 5 by 2 to get 4 over 10. Now 9 over 10, minus 4 over 10, equals 5 over 10, which is the same as 1 over 2."
-  ],
-  "steps": [
-   "The bottom numbers are different, so first make the pieces the same size. 3 times 5 equals 15, so multiply the top and bottom of 2 over 3 by 5: 2 over 3 equals 10 over 15.",
-   "Now the pieces are the same size, so work with the top numbers: 13 minus 10 equals 3. The bottom stays 15, giving 3 over 15.",
-   "Make it simpler: 3 and 15 both divide by 3. 3 over 15 equals 1 over 5. The answer is 1 over 5."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V259": {
-  "q": "What is 11 over 17, minus 4 over 17?",
-  "options": [
-   "27 over 17",
-   "15 over 34",
-   "44 over 17",
-   "7 over 17"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 11 minus 4. That tells you how many pieces are left.",
-   "Try another one: 3 over 5, minus 2 over 5. The bottom number stays 5. On top, 3 minus 2 equals 1. So the answer is 1 over 5."
-  ],
-  "steps": [
-   "Both fractions have 17 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
-   "11 minus 4 equals 7, and the bottom number stays 17. So the answer is 7 over 17."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V352": {
-  "q": "What is 11 over 17, minus 3 over 17?",
-  "options": [
-   "8 over 17",
-   "7 over 17",
-   "5 over 17",
-   "33 over 17"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 11 minus 3. That tells you how many pieces are left.",
-   "Try another one: 4 over 9, minus 2 over 9. The bottom number stays 9. On top, 4 minus 2 equals 2. So the answer is 2 over 9."
-  ],
-  "steps": [
-   "Both fractions have 17 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
-   "11 minus 3 equals 8, and the bottom number stays 17. So the answer is 8 over 17."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V379": {
-  "q": "What is 11 over 12, minus 7 over 12?",
-  "options": [
-   "23 over 12",
-   "1 over 3",
-   "77 over 12",
-   "3 over 4"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 12. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 12. For the top, work out 11 minus 7. That tells you how many pieces are left. Then see if the fraction can be made simpler.",
-   "Try another one: 8 over 9, minus 2 over 9. The bottom number stays 9. On top, 8 minus 2 equals 6. That gives 6 over 9. Both 6 and 9 can be divided by 3, which makes it 2 over 3."
-  ],
-  "steps": [
-   "Both fractions have 12 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
-   "11 minus 7 equals 4, and the bottom number stays 12. So the answer is 4 over 12.",
-   "Make it simpler: 4 and 12 both divide by 4. 4 over 12 equals 1 over 3. The answer is 1 over 3."
-  ]
- },
  "VAR_G5_vary_fraction_arithmetic_V400": {
   "q": "What is 14 over 15, minus 14 over 15?",
   "options": [
@@ -5547,78 +3961,6 @@
   "steps": [
    "Both fractions have 15 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
    "14 minus 14 equals 0: you are taking away exactly what you started with, so nothing is left. The answer is 0."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V415": {
-  "q": "What is 16 over 17, minus 2 over 17?",
-  "options": [
-   "21 over 17",
-   "9 over 17",
-   "14 over 17",
-   "32 over 17"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 16 minus 2. That tells you how many pieces are left.",
-   "Try another one: 5 over 7, minus 1 over 7. The bottom number stays 7. On top, 5 minus 1 equals 4. So the answer is 4 over 7."
-  ],
-  "steps": [
-   "Both fractions have 17 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
-   "16 minus 2 equals 14, and the bottom number stays 17. So the answer is 14 over 17."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V417": {
-  "q": "What is 8 over 11, minus 2 over 11?",
-  "options": [
-   "5 over 11",
-   "16 over 11",
-   "18 over 11",
-   "6 over 11"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 11. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 11. For the top, work out 8 minus 2. That tells you how many pieces are left.",
-   "Try another one: 4 over 7, minus 1 over 7. The bottom number stays 7. On top, 4 minus 1 equals 3. So the answer is 3 over 7."
-  ],
-  "steps": [
-   "Both fractions have 11 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
-   "8 minus 2 equals 6, and the bottom number stays 11. So the answer is 6 over 11."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V465": {
-  "q": "What is 3 over 11, plus 3 over 11?",
-  "options": [
-   "6 over 11",
-   "3 over 11",
-   "9 over 11",
-   "0"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 11. That means all the pieces are the same size, so adding them is just like counting pieces.",
-   "Keep the bottom number as 11. For the top, work out 3 plus 3. That tells you how many pieces there are altogether.",
-   "Try another one: 4 over 7, plus 1 over 7. The bottom number stays 7. On top, 4 plus 1 equals 5. So the answer is 5 over 7."
-  ],
-  "steps": [
-   "Both fractions have 11 at the bottom, so every piece is the same size. You only need to add the top numbers.",
-   "3 plus 3 equals 6, and the bottom number stays 11. So the answer is 6 over 11."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V479": {
-  "q": "What is 5 over 17, minus 3 over 17?",
-  "options": [
-   "2 over 17",
-   "4 over 17",
-   "15 over 17",
-   "22 over 17"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 5 minus 3. That tells you how many pieces are left.",
-   "Try another one: 8 over 9, minus 1 over 9. The bottom number stays 9. On top, 8 minus 1 equals 7. So the answer is 7 over 9."
-  ],
-  "steps": [
-   "Both fractions have 17 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
-   "5 minus 3 equals 2, and the bottom number stays 17. So the answer is 2 over 17."
   ]
  },
  "VAR_G5_vary_fraction_arithmetic_V485": {
@@ -5655,24 +3997,6 @@
   "steps": [
    "Both fractions have 17 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
    "16 minus 9 equals 7, and the bottom number stays 17. So the answer is 7 over 17."
-  ]
- },
- "VAR_G5_vary_fraction_arithmetic_V97": {
-  "q": "What is 10 over 11, minus 8 over 11?",
-  "options": [
-   "9 over 11",
-   "2 over 11",
-   "80 over 11",
-   "6 over 11"
-  ],
-  "hints": [
-   "Both fractions have the same bottom number, 11. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 11. For the top, work out 10 minus 8. That tells you how many pieces are left.",
-   "Try another one: 5 over 7, minus 1 over 7. The bottom number stays 7. On top, 5 minus 1 equals 4. So the answer is 4 over 7."
-  ],
-  "steps": [
-   "Both fractions have 11 at the bottom, so every piece is the same size. You only need to subtract the top numbers.",
-   "10 minus 8 equals 2, and the bottom number stays 11. So the answer is 2 over 11."
   ]
  },
  "G5A_FRACTIONS_001": {

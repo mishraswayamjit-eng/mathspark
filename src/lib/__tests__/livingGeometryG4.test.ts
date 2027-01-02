@@ -11,6 +11,7 @@ import { anglesAsAsked, g4FromLesson, isGrade4Reader, polygonAsRectangle, polygo
 import { beatReaching } from '@/lib/living/geometry/lessonRead';
 import { keyedNumber } from '@/lib/living/geometry/numbers';
 import type { GeoScene, StageItem } from '@/lib/living/geometry/types';
+import { MOVED_TO_GRADE_4_IDS } from '@/lib/living/movedToGrade4';
 import { livingLessonFor } from '@/lib/living/registry';
 import { teachFor } from '@/lib/teach/lookup';
 import type { TeachBeat } from '@/lib/teach/types';
@@ -45,13 +46,16 @@ const cm = (n: number, d = 1) => ({ value: q(n, d), unit: 'cm' as const, fractio
 const circle = (input: Omit<CircleInput, 'id'>) => buildCircleScene({ id: 't', ...input }) as GeoScene;
 
 describe('Grade 4 reader keeps to Grade 4', () => {
-  it('every Grade 5 bank id names Grade 5 and no Grade 4 id does (the reader’s gate)', () => {
+  it('every Grade 5 bank id names Grade 5 and no Grade 4 id does, but the moved ones (the reader’s gate)', () => {
     const g5 = bankIds(5);
     const g4 = bankIds(4);
     expect(g5.length).toBeGreaterThan(1000);
     expect(g4.length).toBeGreaterThan(1000);
     expect(g5.filter((id) => isGrade4Reader(id))).toEqual([]);
     expect(g4.filter((id) => !isGrade4Reader(id))).toEqual([]);
+    // The one exception: Grade 5 questions moved to Grade 4 keep their ids and are on the moved
+    // list (scripts/fixes/g5_below_grade.py). Exactly those Grade 4 ids name Grade 5.
+    expect(g4.filter((id) => /G5|grade5/i.test(id)).sort()).toEqual([...MOVED_TO_GRADE_4_IDS].sort());
   });
 
   it('serves no Grade 5 question: on every Grade 5 geometry lesson the Grade 4 reader gives nothing', () => {

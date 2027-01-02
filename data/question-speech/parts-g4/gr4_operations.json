@@ -287,6 +287,294 @@
    "That is the loss, so take it away from the cost price: 500 minus 125 equals 375. The selling price is 375 rupees."
   ]
  },
+ "BOOST_EXT_G5_WS_B2_016_05": {
+  "q": "Arjun buys 15 sharpeners at 7 rupees each. What is the total cost?",
+  "options": [
+   "112",
+   "22",
+   "90",
+   "105"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each sharpener costs 7 rupees.",
+   "Arjun is buying 15 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 7 rupees times 15, which is 105 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_017_05": {
+  "q": "Nikhil buys 10 rulers at 20 rupees each. What is the total cost?",
+  "options": [
+   "220",
+   "200",
+   "190",
+   "30"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each ruler costs 20 rupees.",
+   "Nikhil is buying 10 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 20 rupees times 10, which is 200 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_018_05": {
+  "q": "Siddharth buys 7 notebooks at 9 rupees each. What is the total cost?",
+  "options": [
+   "72",
+   "56",
+   "16",
+   "63"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each notebook costs 9 rupees.",
+   "Siddharth is buying 7 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 9 rupees times 7, which is 63 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_019_05": {
+  "q": "Nikhil buys 15 stickers at 12 rupees each. What is the total cost?",
+  "options": [
+   "192",
+   "165",
+   "27",
+   "180"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each sticker costs 12 rupees.",
+   "Nikhil is buying 15 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 12 rupees times 15, which is 180 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_024_05": {
+  "q": "Isha buys 11 stickers at 3 rupees each. What is the total cost?",
+  "options": [
+   "14",
+   "22",
+   "33",
+   "36"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each sticker costs 3 rupees.",
+   "Isha is buying 11 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 3 rupees times 11, which is 33 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_025_05": {
+  "q": "Arjun buys 12 erasers at 8 rupees each. What is the total cost?",
+  "options": [
+   "96",
+   "104",
+   "20",
+   "84"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each eraser costs 8 rupees.",
+   "Arjun is buying 12 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 8 rupees times 12, which is 96 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_028_05": {
+  "q": "Priya buys 12 sharpeners at 3 rupees each. What is the total cost?",
+  "options": [
+   "15",
+   "39",
+   "36",
+   "24"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each sharpener costs 3 rupees.",
+   "Priya is buying 12 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 3 rupees times 12, which is 36 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_029_05": {
+  "q": "Tara buys 7 markers at 20 rupees each. What is the total cost?",
+  "options": [
+   "140",
+   "133",
+   "160",
+   "27"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each marker costs 20 rupees.",
+   "Tara is buying 7 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 20 rupees times 7, which is 140 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_010_05": {
+  "q": "Siya buys 15 crayons at 6 rupees each. What is the total cost?",
+  "options": [
+   "21",
+   "75",
+   "96",
+   "90"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each crayon costs 6 rupees.",
+   "Siya is buying 15 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 6 rupees times 15, which is 90 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_028_05": {
+  "q": "Diya buys 8 sharpeners at 10 rupees each. What is the total cost?",
+  "options": [
+   "80",
+   "72",
+   "18",
+   "90"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each sharpener costs 10 rupees.",
+   "Diya is buying 8 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 10 rupees times 8, which is 80 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_031_05": {
+  "q": "Siddharth buys 11 sharpeners at 15 rupees each. What is the total cost?",
+  "options": [
+   "154",
+   "26",
+   "165",
+   "180"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each sharpener costs 15 rupees.",
+   "Siddharth is buying 11 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 15 rupees times 11, which is 165 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_032_05": {
+  "q": "Priya buys 7 books at 10 rupees each. What is the total cost?",
+  "options": [
+   "63",
+   "70",
+   "80",
+   "17"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each book costs 10 rupees.",
+   "Priya is buying 7 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 10 rupees times 7, which is 70 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_033_05": {
+  "q": "Aditya buys 10 stickers at 4 rupees each. What is the total cost?",
+  "options": [
+   "14",
+   "40",
+   "44",
+   "30"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each sticker costs 4 rupees.",
+   "Aditya is buying 10 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 4 rupees times 10, which is 40 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_038_05": {
+  "q": "Kavya buys 4 sharpeners at 20 rupees each. What is the total cost?",
+  "options": [
+   "76",
+   "24",
+   "80",
+   "100"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each sharpener costs 20 rupees.",
+   "Kavya is buying 4 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 20 rupees times 4, which is 80 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B5_026_05": {
+  "q": "Neha buys 7 pens at 5 rupees each. What is the total cost?",
+  "options": [
+   "40",
+   "35",
+   "12",
+   "28"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each pen costs 5 rupees.",
+   "Neha is buying 7 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 5 rupees times 7, which is 35 rupees."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B7_031_05": {
+  "q": "Aditya buys 4 rulers at 7 rupees each. What is the total cost?",
+  "options": [
+   "28",
+   "11",
+   "35",
+   "24"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each ruler costs 7 rupees.",
+   "Aditya is buying 4 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 7 rupees times 4, which is 28 rupees."
+  ]
+ },
  "EXT_G4_FP_2020_004": {
   "q": "Value of open curly bracket, open bracket, 2 plus 3, close bracket, times 5, close curly bracket, minus open bracket, 2 plus 3 times 5, close bracket?",
   "options": [
@@ -4600,6 +4888,438 @@
   "steps": [
    "Start with 19 and multiply it by 5. Split 19 into 10 and 9: 10 times 5 equals 50 and 9 times 5 equals 45, and 50 plus 45 equals 95. 19 times 5 equals 95.",
    "Now add 15: 95 plus 15 equals 110. You get 110."
+  ]
+ },
+ "VAR2_EXT_G5_WS_01_006_04": {
+  "q": "If 8 sharpeners cost 24 rupees, what is the cost of one sharpener?",
+  "options": [
+   "8",
+   "3",
+   "32",
+   "24"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 24 rupees for 8 items.",
+   "Divide 24 by 8."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 24 rupees divided by 8, which is 3 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_006_04": {
+  "q": "If 12 pens cost 120 rupees, what is the cost of one pen?",
+  "options": [
+   "120",
+   "12",
+   "132",
+   "10"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 120 rupees for 12 items.",
+   "Divide 120 by 12."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 120 rupees divided by 12, which is 10 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_011_04": {
+  "q": "If 20 books cost 240 rupees, what is the cost of one book?",
+  "options": [
+   "240",
+   "20",
+   "12",
+   "260"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 240 rupees for 20 items.",
+   "Divide 240 by 20."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 240 rupees divided by 20, which is 12 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_011_04_p2b": {
+  "q": "Arjun buys 13 pens at 5 rupees each. What is the total cost?",
+  "options": [
+   "65",
+   "52",
+   "70",
+   "18"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each pen costs 5 rupees.",
+   "Arjun is buying 13 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 5 rupees times 13, which is 65 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_016_04": {
+  "q": "If 24 pens cost 120 rupees, what is the cost of one pen?",
+  "options": [
+   "120",
+   "5",
+   "24",
+   "144"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 120 rupees for 24 items.",
+   "Divide 120 by 24."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 120 rupees divided by 24, which is 5 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_017_04": {
+  "q": "If 8 pencils cost 56 rupees, what is the cost of one pencil?",
+  "options": [
+   "56",
+   "8",
+   "64",
+   "7"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 56 rupees for 8 items.",
+   "Divide 56 by 8."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 56 rupees divided by 8, which is 7 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_018_04": {
+  "q": "If 15 crayons cost 45 rupees, what is the cost of one crayon?",
+  "options": [
+   "15",
+   "60",
+   "3",
+   "45"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 45 rupees for 15 items.",
+   "Divide 45 by 15."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 45 rupees divided by 15, which is 3 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_018_04_p2b": {
+  "q": "Arjun buys 14 pens at 12 rupees each. What is the total cost?",
+  "options": [
+   "180",
+   "168",
+   "26",
+   "154"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each pen costs 12 rupees.",
+   "Arjun is buying 14 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 12 rupees times 14, which is 168 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_019_04": {
+  "q": "If 24 pens cost 216 rupees, what is the cost of one pen?",
+  "options": [
+   "240",
+   "24",
+   "9",
+   "216"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 216 rupees for 24 items.",
+   "Divide 216 by 24."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 216 rupees divided by 24, which is 9 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_019_04_p2b": {
+  "q": "Isha buys 7 pens at 12 rupees each. What is the total cost?",
+  "options": [
+   "77",
+   "84",
+   "96",
+   "19"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each pen costs 12 rupees.",
+   "Isha is buying 7 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 12 rupees times 7, which is 84 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_024_04": {
+  "q": "If 6 sharpeners cost 42 rupees, what is the cost of one sharpener?",
+  "options": [
+   "6",
+   "7",
+   "48",
+   "42"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 42 rupees for 6 items.",
+   "Divide 42 by 6."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 42 rupees divided by 6, which is 7 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_028_04": {
+  "q": "If 20 pens cost 60 rupees, what is the cost of one pen?",
+  "options": [
+   "3",
+   "20",
+   "60",
+   "80"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 60 rupees for 20 items.",
+   "Divide 60 by 20."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 60 rupees divided by 20, which is 3 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B2_029_04_p2b": {
+  "q": "Arjun buys 9 pens at 7 rupees each. What is the total cost?",
+  "options": [
+   "16",
+   "54",
+   "70",
+   "63"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each pen costs 7 rupees.",
+   "Arjun is buying 9 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 7 rupees times 9, which is 63 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_010_04": {
+  "q": "If 24 crayons cost 120 rupees, what is the cost of one crayon?",
+  "options": [
+   "24",
+   "5",
+   "144",
+   "120"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 120 rupees for 24 items.",
+   "Divide 120 by 24."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 120 rupees divided by 24, which is 5 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_028_04": {
+  "q": "If 12 erasers cost 108 rupees, what is the cost of one eraser?",
+  "options": [
+   "108",
+   "120",
+   "12",
+   "9"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 108 rupees for 12 items.",
+   "Divide 108 by 12."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 108 rupees divided by 12, which is 9 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_028_04_p2b": {
+  "q": "Karan buys 12 notebooks at 20 rupees each. What is the total cost?",
+  "options": [
+   "32",
+   "228",
+   "240",
+   "260"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each notebook costs 20 rupees.",
+   "Karan is buying 12 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 20 rupees times 12, which is 240 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_029_04": {
+  "q": "If 12 pens cost 108 rupees, what is the cost of one pen?",
+  "options": [
+   "12",
+   "9",
+   "108",
+   "120"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 108 rupees for 12 items.",
+   "Divide 108 by 12."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 108 rupees divided by 12, which is 9 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_031_04": {
+  "q": "If 10 pencils cost 100 rupees, what is the cost of one pencil?",
+  "options": [
+   "100",
+   "10",
+   "110",
+   "11"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 100 rupees for 10 items.",
+   "Divide 100 by 10."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 100 rupees divided by 10, which is 10 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_032_04": {
+  "q": "If 10 pencils cost 50 rupees, what is the cost of one pencil?",
+  "options": [
+   "10",
+   "5",
+   "60",
+   "50"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 50 rupees for 10 items.",
+   "Divide 50 by 10."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 50 rupees divided by 10, which is 5 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_033_04": {
+  "q": "If 15 notebooks cost 135 rupees, what is the cost of one notebook?",
+  "options": [
+   "9",
+   "135",
+   "150",
+   "15"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 135 rupees for 15 items.",
+   "Divide 135 by 15."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 135 rupees divided by 15, which is 9 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_038_04": {
+  "q": "If 6 pencils cost 48 rupees, what is the cost of one pencil?",
+  "options": [
+   "54",
+   "48",
+   "6",
+   "8"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 48 rupees for 6 items.",
+   "Divide 48 by 6."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 48 rupees divided by 6, which is 8 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_026_04": {
+  "q": "If 10 stickers cost 30 rupees, what is the cost of one sticker?",
+  "options": [
+   "30",
+   "10",
+   "40",
+   "3"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 30 rupees for 10 items.",
+   "Divide 30 by 10."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 30 rupees divided by 10, which is 3 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B6_011_04": {
+  "q": "If 12 erasers cost 36 rupees, what is the cost of one eraser?",
+  "options": [
+   "48",
+   "36",
+   "12",
+   "3"
+  ],
+  "hints": [
+   "To find the price of one item, divide total cost by quantity.",
+   "Total cost is 36 rupees for 12 items.",
+   "Divide 36 by 12."
+  ],
+  "steps": [
+   "Cost of 1 equals total divided by quantity.",
+   "That equals 36 rupees divided by 12, which is 3 rupees."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B7_031_04_p2b": {
+  "q": "Rohan buys 5 pencils at 10 rupees each. What is the total cost?",
+  "options": [
+   "50",
+   "15",
+   "45",
+   "60"
+  ],
+  "hints": [
+   "Multiply the price of one item by the number of items.",
+   "Each pencil costs 10 rupees.",
+   "Rohan is buying 5 of them."
+  ],
+  "steps": [
+   "Total cost equals price times quantity.",
+   "That equals 10 rupees times 5, which is 50 rupees."
   ]
  },
  "VAR_EXT_G4_FP_2016_008_03": {

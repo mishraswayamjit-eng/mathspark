@@ -180,7 +180,8 @@ describe('gr5_squares: the answer, worked out again from the question', () => {
     }
     // Most served questions are worded in a way this reader knows (root equations, roots,
     // squares, add or take away, digits, which option); story questions it skips.
-    expect(known).toBeGreaterThanOrEqual(65);
+    // 65 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(known).toBeGreaterThanOrEqual(55);
   });
 });
 
@@ -262,8 +263,9 @@ describe('gr5_squares: the questions served from 30 Dec 2026, worked out again',
 /** Served per shape, on 30 Dec 2026. Raise when the board grows; never lower. */
 const SHAPE_FLOORS: Record<string, number> = {
   rootEquation: 36,
-  root: 25,
-  square: 33,
+  // root 25, square 33 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+  root: 18,
+  square: 24,
   nearest: 9,
   boundary: 4,
   grow: 8,
@@ -281,9 +283,10 @@ describe('gr5_squares coverage', () => {
     for (const [shape, floor] of Object.entries(SHAPE_FLOORS)) expect(by[shape] ?? 0, shape).toBeGreaterThanOrEqual(floor);
   });
 
-  it('serves 130 of the 170, five of them handing back to the lesson', () => {
-    expect(ROWS.length).toBe(170);
-    expect(ROWS.filter((r) => r.served).length).toBeGreaterThanOrEqual(130);
+  it('serves 114 of the 154, five of them handing back to the lesson', () => {
+    // 170 and 130 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(ROWS.length).toBe(154);
+    expect(ROWS.filter((r) => r.served).length).toBeGreaterThanOrEqual(114);
     expect(ROWS.filter((r) => r.handBack).map((r) => r.id).sort()).toEqual([
       'AIGEN_grade5_7a3ad5fa-f41b-4ebd-b11c-0258d8068800', // √196 = 14, then 14 × 12 = 168 still standing
       'AIGEN_grade5_c6ab10b2-4525-4d4d-a7bd-2b183f0da88f', // √576 = 24, then 24 − 5 = 19

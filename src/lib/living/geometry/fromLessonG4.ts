@@ -24,6 +24,7 @@ import type { AnglesFigure, FigureSpec, PolygonFigure, RectangleFigure, Triangle
 import type { BoardOp, TeachBeat } from '@/lib/teach/types';
 import { cmp, eq, q, sub } from '../build/rational';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
+import { isMovedToGrade4 } from '../movedToGrade4';
 import { buildGeoScene } from './build';
 import { buildCircleScene, type CircleInput } from './buildG4Circle';
 import { geometryProblems } from './checks';
@@ -215,12 +216,14 @@ function restore(lesson: LivingLesson<GeoScene>, swap: Map<object, object>): Liv
  * Grade 5 must not change (design/living-maths/G4-PLAN.md): a board sees only the Grade 5
  * chapter a Grade 4 topic borrows, never the grade, so this reader keeps to questions whose id
  * does not name Grade 5. Every Grade 5 bank id names it ("G5" or "grade5") and no Grade 4 id
- * does; src/lib/__tests__/livingGeometryG4.test.ts holds both banks to that.
+ * does, except the Grade 5 questions moved down to Grade 4, which keep their ids and are on the
+ * moved list (../movedToGrade4.ts); src/lib/__tests__/livingGeometryG4.test.ts holds both banks
+ * to that.
  */
 const NAMES_GRADE_5 = /G5|grade5/i;
 
 export function isGrade4Reader(questionId: string): boolean {
-  return !NAMES_GRADE_5.test(questionId);
+  return !NAMES_GRADE_5.test(questionId) || isMovedToGrade4(questionId);
 }
 
 /**

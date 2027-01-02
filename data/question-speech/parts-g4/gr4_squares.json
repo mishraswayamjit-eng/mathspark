@@ -1923,6 +1923,26 @@
    "31 times 31 equals 961."
   ]
  },
+ "IPMTB_grade5_ch04_q036": {
+  "q": "If x minus y equals 4 find x minus y, all squared.",
+  "options": [
+   "16",
+   "4",
+   "8",
+   "None of these"
+  ],
+  "hints": [
+   "Think about what 'squaring' means, when you square something, you multiply it by itself!",
+   "You already know that x minus y equals 4. So to find x minus y, all squared, just replace x minus y with 4 and square it!",
+   "Here's a similar problem: If A plus b equals 5, find A plus b, all squared. Well, A plus b, all squared, equals 5 squared, which equals 5 times 5, which equals 25. Easy peasy! Now try the same idea with your problem."
+  ],
+  "steps": [
+   "We're told that x minus y equals 4. Let's write that down clearly.",
+   "We need to find x minus y, all squared. Squaring means multiplying something by itself! X minus y, all squared, equals, open bracket, x minus y, close bracket, times, open bracket, x minus y, close bracket.",
+   "Since x minus y equals 4, we substitute 4 in place of x minus y.",
+   "Now just multiply! 4 times 4 equals 16. That's it!"
+  ]
+ },
  "PYQ_2016_Q31": {
   "q": "The number of chairs in the rows is the same as the number of chairs in a column in a hall. On a certain day the hall was completely filled by men. Which of the following can be the number of men in the hall that day?",
   "options": [
@@ -2078,6 +2098,240 @@
    "The square of 23 means 23 times 23.",
    "Split the second 23 into 20 and 3. 23 times 20 equals 460 and 23 times 3 equals 69.",
    "Add the two parts together. The square of 23 is 529. 460 plus 69 equals 529."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_001_04": {
+  "q": "Find the square of 9.",
+  "options": [
+   "81",
+   "18",
+   "80",
+   "90"
+  ],
+  "hints": [
+   "Squaring means multiplying a number by itself.",
+   "So 9 squared equals 9 times 9.",
+   "Multiply carefully!"
+  ],
+  "steps": [
+   "Squaring a number means multiplying it by itself. So the square of 9 is 9 times 9.",
+   "9 times 9 equals 81. So the square of 9 is 81."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_002_01": {
+  "q": "Find the square root of 196.",
+  "options": [
+   "15",
+   "13",
+   "98",
+   "14"
+  ],
+  "hints": [
+   "The square root of 196 is the number that, multiplied by itself, gives 196.",
+   "Narrow it down: 10 times 10 is 100, and 20 times 20 is 400. 196 lies between them, so its square root is between 10 and 20. Now use the last digit of 196.",
+   "Try a smaller one. For 169: 10 times 10 is 100, and 20 times 20 is 400. So the root is between 10 and 20. 169 ends in 9, so try 13 or 17. 13 times 13 equals 169."
+  ],
+  "steps": [
+   "We need: what number, times itself, equals 196?",
+   "The square root of 196 is 14, because 14 times 14 equals 196."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_002_04": {
+  "q": "Find the square of 8.",
+  "options": [
+   "64",
+   "63",
+   "72",
+   "16"
+  ],
+  "hints": [
+   "Squaring means multiplying a number by itself.",
+   "So 8 squared equals 8 times 8.",
+   "Multiply carefully!"
+  ],
+  "steps": [
+   "Squaring a number means multiplying it by itself. So the square of 8 is 8 times 8.",
+   "8 times 8 equals 64. So the square of 8 is 64."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_002_04_p2b": {
+  "q": "Find the square root of 36.",
+  "options": [
+   "7",
+   "6",
+   "5",
+   "18"
+  ],
+  "hints": [
+   "The square root of 36 is the number that, multiplied by itself, gives 36.",
+   "Go through the squares in order: 1 times 1, 2 times 2, 3 times 3, and so on. Which one gives 36?",
+   "Try a smaller one: the square root of 49 is 7, because 7 times 7 equals 49."
+  ],
+  "steps": [
+   "We need: what number, times itself, equals 36?",
+   "The square root of 36 is 6, because 6 times 6 equals 36."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_003_04": {
+  "q": "Find the square of 11.",
+  "options": [
+   "120",
+   "132",
+   "22",
+   "121"
+  ],
+  "hints": [
+   "Squaring means multiplying a number by itself.",
+   "So 11 squared equals 11 times 11.",
+   "Multiply carefully!"
+  ],
+  "steps": [
+   "Squaring a number means multiplying it by itself. So the square of 11 is 11 times 11.",
+   "11 times 11 equals 121. So the square of 11 is 121."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_006_04_p2b": {
+  "q": "Find the square of 6.",
+  "options": [
+   "42",
+   "35",
+   "36",
+   "12"
+  ],
+  "hints": [
+   "Squaring means multiplying a number by itself.",
+   "So 6 squared equals 6 times 6.",
+   "Multiply carefully!"
+  ],
+  "steps": [
+   "Squaring a number means multiplying it by itself. So the square of 6 is 6 times 6.",
+   "6 times 6 equals 36. So the square of 6 is 36."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_009_01": {
+  "q": "Find the square root of 225.",
+  "options": [
+   "15",
+   "112",
+   "14",
+   "16"
+  ],
+  "hints": [
+   "The square root of 225 is the number that, multiplied by itself, gives 225.",
+   "Narrow it down: 10 times 10 is 100, and 20 times 20 is 400. 225 lies between them, so its square root is between 10 and 20. Now use the last digit of 225.",
+   "Try a smaller one. For 169: 10 times 10 is 100, and 20 times 20 is 400. So the root is between 10 and 20. 169 ends in 9, so try 13 or 17. 13 times 13 equals 169."
+  ],
+  "steps": [
+   "We need: what number, times itself, equals 225?",
+   "The square root of 225 is 15, because 15 times 15 equals 225."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_009_04": {
+  "q": "Find the square of 10.",
+  "options": [
+   "110",
+   "100",
+   "20",
+   "99"
+  ],
+  "hints": [
+   "Squaring means multiplying a number by itself.",
+   "So 10 squared equals 10 times 10.",
+   "Multiply carefully!"
+  ],
+  "steps": [
+   "Squaring a number means multiplying it by itself. So the square of 10 is 10 times 10.",
+   "10 times 10 equals 100. So the square of 10 is 100."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_011_01": {
+  "q": "Find the square root of 625.",
+  "options": [
+   "25",
+   "312",
+   "26",
+   "24"
+  ],
+  "hints": [
+   "The square root of 625 is the number that, multiplied by itself, gives 625.",
+   "Narrow it down: 20 times 20 is 400, and 30 times 30 is 900. 625 lies between them, so its square root is between 20 and 30. Now use the last digit of 625.",
+   "Try a smaller one. For 169: 10 times 10 is 100, and 20 times 20 is 400. So the root is between 10 and 20. 169 ends in 9, so try 13 or 17. 13 times 13 equals 169."
+  ],
+  "steps": [
+   "We need: what number, times itself, equals 625?",
+   "The square root of 625 is 25, because 25 times 25 equals 625."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_015_01": {
+  "q": "Find the square root of 361.",
+  "options": [
+   "180",
+   "18",
+   "20",
+   "19"
+  ],
+  "hints": [
+   "The square root of 361 is the number that, multiplied by itself, gives 361.",
+   "Narrow it down: 10 times 10 is 100, and 20 times 20 is 400. 361 lies between them, so its square root is between 10 and 20. Now use the last digit of 361.",
+   "Try a smaller one. For 169: 10 times 10 is 100, and 20 times 20 is 400. So the root is between 10 and 20. 169 ends in 9, so try 13 or 17. 13 times 13 equals 169."
+  ],
+  "steps": [
+   "We need: what number, times itself, equals 361?",
+   "The square root of 361 is 19, because 19 times 19 equals 361."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_015_04": {
+  "q": "Find the square of 25.",
+  "options": [
+   "50",
+   "650",
+   "625",
+   "624"
+  ],
+  "hints": [
+   "Squaring means multiplying a number by itself.",
+   "So 25 squared equals 25 times 25.",
+   "Multiply carefully!"
+  ],
+  "steps": [
+   "Squaring a number means multiplying it by itself. So the square of 25 is 25 times 25.",
+   "25 times 25 equals 625. So the square of 25 is 625."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_017_04": {
+  "q": "Find the square of 21.",
+  "options": [
+   "42",
+   "462",
+   "440",
+   "441"
+  ],
+  "hints": [
+   "Squaring means multiplying a number by itself.",
+   "So 21 squared equals 21 times 21.",
+   "Multiply carefully!"
+  ],
+  "steps": [
+   "Squaring a number means multiplying it by itself. So the square of 21 is 21 times 21.",
+   "21 times 21 equals 441. So the square of 21 is 441."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B5_024_01": {
+  "q": "Find the square root of 25.",
+  "options": [
+   "6",
+   "5",
+   "12",
+   "4"
+  ],
+  "hints": [
+   "The square root of 25 is the number that, multiplied by itself, gives 25.",
+   "Go through the squares in order: 1 times 1, 2 times 2, 3 times 3, and so on. Which one gives 25?",
+   "Try a smaller one: the square root of 49 is 7, because 7 times 7 equals 49."
+  ],
+  "steps": [
+   "We need: what number, times itself, equals 25?",
+   "The square root of 25 is 5, because 5 times 5 equals 25."
   ]
  }
 }

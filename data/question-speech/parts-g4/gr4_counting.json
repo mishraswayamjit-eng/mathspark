@@ -1724,6 +1724,63 @@
    "Add. 9 plus 180 plus 402 equals 591."
   ]
  },
+ "PH3_EXT_G5_WS_01_003_03": {
+  "q": "How many 3-digit numbers are there in all?",
+  "options": [
+   "450",
+   "900",
+   "910",
+   "9000"
+  ],
+  "hints": [
+   "The smallest 3-digit number is 100 and the largest is 999. You need to count every number from one to the other.",
+   "To count from 100 to 999, subtract and then add 1, so that both ends are counted. That is 999 minus 100, plus 1.",
+   "Try a smaller one. From 5 to 9 there are 9 minus 5, plus 1, which is 5 numbers. Count them to check: 5, 6, 7, 8, 9."
+  ],
+  "steps": [
+   "The smallest 3-digit number is 100 and the largest is 999.",
+   "Count from 100 to 999, counting both ends. 999 minus 100, plus 1, equals 900.",
+   "So there are 900 3-digit numbers in all."
+  ]
+ },
+ "PH3_EXT_G5_WS_01_019_03": {
+  "q": "How many 2-digit numbers are there in all?",
+  "options": [
+   "90",
+   "100",
+   "900",
+   "45"
+  ],
+  "hints": [
+   "The smallest 2-digit number is 10 and the largest is 99. You need to count every number from one to the other.",
+   "To count from 10 to 99, subtract and then add 1, so that both ends are counted. That is 99 minus 10, plus 1.",
+   "Try a smaller one. From 5 to 9 there are 9 minus 5, plus 1, which is 5 numbers. Count them to check: 5, 6, 7, 8, 9."
+  ],
+  "steps": [
+   "The smallest 2-digit number is 10 and the largest is 99.",
+   "Count from 10 to 99, counting both ends. 99 minus 10, plus 1, equals 90.",
+   "So there are 90 2-digit numbers in all."
+  ]
+ },
+ "PH3_EXT_G5_WS_B5_020_01": {
+  "q": "How many numbers from 1 to 51 are divisible by 9?",
+  "options": [
+   "6",
+   "5",
+   "4",
+   "14"
+  ],
+  "hints": [
+   "Find the first and last multiples of 9 in the range.",
+   "The first is 9, and the last is 45.",
+   "The count is last minus first, divided by 9, plus 1."
+  ],
+  "steps": [
+   "The first multiple of 9, from 1 onwards, is 9.",
+   "The last multiple of 9, up to 51, is 45.",
+   "The count is 45 minus 9, divided by 9, plus 1. That equals 5."
+  ]
+ },
  "PYQ_2016_Q17": {
   "q": "A, B, C and D are playing chess. Each of the 4 players played two games with every other player. How many games of chess were played altogether?",
   "options": [

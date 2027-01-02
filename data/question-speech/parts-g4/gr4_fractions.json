@@ -262,6 +262,42 @@
    "Take them away from the 90 marbles at the start: 90 minus 60 equals 30. Ananya has 30 marbles left."
   ]
  },
+ "BOOST_EXT_G5_WS_B7_006_05": {
+  "q": "What is 1 over 8 of 48?",
+  "options": [
+   "6",
+   "42",
+   "49",
+   "384"
+  ],
+  "hints": [
+   "To find 1 over 8 of 48, first find one eighth of 48: divide 48 by 8.",
+   "1 over 8 means just one eighth, so that single division gives you the answer.",
+   "Try a smaller one: one third of 12. One third of 12 is 12 divided by 3, which is 4."
+  ],
+  "steps": [
+   "Divide 48 by 8. 48 divided by 8 equals 6.",
+   "Multiply by 1. 6 times 1 equals 6."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B7_016_07": {
+  "q": "Find the missing number. 1 over 6 equals what, over 30?",
+  "options": [
+   "7",
+   "5",
+   "4",
+   "6"
+  ],
+  "hints": [
+   "What was the denominator multiplied by?",
+   "If 6 became 30, it was multiplied by 5.",
+   "Apply the same multiplication to the numerator."
+  ],
+  "steps": [
+   "The denominator was multiplied by 5. 6 times 5 equals 30.",
+   "So multiply the numerator by 5 as well. 1 times 5 equals 5."
+  ]
+ },
  "EXT_G4_FP_2020_002": {
   "q": "1 over 9, plus 1 over 18, equals 1 over box. Find the number in the box.",
   "options": [

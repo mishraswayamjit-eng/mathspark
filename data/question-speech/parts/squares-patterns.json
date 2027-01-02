@@ -2595,28 +2595,6 @@
    "So the answer is 22! If the series continued further, the term after that would be a single 1, which is just 1."
   ]
  },
- "IPMTB_grade5_ch03_q003": {
-  "q": "Write the next two numbers in the series. 1, 2, 4, 8, 16, and so on.",
-  "options": [
-   "16, 16",
-   "32, 64",
-   "8, 4",
-   "16, 32"
-  ],
-  "hints": [
-   "Look at how each number relates to the one before it. What operation turns 1 into 2, 2 into 4, 4 into 8?",
-   "Try dividing each number by the previous one: 2 divided by 1 equals 2, 4 divided by 2 equals 2, 8 divided by 4 equals 2, 16 divided by 8 equals 2. Each term is multiplied by 2! So multiply the last term by 2 to get the next one.",
-   "Here's a similar problem: Find the next two numbers in 3, 6, 12, 24, and so on. Each number is doubled (times 2), so the next two are 24 times 2, which equals 48 and 48 times 2 equals 96. The answer would be 48, 96."
-  ],
-  "steps": [
-   "Let's list out the series and look for a pattern: 1, 2, 4, 8, 16, and so on.",
-   "Check the ratio between consecutive terms: 2 over 1 equals 2, 4 over 2 equals 2, 8 over 4 equals 2, 16 over 8 equals 2.",
-   "Great! Every term is exactly 2 times the previous term. This is called a geometric sequence with common ratio 2.",
-   "To find the 6th term, multiply the 5th term (16) by 2: 16 times 2 equals 32.",
-   "To find the 7th term, multiply the 6th term (32) by 2: 32 times 2 equals 64.",
-   "So the next two numbers in the series are 32 and 64!"
-  ]
- },
  "IPMTB_grade5_ch03_q004": {
   "q": "Write the next number in the series. 123, 234, 345, 456, and so on.",
   "options": [
@@ -2638,28 +2616,6 @@
    "We can also verify: the difference between consecutive terms is 234 minus 123, which equals 111, 345 minus 234 equals 111, 456 minus 345 equals 111. So the next term is 456 plus 111, which equals 567."
   ]
  },
- "IPMTB_grade5_ch03_q005": {
-  "q": "Star, 22, 33, star, 55. Find the numbers in place of star marks in the above series.",
-  "options": [
-   "11, 44",
-   "1, 444",
-   "1111, 4444",
-   "None of these"
-  ],
-  "hints": [
-   "Look at the numbers you already have: 22, 33 and 55. What pattern do you notice? Try finding the difference between consecutive terms!",
-   "Calculate: 33 minus 22 equals 11. So the common difference between each term is 11. Now work backwards from 22 and forwards from 33 to fill in the blanks!",
-   "Here's a similar problem: star, 10, 15, star, 25. The difference between 15 and 10 is 5, so each term increases by 5. The first star equals 10 minus 5, which equals 5, and the second star equals 15 plus 5, which equals 20. So the answer would be 5, 20. Now try the same approach with your series!"
-  ],
-  "steps": [
-   "Let's list what we know: star, 22, 33, star, 55.",
-   "Find the difference between the terms we can see. The difference between 33 and 22 is: 33 minus 22 equals 11.",
-   "Let's check if this difference works for 55 too. If the 4th term is 33 plus 11, which equals 44, then the 5th term should be 44 plus 11, which equals 55. Yes! It matches!",
-   "Now find the first term by going backwards from 22: 22 minus 11 equals 11.",
-   "So the complete series is: 11, 22, 33, 44 and 55. Each term increases by 11, just like the 11 times table!",
-   "The two missing numbers (the star marks) are 11 and 44."
-  ]
- },
  "IPMTB_grade5_ch03_q006": {
   "q": "Which of the numbers in the given series does not belong to the group. 16, 32, 48, 65, 80, 96.",
   "options": [
@@ -2679,48 +2635,6 @@
    "Notice that all the other numbers are multiples of 16: 16 times 1 equals 16, 16 times 2 equals 32, 16 times 3 equals 48, 16 times 5 equals 80, 16 times 6 equals 96. But is 65 a multiple of 16? 16 times 4 equals 64, which is not equal to 65.",
    "The number that should be in that spot is 64 (which is 16 times 4), but we have 65 instead. So 65 does not belong to this group!",
    "The series should be: 16, 32, 48, 64, 80, 96, all multiples of 16. The number 65 breaks the pattern."
-  ]
- },
- "IPMTB_grade5_ch03_q007": {
-  "q": "Find the number in place of star mark in the given series. 7, 12, 17, star, 27.",
-  "options": [
-   "22",
-   "20",
-   "21",
-   "23"
-  ],
-  "hints": [
-   "Look at the difference between each pair of consecutive numbers, do you notice a pattern?",
-   "Subtract the first number from the second: 12 minus 7 equals 5. Now check if the same difference works between every pair of neighbors in the series.",
-   "Here's a similar problem: Find star in the series 3, 8, 13, star, 23. The difference between each pair is 5 (8 minus 3 equals 5, 13 minus 8 equals 5). So star equals 13 plus 5, which equals 18. Check: 23 minus 18 equals 5. The answer is 18!"
-  ],
-  "steps": [
-   "Let's find the difference between consecutive numbers. Start with the first two: 12 minus 7 equals 5.",
-   "Now check the next pair: 17 minus 12 equals 5.",
-   "Great! The common difference is 5. This means each number is 5 more than the previous one. So the missing number is: 17 plus 5 equals 22.",
-   "Let's verify by checking that 27 comes after 22 with the same difference: 27 minus 22 equals 5.",
-   "The complete series is 7, 12, 17, 22, 27, each number is 5 more than the last, like adding 5 samosas to your plate each time! The answer is 22."
-  ]
- },
- "IPMTB_grade5_ch03_q009": {
-  "q": "Write the next two numbers in the given series. 63, 54, 45, 36, and so on.",
-  "options": [
-   "18, 9",
-   "27, 18",
-   "25, 10",
-   "None of these"
-  ],
-  "hints": [
-   "Look at the difference between each pair of numbers in the series. What do you notice?",
-   "Subtract each number from the one before it: 63 minus 54 equals what, 54 minus 45 equals what, 45 minus 36 equals what? What's the common difference?",
-   "Here's a similar problem: In the series 50, 43, 36, 29, and so on, each number decreases by 7. So the next two numbers would be 29 minus 7, which equals 22 and 22 minus 7 equals 15. Try the same approach with your series!"
-  ],
-  "steps": [
-   "Let's find the difference between consecutive numbers in the series. 63 minus 54 equals 9, 54 minus 45 equals 9, 45 minus 36 equals 9.",
-   "Each number is 9 less than the previous one. So this is a decreasing arithmetic sequence with a common difference of 9.",
-   "To find the 5th term, subtract 9 from the 4th term (36). 36 minus 9 equals 27.",
-   "To find the 6th term, subtract 9 from the 5th term (27). 27 minus 9 equals 18.",
-   "So the next two numbers are 27 and 18. That matches option B!"
   ]
  },
  "IPMTB_grade5_ch03_q011": {
@@ -2881,27 +2795,6 @@
    "The series is 1, 3, 5, 7, 9, 11, 13, 15. The missing numbers are 7 and 11."
   ]
  },
- "IPMTB_grade5_ch03_q019": {
-  "q": "Write the next two number in the given series. 0, 2, 4, 6, 8, 10, and so on.",
-  "options": [
-   "12, 13",
-   "11, 12",
-   "12, 14",
-   "13, 14"
-  ],
-  "hints": [
-   "Look at how much each number increases from one to the next. Do you see a pattern?",
-   "Find the difference between each pair of consecutive numbers: 2 minus 0, 4 minus 2, 6 minus 4, 8 minus 6, 10 minus 8. What do you notice?",
-   "Here's a similar problem: If the series is 1, 3, 5, 7, 9, and so on, the difference between each number is 2. So the next two numbers would be 9 plus 2, which equals 11 and 11 plus 2 equals 13. Now try the same approach with your series!"
-  ],
-  "steps": [
-   "Let's list out the numbers and find the difference between each pair: 2 minus 0 equals 2, 4 minus 2 equals 2, 6 minus 4 equals 2, 8 minus 6 equals 2, 10 minus 8 equals 2.",
-   "The common difference is always 2. This means we add 2 each time to get the next number. It's like counting even numbers!",
-   "The last number given is 10. Add 2 to get the next number: 10 plus 2 equals 12.",
-   "Now add 2 again to get the number after that: 12 plus 2 equals 14.",
-   "So the next two numbers in the series are 12 and 14. The answer is C!"
-  ]
- },
  "IPMTB_grade5_ch03_q020": {
   "q": "Find the odd man out, the number that does not fit, in the given series. 7, 14, 21, 25, 35, 42.",
   "options": [
@@ -2921,26 +2814,6 @@
    "Now compare with our series: 7, 14, 21, 25, 35, 42.",
    "The 4th number should be 28, but we have 25 instead. 25 is not a multiple of 7! 25 divided by 7 equals 3 remainder 4.",
    "So 25 is the odd one out! It sneaked into the table of 7 but doesn't belong there. The correct series should be 7, 14, 21, 28, 35 and 42."
-  ]
- },
- "IPMTB_grade5_ch03_q021": {
-  "q": "Write the next number in the given series. 5, 12, 19, 26, 33, and so on.",
-  "options": [
-   "36",
-   "35",
-   "37",
-   "40"
-  ],
-  "hints": [
-   "Look at the difference between each pair of consecutive numbers in the series. Do you notice a pattern?",
-   "Find the common difference: subtract the first term from the second term 12 minus 5 equals what? Then check if this difference stays the same throughout the series.",
-   "Here's a similar problem: Find the next number in 3, 10, 17, 24, 31, and so on. The common difference is 10 minus 3, which equals 7. So the next number is 31 plus 7, which equals 38. Now try the same approach with your series!"
-  ],
-  "steps": [
-   "Let's find the difference between consecutive terms: 12 minus 5 equals 7, 19 minus 12 equals 7, 26 minus 19 equals 7, 33 minus 26 equals 7.",
-   "Great! The common difference is 7. Each term is 7 more than the previous one.",
-   "To find the next number, we add 7 to the last term: 33 plus 7 equals 40.",
-   "So the next number in the series is 40!"
   ]
  },
  "IPMTB_grade5_ch03_q022": {
@@ -3155,26 +3028,6 @@
    "The number in place of star is 00 (which is just zero). So the answer is B!"
   ]
  },
- "IPMTB_grade5_ch03_q033": {
-  "q": "Write the next number in the series. 32, 16, 8, 4, and so on.",
-  "options": [
-   "2",
-   "1",
-   "3",
-   "0"
-  ],
-  "hints": [
-   "Look at how each number relates to the one before it. Is there a pattern of multiplying or dividing?",
-   "Try dividing each number by the one that comes after it: 32 divided by 16 equals what, 16 divided by 8 equals what, 8 divided by 4 equals what? What do you notice?",
-   "Here's a similar problem: In the series 81, 27, 9, 3, and so on, each number is divided by 3. So the next number would be 3 divided by 3, which equals 1. Now try the same approach with your series!"
-  ],
-  "steps": [
-   "Let's look at how we get from one number to the next. Divide each number by the number that follows it: 32 divided by 16 equals 2, 16 divided by 8 equals 2, 8 divided by 4 equals 2.",
-   "Awesome! Every time, we're dividing by 2. So this is a 'divide by 2' pattern (also called a geometric sequence with ratio ½).",
-   "To find the next number, we divide the last number (4) by 2: 4 divided by 2 equals 2.",
-   "So the next number in the series is 2! The full series is: 32, 16, 8, 4, 2, and so on."
-  ]
- },
  "IPMTB_grade5_ch03_q034": {
   "q": "Find the square of the next number in the series. 72, 63, 54, 45, and so on.",
   "options": [
@@ -3302,50 +3155,6 @@
    "5th term: 0.001 times 10 equals 0.01.",
    "6th term: 0.01 times 10 equals 0.1.",
    "So the next three numbers are 0.001, 0.01, and 0.1. That matches option A!"
-  ]
- },
- "IPMTB_grade5_ch03_q041": {
-  "q": "Fill in the blanks. 2, 4, 6, blank, 10, blank, 14, 16.",
-  "options": [
-   "7, 11",
-   "8, 11",
-   "7, 8",
-   "8, 12"
-  ],
-  "hints": [
-   "Look at how the numbers change from one to the next, what's being added each time?",
-   "Find the difference between consecutive numbers: 4 minus 2 equals what, 6 minus 4 equals what? Once you know the pattern, fill in the blanks!",
-   "Here's a similar problem: 5, 10, 15, blank, 25, blank, 35. The difference is always 5, so the blanks are 20 and 30. Easy peasy!"
-  ],
-  "steps": [
-   "Let's find the pattern by looking at the differences between consecutive numbers. 4 minus 2 equals 2, 6 minus 4 equals 2.",
-   "The pattern adds 2 each time. This is called an arithmetic sequence with a common difference of 2.",
-   "Now let's fill in the first blank. The number before it is 6, so we add 2. 6 plus 2 equals 8.",
-   "The first blank is 8. Let's check: the next number after 8 should be 10. 8 plus 2 equals 10.",
-   "Now for the second blank. The number before it is 10, so we add 2. 10 plus 2 equals 12.",
-   "Let's verify: after 12 should come 14. 12 plus 2 equals 14.",
-   "So the two blanks are 8 and 12. The full sequence is: 2, 4, 6, 8, 10, 12, 14, 16."
-  ]
- },
- "IPMTB_grade5_ch03_q042": {
-  "q": "What number will come in the place of star in the series. 2, 4, 8, 16, 32, star.",
-  "options": [
-   "16",
-   "1224",
-   "64",
-   "256"
-  ],
-  "hints": [
-   "Look at how each number in the series relates to the one before it. What operation takes you from one number to the next?",
-   "Try dividing each number by the one before it: 4 divided by 2 equals what, 8 divided by 4 equals what, 16 divided by 8 equals what? Do you see a pattern?",
-   "Here's a similar problem: In the series 3, 9, 27, 81, star, each number is multiplied by 3. So the next number would be 81 times 3, which equals 243. Now try the same approach with your series!"
-  ],
-  "steps": [
-   "Let's write out the series and look at the pattern: 2, 4, 8, 16, 32, star.",
-   "Find the relationship between consecutive numbers by dividing each number by the previous one: 4 over 2 equals 2, 8 over 4 equals 2, 16 over 8 equals 2, 32 over 16 equals 2.",
-   "Each number is exactly 2 times the number before it. This is called a 'geometric sequence' with a common ratio of 2!",
-   "So to find star, we multiply the last number (32) by 2: 32 times 2 equals 64.",
-   "The number that comes in place of star is 64! Think of it like doubling, just like doubling your samosa count each time!"
   ]
  },
  "IPMTB_grade5_ch03_q043": {
@@ -4022,26 +3831,6 @@
    "So the answer is 12! That matches option B."
   ]
  },
- "IPMTB_grade5_ch04_q036": {
-  "q": "If x minus y equals 4 find x minus y, all squared.",
-  "options": [
-   "16",
-   "4",
-   "8",
-   "None of these"
-  ],
-  "hints": [
-   "Think about what 'squaring' means, when you square something, you multiply it by itself!",
-   "You already know that x minus y equals 4. So to find x minus y, all squared, just replace x minus y with 4 and square it!",
-   "Here's a similar problem: If A plus b equals 5, find A plus b, all squared. Well, A plus b, all squared, equals 5 squared, which equals 5 times 5, which equals 25. Easy peasy! Now try the same idea with your problem."
-  ],
-  "steps": [
-   "We're told that x minus y equals 4. Let's write that down clearly.",
-   "We need to find x minus y, all squared. Squaring means multiplying something by itself! X minus y, all squared, equals, open bracket, x minus y, close bracket, times, open bracket, x minus y, close bracket.",
-   "Since x minus y equals 4, we substitute 4 in place of x minus y.",
-   "Now just multiply! 4 times 4 equals 16. That's it!"
-  ]
- },
  "PH3_EXT_G5_WS_B2_012_01": {
   "q": "In an arithmetic sequence starting 1, 3, 5, and so on, find the 20th term.",
   "options": [
@@ -4133,24 +3922,6 @@
    "The nth term equals A plus, open bracket, n minus 1, close bracket, times d. That is 3 plus, open bracket, 30 minus 1, close bracket, times 6. So we get 3 plus 174, which equals 177."
   ]
  },
- "PH3_EXT_G5_WS_B2_014_02": {
-  "q": "Find the next number: 2, 4, 8, and then what comes next?",
-  "options": [
-   "16",
-   "12",
-   "17",
-   "18"
-  ],
-  "hints": [
-   "How do you get from one term to the next?",
-   "Each term is 2 times the previous one.",
-   "Multiply the last term by 2."
-  ],
-  "steps": [
-   "Each term is multiplied by 2: a times 2 pattern.",
-   "The next number is 8 times 2, which equals 16."
-  ]
- },
  "PH3_EXT_G5_WS_B2_014_03": {
   "q": "Find the sum of the arithmetic series: 7, 11, 15, and so on, up to 63.",
   "options": [
@@ -4224,24 +3995,6 @@
    "That equals 210."
   ]
  },
- "PH3_EXT_G5_WS_B4_003_01_b": {
-  "q": "Find the sum of the first 8 natural numbers.",
-  "options": [
-   "36",
-   "72",
-   "64",
-   "44"
-  ],
-  "hints": [
-   "There's a formula for the sum of the first 8 natural numbers.",
-   "For natural numbers, it is n, times n plus 1, divided by 2. That is 8 times 9, divided by 2.",
-   "Plug in and calculate."
-  ],
-  "steps": [
-   "The formula for the sum of the first 8 natural numbers is n, times n plus 1, divided by 2. That is 8 times 9, divided by 2.",
-   "That equals 36."
-  ]
- },
  "PH3_EXT_G5_WS_B4_004_02_b": {
   "q": "Find the sum of the first 14 odd numbers.",
   "options": [
@@ -4276,24 +4029,6 @@
   "steps": [
    "The first term, A, is 12. The common difference, d, is 4.",
    "The nth term equals A plus, open bracket, n minus 1, close bracket, times d. That is 12 plus, open bracket, 30 minus 1, close bracket, times 4. So we get 12 plus 116, which equals 128."
-  ]
- },
- "PH3_EXT_G5_WS_B4_017_02": {
-  "q": "Find the next number: 2, 4, 8, 16, and then what comes next?",
-  "options": [
-   "32",
-   "34",
-   "33",
-   "24"
-  ],
-  "hints": [
-   "How do you get from one term to the next?",
-   "Each term is 2 times the previous one.",
-   "Multiply the last term by 2."
-  ],
-  "steps": [
-   "Each term is multiplied by 2: a times 2 pattern.",
-   "The next number is 16 times 2, which equals 32."
   ]
  },
  "PH3_EXT_G5_WS_B4_017_03": {
@@ -4422,24 +4157,6 @@
    "The number of terms, n, is 10. The first term is 3, and the last term is 21.",
    "The sum equals n over 2, times, open bracket, first plus last, close bracket. That is 10 over 2, times, open bracket, 3 plus 21, close bracket. So we get 5 times 24.",
    "That equals 120."
-  ]
- },
- "PH3_EXT_G5_WS_B4_024_03_b": {
-  "q": "Find the next number in the sequence: 4, 6, 8, 10, 12, and then what comes next?",
-  "options": [
-   "13",
-   "14",
-   "16",
-   "24"
-  ],
-  "hints": [
-   "Find the difference between consecutive terms.",
-   "Each term increases by 2.",
-   "Add 2 to the last term."
-  ],
-  "steps": [
-   "The common difference is 6 minus 4, which equals 2.",
-   "The next number is 12 plus 2, which equals 14."
   ]
  },
  "PH3_EXT_G5_WS_B5_020_02_b": {
@@ -4586,42 +4303,6 @@
    "x equals 6 squared, which is 36."
   ]
  },
- "VAR2_EXT_G5_WS_B5_001_04": {
-  "q": "Find the square of 9.",
-  "options": [
-   "81",
-   "18",
-   "80",
-   "90"
-  ],
-  "hints": [
-   "Squaring means multiplying a number by itself.",
-   "So 9 squared equals 9 times 9.",
-   "Multiply carefully!"
-  ],
-  "steps": [
-   "Squaring a number means multiplying it by itself. So the square of 9 is 9 times 9.",
-   "9 times 9 equals 81. So the square of 9 is 81."
-  ]
- },
- "VAR2_EXT_G5_WS_B5_002_01": {
-  "q": "Find the square root of 196.",
-  "options": [
-   "15",
-   "13",
-   "98",
-   "14"
-  ],
-  "hints": [
-   "The square root of 196 is the number that, multiplied by itself, gives 196.",
-   "Narrow it down: 10 times 10 is 100, and 20 times 20 is 400. 196 lies between them, so its square root is between 10 and 20. Now use the last digit of 196.",
-   "Try a smaller one. For 169: 10 times 10 is 100, and 20 times 20 is 400. So the root is between 10 and 20. 169 ends in 9, so try 13 or 17. 13 times 13 equals 169."
-  ],
-  "steps": [
-   "We need: what number, times itself, equals 196?",
-   "The square root of 196 is 14, because 14 times 14 equals 196."
-  ]
- },
  "VAR2_EXT_G5_WS_B5_002_03": {
   "q": "If the square root of x, plus 15, equals 22, find x.",
   "options": [
@@ -4638,42 +4319,6 @@
   "steps": [
    "The square root of x, plus 15, equals 22. So the square root of x equals 7.",
    "x equals 7 squared, which is 49."
-  ]
- },
- "VAR2_EXT_G5_WS_B5_002_04": {
-  "q": "Find the square of 8.",
-  "options": [
-   "64",
-   "63",
-   "72",
-   "16"
-  ],
-  "hints": [
-   "Squaring means multiplying a number by itself.",
-   "So 8 squared equals 8 times 8.",
-   "Multiply carefully!"
-  ],
-  "steps": [
-   "Squaring a number means multiplying it by itself. So the square of 8 is 8 times 8.",
-   "8 times 8 equals 64. So the square of 8 is 64."
-  ]
- },
- "VAR2_EXT_G5_WS_B5_002_04_p2b": {
-  "q": "Find the square root of 36.",
-  "options": [
-   "7",
-   "6",
-   "5",
-   "18"
-  ],
-  "hints": [
-   "The square root of 36 is the number that, multiplied by itself, gives 36.",
-   "Go through the squares in order: 1 times 1, 2 times 2, 3 times 3, and so on. Which one gives 36?",
-   "Try a smaller one: the square root of 49 is 7, because 7 times 7 equals 49."
-  ],
-  "steps": [
-   "We need: what number, times itself, equals 36?",
-   "The square root of 36 is 6, because 6 times 6 equals 36."
   ]
  },
  "VAR2_EXT_G5_WS_B5_003_01": {
@@ -4710,24 +4355,6 @@
   "steps": [
    "The square root of x, plus 9, equals 20. So the square root of x equals 11.",
    "x equals 11 squared, which is 121."
-  ]
- },
- "VAR2_EXT_G5_WS_B5_003_04": {
-  "q": "Find the square of 11.",
-  "options": [
-   "120",
-   "132",
-   "22",
-   "121"
-  ],
-  "hints": [
-   "Squaring means multiplying a number by itself.",
-   "So 11 squared equals 11 times 11.",
-   "Multiply carefully!"
-  ],
-  "steps": [
-   "Squaring a number means multiplying it by itself. So the square of 11 is 11 times 11.",
-   "11 times 11 equals 121. So the square of 11 is 121."
   ]
  },
  "VAR2_EXT_G5_WS_B5_003_04_p2b": {
@@ -4802,24 +4429,6 @@
    "x equals 6 squared, which is 36."
   ]
  },
- "VAR2_EXT_G5_WS_B5_006_04_p2b": {
-  "q": "Find the square of 6.",
-  "options": [
-   "42",
-   "35",
-   "36",
-   "12"
-  ],
-  "hints": [
-   "Squaring means multiplying a number by itself.",
-   "So 6 squared equals 6 times 6.",
-   "Multiply carefully!"
-  ],
-  "steps": [
-   "Squaring a number means multiplying it by itself. So the square of 6 is 6 times 6.",
-   "6 times 6 equals 36. So the square of 6 is 36."
-  ]
- },
  "VAR2_EXT_G5_WS_B5_007_01": {
   "q": "Find the square root of 81.",
   "options": [
@@ -4892,24 +4501,6 @@
    "x equals 13 squared, which is 169."
   ]
  },
- "VAR2_EXT_G5_WS_B5_009_01": {
-  "q": "Find the square root of 225.",
-  "options": [
-   "15",
-   "112",
-   "14",
-   "16"
-  ],
-  "hints": [
-   "The square root of 225 is the number that, multiplied by itself, gives 225.",
-   "Narrow it down: 10 times 10 is 100, and 20 times 20 is 400. 225 lies between them, so its square root is between 10 and 20. Now use the last digit of 225.",
-   "Try a smaller one. For 169: 10 times 10 is 100, and 20 times 20 is 400. So the root is between 10 and 20. 169 ends in 9, so try 13 or 17. 13 times 13 equals 169."
-  ],
-  "steps": [
-   "We need: what number, times itself, equals 225?",
-   "The square root of 225 is 15, because 15 times 15 equals 225."
-  ]
- },
  "VAR2_EXT_G5_WS_B5_009_03": {
   "q": "If the square root of x, plus 10, equals 20, find x.",
   "options": [
@@ -4928,24 +4519,6 @@
    "x equals 10 squared, which is 100."
   ]
  },
- "VAR2_EXT_G5_WS_B5_009_04": {
-  "q": "Find the square of 10.",
-  "options": [
-   "110",
-   "100",
-   "20",
-   "99"
-  ],
-  "hints": [
-   "Squaring means multiplying a number by itself.",
-   "So 10 squared equals 10 times 10.",
-   "Multiply carefully!"
-  ],
-  "steps": [
-   "Squaring a number means multiplying it by itself. So the square of 10 is 10 times 10.",
-   "10 times 10 equals 100. So the square of 10 is 100."
-  ]
- },
  "VAR2_EXT_G5_WS_B5_009_04_p2b": {
   "q": "If the square root of x, plus 3, equals 10, find x.",
   "options": [
@@ -4962,24 +4535,6 @@
   "steps": [
    "The square root of x, plus 3, equals 10. So the square root of x equals 7.",
    "x equals 7 squared, which is 49."
-  ]
- },
- "VAR2_EXT_G5_WS_B5_011_01": {
-  "q": "Find the square root of 625.",
-  "options": [
-   "25",
-   "312",
-   "26",
-   "24"
-  ],
-  "hints": [
-   "The square root of 625 is the number that, multiplied by itself, gives 625.",
-   "Narrow it down: 20 times 20 is 400, and 30 times 30 is 900. 625 lies between them, so its square root is between 20 and 30. Now use the last digit of 625.",
-   "Try a smaller one. For 169: 10 times 10 is 100, and 20 times 20 is 400. So the root is between 10 and 20. 169 ends in 9, so try 13 or 17. 13 times 13 equals 169."
-  ],
-  "steps": [
-   "We need: what number, times itself, equals 625?",
-   "The square root of 625 is 25, because 25 times 25 equals 625."
   ]
  },
  "VAR2_EXT_G5_WS_B5_011_03": {
@@ -5108,24 +4663,6 @@
    "x equals 9 squared, which is 81."
   ]
  },
- "VAR2_EXT_G5_WS_B5_015_01": {
-  "q": "Find the square root of 361.",
-  "options": [
-   "180",
-   "18",
-   "20",
-   "19"
-  ],
-  "hints": [
-   "The square root of 361 is the number that, multiplied by itself, gives 361.",
-   "Narrow it down: 10 times 10 is 100, and 20 times 20 is 400. 361 lies between them, so its square root is between 10 and 20. Now use the last digit of 361.",
-   "Try a smaller one. For 169: 10 times 10 is 100, and 20 times 20 is 400. So the root is between 10 and 20. 169 ends in 9, so try 13 or 17. 13 times 13 equals 169."
-  ],
-  "steps": [
-   "We need: what number, times itself, equals 361?",
-   "The square root of 361 is 19, because 19 times 19 equals 361."
-  ]
- },
  "VAR2_EXT_G5_WS_B5_015_03": {
   "q": "If the square root of x, plus 16, equals 30, find x.",
   "options": [
@@ -5142,24 +4679,6 @@
   "steps": [
    "The square root of x, plus 16, equals 30. So the square root of x equals 14.",
    "x equals 14 squared, which is 196."
-  ]
- },
- "VAR2_EXT_G5_WS_B5_015_04": {
-  "q": "Find the square of 25.",
-  "options": [
-   "50",
-   "650",
-   "625",
-   "624"
-  ],
-  "hints": [
-   "Squaring means multiplying a number by itself.",
-   "So 25 squared equals 25 times 25.",
-   "Multiply carefully!"
-  ],
-  "steps": [
-   "Squaring a number means multiplying it by itself. So the square of 25 is 25 times 25.",
-   "25 times 25 equals 625. So the square of 25 is 625."
   ]
  },
  "VAR2_EXT_G5_WS_B5_015_04_p2b": {
@@ -5216,24 +4735,6 @@
    "x equals 12 squared, which is 144."
   ]
  },
- "VAR2_EXT_G5_WS_B5_017_04": {
-  "q": "Find the square of 21.",
-  "options": [
-   "42",
-   "462",
-   "440",
-   "441"
-  ],
-  "hints": [
-   "Squaring means multiplying a number by itself.",
-   "So 21 squared equals 21 times 21.",
-   "Multiply carefully!"
-  ],
-  "steps": [
-   "Squaring a number means multiplying it by itself. So the square of 21 is 21 times 21.",
-   "21 times 21 equals 441. So the square of 21 is 441."
-  ]
- },
  "VAR2_EXT_G5_WS_B5_017_04_p2b": {
   "q": "If the square root of x, plus 14, equals 28, find x.",
   "options": [
@@ -5250,24 +4751,6 @@
   "steps": [
    "The square root of x, plus 14, equals 28. So the square root of x equals 14.",
    "x equals 14 squared, which is 196."
-  ]
- },
- "VAR2_EXT_G5_WS_B5_024_01": {
-  "q": "Find the square root of 25.",
-  "options": [
-   "6",
-   "5",
-   "12",
-   "4"
-  ],
-  "hints": [
-   "The square root of 25 is the number that, multiplied by itself, gives 25.",
-   "Go through the squares in order: 1 times 1, 2 times 2, 3 times 3, and so on. Which one gives 25?",
-   "Try a smaller one: the square root of 49 is 7, because 7 times 7 equals 49."
-  ],
-  "steps": [
-   "We need: what number, times itself, equals 25?",
-   "The square root of 25 is 5, because 5 times 5 equals 25."
   ]
  },
  "VAR2_EXT_G5_WS_B5_024_03": {
@@ -5324,24 +4807,6 @@
    "The square root of 729 is 27, because 27 times 27 equals 729."
   ]
  },
- "VAR2_EXT_G5_WS_B5_025_01": {
-  "q": "Find the square root of 100.",
-  "options": [
-   "10",
-   "9",
-   "11",
-   "50"
-  ],
-  "hints": [
-   "The square root of 100 is the number that, multiplied by itself, gives 100.",
-   "Go through the squares in order: 1 times 1, 2 times 2, 3 times 3, and so on. Which one gives 100?",
-   "Try a smaller one: the square root of 49 is 7, because 7 times 7 equals 49."
-  ],
-  "steps": [
-   "We need: what number, times itself, equals 100?",
-   "The square root of 100 is 10, because 10 times 10 equals 100."
-  ]
- },
  "VAR2_EXT_G5_WS_B5_025_03": {
   "q": "If the square root of x, plus 7, equals 13, find x.",
   "options": [
@@ -5358,24 +4823,6 @@
   "steps": [
    "The square root of x, plus 7, equals 13. So the square root of x equals 6.",
    "x equals 6 squared, which is 36."
-  ]
- },
- "VAR2_EXT_G5_WS_B5_025_04": {
-  "q": "Find the square of 13.",
-  "options": [
-   "182",
-   "26",
-   "168",
-   "169"
-  ],
-  "hints": [
-   "Squaring means multiplying a number by itself.",
-   "So 13 squared equals 13 times 13.",
-   "Multiply carefully!"
-  ],
-  "steps": [
-   "Squaring a number means multiplying it by itself. So the square of 13 is 13 times 13.",
-   "13 times 13 equals 169. So the square of 13 is 169."
   ]
  },
  "VAR2_EXT_G5_WS_B5_025_04_p2b": {

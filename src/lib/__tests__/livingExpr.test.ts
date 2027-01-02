@@ -219,8 +219,9 @@ describe('expressions board: every question with a lesson in its chapters', () =
     console.log('expressions board coverage', JSON.stringify(counts), `total ${total} of ${lessons}`);
     expect(total).toBeGreaterThanOrEqual(1);
     // Floors: coverage in each chapter may grow, never quietly shrink.
+    // bodmas 206 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
     const floors: Record<string, number> = {
-      gr5_bodmas: 206, gr5_algebra: 71, gr5_integers: 34, gr5_operations1: 3, gr5_operations2: 0, gr5_decimals: 3, gr5_squares: 5,
+      gr5_bodmas: 205, gr5_algebra: 71, gr5_integers: 34, gr5_operations1: 3, gr5_operations2: 0, gr5_decimals: 3, gr5_squares: 5,
     };
     for (const [chapter, floor] of Object.entries(floors)) expect(counts[chapter]?.made ?? 0, chapter).toBeGreaterThanOrEqual(floor);
   });

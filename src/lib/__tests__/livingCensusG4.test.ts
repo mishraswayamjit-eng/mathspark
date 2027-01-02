@@ -45,33 +45,36 @@ import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
  * Raised 1 Jan 2027 to the counts after the 923 authored questions (G4B_, G4_C_, G4D_), measured
  * with the gate in place: 1,646 served (977 of the older questions, unchanged, and 669 new).
  * The time board (clocks and calendars, through gr5_measurement) then brought Time from 8 to 89: 1,727.
+ * Raised 2 Jan 2027 (Release 4.1b) after 169 below-grade Grade 5 questions moved to Grade 4
+ * (scripts/fixes/g5_below_grade.py; they keep their ids, src/lib/living/movedToGrade4.ts): 157 of
+ * them served, through the same gate and truth checks, and nothing served before was lost: 1,884.
  * Raise a floor when it grows; lower one only with a gate change like that one, said here.
  */
 const FLOORS: Record<string, number> = {
-  gr4_numbers: 102,
+  gr4_numbers: 139,
   gr4_factors: 157,
-  gr4_fractions: 130,
-  gr4_operations: 174,
+  gr4_fractions: 132,
+  gr4_operations: 207,
   gr4_decimals: 60,
-  gr4_units: 49,
+  gr4_units: 53,
   gr4_algebra: 98,
-  gr4_equations: 136,
+  gr4_equations: 138,
   gr4_puzzles: 70,
-  gr4_sequences: 97,
+  gr4_sequences: 107,
   gr4_time: 89,
-  gr4_angles: 100,
-  gr4_triangles: 92,
-  gr4_quads: 87,
+  gr4_angles: 113,
+  gr4_triangles: 97,
+  gr4_quads: 118,
   gr4_circle: 57,
   gr4_data: 23,
-  gr4_squares: 58,
-  gr4_ratio: 53,
+  gr4_squares: 72,
+  gr4_ratio: 56,
   gr4_ages: 54,
-  gr4_counting: 41,
+  gr4_counting: 44,
 };
 
-/** Grade 4 served with Grade 4 open (1 Jan 2027, with the Grade 4 gate; 977 before the authored questions, 1,646 before the time board). */
-const TOTAL_FLOOR = 1727;
+/** Grade 4 served with Grade 4 open (1 Jan 2027, with the Grade 4 gate; 977 before the authored questions, 1,646 before the time board, 1,727 before the moved Grade 5 questions). */
+const TOTAL_FLOOR = 1884;
 
 const OPEN = [4, 5] as const;
 const DOC = path.join(process.cwd(), 'design', 'living-maths', 'G4-CENSUS.md');

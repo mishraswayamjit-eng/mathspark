@@ -172,8 +172,9 @@ function bruteForce(text: string): number | null {
 }
 
 describe('the independent count reads every gr5_counting question', () => {
-  it('has a brute-force answer for all 89', () => {
-    expect(BANK).toHaveLength(89);
+  it('has a brute-force answer for all 86', () => {
+    // 89 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(BANK).toHaveLength(86);
     for (const q of BANK) expect(bruteForce(q.questionText), q.id).not.toBeNull();
   });
   it('agrees with the keyed answer (the greatest-number pair: the number the key is built from)', () => {
@@ -234,10 +235,12 @@ describe('counting board: every gr5_counting bank question', () => {
 
   it('coverage floor', () => {
     console.log('counting coverage', JSON.stringify({ ...COVERAGE, refused: COVERAGE.refused }));
-    expect(COVERAGE.lessons).toBe(89);
-    expect(COVERAGE.served).toBeGreaterThanOrEqual(89);
-    expect(COVERAGE.shapes.range ?? 0).toBeGreaterThanOrEqual(60);
-    expect(COVERAGE.shapes.slots ?? 0).toBeGreaterThanOrEqual(17);
+    // 89 and 89 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(COVERAGE.lessons).toBe(86);
+    expect(COVERAGE.served).toBeGreaterThanOrEqual(86);
+    // range 60 and slots 17 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(COVERAGE.shapes.range ?? 0).toBeGreaterThanOrEqual(59);
+    expect(COVERAGE.shapes.slots ?? 0).toBeGreaterThanOrEqual(15);
     expect(COVERAGE.shapes.pages ?? 0).toBeGreaterThanOrEqual(8);
     expect(COVERAGE.shapes.hunt ?? 0).toBeGreaterThanOrEqual(2);
     expect(COVERAGE.shapes.greatest ?? 0).toBeGreaterThanOrEqual(2);

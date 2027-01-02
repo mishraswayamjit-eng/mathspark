@@ -72,13 +72,15 @@ const shapeOf = (s: LadderScene) => (s.shape === 'containers' ? `containers ${s.
 describe('unit ladder: every Grade 5 measurement question with a lesson', () => {
   it('serves what the design counted (bar first, then the ladder)', () => {
     expect(COUNTS.bar).toBeGreaterThanOrEqual(31);
-    expect(COUNTS.ladder).toBeGreaterThanOrEqual(33);
+    // 33 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(COUNTS.ladder).toBeGreaterThanOrEqual(29);
   });
 
   it('covers every shape it was designed for', () => {
     const by: Record<string, number> = {};
     for (const s of SERVED) by[shapeOf(s.scene)] = (by[shapeOf(s.scene)] ?? 0) + 1;
-    expect(by.convert ?? 0).toBeGreaterThanOrEqual(12);
+    // 12 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(by.convert ?? 0).toBeGreaterThanOrEqual(8);
     expect(by['containers perLitre'] ?? 0).toBeGreaterThanOrEqual(9);
     expect(by['containers share'] ?? 0).toBeGreaterThanOrEqual(1);
     expect(by['containers leftover'] ?? 0).toBeGreaterThanOrEqual(5);

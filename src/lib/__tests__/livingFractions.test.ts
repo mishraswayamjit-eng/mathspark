@@ -199,6 +199,7 @@ describe('Grade 5 fractions: every question with a lesson', () => {
     // eslint-disable-next-line no-console
     console.log(`fractions board: ${made} scenes of ${withLesson} questions with a lesson`, byShape);
     expect(withLesson).toBeGreaterThan(0);
-    expect(made).toBeGreaterThanOrEqual(260);
+    // 260 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(made).toBeGreaterThanOrEqual(168);
   });
 });

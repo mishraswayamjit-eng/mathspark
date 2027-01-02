@@ -2764,5 +2764,77 @@
    "Kavya has 5 bags, so multiply in two parts: 5 times 5000 equals 25000 and 5 times 500 equals 2500.",
    "Add the two parts: 25000 plus 2500 equals 27500. The total weight is 27500 grams."
   ]
+ },
+ "VAR2_EXT_G5_WS_B2_027_04": {
+  "q": "Convert 7000 metres to kilometres.",
+  "options": [
+   "7000000",
+   "7",
+   "8000",
+   "6000"
+  ],
+  "hints": [
+   "How many metres make 1 kilometre?",
+   "1 kilometre equals 1000 metres.",
+   "Divide to convert from smaller to larger units."
+  ],
+  "steps": [
+   "1 kilometre equals 1000 metres.",
+   "7000 metres equals 7000 divided by 1000, which is 7 kilometres."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_013_04": {
+  "q": "Convert 6000 metres to kilometres.",
+  "options": [
+   "6000000",
+   "5000",
+   "7000",
+   "6"
+  ],
+  "hints": [
+   "How many metres make 1 kilometre?",
+   "1 kilometre equals 1000 metres.",
+   "Divide to convert from smaller to larger units."
+  ],
+  "steps": [
+   "1 kilometre equals 1000 metres.",
+   "6000 metres equals 6000 divided by 1000, which is 6 kilometres."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B3_037_04": {
+  "q": "Convert 90 millimetres to centimetres.",
+  "options": [
+   "100",
+   "900",
+   "80",
+   "9"
+  ],
+  "hints": [
+   "How many millimetres make 1 centimetre?",
+   "1 centimetre equals 10 millimetres.",
+   "Divide to convert from smaller to larger units."
+  ],
+  "steps": [
+   "1 centimetre equals 10 millimetres.",
+   "90 millimetres equals 90 divided by 10, which is 9 centimetres."
+  ]
+ },
+ "VAR2_EXT_G5_WS_B6_005_04": {
+  "q": "Convert 70 millimetres to centimetres.",
+  "options": [
+   "700",
+   "80",
+   "60",
+   "7"
+  ],
+  "hints": [
+   "How many millimetres make 1 centimetre?",
+   "1 centimetre equals 10 millimetres.",
+   "Divide to convert from smaller to larger units."
+  ],
+  "steps": [
+   "1 centimetre equals 10 millimetres.",
+   "70 millimetres equals 70 divided by 10, which is 7 centimetres."
+  ]
  }
 }

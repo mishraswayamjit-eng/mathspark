@@ -1670,26 +1670,6 @@
    "So, the larger group has 65 toffees."
   ]
  },
- "BOOST_EXT_G5_WS_B4_024_07": {
-  "q": "If 2 is to 7, as 6 is to x, find x.",
-  "options": [
-   "13",
-   "21",
-   "1",
-   "14"
-  ],
-  "hints": [
-   "The two ratios are equal. Whatever the first term was multiplied by, the second term must be multiplied by the same number.",
-   "Look at the first terms. What do you multiply 2 by, to get 6? Then do the same to 7.",
-   "Try a smaller one. If 1 is to 4, as 3 is to x, the first term, 1, was multiplied by 3 to make 3. Do the same to the second term: x equals 4 times 3, which is 12."
-  ],
-  "steps": [
-   "In a proportion, the two ratios are equal. So both terms of 2 is to 7 are multiplied by the same number.",
-   "Compare the first terms: 6 divided by 2 equals 3. So the first term was multiplied by 3.",
-   "Multiply the second term by 3 as well: 7 times 3 equals 21.",
-   "So, x equals 21."
-  ]
- },
  "BOOST_EXT_G5_WS_B4_024_08": {
   "q": "Siya has 75 stickers, and divides them in the ratio 1 is to 4. How many stickers are in the larger group?",
   "options": [
@@ -3152,26 +3132,6 @@
    "So, the larger group has 30 marbles."
   ]
  },
- "VAR_EXT_G5_WS_B2_010_05": {
-  "q": "If 5 is to 6, as 25 is to x, find x.",
-  "options": [
-   "20",
-   "30",
-   "31",
-   "29"
-  ],
-  "hints": [
-   "The two ratios are equal. Whatever the first term was multiplied by, the second term must be multiplied by the same number.",
-   "Look at the first terms. What do you multiply 5 by, to get 25? Then do the same to 6.",
-   "Try a smaller one. If 1 is to 4, as 3 is to x, the first term, 1, was multiplied by 3 to make 3. Do the same to the second term: x equals 4 times 3, which is 12."
-  ],
-  "steps": [
-   "In a proportion, the two ratios are equal. So both terms of 5 is to 6 are multiplied by the same number.",
-   "Compare the first terms: 25 divided by 5 equals 5. So the first term was multiplied by 5.",
-   "Multiply the second term by 5 as well: 6 times 5 equals 30.",
-   "So, x equals 30."
-  ]
- },
  "VAR_EXT_G5_WS_B3_019_01": {
   "q": "Siya has 55 stickers, and divides them in the ratio 2 is to 3. How many stickers are in the larger group?",
   "options": [
@@ -3350,26 +3310,6 @@
    "Find the size of one part: 76 divided by 4 equals 19.",
    "The larger group is 3 of these parts: 3 times 19 equals 57.",
    "So, the larger group has 57 toffees."
-  ]
- },
- "VAR_EXT_G5_WS_B3_037_05": {
-  "q": "If 5 is to 7, as 20 is to x, find x.",
-  "options": [
-   "35",
-   "14",
-   "28",
-   "27"
-  ],
-  "hints": [
-   "The two ratios are equal. Whatever the first term was multiplied by, the second term must be multiplied by the same number.",
-   "Look at the first terms. What do you multiply 5 by, to get 20? Then do the same to 7.",
-   "Try a smaller one. If 1 is to 4, as 3 is to x, the first term, 1, was multiplied by 3 to make 3. Do the same to the second term: x equals 4 times 3, which is 12."
-  ],
-  "steps": [
-   "In a proportion, the two ratios are equal. So both terms of 5 is to 7 are multiplied by the same number.",
-   "Compare the first terms: 20 divided by 5 equals 4. So the first term was multiplied by 4.",
-   "Multiply the second term by 4 as well: 7 times 4 equals 28.",
-   "So, x equals 28."
   ]
  },
  "VAR_EXT_G5_WS_B3_040_01": {

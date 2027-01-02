@@ -185,8 +185,9 @@ describe('factor tree coverage', () => {
     console.log('factor tree coverage', JSON.stringify(COVERAGE));
     // 263 questions. The rest are three numbers, the HCF × LCM rule, counting multiples in a
     // range, digit puzzles, and one lesson that teaches a shortcut instead of primes.
-    expect(COVERAGE.gr5_hcflcm.lessons).toBe(263);
-    expect(COVERAGE.gr5_hcflcm.made).toBeGreaterThanOrEqual(223);
+    // 263 and 223 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(COVERAGE.gr5_hcflcm.lessons).toBe(172);
+    expect(COVERAGE.gr5_hcflcm.made).toBeGreaterThanOrEqual(134);
   });
 
   it('keeps out a lesson that answers before its working, and other methods', () => {
@@ -214,7 +215,8 @@ describe('factor tree board on a phone (polish)', () => {
   });
 
   it('puts two rows on a line only where they fit, never touching', () => {
-    expect(scenes.length).toBeGreaterThanOrEqual(223);
+    // 223 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(scenes.length).toBeGreaterThanOrEqual(134);
     for (const scene of scenes) {
       const lay = factorLayout(scene);
       const spans = scene.lines.flatMap((line, l) => {
@@ -242,7 +244,8 @@ describe('factor tree board on a phone (polish)', () => {
       expect(left.cy + left.ry + 4 - (lay.rows[1] - 16), scene.id).toBeLessThanOrEqual(PHONE_VIEW);
       if (lay.rows[scene.lines.length - 1] + 16 - (labels[0].y - 12) <= PHONE_VIEW) all++;
     }
-    expect(all).toBeGreaterThanOrEqual(210);
+    // 210 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(all).toBeGreaterThanOrEqual(124);
   });
 
   it('keeps the circle labels in view at the end on phones from 360 to 480px wide', () => {
@@ -261,7 +264,8 @@ describe('factor tree board on a phone (polish)', () => {
           all++;
         }
       }
-      expect(all, `${viewport}px`).toBeGreaterThanOrEqual(210);
+      // 210 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+      expect(all, `${viewport}px`).toBeGreaterThanOrEqual(124);
     }
   });
 

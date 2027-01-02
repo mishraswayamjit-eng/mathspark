@@ -1735,6 +1735,44 @@
    "So the sum is 7 p plus 12."
   ]
  },
+ "IPMTB_grade5_ch09_q010": {
+  "q": "What will be the answer when 4 is multiplied by, open bracket, x plus y, close bracket?",
+  "options": [
+   "4 x plus 4 y",
+   "4 x plus y",
+   "x plus 4 y",
+   "x plus y, all over 4"
+  ],
+  "hints": [
+   "This is about the distributive property. When you multiply a number by a group of terms inside brackets, you multiply every term inside by that number.",
+   "Start by writing it out: 4 times, open bracket, x plus y, close bracket. Now multiply 4 by the first term, x, then multiply 4 by the second term, y, and add the results together.",
+   "Here's a similar problem: What is 3 times, open bracket, A plus b, close bracket? Using the distributive property: 3 times A plus 3 times b equals 3 A plus 3 b. It's like distributing 3 samosas to each of your 2 friends, everyone gets their fair share!"
+  ],
+  "steps": [
+   "We need 4 times the whole bracket. 4 times, open bracket, x plus y, close bracket.",
+   "The 4 multiplies both things inside the bracket: the x and the y. 4 times x, plus 4 times y.",
+   "So the answer is 4 x plus 4 y."
+  ]
+ },
+ "IPMTB_grade5_ch09_q028": {
+  "q": "What will be the answer when 3 is multiplied by, open bracket, x plus y, close bracket?",
+  "options": [
+   "3 x plus y",
+   "3 x plus 3 y",
+   "3 plus 3 y",
+   "x plus 3 y"
+  ],
+  "hints": [
+   "This is about the distributive property. When you multiply a number by a group of terms inside brackets, you multiply every term inside by that number.",
+   "Start by writing it out: 3 times, open bracket, x plus y, close bracket. Now multiply 3 by the first term inside the parentheses, x, then multiply 3 by the second term, y, and add the results together.",
+   "Here's a similar problem: What is 2 times, open bracket, A plus b, close bracket? Using the distributive property: 2 times A plus 2 times b equals 2 A plus 2 b. It's like distributing samosas equally, if you have 2 plates and each plate needs A samosas and b samosas, every plate gets both!"
+  ],
+  "steps": [
+   "We need 3 times the whole bracket. 3 times, open bracket, x plus y, close bracket.",
+   "The 3 multiplies both things inside the bracket: the x and the y. 3 times x, plus 3 times y.",
+   "So the answer is 3 x plus 3 y."
+  ]
+ },
  "PYQ_2016_Q19": {
   "q": "Which of the given expressions below would have a value of 70 when m equals 5 and n equals 7?",
   "options": [

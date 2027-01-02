@@ -2137,6 +2137,67 @@
    "Multiply. 90 divided by 2 equals 45."
   ]
  },
+ "IPMTB_grade5_ch18_q002": {
+  "q": "Find the complementary angle of 45 and a half degrees.",
+  "options": [
+   "44 and a half degrees",
+   "450",
+   "134 and a half degrees",
+   "None of these"
+  ],
+  "hints": [
+   "Think about what complementary means, two angles that add up to a special number. Do you remember what that number is?",
+   "Complementary angles add up to 90 degrees. So subtract 45 and a half degrees from 90 degrees to find the answer!",
+   "Here's a similar problem: Find the complementary angle of 30 and a quarter degrees. Complementary angles add up to 90 degrees. So: 90 degrees minus 30 and a quarter degrees equals 59 and three quarters degrees. That's how you find a complementary angle! Now try the same method with 45 and a half degrees."
+  ],
+  "steps": [
+   "Recall the definition: Two angles are complementary when they add up to 90 degrees. Angle 1 plus Angle 2 equals 90 degrees.",
+   "We're given one angle as 45 and a half degrees. To find its complement, subtract it from 90 degrees. Complement equals 90 degrees minus 45 and a half degrees.",
+   "Let's do the subtraction. Write 90 as 89 plus 1, so 90 degrees equals 89 degrees plus 1 degree, which is 89 degrees plus 2 over 2 degrees. Now subtract: 90 degrees minus 45 and a half degrees equals 89 and 2 over 2 degrees minus 45 and a half degrees, which is 44 and a half degrees.",
+   "So the complementary angle of 45 and a half degrees is 44 and a half degrees. That matches option A!"
+  ]
+ },
+ "IPMTB_grade5_ch18_q017": {
+  "q": "What is the angle between East and South?",
+  "options": [
+   "120 degrees",
+   "60 degrees",
+   "45 degrees",
+   "90 degrees"
+  ],
+  "hints": [
+   "Think about a compass! How are the four main directions, North, South, East, West, arranged around a full circle?",
+   "A full circle is 360 degrees. The four cardinal directions divide it into equal parts. How many degrees is each part?",
+   "A similar problem: what is the angle between North and South? A full turn is 360 degrees. North and South point in opposite directions, so the angle is 360 degrees divided by 2, which equals 180 degrees."
+  ],
+  "steps": [
+   "Picture a compass. The four main directions, North, East, South, and West, are equally spaced around a circle.",
+   "A full circle has 360 degrees. Since there are 4 cardinal directions equally spaced, the angle between any two neighboring directions is: 360 degrees divided by 4 equals 90 degrees.",
+   "Now, East and South are neighboring directions, they sit right next to each other on the compass, no other cardinal direction is between them.",
+   "So the angle between East and South is 90 degrees. That's a right angle, like the corner of your notebook!",
+   "The answer is D, 90 degrees."
+  ]
+ },
+ "IPMTB_grade5_ch18_q035": {
+  "q": "What is the angle between North and West?",
+  "options": [
+   "120 degrees",
+   "60 degrees",
+   "45 degrees",
+   "90 degrees"
+  ],
+  "hints": [
+   "Think about the compass directions, North, East, South, West, and how they divide a full circle into equal parts!",
+   "A full circle is 360 degrees. The four main compass directions, North, East, South and West, divide the circle into 4 equal parts. What is 360 degrees divided by 4?",
+   "A similar problem: what is the angle between North and South? A full turn is 360 degrees. North and South point in opposite directions, so the angle is 360 degrees divided by 2, which equals 180 degrees."
+  ],
+  "steps": [
+   "Picture a compass! The four main directions, North, East, South, and West, are equally spaced around a full circle.",
+   "Since there are 4 main directions equally spaced, we divide the full circle into 4 equal parts. 360 degrees divided by 4 equals 90 degrees.",
+   "Each neighboring pair of compass directions is separated by 90 degrees. The pairs are: North and East, East and South, South and West, and West and North.",
+   "North and West are neighboring compass directions, they are exactly one-quarter turn apart, so the angle between them is 90 degrees."
+  ]
+ },
  "PH3_EXT_G4_FP_2016_021_02_b": {
   "q": "Two angles are supplementary. If one angle is 89 degrees, find the other.",
   "options": [
@@ -2439,6 +2500,42 @@
    "Angles on a straight line add up to 180 degrees, so x degrees and 154 degrees together make 180 degrees.",
    "Take 154 away from 180: 180 minus 154 equals 26.",
    "Check by adding: 26 plus 154 equals 180. So x equals 26."
+  ]
+ },
+ "PH3_EXT_G5_WS_B6_022_01": {
+  "q": "Two angles are supplementary. If one angle is 43 degrees, find the other.",
+  "options": [
+   "43",
+   "47",
+   "317",
+   "137"
+  ],
+  "hints": [
+   "Supplementary angles add up to 180 degrees.",
+   "Subtract 43 degrees from 180 degrees.",
+   "180 minus 43 equals what?"
+  ],
+  "steps": [
+   "Supplementary angles sum to 180 degrees.",
+   "The other angle equals 180 degrees minus 43 degrees, which is 137 degrees."
+  ]
+ },
+ "PH3_EXT_G5_WS_B6_022_03": {
+  "q": "Two angles on a straight line are x degrees and 116 degrees. Find x.",
+  "options": [
+   "64",
+   "116",
+   "244",
+   "65"
+  ],
+  "hints": [
+   "A straight line makes an angle of 180 degrees.",
+   "The two angles must add up to 180 degrees.",
+   "x equals 180 minus 116."
+  ],
+  "steps": [
+   "Angles on a straight line sum to 180 degrees.",
+   "x equals 180 degrees minus 116 degrees, which is 64 degrees."
   ]
  },
  "PYQ_2016_Q14": {
@@ -3661,6 +3758,186 @@
    "Supplementary angles add up to 180 degrees.",
    "Take the given angle away from 180 degrees. 180 degrees minus 42 degrees equals 138 degrees.",
    "Check by adding: 42 degrees plus 138 degrees equals 180 degrees. The supplementary angle of 42 degrees is 138 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V05": {
+  "q": "Find the supplementary angle of 34 degrees.",
+  "options": [
+   "156 degrees",
+   "56 degrees",
+   "146 degrees",
+   "34 degrees"
+  ],
+  "hints": [
+   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
+   "The two angles add up to 180 degrees. One of them is 34 degrees. So ask: 34 degrees plus what makes 180 degrees? You can find it by taking 34 away from 180.",
+   "Try another one. The supplementary angle of 110 degrees is 70 degrees, because 180 degrees minus 110 degrees equals 70 degrees. Check: 110 degrees plus 70 degrees equals 180 degrees."
+  ],
+  "steps": [
+   "Supplementary angles fit together to make a straight line. So the two angles add up to 180 degrees.",
+   "Take away the angle you know: 180 degrees minus 34 degrees equals 146 degrees. The supplementary angle is 146 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V103": {
+  "q": "Find the supplementary angle of 20 degrees.",
+  "options": [
+   "20 degrees",
+   "170 degrees",
+   "150 degrees",
+   "160 degrees"
+  ],
+  "hints": [
+   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
+   "The two angles add up to 180 degrees. One of them is 20 degrees. So ask: 20 degrees plus what makes 180 degrees? You can find it by taking 20 away from 180.",
+   "Try another one. The supplementary angle of 110 degrees is 70 degrees, because 180 degrees minus 110 degrees equals 70 degrees. Check: 110 degrees plus 70 degrees equals 180 degrees."
+  ],
+  "steps": [
+   "Supplementary angles fit together to make a straight line. So the two angles add up to 180 degrees.",
+   "Take away the angle you know: 180 degrees minus 20 degrees equals 160 degrees. The supplementary angle is 160 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V11": {
+  "q": "Find the supplementary angle of 40 degrees.",
+  "options": [
+   "40 degrees",
+   "50 degrees",
+   "150 degrees",
+   "140 degrees"
+  ],
+  "hints": [
+   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
+   "The two angles add up to 180 degrees. One of them is 40 degrees. So ask: 40 degrees plus what makes 180 degrees? You can find it by taking 40 away from 180.",
+   "Try another one. The supplementary angle of 110 degrees is 70 degrees, because 180 degrees minus 110 degrees equals 70 degrees. Check: 110 degrees plus 70 degrees equals 180 degrees."
+  ],
+  "steps": [
+   "Supplementary angles fit together to make a straight line. So the two angles add up to 180 degrees.",
+   "Take away the angle you know: 180 degrees minus 40 degrees equals 140 degrees. The supplementary angle is 140 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V117": {
+  "q": "Find the complementary angle of 61 degrees.",
+  "options": [
+   "19 degrees",
+   "39 degrees",
+   "61 degrees",
+   "29 degrees"
+  ],
+  "hints": [
+   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
+   "The two angles add up to 90 degrees. One of them is 61 degrees. So ask: 61 degrees plus what makes 90 degrees? You can find it by taking 61 away from 90.",
+   "Try another one. The complementary angle of 30 degrees is 60 degrees, because 90 degrees minus 30 degrees equals 60 degrees. Check: 30 degrees plus 60 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Complementary angles fit together to make a right angle. So the two angles add up to 90 degrees.",
+   "Take away the angle you know: 90 degrees minus 61 degrees equals 29 degrees. The complementary angle is 29 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V130": {
+  "q": "Find the complementary angle of 33 degrees.",
+  "options": [
+   "33 degrees",
+   "147 degrees",
+   "57 degrees",
+   "67 degrees"
+  ],
+  "hints": [
+   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
+   "The two angles add up to 90 degrees. One of them is 33 degrees. So ask: 33 degrees plus what makes 90 degrees? You can find it by taking 33 away from 90.",
+   "Try another one. The complementary angle of 30 degrees is 60 degrees, because 90 degrees minus 30 degrees equals 60 degrees. Check: 30 degrees plus 60 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Complementary angles fit together to make a right angle. So the two angles add up to 90 degrees.",
+   "Take away the angle you know: 90 degrees minus 33 degrees equals 57 degrees. The complementary angle is 57 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V136": {
+  "q": "Find the complementary angle of 16 degrees.",
+  "options": [
+   "74 degrees",
+   "64 degrees",
+   "164 degrees",
+   "16 degrees"
+  ],
+  "hints": [
+   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
+   "The two angles add up to 90 degrees. One of them is 16 degrees. So ask: 16 degrees plus what makes 90 degrees? You can find it by taking 16 away from 90.",
+   "Try another one. The complementary angle of 30 degrees is 60 degrees, because 90 degrees minus 30 degrees equals 60 degrees. Check: 30 degrees plus 60 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Complementary angles fit together to make a right angle. So the two angles add up to 90 degrees.",
+   "Take away the angle you know: 90 degrees minus 16 degrees equals 74 degrees. The complementary angle is 74 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V140": {
+  "q": "Find the complementary angle of 41 degrees.",
+  "options": [
+   "49 degrees",
+   "59 degrees",
+   "139 degrees",
+   "41 degrees"
+  ],
+  "hints": [
+   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
+   "The two angles add up to 90 degrees. One of them is 41 degrees. So ask: 41 degrees plus what makes 90 degrees? You can find it by taking 41 away from 90.",
+   "Try another one. The complementary angle of 30 degrees is 60 degrees, because 90 degrees minus 30 degrees equals 60 degrees. Check: 30 degrees plus 60 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Complementary angles fit together to make a right angle. So the two angles add up to 90 degrees.",
+   "Take away the angle you know: 90 degrees minus 41 degrees equals 49 degrees. The complementary angle is 49 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V147": {
+  "q": "Find the complementary angle of 36 degrees.",
+  "options": [
+   "54 degrees",
+   "44 degrees",
+   "64 degrees",
+   "144 degrees"
+  ],
+  "hints": [
+   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
+   "The two angles add up to 90 degrees. One of them is 36 degrees. So ask: 36 degrees plus what makes 90 degrees? You can find it by taking 36 away from 90.",
+   "Try another one. The complementary angle of 30 degrees is 60 degrees, because 90 degrees minus 30 degrees equals 60 degrees. Check: 30 degrees plus 60 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Complementary angles fit together to make a right angle. So the two angles add up to 90 degrees.",
+   "Take away the angle you know: 90 degrees minus 36 degrees equals 54 degrees. The complementary angle is 54 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V152": {
+  "q": "Find the complementary angle of 42 degrees.",
+  "options": [
+   "138 degrees",
+   "48 degrees",
+   "58 degrees",
+   "42 degrees"
+  ],
+  "hints": [
+   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
+   "The two angles add up to 90 degrees. One of them is 42 degrees. So ask: 42 degrees plus what makes 90 degrees? You can find it by taking 42 away from 90.",
+   "Try another one. The complementary angle of 30 degrees is 60 degrees, because 90 degrees minus 30 degrees equals 60 degrees. Check: 30 degrees plus 60 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Complementary angles fit together to make a right angle. So the two angles add up to 90 degrees.",
+   "Take away the angle you know: 90 degrees minus 42 degrees equals 48 degrees. The complementary angle is 48 degrees."
+  ]
+ },
+ "VAR_G5_vary_angles_V160": {
+  "q": "Find the complementary angle of 62 degrees.",
+  "options": [
+   "28 degrees",
+   "62 degrees",
+   "38 degrees",
+   "18 degrees"
+  ],
+  "hints": [
+   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
+   "The two angles add up to 90 degrees. One of them is 62 degrees. So ask: 62 degrees plus what makes 90 degrees? You can find it by taking 62 away from 90.",
+   "Try another one. The complementary angle of 30 degrees is 60 degrees, because 90 degrees minus 30 degrees equals 60 degrees. Check: 30 degrees plus 60 degrees equals 90 degrees."
+  ],
+  "steps": [
+   "Complementary angles fit together to make a right angle. So the two angles add up to 90 degrees.",
+   "Take away the angle you know: 90 degrees minus 62 degrees equals 28 degrees. The complementary angle is 28 degrees."
   ]
  }
 }

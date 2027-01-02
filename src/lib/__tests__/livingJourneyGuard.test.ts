@@ -71,6 +71,7 @@ describe('journey board: every scene served before is unchanged', () => {
   });
 
   it('counts what it held', () => {
-    expect(Object.keys(before).length).toBeGreaterThanOrEqual(50);
+    // 50 (2 removed from the fixture by id) until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(Object.keys(before).length).toBeGreaterThanOrEqual(48);
   });
 });

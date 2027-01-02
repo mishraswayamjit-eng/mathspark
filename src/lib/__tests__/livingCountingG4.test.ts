@@ -31,7 +31,8 @@ describe('counting boxes, Grade 4', () => {
   });
 
   it(`serves at least ${FLOOR} Grade 4 counting questions`, () => {
-    expect(qs.length).toBe(94);
+    // 94 until 2 Jan 2027: 3 below-grade Grade 5 questions moved here (scripts/fixes/g5_below_grade.py).
+    expect(qs.length).toBe(97);
     expect(served.length).toBeGreaterThanOrEqual(FLOOR);
   });
 

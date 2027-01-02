@@ -68,7 +68,8 @@ describe('factor board: scenes served at 096cdd4 are unchanged', () => {
       writeFileSync(FIXTURE, JSON.stringify(sorted, null, 1) + '\n');
     }
     const before = JSON.parse(readFileSync(FIXTURE, 'utf8')) as Record<string, string>;
-    expect(Object.keys(before).length).toBe(245);
+    // 245 (91 removed from the fixture by id) until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(Object.keys(before).length).toBe(154);
     const lost = Object.keys(before).filter((id) => !(id in now));
     const changed = Object.keys(before).filter((id) => id in now && now[id] !== before[id]);
     expect(lost, 'no longer served by the factor board').toEqual([]);

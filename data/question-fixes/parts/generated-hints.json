@@ -7,550 +7,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_angles_V05": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 34°. So ask: 34° plus what makes 180°? You can find it by taking 34 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V11": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 40°. So ask: 40° plus what makes 180°? You can find it by taking 40 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V17": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 92°. So ask: 92° plus what makes 180°? You can find it by taking 92 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V30": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 64°. So ask: 64° plus what makes 90°? You can find it by taking 64 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V67": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 47°. So ask: 47° plus what makes 90°? You can find it by taking 47 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V72": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 79°. So ask: 79° plus what makes 180°? You can find it by taking 79 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V73": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 58°. So ask: 58° plus what makes 180°? You can find it by taking 58 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V76": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 61°. So ask: 61° plus what makes 180°? You can find it by taking 61 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V93": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 68°. So ask: 68° plus what makes 180°? You can find it by taking 68 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V99": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 25°. So ask: 25° plus what makes 90°? You can find it by taking 25 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V103": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 20°. So ask: 20° plus what makes 180°? You can find it by taking 20 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V111": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 93°. So ask: 93° plus what makes 180°? You can find it by taking 93 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V117": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 61°. So ask: 61° plus what makes 90°? You can find it by taking 61 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V119": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 122°. So ask: 122° plus what makes 180°? You can find it by taking 122 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V130": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 33°. So ask: 33° plus what makes 90°? You can find it by taking 33 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V134": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 49°. So ask: 49° plus what makes 180°? You can find it by taking 49 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V136": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 16°. So ask: 16° plus what makes 90°? You can find it by taking 16 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V140": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 41°. So ask: 41° plus what makes 90°? You can find it by taking 41 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V147": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 36°. So ask: 36° plus what makes 90°? You can find it by taking 36 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V152": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 42°. So ask: 42° plus what makes 90°? You can find it by taking 42 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V160": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 62°. So ask: 62° plus what makes 90°? You can find it by taking 62 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V167": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 157°. So ask: 157° plus what makes 180°? You can find it by taking 157 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V177": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 63°. So ask: 63° plus what makes 180°? You can find it by taking 63 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V192": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 48°. So ask: 48° plus what makes 90°? You can find it by taking 48 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V195": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 60°. So ask: 60° plus what makes 180°? You can find it by taking 60 away from 180.",
-   "Try another one: the supplementary angle of 100° is 80°, because 180° − 100° = 80°. Check: 100° + 80° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V196": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 44°. So ask: 44° plus what makes 90°? You can find it by taking 44 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V198": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 21°. So ask: 21° plus what makes 180°? You can find it by taking 21 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V201": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 58°. So ask: 58° plus what makes 90°? You can find it by taking 58 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V226": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 87°. So ask: 87° plus what makes 180°? You can find it by taking 87 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V234": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 28°. So ask: 28° plus what makes 180°? You can find it by taking 28 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V247": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 34°. So ask: 34° plus what makes 90°? You can find it by taking 34 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V252": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 144°. So ask: 144° plus what makes 180°? You can find it by taking 144 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V256": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 45°. So ask: 45° plus what makes 180°? You can find it by taking 45 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V262": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 64°. So ask: 64° plus what makes 180°? You can find it by taking 64 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V264": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 67°. So ask: 67° plus what makes 180°? You can find it by taking 67 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V267": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 46°. So ask: 46° plus what makes 180°? You can find it by taking 46 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V281": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 83°. So ask: 83° plus what makes 180°? You can find it by taking 83 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V283": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 55°. So ask: 55° plus what makes 180°? You can find it by taking 55 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V294": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 15°. So ask: 15° plus what makes 90°? You can find it by taking 15 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V297": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 49°. So ask: 49° plus what makes 90°? You can find it by taking 49 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V303": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 11°. So ask: 11° plus what makes 90°? You can find it by taking 11 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V315": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 119°. So ask: 119° plus what makes 180°? You can find it by taking 119 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V319": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 110°. So ask: 110° plus what makes 180°? You can find it by taking 110 away from 180.",
-   "Try another one: the supplementary angle of 130° is 50°, because 180° − 130° = 50°. Check: 130° + 50° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V320": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 133°. So ask: 133° plus what makes 180°? You can find it by taking 133 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V326": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 35°. So ask: 35° plus what makes 90°? You can find it by taking 35 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V345": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 69°. So ask: 69° plus what makes 180°? You can find it by taking 69 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V349": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 75°. So ask: 75° plus what makes 180°? You can find it by taking 75 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V356": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 56°. So ask: 56° plus what makes 90°? You can find it by taking 56 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V361": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 155°. So ask: 155° plus what makes 180°? You can find it by taking 155 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V371": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 20°. So ask: 20° plus what makes 90°? You can find it by taking 20 away from 90.",
-   "Try another one: the complementary angle of 40° is 50°, because 90° − 40° = 50°. Check: 40° + 50° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V375": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 51°. So ask: 51° plus what makes 90°? You can find it by taking 51 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V384": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 37°. So ask: 37° plus what makes 90°? You can find it by taking 37 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V388": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 72°. So ask: 72° plus what makes 180°? You can find it by taking 72 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V394": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 12°. So ask: 12° plus what makes 90°? You can find it by taking 12 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V398": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 13°. So ask: 13° plus what makes 90°? You can find it by taking 13 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V403": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 115°. So ask: 115° plus what makes 180°? You can find it by taking 115 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V410": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 23°. So ask: 23° plus what makes 90°? You can find it by taking 23 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V424": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 70°. So ask: 70° plus what makes 90°? You can find it by taking 70 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V432": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 57°. So ask: 57° plus what makes 180°? You can find it by taking 57 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V433": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 45°. So ask: 45° plus what makes 90°? You can find it by taking 45 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V453": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 73°. So ask: 73° plus what makes 180°? You can find it by taking 73 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V455": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 21°. So ask: 21° plus what makes 90°? You can find it by taking 21 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V461": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 31°. So ask: 31° plus what makes 90°? You can find it by taking 31 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V468": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 123°. So ask: 123° plus what makes 180°? You can find it by taking 123 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V469": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 124°. So ask: 124° plus what makes 180°? You can find it by taking 124 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V477": {
-  "hints": [
-   "Supplementary angles are two angles that sit together on a straight line. What do the angles on a straight line add up to?",
-   "The two angles add up to 180°. One of them is 137°. So ask: 137° plus what makes 180°? You can find it by taking 137 away from 180.",
-   "Try another one: the supplementary angle of 110° is 70°, because 180° − 110° = 70°. Check: 110° + 70° = 180°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V481": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 29°. So ask: 29° plus what makes 90°? You can find it by taking 29 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_angles_V487": {
-  "hints": [
-   "Complementary angles are two angles that fit together to make a right angle, like the corner of a page. How many degrees is a right angle?",
-   "The two angles add up to 90°. One of them is 52°. So ask: 52° plus what makes 90°? You can find it by taking 52 away from 90.",
-   "Try another one: the complementary angle of 30° is 60°, because 90° − 30° = 60°. Check: 30° + 60° = 90°."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_bodmas_V01": {
   "hints": [
    "This sum has adding, multiplying and taking away. They are not always done from left to right. Which one does the BODMAS rule say to do first?",
@@ -1615,67 +1071,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_fraction_arithmetic_V10": {
-  "hints": [
-   "Both fractions have the same bottom number, 11. That means all the pieces are the same size, so adding them is just like counting pieces.",
-   "Keep the bottom number as 11. For the top, work out 1 + 8. That tells you how many pieces there are altogether.",
-   "Try another one: 4/13 + 2/13. The bottom number stays 13. On top, 4 + 2 = 6. So the answer is 6/13."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_fraction_arithmetic_V96": {
   "hints": [
    "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so taking some away is just like counting pieces.",
    "Keep the bottom number as 17. For the top, work out 16 − 9. That tells you how many pieces are left.",
    "Try another one: 4/5 − 2/5. The bottom number stays 5. On top, 4 − 2 = 2. So the answer is 2/5."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_fraction_arithmetic_V97": {
-  "hints": [
-   "Both fractions have the same bottom number, 11. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 11. For the top, work out 10 − 8. That tells you how many pieces are left.",
-   "Try another one: 5/7 − 1/7. The bottom number stays 7. On top, 5 − 1 = 4. So the answer is 4/7."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_fraction_arithmetic_V122": {
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so adding them is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 5 + 7. That tells you how many pieces there are altogether.",
-   "Try another one: 3/11 + 1/11. The bottom number stays 11. On top, 3 + 1 = 4. So the answer is 4/11."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_fraction_arithmetic_V128": {
-  "hints": [
-   "The bottom numbers, 15 and 3, are different, so the pieces are not the same size. Before you can subtract, both fractions need the same bottom number.",
-   "15 is in the 3 times table, so change 2/3 into a fraction with 15 on the bottom: multiply its top and its bottom by 5. Then subtract the top numbers. Last, see if the fraction can be made simpler.",
-   "Try another one: 9/10 − 2/5. Multiply the top and bottom of 2/5 by 2 to get 4/10. Now 9/10 − 4/10 = 5/10, which is the same as 1/2."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_fraction_arithmetic_V259": {
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 11 − 4. That tells you how many pieces are left.",
-   "Try another one: 3/5 − 2/5. The bottom number stays 5. On top, 3 − 2 = 1. So the answer is 1/5."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_fraction_arithmetic_V352": {
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 11 − 3. That tells you how many pieces are left.",
-   "Try another one: 4/9 − 2/9. The bottom number stays 9. On top, 4 − 2 = 2. So the answer is 2/9."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_fraction_arithmetic_V379": {
-  "hints": [
-   "Both fractions have the same bottom number, 12. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 12. For the top, work out 11 − 7. That tells you how many pieces are left. Then see if the fraction can be made simpler.",
-   "Try another one: 8/9 − 2/9. The bottom number stays 9. On top, 8 − 2 = 6. That gives 6/9. Both 6 and 9 can be divided by 3, which makes it 2/3."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -1687,38 +1087,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_fraction_arithmetic_V415": {
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 16 − 2. That tells you how many pieces are left.",
-   "Try another one: 5/7 − 1/7. The bottom number stays 7. On top, 5 − 1 = 4. So the answer is 4/7."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_fraction_arithmetic_V417": {
-  "hints": [
-   "Both fractions have the same bottom number, 11. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 11. For the top, work out 8 − 2. That tells you how many pieces are left.",
-   "Try another one: 4/7 − 1/7. The bottom number stays 7. On top, 4 − 1 = 3. So the answer is 3/7."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_fraction_arithmetic_V465": {
-  "hints": [
-   "Both fractions have the same bottom number, 11. That means all the pieces are the same size, so adding them is just like counting pieces.",
-   "Keep the bottom number as 11. For the top, work out 3 + 3. That tells you how many pieces there are altogether.",
-   "Try another one: 4/7 + 1/7. The bottom number stays 7. On top, 4 + 1 = 5. So the answer is 5/7."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_fraction_arithmetic_V479": {
-  "hints": [
-   "Both fractions have the same bottom number, 17. That means all the pieces are the same size, so taking some away is just like counting pieces.",
-   "Keep the bottom number as 17. For the top, work out 5 − 3. That tells you how many pieces are left.",
-   "Try another one: 8/9 − 1/9. The bottom number stays 9. On top, 8 − 1 = 7. So the answer is 7/9."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_fraction_arithmetic_V485": {
   "hints": [
    "The bottom numbers, 15 and 3, are different, so the pieces are not the same size. Before you can subtract, both fractions need the same bottom number.",
@@ -1727,27 +1095,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_hcf_lcm_V19": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 14 and 21 exactly, with nothing left over.",
-   "Write down every number that divides 14 exactly. These are its factors, and they come in pairs: 1 × 14 is one pair. Do the same for 21. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 8 and 12. Factors of 8: 1, 2, 4, 8. Factors of 12: 1, 2, 3, 4, 6, 12. The biggest number on both lists is 4, so the HCF is 4."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_hcf_lcm_V33": {
   "hints": [
    "LCM means Lowest Common Multiple: the smallest number that is in both the 12 times table and the 15 times table.",
    "Count up in 15s: 15, 30, and keep going. Each time, ask: is this number in the 12 times table too? The first one that is, is the LCM.",
    "Try another one: the LCM of 6 and 8. Count up in 8s: 8, 16, 24. The first one that is also in the 6 times table is 24, because 6 × 4 = 24. So the LCM of 6 and 8 is 24."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V36": {
-  "hints": [
-   "LCM means Lowest Common Multiple: the smallest number that is in both the 8 times table and the 12 times table.",
-   "Count up in 12s, starting with 12 itself. Each time, ask: is this number in the 8 times table too? The first one that is, is the LCM.",
-   "Try another one: the LCM of 6 and 9. Count up in 9s: 9, 18. The first one that is also in the 6 times table is 18, because 6 × 3 = 18. So the LCM of 6 and 9 is 18."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -1763,14 +1115,6 @@
   "hints": [
    "HCF means Highest Common Factor: the biggest number that divides both 24 and 40 exactly, with nothing left over.",
    "Write down every number that divides 24 exactly. These are its factors, and they come in pairs: 1 × 24 is one pair. Do the same for 40. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 6 and 15. Factors of 6: 1, 2, 3, 6. Factors of 15: 1, 3, 5, 15. The biggest number on both lists is 3, so the HCF is 3."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V78": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 32 and 56 exactly, with nothing left over.",
-   "Write down every number that divides 32 exactly. These are its factors, and they come in pairs: 1 × 32 is one pair. Do the same for 56. Then look for the biggest number that is on both lists.",
    "Try another one: the HCF of 6 and 15. Factors of 6: 1, 2, 3, 6. Factors of 15: 1, 3, 5, 15. The biggest number on both lists is 3, so the HCF is 3."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
@@ -1815,35 +1159,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_hcf_lcm_V124": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 21 and 28 exactly, with nothing left over.",
-   "Write down every number that divides 21 exactly. These are its factors, and they come in pairs: 1 × 21 is one pair. Do the same for 28. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 8 and 12. Factors of 8: 1, 2, 4, 8. Factors of 12: 1, 2, 3, 4, 6, 12. The biggest number on both lists is 4, so the HCF is 4."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_hcf_lcm_V129": {
   "hints": [
    "HCF means Highest Common Factor: the biggest number that divides both 36 and 60 exactly, with nothing left over.",
    "Write down every number that divides 36 exactly. These are its factors, and they come in pairs: 1 × 36 is one pair. Do the same for 60. Then look for the biggest number that is on both lists.",
    "Try another one: the HCF of 6 and 15. Factors of 6: 1, 2, 3, 6. Factors of 15: 1, 3, 5, 15. The biggest number on both lists is 3, so the HCF is 3."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V133": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 40 and 48 exactly, with nothing left over.",
-   "Write down every number that divides 40 exactly. These are its factors, and they come in pairs: 1 × 40 is one pair. Do the same for 48. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 6 and 15. Factors of 6: 1, 2, 3, 6. Factors of 15: 1, 3, 5, 15. The biggest number on both lists is 3, so the HCF is 3."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V155": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 24 and 32 exactly, with nothing left over.",
-   "Write down every number that divides 24 exactly. These are its factors, and they come in pairs: 1 × 24 is one pair. Do the same for 32. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 9 and 21. Factors of 9: 1, 3, 9. Factors of 21: 1, 3, 7, 21. The biggest number on both lists is 3, so the HCF is 3."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -1903,14 +1223,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_hcf_lcm_V216": {
-  "hints": [
-   "LCM means Lowest Common Multiple: the smallest number that is in both the 6 times table and the 9 times table.",
-   "Count up in 9s, starting with 9 itself. Each time, ask: is this number in the 6 times table too? The first one that is, is the LCM.",
-   "Try another one: the LCM of 4 and 10. Count up in 10s: 10, 20. The first one that is also in the 4 times table is 20, because 4 × 5 = 20. So the LCM of 4 and 10 is 20."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_hcf_lcm_V218": {
   "hints": [
    "LCM means Lowest Common Multiple: the smallest number that is in both the 36 times table and the 48 times table.",
@@ -1959,34 +1271,10 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_hcf_lcm_V270": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 4 and 14 exactly, with nothing left over.",
-   "Write down every number that divides 4 exactly. These are its factors, and they come in pairs: 1 × 4 is one pair. Do the same for 14. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 6 and 15. Factors of 6: 1, 2, 3, 6. Factors of 15: 1, 3, 5, 15. The biggest number on both lists is 3, so the HCF is 3."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_hcf_lcm_V274": {
   "hints": [
    "LCM means Lowest Common Multiple: the smallest number that is in both the 18 times table and the 21 times table.",
    "Count up in 21s: 21, 42, and keep going. Each time, ask: is this number in the 18 times table too? The first one that is, is the LCM.",
-   "Try another one: the LCM of 4 and 6. Count up in 6s: 6, 12. The first one that is also in the 4 times table is 12, because 4 × 3 = 12. So the LCM of 4 and 6 is 12."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V289": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 15 and 35 exactly, with nothing left over.",
-   "Write down every number that divides 15 exactly. These are its factors, and they come in pairs: 1 × 15 is one pair. Do the same for 35. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 8 and 12. Factors of 8: 1, 2, 4, 8. Factors of 12: 1, 2, 3, 4, 6, 12. The biggest number on both lists is 4, so the HCF is 4."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V299": {
-  "hints": [
-   "LCM means Lowest Common Multiple: the smallest number that is in both the 14 times table and the 21 times table.",
-   "Count up in 21s, starting with 21 itself. Each time, ask: is this number in the 14 times table too? The first one that is, is the LCM.",
    "Try another one: the LCM of 4 and 6. Count up in 6s: 6, 12. The first one that is also in the 4 times table is 12, because 4 × 3 = 12. So the LCM of 4 and 6 is 12."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
@@ -1999,27 +1287,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_hcf_lcm_V313": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 9 and 15 exactly, with nothing left over.",
-   "Write down every number that divides 9 exactly. These are its factors, and they come in pairs: 1 × 9 is one pair. Do the same for 15. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 8 and 12. Factors of 8: 1, 2, 4, 8. Factors of 12: 1, 2, 3, 4, 6, 12. The biggest number on both lists is 4, so the HCF is 4."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_hcf_lcm_V325": {
   "hints": [
    "LCM means Lowest Common Multiple: the smallest number that is in both the 24 times table and the 36 times table.",
    "Count up in 36s, starting with 36 itself. Each time, ask: is this number in the 24 times table too? The first one that is, is the LCM.",
    "Try another one: the LCM of 4 and 10. Count up in 10s: 10, 20. The first one that is also in the 4 times table is 20, because 4 × 5 = 20. So the LCM of 4 and 10 is 20."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V327": {
-  "hints": [
-   "LCM means Lowest Common Multiple: the smallest number that is in both the 36 times table and the 84 times table.",
-   "Count up in 84s: 84, 168, and keep going. Each time, ask: is this number in the 36 times table too? The first one that is, is the LCM.",
-   "Try another one: the LCM of 6 and 8. Count up in 8s: 8, 16, 24. The first one that is also in the 6 times table is 24, because 6 × 4 = 24. So the LCM of 6 and 8 is 24."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -2047,22 +1319,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_hcf_lcm_V336": {
-  "hints": [
-   "LCM means Lowest Common Multiple: the smallest number that is in both the 6 times table and the 10 times table.",
-   "Count up in 10s: 10, 20, and keep going. Each time, ask: is this number in the 6 times table too? The first one that is, is the LCM.",
-   "Try another one: the LCM of 8 and 12. Count up in 12s: 12, 24. The first one that is also in the 8 times table is 24, because 8 × 3 = 24. So the LCM of 8 and 12 is 24."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V338": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 4 and 6 exactly, with nothing left over.",
-   "Write down every number that divides 4 exactly. These are its factors, and they come in pairs: 1 × 4 is one pair. Do the same for 6. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 10 and 15. Factors of 10: 1, 2, 5, 10. Factors of 15: 1, 3, 5, 15. The biggest number on both lists is 5, so the HCF is 5."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_hcf_lcm_V340": {
   "hints": [
    "LCM means Lowest Common Multiple: the smallest number that is in both the 14 times table and the 49 times table.",
@@ -2071,27 +1327,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_hcf_lcm_V344": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 9 and 12 exactly, with nothing left over.",
-   "Write down every number that divides 9 exactly. These are its factors, and they come in pairs: 1 × 9 is one pair. Do the same for 12. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 6 and 8. Factors of 6: 1, 2, 3, 6. Factors of 8: 1, 2, 4, 8. The biggest number on both lists is 2, so the HCF is 2."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_hcf_lcm_V346": {
   "hints": [
    "LCM means Lowest Common Multiple: the smallest number that is in both the 24 times table and the 84 times table.",
    "Count up in 84s, starting with 84 itself. Each time, ask: is this number in the 24 times table too? The first one that is, is the LCM.",
    "Try another one: the LCM of 4 and 10. Count up in 10s: 10, 20. The first one that is also in the 4 times table is 20, because 4 × 5 = 20. So the LCM of 4 and 10 is 20."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V362": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 35 and 42 exactly, with nothing left over.",
-   "Write down every number that divides 35 exactly. These are its factors, and they come in pairs: 1 × 35 is one pair. Do the same for 42. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 8 and 12. Factors of 8: 1, 2, 4, 8. Factors of 12: 1, 2, 3, 4, 6, 12. The biggest number on both lists is 4, so the HCF is 4."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -2119,27 +1359,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_hcf_lcm_V393": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 6 and 9 exactly, with nothing left over.",
-   "Write down every number that divides 6 exactly. These are its factors, and they come in pairs: 1 × 6 is one pair. Do the same for 9. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 8 and 12. Factors of 8: 1, 2, 4, 8. Factors of 12: 1, 2, 3, 4, 6, 12. The biggest number on both lists is 4, so the HCF is 4."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_hcf_lcm_V395": {
   "hints": [
    "LCM means Lowest Common Multiple: the smallest number that is in both the 30 times table and the 36 times table.",
    "Count up in 36s: 36, 72, and keep going. Each time, ask: is this number in the 30 times table too? The first one that is, is the LCM.",
    "Try another one: the LCM of 4 and 10. Count up in 10s: 10, 20. The first one that is also in the 4 times table is 20, because 4 × 5 = 20. So the LCM of 4 and 10 is 20."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V399": {
-  "hints": [
-   "LCM means Lowest Common Multiple: the smallest number that is in both the 4 times table and the 6 times table.",
-   "Count up in 6s, starting with 6 itself. Each time, ask: is this number in the 4 times table too? The first one that is, is the LCM.",
-   "Try another one: the LCM of 10 and 15. Count up in 15s: 15, 30. The first one that is also in the 10 times table is 30, because 10 × 3 = 30. So the LCM of 10 and 15 is 30."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -2163,22 +1387,6 @@
   "hints": [
    "LCM means Lowest Common Multiple: the smallest number that is in both the 42 times table and the 49 times table.",
    "Count up in 49s: 49, 98, and keep going. Each time, ask: is this number in the 42 times table too? The first one that is, is the LCM.",
-   "Try another one: the LCM of 4 and 6. Count up in 6s: 6, 12. The first one that is also in the 4 times table is 12, because 4 × 3 = 12. So the LCM of 4 and 6 is 12."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V420": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 12 and 14 exactly, with nothing left over.",
-   "Write down every number that divides 12 exactly. These are its factors, and they come in pairs: 1 × 12 is one pair. Do the same for 14. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 6 and 15. Factors of 6: 1, 2, 3, 6. Factors of 15: 1, 3, 5, 15. The biggest number on both lists is 3, so the HCF is 3."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_hcf_lcm_V460": {
-  "hints": [
-   "LCM means Lowest Common Multiple: the smallest number that is in both the 9 times table and the 15 times table.",
-   "Count up in 15s: 15, 30, and keep going. Each time, ask: is this number in the 9 times table too? The first one that is, is the LCM.",
    "Try another one: the LCM of 4 and 6. Count up in 6s: 6, 12. The first one that is also in the 4 times table is 12, because 4 × 3 = 12. So the LCM of 4 and 6 is 12."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
@@ -2215,27 +1423,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_hcf_lcm_V497": {
-  "hints": [
-   "HCF means Highest Common Factor: the biggest number that divides both 15 and 18 exactly, with nothing left over.",
-   "Write down every number that divides 15 exactly. These are its factors, and they come in pairs: 1 × 15 is one pair. Do the same for 18. Then look for the biggest number that is on both lists.",
-   "Try another one: the HCF of 8 and 12. Factors of 8: 1, 2, 4, 8. Factors of 12: 1, 2, 3, 4, 6, 12. The biggest number on both lists is 4, so the HCF is 4."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_percentage_V12": {
   "hints": [
    "Per cent means 'out of every 100'. So scoring 15% means getting 15 marks for every 100 marks in the test.",
    "800 marks is 8 lots of 100 marks. The student gets 15 marks from each lot. So how many marks come from 8 lots?",
    "Try another one: 30% of 300. 300 is 3 lots of 100, and each lot gives 30. 3 × 30 = 90, so 30% of 300 is 90."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_percentage_V16": {
-  "hints": [
-   "Per cent means 'out of every 100'. So 50% of a number means 50 for every 100 in it.",
-   "50% is the same as one half. So you need half of 1000.",
-   "Try another one: 50% of 80. 50% is one half, and half of 80 is 40. So 50% of 80 is 40."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -2287,14 +1479,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_percentage_V71": {
-  "hints": [
-   "Per cent means 'out of every 100'. So 15% of a number means 15 for every 100 in it.",
-   "1000 is 10 lots of 100. Each lot of 100 gives 15. So how much do 10 lots give?",
-   "Try another one: 30% of 200. 200 is 2 lots of 100, and each lot gives 30. 2 × 30 = 60, so 30% of 200 is 60."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_percentage_V104": {
   "hints": [
    "Per cent means 'out of every 100'. So 50% girls means 50 girls in every 100 students.",
@@ -2327,14 +1511,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_percentage_V164": {
-  "hints": [
-   "Per cent means 'out of every 100'. Now look at how many students there are in this question. That makes it a quick one.",
-   "There are exactly 100 students here. 20% means 20 out of every 100. So how many of these 100 students are girls?",
-   "Try another one: 40% of 100 is 40, because 40% means 40 out of every 100. Any per cent of 100 works the same way."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_percentage_V232": {
   "hints": [
    "Per cent means 'out of every 100'. So 25% girls means 25 girls in every 100 students.",
@@ -2355,14 +1531,6 @@
   "hints": [
    "Per cent means 'out of every hundred'. So scoring 25% means getting 25 marks for every hundred marks in the test.",
    "25% is the same as one quarter. So share the 400 marks into 4 equal parts. The student scored one part.",
-   "Try another one: 25% of 80. 25% is one quarter, and 80 ÷ 4 = 20. So 25% of 80 is 20."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_percentage_V286": {
-  "hints": [
-   "Per cent means 'out of every 100'. So 25% of a number means 25 for every 100 in it.",
-   "25% is the same as one quarter. So share 1000 into 4 equal parts and take one part.",
    "Try another one: 25% of 80. 25% is one quarter, and 80 ÷ 4 = 20. So 25% of 80 is 20."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
@@ -2503,14 +1671,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_percentage_V490": {
-  "hints": [
-   "Per cent means 'out of every 100'. Now look at how many students there are in this question. That makes it a quick one.",
-   "There are exactly 100 students here. 15% means 15 out of every 100. So how many of these 100 students are girls?",
-   "Try another one: 30% of 100 is 30, because 30% means 30 out of every 100. Any per cent of 100 works the same way."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_percentage_V493": {
   "hints": [
    "Per cent means 'out of every 100'. So scoring 75% means getting 75 marks for every 100 marks in the test.",
@@ -2519,43 +1679,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_percentage_V500": {
-  "hints": [
-   "Per cent means 'out of every 100'. Now look at how many marks the test has. That makes it a quick one.",
-   "This test has exactly 100 marks. 5% means 5 out of every 100. So how many of these 100 marks did the student score?",
-   "Try another one: 30% of 100 is 30, because 30% means 30 out of every 100. Any per cent of 100 works the same way."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_perimeter_area_V13": {
   "hints": [
    "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
    "First multiply the base by the height: 9 × 7. Then find half of that number.",
    "Try another one: a triangle with base 3 cm and height 5 cm. 3 × 5 = 15, and half of 15 is 7.5. So its area is 7.5 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V23": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. A square's length and breadth are the same, so picture 9 rows with 9 small squares in each row.",
-   "Multiply the side by itself: 9 × 9. Take care not to work out 9 × 4: that is the perimeter, the distance round the outside.",
-   "Try another one: a square with side 5 cm. 5 × 5 = 25, so its area is 25 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V26": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. A square's length and breadth are the same, so picture 23 rows with 23 small squares in each row.",
-   "Multiply the side by itself: 23 × 23. Take care not to work out 23 × 4: that is the perimeter, the distance round the outside. To make it easier, split 23 into 20 and 3: 23 × 23 = 20 × 23 + 3 × 23.",
-   "Try another one: a square with side 3 cm. 3 × 3 = 9, so its area is 9 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V28": {
-  "hints": [
-   "Perimeter is the distance all the way round a shape. A rectangle has 2 lengths and 2 breadths, and you go along every one of them.",
-   "Add one length and one breadth: 17 + 2. That takes you halfway round. Then double it to go all the way round.",
-   "Try another one: a rectangle with length 5 cm and breadth 3 cm. 5 + 3 = 8, and 8 × 2 = 16. So its perimeter is 16 cm."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -2575,67 +1703,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_perimeter_area_V54": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. Picture the rectangle filled with small squares, each 1 cm wide: 10 rows, with 12 squares in each row.",
-   "To count all the squares, multiply the length by the breadth: 12 × 10. A quick way to multiply a whole number by 10 is to write a 0 on the end of it.",
-   "Try another one: a rectangle with length 5 cm and breadth 3 cm. 5 × 3 = 15, so its area is 15 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V61": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. Picture the rectangle filled with small squares, each 1 cm wide: 2 rows, with 4 squares in each row.",
-   "To count all the squares, multiply the length by the breadth: 4 × 2. You can also count up in 4s, once for each of the 2 rows.",
-   "Try another one: a rectangle with length 5 cm and breadth 3 cm. 5 × 3 = 15, so its area is 15 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_perimeter_area_V88": {
   "hints": [
    "Perimeter is the distance all the way round a shape. A rectangle has 2 lengths and 2 breadths, and you go along every one of them.",
    "Add one length and one breadth: 5 + 6. That takes you halfway round. Then double it to go all the way round.",
    "Try another one: a rectangle with length 7 cm and breadth 2 cm. 7 + 2 = 9, and 9 × 2 = 18. So its perimeter is 18 cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V90": {
-  "hints": [
-   "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
-   "First multiply the base by the height: 16 × 15. To make it easier, split 16 into 10 and 6: 16 × 15 = 10 × 15 + 6 × 15. Then find half of that number.",
-   "Try another one: a triangle with base 6 cm and height 4 cm. 6 × 4 = 24, and half of 24 is 12. So its area is 12 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V106": {
-  "hints": [
-   "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
-   "First multiply the base by the height: 15 × 17. To make it easier, split 17 into 10 and 7: 15 × 17 = 15 × 10 + 15 × 7. Then find half of that number.",
-   "Try another one: a triangle with base 5 cm and height 7 cm. 5 × 7 = 35, and half of 35 is 17.5. So its area is 17.5 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V165": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. Picture the rectangle filled with small squares, each 1 cm wide: 18 rows, with 17 squares in each row.",
-   "To count all the squares, multiply the length by the breadth: 17 × 18. To make it easier, split 18 into 10 and 8: 17 × 18 = 17 × 10 + 17 × 8.",
-   "Try another one: a rectangle with length 5 cm and breadth 3 cm. 5 × 3 = 15, so its area is 15 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V180": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. Picture the rectangle filled with small squares, each 1 cm wide: 10 rows, with 7 squares in each row.",
-   "To count all the squares, multiply the length by the breadth: 7 × 10. A quick way to multiply a whole number by 10 is to write a 0 on the end of it.",
-   "Try another one: a rectangle with length 5 cm and breadth 3 cm. 5 × 3 = 15, so its area is 15 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V183": {
-  "hints": [
-   "Perimeter is the distance all the way round a shape. A square has 4 sides, and they are all the same length.",
-   "Each of the 4 sides is 25 cm. So add 25 four times, or work out 4 × 25.",
-   "Try another one: a square with side 3 cm. 4 × 3 = 12, so its perimeter is 12 cm."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -2687,14 +1759,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_perimeter_area_V235": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. Picture the rectangle filled with small squares, each 1 cm wide: 6 rows, with 3 squares in each row.",
-   "To count all the squares, multiply the length by the breadth: 3 × 6. You can also count up in 3s, once for each of the 6 rows.",
-   "Try another one: a rectangle with length 7 cm and breadth 2 cm. 7 × 2 = 14, so its area is 14 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_perimeter_area_V242": {
   "hints": [
    "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
@@ -2719,22 +1783,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_perimeter_area_V266": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. Picture the rectangle filled with small squares, each 1 cm wide: 14 rows, with 5 squares in each row.",
-   "To count all the squares, multiply the length by the breadth: 5 × 14. To make it easier, split 14 into 10 and 4: 5 × 14 = 5 × 10 + 5 × 4.",
-   "Try another one: a rectangle with length 6 cm and breadth 4 cm. 6 × 4 = 24, so its area is 24 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V271": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. A square's length and breadth are the same, so picture 7 rows with 7 small squares in each row.",
-   "Multiply the side by itself: 7 × 7. Take care not to work out 7 × 4: that is the perimeter, the distance round the outside.",
-   "Try another one: a square with side 3 cm. 3 × 3 = 9, so its area is 9 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_perimeter_area_V292": {
   "hints": [
    "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
@@ -2756,14 +1804,6 @@
    "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
    "First multiply the base by the height: 25 × 11. To make it easier, split 25 into 20 and 5: 25 × 11 = 20 × 11 + 5 × 11. Then find half of that number.",
    "Try another one: a triangle with base 3 cm and height 5 cm. 3 × 5 = 15, and half of 15 is 7.5. So its area is 7.5 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V304": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. A square's length and breadth are the same, so picture 10 rows with 10 small squares in each row.",
-   "Multiply the side by itself: 10 × 10. Take care not to work out 10 × 4: that is the perimeter, the distance round the outside.",
-   "Try another one: a square with side 3 cm. 3 × 3 = 9, so its area is 9 sq. cm."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -2823,14 +1863,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_perimeter_area_V323": {
-  "hints": [
-   "Perimeter is the distance all the way round a shape. A square has 4 sides, and they are all the same length.",
-   "Each of the 4 sides is 6 cm. So add 6 four times, or work out 4 × 6.",
-   "Try another one: a square with side 3 cm. 4 × 3 = 12, so its perimeter is 12 cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_perimeter_area_V350": {
   "hints": [
    "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
@@ -2855,22 +1887,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_perimeter_area_V360": {
-  "hints": [
-   "Perimeter is the distance all the way round a shape. A square has 4 sides, and they are all the same length.",
-   "Each of the 4 sides is 17 cm. So add 17 four times, or work out 4 × 17.",
-   "Try another one: a square with side 3 cm. 4 × 3 = 12, so its perimeter is 12 cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V363": {
-  "hints": [
-   "Perimeter is the distance all the way round a shape. A square has 4 sides, and they are all the same length.",
-   "Each of the 4 sides is 24 cm. So add 24 four times, or work out 4 × 24.",
-   "Try another one: a square with side 3 cm. 4 × 3 = 12, so its perimeter is 12 cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_perimeter_area_V369": {
   "hints": [
    "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
@@ -2879,35 +1895,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_perimeter_area_V380": {
-  "hints": [
-   "Perimeter is the distance all the way round a shape. A square has 4 sides, and they are all the same length.",
-   "Each of the 4 sides is 7 cm. So add 7 four times, or work out 4 × 7.",
-   "Try another one: a square with side 3 cm. 4 × 3 = 12, so its perimeter is 12 cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_perimeter_area_V383": {
   "hints": [
    "Perimeter is the distance all the way round a shape. A rectangle has 2 lengths and 2 breadths, and you go along every one of them.",
    "Add one length and one breadth: 21 + 17. That takes you halfway round. Then double it to go all the way round.",
    "Try another one: a rectangle with length 5 cm and breadth 3 cm. 5 + 3 = 8, and 8 × 2 = 16. So its perimeter is 16 cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V389": {
-  "hints": [
-   "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
-   "First multiply the base by the height: 30 × 12. To make it easier, split 12 into 10 and 2: 30 × 12 = 30 × 10 + 30 × 2. Then find half of that number.",
-   "Try another one: a triangle with base 8 cm and height 5 cm. 8 × 5 = 40, and half of 40 is 20. So its area is 20 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V412": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. A square's length and breadth are the same, so picture 11 rows with 11 small squares in each row.",
-   "Multiply the side by itself: 11 × 11. Take care not to work out 11 × 4: that is the perimeter, the distance round the outside. To make it easier, split 11 into 10 and 1: 11 × 11 = 10 × 11 + 1 × 11.",
-   "Try another one: a square with side 3 cm. 3 × 3 = 9, so its area is 9 sq. cm."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
@@ -2927,14 +1919,6 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_perimeter_area_V437": {
-  "hints": [
-   "Perimeter is the distance all the way round a shape. A square has 4 sides, and they are all the same length.",
-   "Each of the 4 sides is 11 cm. So add 11 four times, or work out 4 × 11.",
-   "Try another one: a square with side 3 cm. 4 × 3 = 12, so its perimeter is 12 cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_perimeter_area_V439": {
   "hints": [
    "Perimeter is the distance all the way round a shape. A rectangle has 2 lengths and 2 breadths, and you go along every one of them.",
@@ -2951,59 +1935,11 @@
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },
- "VAR_G5_vary_perimeter_area_V447": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. Picture the rectangle filled with small squares, each 1 cm wide: 19 rows, with 3 squares in each row.",
-   "To count all the squares, multiply the length by the breadth: 3 × 19. To make it easier, split 19 into 10 and 9: 3 × 19 = 3 × 10 + 3 × 9.",
-   "Try another one: a rectangle with length 6 cm and breadth 4 cm. 6 × 4 = 24, so its area is 24 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V448": {
-  "hints": [
-   "Perimeter is the distance all the way round a shape. A square has 4 sides, and they are all the same length.",
-   "Each of the 4 sides is 21 cm. So add 21 four times, or work out 4 × 21.",
-   "Try another one: a square with side 3 cm. 4 × 3 = 12, so its perimeter is 12 cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V471": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. Picture the rectangle filled with small squares, each 1 cm wide: 15 rows, with 9 squares in each row.",
-   "To count all the squares, multiply the length by the breadth: 9 × 15. To make it easier, split 15 into 10 and 5: 9 × 15 = 9 × 10 + 9 × 5.",
-   "Try another one: a rectangle with length 6 cm and breadth 4 cm. 6 × 4 = 24, so its area is 24 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
  "VAR_G5_vary_perimeter_area_V484": {
   "hints": [
    "Perimeter is the distance all the way round a shape. A rectangle has 2 lengths and 2 breadths, and you go along every one of them.",
    "Add one length and one breadth: 16 + 17. That takes you halfway round. Then double it to go all the way round.",
    "Try another one: a rectangle with length 6 cm and breadth 4 cm. 6 + 4 = 10, and 10 × 2 = 20. So its perimeter is 20 cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V486": {
-  "hints": [
-   "Area is the amount of flat space inside a shape. Picture the rectangle filled with small squares, each 1 cm wide: 6 rows, with 17 squares in each row.",
-   "To count all the squares, multiply the length by the breadth: 17 × 6. To make it easier, split 17 into 10 and 7: 17 × 6 = 10 × 6 + 7 × 6.",
-   "Try another one: a rectangle with length 5 cm and breadth 3 cm. 5 × 3 = 15, so its area is 15 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V498": {
-  "hints": [
-   "A triangle is half of a rectangle that has the same base and height. So its area is half of base × height.",
-   "First multiply the base by the height: 19 × 16. To make it easier, split 19 into 10 and 9: 19 × 16 = 10 × 16 + 9 × 16. Then find half of that number.",
-   "Try another one: a triangle with base 6 cm and height 4 cm. 6 × 4 = 24, and half of 24 is 12. So its area is 12 sq. cm."
-  ],
-  "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
- },
- "VAR_G5_vary_perimeter_area_V499": {
-  "hints": [
-   "Perimeter is the distance all the way round a shape. A square has 4 sides, and they are all the same length.",
-   "Each of the 4 sides is 22 cm. So add 22 four times, or work out 4 × 22.",
-   "Try another one: a square with side 3 cm. 4 × 3 = 12, so its perimeter is 12 cm."
   ],
   "why": "All three hints were the same generic lines given to every generated question; they said nothing about this one."
  },

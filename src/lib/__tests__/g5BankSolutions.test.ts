@@ -79,7 +79,8 @@ describe('Grade 5 bank: every question can be explained', () => {
 
   it('the generated rows have a note for every option, and the gate shows each one while the question is open', () => {
     const generated = ROWS.filter((r) => r.source === 'auto_generated_v2' || r.id === 'IPM2020_G5_Q01');
-    expect(generated.length).toBe(445);
+    // 445 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(generated.length).toBe(312);
     const hidden: string[] = [];
     for (const r of generated) {
       for (const letter of ['A', 'B', 'C', 'D']) {

@@ -22,22 +22,30 @@ import { classify, FAMILIES, groupsOf } from '../../../scripts/living/classify';
 import { BEGIN, END, censusMarkdown } from '../../../scripts/living/report';
 
 /** Served questions per topic on 29 Dec 2026 (branch notebook at 890a55c). Raise a floor when a board grows; never lower one. */
+// Lowered on 2 Jan 2027 (Release 4.1b), the one other case a floor may go down: the questions
+// themselves left Grade 5. scripts/fixes/g5_below_grade.py moved 169 below-grade questions to
+// Grade 4 and retired 279 (design/G5-EXAM-LIKENESS.md section 3). Each topic's floor fell by exactly
+// the number of those questions it served, and no question that stayed stopped being served
+// (livingServedGuard): placevalue 209 -> 156, bodmas 209 -> 208, squares 136 -> 120,
+// hcflcm 249 -> 158, equations 284 -> 282, fractions 260 -> 168, sequences 91 -> 78,
+// variation 93 -> 90, percentage 248 -> 202, speed 136 -> 134, angles 154 -> 83, area 217 -> 171,
+// counting 89 -> 86, measurement 65 -> 61.
 const FLOORS: Record<string, number> = {
-  gr5_placevalue: 209,
+  gr5_placevalue: 156,
   gr5_operations1: 82,
   gr5_operations2: 90,
   gr5_divisibility: 45,
   gr5_integers: 64,
-  gr5_bodmas: 209,
-  gr5_squares: 136,
-  gr5_hcflcm: 249,
+  gr5_bodmas: 208,
+  gr5_squares: 120,
+  gr5_hcflcm: 158,
   gr5_algebra: 74,
-  gr5_equations: 284,
-  gr5_fractions: 260,
+  gr5_equations: 282,
+  gr5_fractions: 168,
   gr5_decimals: 91,
-  gr5_sequences: 91,
-  gr5_variation: 93,
-  gr5_percentage: 248,
+  gr5_sequences: 78,
+  gr5_variation: 90,
+  gr5_percentage: 202,
   // 59 until 31 Dec 2026, lowered on purpose (the one case a floor may go down): three money
   // ledger scenes stopped being served when every part of a bar had to carry its own value
   // (AIGEN 25704843, a62bebf7, 4dcb7702; see src/lib/__tests__/livingLedger.test.ts).
@@ -50,12 +58,12 @@ const FLOORS: Record<string, number> = {
   // the merged tree with the G5C questions: profit & loss 94 -> 142, interest 131 -> 155, speed 89 -> 136.
   gr5_profitloss: 142,
   gr5_interest: 155,
-  gr5_speed: 136,
-  gr5_angles: 154,
+  gr5_speed: 134,
+  gr5_angles: 83,
   gr5_triangles: 63,
-  gr5_area: 217,
-  gr5_counting: 89,
-  gr5_measurement: 65,
+  gr5_area: 171,
+  gr5_counting: 86,
+  gr5_measurement: 61,
   gr5_mixed: 48,
 };
 

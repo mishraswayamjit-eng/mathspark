@@ -264,12 +264,14 @@ describe('sequence strip coverage', () => {
   it('serves every shape the design serves, and refuses the rest for a stated reason', () => {
     // eslint-disable-next-line no-console
     console.log('sequence strip coverage', JSON.stringify({ ...TALLY, shapes: SHAPES }));
-    expect(TALLY.lessons).toBe(114);
-    expect(TALLY.made).toBeGreaterThanOrEqual(81);
+    // 114 and 81 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(TALLY.lessons).toBe(101);
+    expect(TALLY.made).toBeGreaterThanOrEqual(68);
     expect(TALLY.handBacks).toBeLessThanOrEqual(7);
     // A floor per shape (design 2.1): never raised by loosening a check.
     const FLOOR: Record<string, number> = {
-      'S1 add': 15, 'S2 multiply': 12, 'S3 growing': 5, 'S4 far': 12, 'S5 sum': 16, 'S6 first n': 15, 'S7 odd one out': 4, 'S8 middle out': 2,
+      // S1 add 15, S2 multiply 12, S6 first n 15 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+      'S1 add': 8, 'S2 multiply': 7, 'S3 growing': 5, 'S4 far': 12, 'S5 sum': 16, 'S6 first n': 14, 'S7 odd one out': 4, 'S8 middle out': 2,
     };
     for (const [shape, floor] of Object.entries(FLOOR)) expect(SHAPES[shape] ?? 0, shape).toBeGreaterThanOrEqual(floor);
   });

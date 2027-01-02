@@ -18,7 +18,7 @@ Everything in this document was measured from files. Nothing was checked against
 | Step | Where | What it does |
 |---|---|---|
 | Bank to database | `scripts/bank/sync.mjs:213-235`, `:332` | Each bank row is written by id. A changed row is rewritten in full, and its `nodeId` is set and `retired` is cleared. Rows are never deleted. |
-| Rows only in the database | `sync.mjs:167`, `:294`, `:348` | Retired only when `BANK_RETIRE_MISSING=on`. The build stops if that would retire more than 20% of rows, unless `--force-retire` is given. |
+| Rows only in the database | `sync.mjs:167`, `:294`, `:348` | Retired by default since Release 4.1a (`BANK_RETIRE_MISSING=off` stops it). The build stops if that would retire more than 20% of rows, unless `--force-retire` is given. |
 | Difficulty and node | `scripts/bank/bankRows.mjs:148`, `:167` | Both come from the bank, so served labels match the bank after every production deploy. |
 | Topic ladder pool | `src/lib/adaptive.ts:456-473` | A row joins the pool when its `nodeId` is the topic's node; or when it has no node and its subTopic label contains the topic key; or by id prefix. Then `USABLE_QUESTION_FILTER` and `aiSourceFilter()` apply. |
 | Ladder level | `src/lib/practice/ladder.ts:158`, `:59` | Warm-up = Easy, Build = Medium, Challenge = Hard, Exam = real-paper sources. A child starts at Warm-up. |
@@ -89,7 +89,20 @@ The full per-topic table is section 1 of `g5_level_check.py`.
 | `relabel.json` | 92 | U1, Easy to Medium: both raters counted 3 or more steps, or both saw a trap, or both saw an insight. **12 applied** (commit bd2fe682). U2, Medium to Hard, and D2, Medium to Easy, are proposed only. |
 | `ok.json` | 2,372 | No rule fired. |
 
-## 3. Below-grade questions: move to Grade 4 or retire (sized, prepared, not applied)
+## 3. Below-grade questions: move to Grade 4 or retire
+
+**Applied on 2 Jan 2027 (Release 4.1b, branch rel-4-1).** Re-planned on the merged bank (with the G5B_ and G5C_
+questions): 526 below grade. **169 moved** to Grade 4, **279 retired**, **54 left for a human look**, and **24 kept**
+(action `keep`): they were decided retire, but skill-drill copies use them, and withholding them took away whole drill
+sessions (Grade 5 factors_multiples and fractions_decimals L2, two Grade 4 sessions), which the topic pages link to. Two moves
+(`VAR2_EXT_G5_WS_B6_003_03`, `VAR2_EXT_G5_WS_B6_006_03`) were changed to retirements: each had the same text as another
+moved question (`VAR_G5_vary_perimeter_area_V23`, `_V437`), which moved instead. The Living blocker below is fixed:
+the moved ids are in `src/data/movedToGrade4.json`, written by the script, and `isGrade4Question` and
+`isGrade4Reader` consult it (`src/lib/living/movedToGrade4.ts`); the two invariant tests allow exactly that list.
+A move also takes the question's fix entry out (fixes are Grade 5 only; each was already written into the row).
+No Grade 5 topic lost a whole level and every timed set kept its pool; Easy is now thin in angles (3), sequences (3),
+counting (3) and squares (8). The tables below are the first sizing (Dec 2026), kept for the record.
+
 
 `scripts/fixes/g5_below_grade.py` holds the decisions in `scripts/fixes/g5_below_grade.json`:
 - **Move 185** to a Grade 4 node. The difficulty label is kept: the rubric is the same in both grades.
@@ -233,12 +246,11 @@ Write them at Medium or Hard, where the paper sits, not at Easy.
 
 ## 6. Decisions for the owner
 
-1. **Database-only rows.** Turn on `BANK_RETIRE_MISSING` for one deploy, after checking the build log for the 20%
+1. **Database-only rows.** Retiring them is now the default (Release 4.1a). Check the build log for the 20%
    guard. The narrower alternative is to retire the 39 `IPM2020_G5_*` rows by hand. Recommended: yes, one or the
    other. These rows serve wrong answers today.
-2. **Moves (185).** Approve the Living serving change (section 3, blocker), then apply the moves. Recommended: yes.
-3. **Retirements (287).** Apply them after the drill edits and the re-measured pins. This needs decision 1 to take
-   effect. Recommended: yes, in the same micro-release as the moves.
+2. **Moves.** Applied (169, Release 4.1b).
+3. **Retirements.** Applied (279, Release 4.1b; 24 kept for the drills, section 3); they leave the database at the next deploy by the default retire.
 4. **The 54 on the look list.** They need a human look, one by one.
 5. **Template cap.** It is 10 similar Grade 4 questions per template. A higher cap moves more and retires fewer.
 6. **Proposed relabels U2 (Medium to Hard) and D2 (Medium to Easy).** Not applied. See `relabel.json`.

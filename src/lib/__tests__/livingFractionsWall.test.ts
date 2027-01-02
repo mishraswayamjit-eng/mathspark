@@ -55,7 +55,8 @@ const LINE_SCENES = [
 
 describe('fraction wall: comparisons on one scale', () => {
   it('lays exactly the scenes that compare a bar past one whole on one line', () => {
-    expect(SERVED.length).toBeGreaterThanOrEqual(260);
+    // 260 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(SERVED.length).toBeGreaterThanOrEqual(168);
     expect(SERVED.filter((s) => wallMode(s.scene) === 'line').map((s) => s.id).sort()).toEqual([...LINE_SCENES].sort());
   });
 

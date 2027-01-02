@@ -38,6 +38,7 @@ import { keyedIs, numbersIn, close } from '@/lib/living/lessonParts';
 import { tidyEquation } from '@/lib/living/fromLesson';
 import { livingPlan } from '@/lib/living/beats';
 import type { FlowScene } from '@/lib/living/flow';
+import { isMovedToGrade4 } from '@/lib/living/movedToGrade4';
 
 const OPEN = [4, 5] as const;
 const NODE = 'gr4_equations';
@@ -105,6 +106,11 @@ const SERVED_AFTER = 99;
  */
 const AUTHORED_LATER = /^G4_C_/;
 const AUTHORED_LATER_SERVED = 37;
+/**
+ * Grade 5 questions moved down to Grade 4 on 2 Jan 2027 (scripts/fixes/g5_below_grade.py; they keep
+ * their ids, src/lib/living/movedToGrade4.ts): 3 moved to Equations, and the board serves 2.
+ */
+const MOVED_SERVED = 2;
 
 const FORBIDDEN = /\b(wrong|incorrect|failed|fail|error)\b/i;
 
@@ -214,6 +220,7 @@ describe('Grade 4 equations lessons that write their equation', () => {
   it('every Grade 4 equations question the board serves passes its truth checks and agrees with the key', () => {
     let served = 0;
     let later = 0;
+    let moved = 0;
     for (const r of ROWS) {
       const t = teachFor(r.id);
       if (!t) continue;
@@ -222,6 +229,7 @@ describe('Grade 4 equations lessons that write their equation', () => {
       if (!found) continue;
       served++;
       if (AUTHORED_LATER.test(r.id)) later++;
+      if (isMovedToGrade4(r.id)) moved++;
       const scene = found.lesson.scene;
       const board = boardOf(scene);
       expect(board ? board.problems(scene) : ['no board'], r.id).toEqual([]);
@@ -231,9 +239,10 @@ describe('Grade 4 equations lessons that write their equation', () => {
         expect(reaches, r.id).toBe(true);
       }
     }
-    expect(served).toBeGreaterThanOrEqual(SERVED_AFTER + AUTHORED_LATER_SERVED);
+    expect(served).toBeGreaterThanOrEqual(SERVED_AFTER + AUTHORED_LATER_SERVED + MOVED_SERVED);
     expect(later).toBe(AUTHORED_LATER_SERVED);
-    expect(served - (Object.keys(ADDED).length - Object.keys(GATED).length) - later).toBe(SERVED_BEFORE);
+    expect(moved).toBe(MOVED_SERVED);
+    expect(served - (Object.keys(ADDED).length - Object.keys(GATED).length) - later - moved).toBe(SERVED_BEFORE);
   });
 
   it('with the default switches, none of them is served', () => {

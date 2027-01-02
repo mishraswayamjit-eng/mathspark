@@ -138,6 +138,384 @@
    "So the place value of the 7 in the thousands place is 10 times the place value of the 7 in the hundreds place."
   ]
  },
+ "BOOST_EXT_G5_WS_01_001_06": {
+  "q": "In the number 26051, what is the place value of the digit 6 in the thousands place?",
+  "options": [
+   "1000",
+   "6000",
+   "6",
+   "60000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The thousands place has a value of 1000.",
+   "Multiply 6 by 1000."
+  ],
+  "steps": [
+   "The digit 6 is in the thousands place.",
+   "Place value equals 6 times 1000, which is 6000."
+  ]
+ },
+ "BOOST_EXT_G5_WS_01_001_07": {
+  "q": "In the number 46180, what is the place value of the digit 8 in the tens place?",
+  "options": [
+   "800",
+   "10",
+   "80",
+   "8"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The tens place has a value of 10.",
+   "Multiply 8 by 10."
+  ],
+  "steps": [
+   "The digit 8 is in the tens place.",
+   "Place value equals 8 times 10, which is 80."
+  ]
+ },
+ "BOOST_EXT_G5_WS_01_002_05": {
+  "q": "In the number 31471, what is the place value of the digit 3 in the ten-thousands place?",
+  "options": [
+   "10000",
+   "30000",
+   "300000",
+   "3"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The ten-thousands place has a value of 10000.",
+   "Multiply 3 by 10000."
+  ],
+  "steps": [
+   "The digit 3 is in the ten-thousands place.",
+   "Place value equals 3 times 10000, which is 30000."
+  ]
+ },
+ "BOOST_EXT_G5_WS_01_002_06": {
+  "q": "In the number 81615, what is the place value of the digit 1 in the thousands place?",
+  "options": [
+   "1",
+   "1001",
+   "1000",
+   "10000"
+  ],
+  "hints": [
+   "A digit's place value is the digit multiplied by what its place is worth.",
+   "The digit 1 sits in the thousands place, so it stands for 1 thousand. How do you write 1 thousand as a number?",
+   "For example, in 365 the digit 6 is in the tens place. So its place value is 6 times 10, which is 60."
+  ],
+  "steps": [
+   "The digit 1 is in the thousands place.",
+   "Place value equals 1 times 1000, which is 1000."
+  ]
+ },
+ "BOOST_EXT_G5_WS_01_002_07": {
+  "q": "In the number 54827, what is the place value of the digit 2 in the tens place?",
+  "options": [
+   "20",
+   "2",
+   "10",
+   "200"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The tens place has a value of 10.",
+   "Multiply 2 by 10."
+  ],
+  "steps": [
+   "The digit 2 is in the tens place.",
+   "Place value equals 2 times 10, which is 20."
+  ]
+ },
+ "BOOST_EXT_G5_WS_01_004_05": {
+  "q": "In the number 26004, what is the place value of the digit 4 in the units place?",
+  "options": [
+   "1",
+   "5",
+   "40",
+   "4"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The units place has a value of 1.",
+   "Multiply 4 by 1."
+  ],
+  "steps": [
+   "The digit 4 is in the units place.",
+   "Place value equals 4 times 1, which is 4."
+  ]
+ },
+ "BOOST_EXT_G5_WS_01_004_06": {
+  "q": "In the number 68748, what is the place value of the digit 8 in the thousands place?",
+  "options": [
+   "1000",
+   "8000",
+   "8",
+   "80000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The thousands place has a value of 1000.",
+   "Multiply 8 by 1000."
+  ],
+  "steps": [
+   "The digit 8 is in the thousands place.",
+   "Place value equals 8 times 1000, which is 8000."
+  ]
+ },
+ "BOOST_EXT_G5_WS_01_004_07": {
+  "q": "In the number 37814, what is the place value of the digit 8 in the hundreds place?",
+  "options": [
+   "100",
+   "8",
+   "8000",
+   "800"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The hundreds place has a value of 100.",
+   "Multiply 8 by 100."
+  ],
+  "steps": [
+   "The digit 8 is in the hundreds place.",
+   "Place value equals 8 times 100, which is 800."
+  ]
+ },
+ "BOOST_EXT_G5_WS_01_014_05": {
+  "q": "In the number 83710, what is the place value of the digit 7 in the hundreds place?",
+  "options": [
+   "7",
+   "7000",
+   "700",
+   "100"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The hundreds place has a value of 100.",
+   "Multiply 7 by 100."
+  ],
+  "steps": [
+   "The digit 7 is in the hundreds place.",
+   "Place value equals 7 times 100, which is 700."
+  ]
+ },
+ "BOOST_EXT_G5_WS_01_014_07": {
+  "q": "In the number 29916, what is the place value of the digit 1 in the tens place?",
+  "options": [
+   "10",
+   "1",
+   "100",
+   "11"
+  ],
+  "hints": [
+   "A digit's place value is the digit multiplied by what its place is worth.",
+   "The digit 1 sits in the tens place, so it stands for 1 ten. How do you write 1 ten as a number?",
+   "For example, in 4,270 the digit 2 is in the hundreds place. So its place value is 2 times 100, which is 200."
+  ],
+  "steps": [
+   "The digit 1 is in the tens place.",
+   "Place value equals 1 times 10, which is 10."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_001_05": {
+  "q": "In the number 87298, what is the place value of the digit 8 in the units place?",
+  "options": [
+   "1",
+   "80",
+   "9",
+   "8"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The units place has a value of 1.",
+   "Multiply 8 by 1."
+  ],
+  "steps": [
+   "The digit 8 is in the units place.",
+   "Place value equals 8 times 1, which is 8."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_001_07": {
+  "q": "In the number 92203, what is the place value of the digit 2 in the thousands place?",
+  "options": [
+   "2000",
+   "2",
+   "1000",
+   "20000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The thousands place has a value of 1000.",
+   "Multiply 2 by 1000."
+  ],
+  "steps": [
+   "The digit 2 is in the thousands place.",
+   "Place value equals 2 times 1000, which is 2000."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_004_05": {
+  "q": "In the number 72816, what is the place value of the digit 7 in the ten-thousands place?",
+  "options": [
+   "7",
+   "10000",
+   "700000",
+   "70000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The ten-thousands place has a value of 10000.",
+   "Multiply 7 by 10000."
+  ],
+  "steps": [
+   "The digit 7 is in the ten-thousands place.",
+   "Place value equals 7 times 10000, which is 70000."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_004_06": {
+  "q": "In the number 30578, what is the place value of the digit 3 in the ten-thousands place?",
+  "options": [
+   "300000",
+   "3",
+   "10000",
+   "30000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The ten-thousands place has a value of 10000.",
+   "Multiply 3 by 10000."
+  ],
+  "steps": [
+   "The digit 3 is in the ten-thousands place.",
+   "Place value equals 3 times 10000, which is 30000."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B2_004_07": {
+  "q": "In the number 77441, what is the place value of the digit 4 in the hundreds place?",
+  "options": [
+   "4000",
+   "4",
+   "400",
+   "100"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The hundreds place has a value of 100.",
+   "Multiply 4 by 100."
+  ],
+  "steps": [
+   "The digit 4 is in the hundreds place.",
+   "Place value equals 4 times 100, which is 400."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_002_06": {
+  "q": "In the number 41055, what is the place value of the digit 4 in the ten-thousands place?",
+  "options": [
+   "400000",
+   "10000",
+   "4",
+   "40000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The ten-thousands place has a value of 10000.",
+   "Multiply 4 by 10000."
+  ],
+  "steps": [
+   "The digit 4 is in the ten-thousands place.",
+   "Place value equals 4 times 10000, which is 40000."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_002_07": {
+  "q": "In the number 45380, what is the place value of the digit 3 in the hundreds place?",
+  "options": [
+   "3000",
+   "100",
+   "3",
+   "300"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The hundreds place has a value of 100.",
+   "Multiply 3 by 100."
+  ],
+  "steps": [
+   "The digit 3 is in the hundreds place.",
+   "Place value equals 3 times 100, which is 300."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_003_06": {
+  "q": "In the number 32813, what is the place value of the digit 8 in the hundreds place?",
+  "options": [
+   "100",
+   "8000",
+   "8",
+   "800"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The hundreds place has a value of 100.",
+   "Multiply 8 by 100."
+  ],
+  "steps": [
+   "The digit 8 is in the hundreds place.",
+   "Place value equals 8 times 100, which is 800."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B3_003_07": {
+  "q": "In the number 87868, what is the place value of the digit 6 in the tens place?",
+  "options": [
+   "600",
+   "6",
+   "60",
+   "10"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The tens place has a value of 10.",
+   "Multiply 6 by 10."
+  ],
+  "steps": [
+   "The digit 6 is in the tens place.",
+   "Place value equals 6 times 10, which is 60."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B4_021_06": {
+  "q": "In the number 47780, what is the place value of the digit 8 in the tens place?",
+  "options": [
+   "800",
+   "8",
+   "10",
+   "80"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The tens place has a value of 10.",
+   "Multiply 8 by 10."
+  ],
+  "steps": [
+   "The digit 8 is in the tens place.",
+   "Place value equals 8 times 10, which is 80."
+  ]
+ },
+ "BOOST_EXT_G5_WS_B4_021_07": {
+  "q": "In the number 77231, what is the place value of the digit 3 in the tens place?",
+  "options": [
+   "300",
+   "10",
+   "30",
+   "3"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The tens place has a value of 10.",
+   "Multiply 3 by 10."
+  ],
+  "steps": [
+   "The digit 3 is in the tens place.",
+   "Place value equals 3 times 10, which is 30."
+  ]
+ },
  "EXT_G4_FP_2020_019": {
   "q": "5-digit number: 9 in thousands, 6 in greatest place, 1 in tens, 5 in least, 7 in hundreds?",
   "options": [
@@ -1972,6 +2350,26 @@
    "3,00,000 plus 50,000 plus 16 equals 3,50,016."
   ]
  },
+ "IPMTB_grade5_ch02_q046": {
+  "q": "Write the smallest non zero four digited number.",
+  "options": [
+   "1,000",
+   "1,111",
+   "1,001",
+   "9,999"
+  ],
+  "hints": [
+   "Think about what makes a number the smallest possible four-digit number, and remember, it can't be zero!",
+   "What is the smallest digit you can place in the thousands place to still have a four-digit number? And what digits should fill the remaining places to keep the number as small as possible?",
+   "Here's a similar problem: What's the smallest non-zero three-digit number? Well, the smallest digit for the hundreds place is 1, and we fill the tens and ones places with 0s. So it's 100! Now apply the same thinking to four digits."
+  ],
+  "steps": [
+   "A four digit number has four places. The thousands place cannot hold 0, so the smallest digit that can go there is 1.",
+   "To keep the number small, put 0 in each of the other three places. That makes 1000.",
+   "One step below it is 999, which has only three digits. 1000 minus 1 equals 999.",
+   "So the smallest four digit number is 1,000."
+  ]
+ },
  "PH3_EXT_G4_FP_2016_020_01_b": {
   "q": "How many odd numbers are there from 20 to 50?",
   "options": [
@@ -3265,6 +3663,276 @@
    "Read 93939 from the right: 9 is in the units place and 3 is in the tens place.",
    "One ten is worth 10, and the digit there is 3.",
    "3 times 10 equals 30, so the place value of the digit 3 is 30."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_001_03": {
+  "q": "In the number 13773, what is the place value of the digit 7 in the tens place?",
+  "options": [
+   "700",
+   "7",
+   "70",
+   "10"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The tens place has a value of 10.",
+   "Multiply 7 by 10."
+  ],
+  "steps": [
+   "The digit 7 is in the tens place.",
+   "Place value equals 7 times 10, which is 70."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_002_03": {
+  "q": "In the number 55405, what is the place value of the digit 5 in the ten-thousands place?",
+  "options": [
+   "500000",
+   "10000",
+   "50000",
+   "5"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The ten-thousands place has a value of 10000.",
+   "Multiply 5 by 10000."
+  ],
+  "steps": [
+   "The digit 5 is in the ten-thousands place.",
+   "Place value equals 5 times 10000, which is 50000."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_003_03_b2": {
+  "q": "In the number 27069, what is the place value of the digit 2 in the ten-thousands place?",
+  "options": [
+   "200000",
+   "10000",
+   "20000",
+   "2"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The ten-thousands place has a value of 10000.",
+   "Multiply 2 by 10000."
+  ],
+  "steps": [
+   "The digit 2 is in the ten-thousands place.",
+   "Place value equals 2 times 10000, which is 20000."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_003_04_b2": {
+  "q": "In the number 37760, what is the place value of the digit 6 in the tens place?",
+  "options": [
+   "60",
+   "10",
+   "600",
+   "6"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The tens place has a value of 10.",
+   "Multiply 6 by 10."
+  ],
+  "steps": [
+   "The digit 6 is in the tens place.",
+   "Place value equals 6 times 10, which is 60."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_004_03": {
+  "q": "In the number 76087, what is the place value of the digit 7 in the ten-thousands place?",
+  "options": [
+   "70000",
+   "7",
+   "10000",
+   "700000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The ten-thousands place has a value of 10000.",
+   "Multiply 7 by 10000."
+  ],
+  "steps": [
+   "The digit 7 is in the ten-thousands place.",
+   "Place value equals 7 times 10000, which is 70000."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_005_03": {
+  "q": "In the number 96375, what is the place value of the digit 6 in the thousands place?",
+  "options": [
+   "1000",
+   "60000",
+   "6",
+   "6000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The thousands place has a value of 1000.",
+   "Multiply 6 by 1000."
+  ],
+  "steps": [
+   "The digit 6 is in the thousands place.",
+   "Place value equals 6 times 1000, which is 6000."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_005_04_b2": {
+  "q": "In the number 84855, what is the place value of the digit 4 in the thousands place?",
+  "options": [
+   "4000",
+   "4",
+   "1000",
+   "40000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The thousands place has a value of 1000.",
+   "Multiply 4 by 1000."
+  ],
+  "steps": [
+   "The digit 4 is in the thousands place.",
+   "Place value equals 4 times 1000, which is 4000."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_006_03": {
+  "q": "In the number 57365, what is the place value of the digit 6 in the tens place?",
+  "options": [
+   "10",
+   "600",
+   "6",
+   "60"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The tens place has a value of 10.",
+   "Multiply 6 by 10."
+  ],
+  "steps": [
+   "The digit 6 is in the tens place.",
+   "Place value equals 6 times 10, which is 60."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_007_03": {
+  "q": "In the number 34073, what is the place value of the digit 3 in the units place?",
+  "options": [
+   "4",
+   "3",
+   "30",
+   "1"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The units place has a value of 1.",
+   "Multiply 3 by 1."
+  ],
+  "steps": [
+   "The digit 3 is in the units place.",
+   "Place value equals 3 times 1, which is 3."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_008_04_b2": {
+  "q": "In the number 38675, what is the place value of the digit 8 in the thousands place?",
+  "options": [
+   "8",
+   "80000",
+   "1000",
+   "8000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The thousands place has a value of 1000.",
+   "Multiply 8 by 1000."
+  ],
+  "steps": [
+   "The digit 8 is in the thousands place.",
+   "Place value equals 8 times 1000, which is 8000."
+  ]
+ },
+ "VAR_EXT_G5_WS_01_013_03": {
+  "q": "In the number 26359, what is the place value of the digit 3 in the hundreds place?",
+  "options": [
+   "3",
+   "100",
+   "300",
+   "3000"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The hundreds place has a value of 100.",
+   "Multiply 3 by 100."
+  ],
+  "steps": [
+   "The digit 3 is in the hundreds place.",
+   "Place value equals 3 times 100, which is 300."
+  ]
+ },
+ "VAR_EXT_G5_WS_B2_001_02": {
+  "q": "Which of the following 3-digit numbers has a digit sum of 23?",
+  "options": [
+   "977",
+   "872",
+   "205",
+   "877"
+  ],
+  "hints": [
+   "Add up the digits of each option.",
+   "You need a total of 23.",
+   "Only one option adds up correctly."
+  ],
+  "steps": [
+   "Add the digits of each number.",
+   "The digits of 977 add up like this: 9 plus 7 plus 7 equals 23."
+  ]
+ },
+ "VAR_EXT_G5_WS_B2_004_04_b2": {
+  "q": "In the number 42367, what is the place value of the digit 7 in the units place?",
+  "options": [
+   "7",
+   "8",
+   "1",
+   "70"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The units place has a value of 1.",
+   "Multiply 7 by 1."
+  ],
+  "steps": [
+   "The digit 7 is in the units place.",
+   "Place value equals 7 times 1, which is 7."
+  ]
+ },
+ "VAR_EXT_G5_WS_B3_002_03": {
+  "q": "In the number 25340, what is the place value of the digit 0 in the units place?",
+  "options": [
+   "0",
+   "1",
+   "minus 1",
+   "2"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The units place has a value of 1.",
+   "Multiply 0 by 1."
+  ],
+  "steps": [
+   "The digit 0 is in the units place.",
+   "Place value equals 0 times 1, which is 0."
+  ]
+ },
+ "VAR_EXT_G5_WS_B3_002_04_b2": {
+  "q": "In the number 10296, what is the place value of the digit 6 in the units place?",
+  "options": [
+   "6",
+   "7",
+   "60",
+   "1"
+  ],
+  "hints": [
+   "Place value equals the digit, times the value of its position.",
+   "The units place has a value of 1.",
+   "Multiply 6 by 1."
+  ],
+  "steps": [
+   "The digit 6 is in the units place.",
+   "Place value equals 6 times 1, which is 6."
   ]
  }
 }

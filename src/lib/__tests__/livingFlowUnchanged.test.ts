@@ -105,8 +105,9 @@ describe('equations board: what was served before the extension is unchanged', (
   it('the fixtures exist and are not empty', () => {
     expect(existsSync(LESSON_FIXTURE)).toBe(true);
     expect(existsSync(CHAPTER_FIXTURE)).toBe(true);
-    expect(Object.keys(JSON.parse(readFileSync(LESSON_FIXTURE, 'utf8'))).length).toBeGreaterThanOrEqual(284);
-    expect(Object.keys(JSON.parse(readFileSync(CHAPTER_FIXTURE, 'utf8'))).length).toBeGreaterThan(1900);
+    // 284 and 1900 (2 and 418 removed from the fixtures by id) until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(Object.keys(JSON.parse(readFileSync(LESSON_FIXTURE, 'utf8'))).length).toBeGreaterThanOrEqual(282);
+    expect(Object.keys(JSON.parse(readFileSync(CHAPTER_FIXTURE, 'utf8'))).length).toBeGreaterThan(1700);
   });
 
   it('every flow lesson served before is still served, byte for byte the same', () => {

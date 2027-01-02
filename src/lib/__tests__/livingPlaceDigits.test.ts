@@ -233,7 +233,8 @@ describe('place digits: every lesson the extension adds', () => {
     const by = (node: string) => made.filter((m) => m.node === node).length;
     console.log(`place digits: ${made.length} new (${Array.from(PLACE_NODES).map((n) => `${n} ${by(n)}`).join(', ')})`);
     expect(made.length).toBeGreaterThanOrEqual(55);
-    expect(by('gr5_placevalue')).toBeGreaterThanOrEqual(40);
+    // 40 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(by('gr5_placevalue')).toBeGreaterThanOrEqual(37);
     expect(by('gr5_operations2')).toBeGreaterThanOrEqual(10);
     expect(by('gr5_decimals')).toBeGreaterThanOrEqual(4);
   });
@@ -263,9 +264,11 @@ describe('place digits: every lesson the extension adds', () => {
     const has = (kind: PlaceFact['kind']) => made.filter((m) => m.scene.facts.some((f) => f.kind === kind)).length;
     expect(has('pick')).toBeGreaterThanOrEqual(20);
     expect(has('quotient')).toBeGreaterThanOrEqual(10);
-    expect(has('zero')).toBeGreaterThanOrEqual(4);
+    // 4 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(has('zero')).toBeGreaterThanOrEqual(3);
     expect(has('arrange')).toBeGreaterThanOrEqual(6);
-    expect(has('extreme')).toBeGreaterThanOrEqual(2);
+    // 2 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(has('extreme')).toBeGreaterThanOrEqual(1);
     expect(has('most')).toBeGreaterThanOrEqual(2);
   });
 });

@@ -23,31 +23,31 @@ How it was made:
 
 | Topic | Node | Questions | With lesson | Served | % | Boards |
 |---|---|---:|---:|---:|---:|---|
-| Numbers & Place Value | `gr5_placevalue` | 246 | 246 | 209 | 85% | place 203, sequence 6 |
+| Numbers & Place Value | `gr5_placevalue` | 193 | 193 | 156 | 81% | place 150, sequence 6 |
 | Addition & Subtraction | `gr5_operations1` | 94 | 94 | 82 | 87% | place 79, expr 3 |
 | Multiplication & Division | `gr5_operations2` | 117 | 117 | 90 | 77% | place 86, expr 4 |
 | Divisibility, Factors & Primes | `gr5_divisibility` | 59 | 59 | 45 | 76% | factors 45 |
 | Integers | `gr5_integers` | 81 | 81 | 64 | 79% | expr 64 |
-| BODMAS & Order of Operations | `gr5_bodmas` | 226 | 226 | 209 | 92% | expr 206, flow 3 |
-| Square Numbers & Roots | `gr5_squares` | 170 | 170 | 136 | 80% | squares 130, expr 5, flow 1 |
-| HCF & LCM | `gr5_hcflcm` | 263 | 263 | 249 | 95% | factors 248, time 1 |
-| Algebraic Expressions | `gr5_algebra` | 105 | 105 | 74 | 70% | expr 71, flow 3 |
-| Equations | `gr5_equations` | 307 | 307 | 284 | 93% | flow 284 |
-| Fractions | `gr5_fractions` | 296 | 296 | 260 | 88% | fractions 260 |
+| BODMAS & Order of Operations | `gr5_bodmas` | 225 | 225 | 208 | 92% | expr 205, flow 3 |
+| Square Numbers & Roots | `gr5_squares` | 154 | 154 | 120 | 78% | squares 114, expr 5, flow 1 |
+| HCF & LCM | `gr5_hcflcm` | 172 | 172 | 158 | 92% | factors 157, time 1 |
+| Algebraic Expressions | `gr5_algebra` | 103 | 103 | 74 | 72% | expr 71, flow 3 |
+| Equations | `gr5_equations` | 304 | 304 | 282 | 93% | flow 282 |
+| Fractions | `gr5_fractions` | 204 | 204 | 168 | 82% | fractions 168 |
 | Decimal Fractions | `gr5_decimals` | 119 | 119 | 91 | 76% | place 85, expr 6 |
-| Sequences & Series | `gr5_sequences` | 114 | 114 | 91 | 80% | sequence 91 |
-| Ratio, Proportion & Variation | `gr5_variation` | 107 | 107 | 93 | 87% | bar 61, ratio 32 |
-| Percentage & Money | `gr5_percentage` | 266 | 266 | 248 | 93% | bar 182, ratio 61, ledger 3, flow 2 |
+| Sequences & Series | `gr5_sequences` | 101 | 101 | 78 | 77% | sequence 78 |
+| Ratio, Proportion & Variation | `gr5_variation` | 104 | 104 | 90 | 87% | bar 58, ratio 32 |
+| Percentage & Money | `gr5_percentage` | 220 | 220 | 202 | 92% | bar 158, ratio 39, ledger 3, flow 2 |
 | Profit & Loss | `gr5_profitloss` | 175 | 175 | 142 | 81% | ledger 78, bar 64 |
 | Simple Interest | `gr5_interest` | 168 | 168 | 155 | 92% | bar 155 |
-| Time, Distance & Speed | `gr5_speed` | 173 | 173 | 136 | 79% | journey 136 |
-| Angles & Lines | `gr5_angles` | 206 | 206 | 154 | 75% | geometry 128, flow 26 |
+| Time, Distance & Speed | `gr5_speed` | 171 | 171 | 134 | 78% | journey 134 |
+| Angles & Lines | `gr5_angles` | 133 | 133 | 83 | 62% | geometry 57, flow 26 |
 | Triangles | `gr5_triangles` | 88 | 88 | 63 | 72% | geometry 63 |
-| Area & Perimeter | `gr5_area` | 262 | 262 | 217 | 83% | geometry 216, flow 1 |
-| Counting & Number Formation | `gr5_counting` | 89 | 89 | 89 | 100% | counting 89 |
-| Measurement | `gr5_measurement` | 79 | 79 | 65 | 82% | ladder 33, bar 31, time 1 |
+| Area & Perimeter | `gr5_area` | 216 | 216 | 171 | 79% | geometry 170, flow 1 |
+| Counting & Number Formation | `gr5_counting` | 86 | 86 | 86 | 100% | counting 86 |
+| Measurement | `gr5_measurement` | 75 | 75 | 61 | 81% | bar 31, ladder 29, time 1 |
 | Mixed Problem Solving | `gr5_mixed` | 65 | 65 | 48 | 74% | bar 45, sequence 3 |
-| **All Grade 5** | | **3875** | **3875** | **3294** | **85%** | |
+| **All Grade 5** | | **3427** | **3427** | **2851** | **83%** | |
 
 ## 2. Served by an existing board if its chapter were opened
 
@@ -83,7 +83,7 @@ Each board refuses chapters outside its `nodes` set. Trying every board on every
 
 For the bar and journey chapters the reasons come from the boards' own refusal paths (`whyNotBar`, `whyNotJourney`: the first recipe that recognised a shape and why it then refused). For the other boards, which do not report reasons, the shape groups of section 4 stand in.
 
-**Numbers & Place Value** (37 not served of 246).
+**Numbers & Place Value** (37 not served of 193).
 Shapes: 11 × Number puzzles (palindromes, reversed digits, clues); 8 × Place value, face value, expanded form, interchanging digits; 5 × The nth odd or even number before or after a number (often with a letter); 4 × Roman numerals and number names.
 
 **Addition & Subtraction** (12 not served of 94).
@@ -98,35 +98,35 @@ Shapes: 3 × Find a missing digit so a number is divisible by k; 3 × Which stat
 **Integers** (17 not served of 81).
 Shapes: 6 × Profit and loss, earnings and spending as signed numbers; 6 × Other integer questions (powers of −1, games); 5 × Number line moves (floors, temperatures, heights).
 
-**BODMAS & Order of Operations** (17 not served of 226).
+**BODMAS & Order of Operations** (17 not served of 225).
 Shapes: 5 × Which expression has the greatest or least value, or equals a number; 4 × Expressions with "of" and fractions; 4 × Expressions the board refuses (negative middle results, long lines); 2 × Nested brackets (often a negative middle result: owner default is to refuse these for now).
 
-**Square Numbers & Roots** (34 not served of 170).
+**Square Numbers & Roots** (34 not served of 154).
 Shapes: 9 × Least number to add or subtract to reach a perfect square (or how many are left over); 7 × Which option is a perfect square (or not a square); 6 × Expressions with squares: x² − y², (x + y)², sums of squares, numbers between two squares; 4 × Next perfect square: add a border (2n + 1) or step to a bigger square.
 
-**HCF & LCM** (14 not served of 263).
+**HCF & LCM** (14 not served of 172).
 Shapes: 6 × HCF × LCM = product of the two numbers; 4 × HCF or LCM of three numbers (often then how many each); 1 × LCM or HCF with a remainder; 1 × HCF of large numbers by differences or division, and HCF or LCM of two numbers the tree refuses.
 
-**Algebraic Expressions** (31 not served of 105).
-Shapes: 9 × Write an expression or equation from words (answer has letters); 7 × Expression stories with a number answer; 7 × Simplify, expand or divide expressions (answer has letters); 4 × Put in the values and compare the options.
+**Algebraic Expressions** (29 not served of 103).
+Shapes: 9 × Write an expression or equation from words (answer has letters); 7 × Expression stories with a number answer; 5 × Simplify, expand or divide expressions (answer has letters); 4 × Put in the values and compare the options.
 
-**Equations** (23 not served of 307).
-Shapes: 15 × Equations the generator refuses (fractions, unknown under a bar, negatives, traps); 4 × Two or more unknowns (sums and differences, pairs of totals); 3 × Form the equation from words (answer is an equation); 1 × Which equation is true for a given value.
+**Equations** (22 not served of 304).
+Shapes: 15 × Equations the generator refuses (fractions, unknown under a bar, negatives, traps); 4 × Two or more unknowns (sums and differences, pairs of totals); 2 × Form the equation from words (answer is an equation); 1 × Which equation is true for a given value.
 
-**Fractions** (36 not served of 296).
+**Fractions** (36 not served of 204).
 Shapes: 8 × Fractions of what is left, in turn (find the whole); 7 × Long fraction expressions (brackets, several operations); 6 × Other fraction questions; 5 × Compare or order fractions (which is greater, smallest, between two).
 
 **Decimal Fractions** (28 not served of 119).
 Shapes: 11 × Decimal place value, comparing, writing tenths; 9 × Decimal stories with several steps (litres, metres, money); 5 × Decimal reasoning (calculator slips, ÷ 0.25); 2 × No working: the lesson has no line of maths.
 
-**Sequences & Series** (23 not served of 114).
+**Sequences & Series** (23 not served of 101).
 Shapes: 6 × The nth term of an arithmetic sequence: first + (n − 1) × difference; 3 × Sequence word problem (rows, rings, days); 3 × Growing differences (differences go up by a fixed step); 3 × Next term or missing term, constant difference.
 
-**Ratio, Proportion & Variation** (14 not served of 107).
+**Ratio, Proportion & Variation** (14 not served of 104).
 Board reasons: 14 × bar no recipe matches the lesson.
 Shapes: 7 × Unitary method: cost or amount for a new quantity (direct); 2 × Three people in a ratio, or two ratios joined; 2 × A ratio that changes after more is added; 1 × Key is "None of these", "All of these" or "data inadequate".
 
-**Percentage & Money** (18 not served of 266).
+**Percentage & Money** (18 not served of 220).
 Board reasons: 8 × bar percent: the lesson answers first; 7 × bar no recipe matches the lesson; 3 × bar percent: the recipe refused (untidy value or no room).
 Shapes: 6 × What per cent is a of b (or by what per cent more or less); 5 × Money and per cent stories with several steps; 3 × Increase or decrease by p% (new price, discount, tax); 2 × Find the whole from a part (p% of what is n; pass marks; fails by).
 
@@ -138,20 +138,20 @@ Shapes: 9 × Profit stories that mix per cent with several costs; 8 × Profit or
 Board reasons: 8 × bar no recipe matches the lesson; 5 × bar percent: the recipe refused (untidy value or no room).
 Shapes: 4 × Two banks or two parts of the money; 3 × Interest or amount where the bar recipe refused (per-100 working, decimals, then spends); 2 × Find the principal (sum) from interest or amount; 2 × Find the rate.
 
-**Time, Distance & Speed** (37 not served of 173).
+**Time, Distance & Speed** (37 not served of 171).
 Board reasons: 27 × journey the story is not a trip this board reads; 9 × journey the keyed answer "…" is not one this board reads; 1 × journey the scene works out conv:mid = N/N, which the lesson never writes.
 Shapes: 18 × Journeys in legs (distance or time for each part); 13 × Two travellers (who arrives first, meeting, opposite directions); 3 × Key is "None of these", "All of these" or "data inadequate"; 2 × Upstream and downstream.
 
-**Angles & Lines** (52 not served of 206).
-Shapes: 19 × Turning to face a direction (compass); 14 × Clock hands; 10 × Complements and supplements (including with letters); 3 × Answer is a name or a statement (what kind of angle, which statement is true).
+**Angles & Lines** (50 not served of 133).
+Shapes: 17 × Turning to face a direction (compass); 14 × Clock hands; 10 × Complements and supplements (including with letters); 3 × Answer is a name or a statement (what kind of angle, which statement is true).
 
 **Triangles** (25 not served of 88).
 Shapes: 19 × Angles from the 180° rule (ratios, isosceles, exterior); 4 × Name the type of triangle (answer in words); 2 × Sides: can these make a triangle, possible third side, Pythagoras.
 
-**Area & Perimeter** (45 not served of 262).
+**Area & Perimeter** (45 not served of 216).
 Shapes: 13 × Side from perimeter or area (then the other measure); 8 × Two shapes with equal perimeter or area; 6 × Triangles inside area questions (half a rectangle, a missing side, possible perimeters); 4 × Paths, borders, cut-outs and painted walls (outer minus inner).
 
-**Measurement** (14 not served of 79).
+**Measurement** (14 not served of 75).
 Board reasons: 14 × bar no recipe matches the lesson.
 Shapes: 8 × Clock times, durations, calendars; 6 × Measurement puzzles (overlaps, cuts, posts, leaks).
 
@@ -259,24 +259,24 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Other HCF and LCM stories | 1 | 0 / 0 | partly | Factor tree, more shapes | `EXT_G5_WS_B6_010` The GCD and LCM of two numbers are 12 and 240. If one number is 48, f… | Two-number stories with a second step. |
 | Other | 1 | 0 / 0 | no | — | `EXT_G5_WS_B6_010` The GCD and LCM of two numbers are 12 and 240. If one number is 48, f… | No rule matched. |
 
-### Algebraic Expressions (`gr5_algebra`): 31 not served
+### Algebraic Expressions (`gr5_algebra`): 29 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Think of a number: a chain of operations | 1 | 0 / 0 | yes | Expressions board, more shapes | `G5A_ALGEBRA_016` A number machine takes a whole number n, doubles it, adds 6, halves t… | Each instruction is one line of the equals ladder. |
 | Put in the values and compare the options | 4 | 0 / 0 | yes | Expressions board, more shapes | `G5A_ALGEBRA_010` If p = 2q and q = 3r, which expression is equal to p + q + r?<br>`IPMTB_grade5_ch09_q011` If a = 2, b = 4 & c = 1 then which of the following expression has th…<br>`IPMTB_grade5_ch09_q021` If l = 2, m = -3, n = -1 then which of the following expressing has t… | Each option is an expression worked out with the values: the equals ladder four times. |
 | Value of an expression when the letters are given | 2 | 0 / 0 | yes | Expressions board, more shapes | `EXT_G5_FP_2020_022` If a/b = 2, what is the value of 4b/a?<br>`IPMTB_grade5_ch09_q004` If x = 3 & y = 2 find the value of 3x - 5y + 7 | Replace the letters, then the equals ladder. |
-| Simplify, expand or divide expressions (answer has letters) | 7 | 0 / 0 | partly | Expressions board, more shapes | `EXT_G5_FP_2017_037` What will be the quotient when 12xy + 8y is divided by 4y?<br>`EXT_G5_FP_2019_007` The sum of two consecutive odd numbers is 16. Which equation from the…<br>`G5A_ALGEBRA_012` Arjun is y years old now. His father's age is 4 years more than 3 tim… | Like terms and the distributive law with letters; the lessons check with a number instead of moving terms. |
+| Simplify, expand or divide expressions (answer has letters) | 5 | 0 / 0 | partly | Expressions board, more shapes | `EXT_G5_FP_2017_037` What will be the quotient when 12xy + 8y is divided by 4y?<br>`EXT_G5_FP_2018_004` The sum of two consecutive odd numbers is 12. Which equation from the…<br>`EXT_G5_FP_2019_007` The sum of two consecutive odd numbers is 16. Which equation from the… | Like terms and the distributive law with letters; the lessons check with a number instead of moving terms. |
 | Write an expression or equation from words (answer has letters) | 9 | 0 / 0 | no | — | `EXT_G5_FP_2020_002` On Saturday afternoon Arnav sent 'm' text messages each hour for 5 ho…<br>`EXT_G5_WS_B2_005` For any natural number X, the number '2X + 11' is never<br>`G5A_ALGEBRA_014` Which of these expressions gives an odd number for EVERY whole number… | Translation from words; the lessons try numbers, there is no working to animate. |
 | Digit puzzles with letters or stars | 1 | 0 / 0 | partly | Place board, digits | `EXT_G5_WS_01_010` In the five-digit number 6*8*4, the symbol * represents the same digi… | Place-value differences. |
 | Expression stories with a number answer | 7 | 0 / 0 | partly | Expressions board, more shapes | `EXT_G5_FP_2016_022` What is the sum of: a + b − 1, b − a + 1 and 1 − 2b?<br>`G5A_ALGEBRA_002` A rectangular sheet of card is 4p cm long and 3p cm wide. A square of…<br>`G5A_ALGEBRA_008` Asha works out 3(n + 4) and Bala works out 3n + 4 for the same whole… | Build the expression, then evaluate. |
 
-### Equations (`gr5_equations`): 23 not served
+### Equations (`gr5_equations`): 22 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | Two or more unknowns (sums and differences, pairs of totals) | 4 | 0 / 0 | partly | Equations board, more shapes | `EXT_G5_FP_2016_035` Mrs. Joshi bought five gifts A, B, C, D and E for a total of Rs.21. F…<br>`EXT_G5_FP_2025_010` The sum of two numbers is 92 and their difference is 14. Find the squ…<br>`EXT_G5_WS_B6_020` If x+y=12, y+z=16, z+x=10, find x+y+z. | Add or subtract the equations; sum-and-difference is regular, the others vary. |
-| Form the equation from words (answer is an equation) | 3 | 0 / 0 | no | — | `EXT_G5_FP_2022_035` The sum of two consecutive odd numbers is 192. Which of the following…<br>`IPMTB_grade5_ch08_q002` The number when divided by 7 gives 25. What will be the equation?<br>`IPMTB_grade5_ch08_q018` If a number is subtracted from 15 we get 4. Form an equation. | Translation from words; nothing to solve. |
+| Form the equation from words (answer is an equation) | 2 | 0 / 0 | no | — | `EXT_G5_FP_2022_035` The sum of two consecutive odd numbers is 192. Which of the following…<br>`IPMTB_grade5_ch08_q018` If a number is subtracted from 15 we get 4. Form an equation. | Translation from words; nothing to solve. |
 | Which equation is true for a given value | 1 | 0 / 0 | yes | Expressions board, more shapes | `EXT_G5_WS_B6_014` For x=8, which is true? | Substitute into each side of each option. |
 | Equations the generator refuses (fractions, unknown under a bar, negatives, traps) | 15 | 0 / 0 | partly | Equations board, more shapes | `AIGEN_…5d53e6` Priya and her brother Arjun are saving money in their piggy banks. Pr…<br>`EXT_G5_FP_2020_014` Find the value of 'x' in the equation 3x + 7 = 1 − 2x<br>`EXT_G5_WS_B7_025` Find the value of m if m − 1/4 = 13/20 − 3/5. | Listed in SCALE-UP: each needs its own generator step. |
 | Other | 15 | 0 / 0 | no | — | `AIGEN_…5d53e6` Priya and her brother Arjun are saving money in their piggy banks. Pr…<br>`EXT_G5_FP_2020_014` Find the value of 'x' in the equation 3x + 7 = 1 − 2x<br>`EXT_G5_WS_B7_025` Find the value of m if m − 1/4 = 13/20 − 3/5. | No rule matched. |
@@ -375,13 +375,13 @@ Groups come from deterministic rules (`scripts/living/classify.ts`): the first r
 | Two travellers (who arrives first, meeting, opposite directions) | 13 | 0 / 1 | partly | Journey board, more shapes | `AIGEN_…59d91a` Deepa and her brother Arjun start cycling from their home to their gr…<br>`AIGEN_…6f9dcb` Ravi and his dad are going by train from Chennai to Bengaluru. The tr…<br>`G5B_SPEED_086` Ananya walks to school and takes an auto back, spending 50 minutes in… | Two roads on the journey board; the questions ask different things. |
 | Journeys in legs (distance or time for each part) | 18 | 0 / 4 | yes | Journey board, more shapes | `AIGEN_…09cb03` Meera walks from her house to the market at 4 km/hr and takes an auto…<br>`G5A_SPEED_010` Four friends each cycled for exactly 1 hour. Ravi covered 14 km, Sana…<br>`G5B_SPEED_071` A train 120 m long is running at 72 km/hr. How long will it take to p… | The journey board leg by leg. |
 
-### Angles & Lines (`gr5_angles`): 52 not served
+### Angles & Lines (`gr5_angles`): 50 not served
 
 | Group | Count | Figure | Regular | Family | Examples | Why |
 |---|---:|---|---|---|---|---|
 | No working: the lesson has no line of maths | 1 | 0 / 1 | no | never: words only | `IPMTB_grade5_ch18_q036` An angle whose measure is between 90 degrees and 180 degrees is called | Nothing to animate: the lesson explains in words only. |
 | Key is "None of these", "All of these" or "data inadequate" | 1 | 0 / 0 | partly | — | `IPMTB_grade5_ch18_q010` Which of the following pairs of angles is supplementary? | A board must end on the keyed answer; it could only animate the working and hand back to the lesson to say "none of these". |
-| Turning to face a direction (compass) | 19 | 0 / 14 | no | — | `EXT_G5_FP_2017_005` A clock is showing 11:00 a.m. now. When the hour hand has turned thro…<br>`G5A_ANGLES_011` Two straight roads run exactly east to west and are parallel, one to…<br>`G5C_ANGLES_030` The minute hand of a kitchen clock moves for 35 minutes. Through how… | Owner decision: compass questions keep the ordinary lesson. |
+| Turning to face a direction (compass) | 17 | 0 / 12 | no | — | `EXT_G5_FP_2017_005` A clock is showing 11:00 a.m. now. When the hour hand has turned thro…<br>`G5A_ANGLES_004` While the minute hand of a clock turns through 150°, through how many…<br>`G5C_ANGLES_028` Anjali stands in the school ground facing South. Through what angle m… | Owner decision: compass questions keep the ordinary lesson. |
 | Clock hands | 14 | 0 / 11 | no | — | `AIGEN_…3abd60` During a cricket match, Rohit notices something cool about the stadiu…<br>`G5A_ANGLES_002` At 12 o'clock the two hands of a clock lie exactly together. After ho…<br>`G5C_ANGLES_027` What is the smaller angle between the hour hand and the minute hand o… | Owner decision: clock questions keep the ordinary lesson. |
 | Complements and supplements (including with letters) | 10 | 0 / 5 | yes | Angle facts on the geometry board | `EXT_G5_FP_2018_014` The measure of an angle is (38 − x)°. What will be the measure of the…<br>`EXT_G5_FP_2021_006` An angle measures (25 − y)°. Which of the following is the complement…<br>`G5A_ANGLES_010` Two angles are complementary. Measured in whole degrees, one of them… | 90 − a or 180 − a; letter answers need the board to carry a letter. |
 | Crossing lines and straight angles (vertically opposite, linear pairs, angles round a point) | 2 | 0 / 1 | partly | Angle facts on the geometry board | `G5C_ANGLES_040` Two parallel lines are crossed by a third straight line. Of the two a…<br>`G5C_ANGLES_042` Three angles lie side by side along a straight line. They are in the… | Fixed facts, but the stories add halving and ratio steps in their own order. |
@@ -436,7 +436,7 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 
 | # | Family | Kind | Regular | Partly | Likely | Stretch | Owner-held | Topics and groups | Draws | Reuses |
 |---:|---|---|---:|---:|---:|---:|---:|---|---|---|
-| 1 | Expressions board, more shapes | extend | 25 | 41 | 42 | 0 | 0 | integers: other 6, number-line 5; bodmas: fraction-of 4, other 4, compare-options 5, nested 2, insert 1; squares: square-expression 6; algebra: story 7, simplify 7, evaluate 2, substitute-compare 4, number-machine 1; equations: verify 1; fractions: expression 7; area: algebra 4 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
+| 1 | Expressions board, more shapes | extend | 25 | 39 | 41 | 0 | 0 | integers: other 6, number-line 5; bodmas: fraction-of 4, other 4, compare-options 5, nested 2, insert 1; squares: square-expression 6; algebra: story 7, simplify 5, evaluate 2, substitute-compare 4, number-machine 1; equations: verify 1; fractions: expression 7; area: algebra 4 | The equals ladder with powers (5², 2³), fraction-of terms, negative middle results, letters replaced by their values, and several option expressions worked out side by side. | expr board (equals ladder) |
 | 2 | Money ledger | new board | 22 | 29 | 33 | 15 | 0 | operations1: pair-sums 2, ages 4; operations2: story 8; integers: ledger 6; decimals: story 9; profitloss: stall-ledger 3, story 9, simple 7; mixed: average 3 | Two columns, money out and money in, filled line by line from the story, then totalled and compared (profit, loss, short by); signed amounts as gains and losses for integers. | bar board (two compared bars); place column sums for the totals |
 | 3 | Place board, digits | extend | 34 | 4 | 31 | 0 | 0 | placevalue: place-value 8, digit-sum 1, form-number 4; operations1: missing-digits 1; operations2: missing-digits 6, one-step 4, other 2; algebra: digits 1; decimals: concept 11 | Digits dropped into the place chart to make the greatest or smallest number, digit sums added under the chart, two digits swapped to show the change in place value, and missing digits found column by column. | place board (chart, column sums) |
 | 4 | Journey board, more shapes | extend | 19 | 15 | 24 | 0 | 0 | speed: two-travellers 13, average-speed 1, stream 2, legs 18 | Two travellers on one road (meeting, racing, who arrives first), a journey in legs with average speed as total distance over total time, and streams. | journey board (road and clock) |
@@ -460,31 +460,31 @@ Ranked by questions in regular or partly regular groups. "Likely" assumes 85% of
 
 | Topic | Questions | Served now | + regular | + partly | Upper bound | % | Likely | % | Owner-held |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Numbers & Place Value | 246 | 209 | 13 | 6 | 228 | 93% | 223 | 91% | 0 |
+| Numbers & Place Value | 193 | 156 | 13 | 6 | 175 | 91% | 170 | 88% | 0 |
 | Addition & Subtraction | 94 | 82 | 6 | 1 | 89 | 95% | 88 | 94% | 0 |
 | Multiplication & Division | 117 | 90 | 10 | 16 | 116 | 99% | 107 | 91% | 0 |
 | Divisibility, Factors & Primes | 59 | 45 | 5 | 3 | 53 | 90% | 51 | 86% | 0 |
 | Integers | 81 | 64 | 6 | 11 | 81 | 100% | 75 | 93% | 0 |
-| BODMAS & Order of Operations | 226 | 209 | 11 | 5 | 225 | 100% | 221 | 98% | 0 |
-| Square Numbers & Roots | 170 | 136 | 17 | 11 | 164 | 96% | 156 | 92% | 0 |
-| HCF & LCM | 263 | 249 | 11 | 2 | 262 | 100% | 259 | 98% | 0 |
-| Algebraic Expressions | 105 | 74 | 7 | 15 | 96 | 91% | 87 | 83% | 0 |
-| Equations | 307 | 284 | 1 | 19 | 304 | 99% | 294 | 96% | 0 |
-| Fractions | 296 | 260 | 12 | 23 | 295 | 100% | 282 | 95% | 0 |
+| BODMAS & Order of Operations | 225 | 208 | 11 | 5 | 224 | 100% | 220 | 98% | 0 |
+| Square Numbers & Roots | 154 | 120 | 17 | 11 | 148 | 96% | 140 | 91% | 0 |
+| HCF & LCM | 172 | 158 | 11 | 2 | 171 | 99% | 168 | 98% | 0 |
+| Algebraic Expressions | 103 | 74 | 7 | 13 | 94 | 91% | 86 | 83% | 0 |
+| Equations | 304 | 282 | 1 | 19 | 302 | 99% | 292 | 96% | 0 |
+| Fractions | 204 | 168 | 12 | 23 | 203 | 100% | 190 | 93% | 0 |
 | Decimal Fractions | 119 | 91 | 11 | 9 | 111 | 93% | 105 | 88% | 0 |
-| Sequences & Series | 114 | 91 | 12 | 5 | 108 | 95% | 104 | 91% | 0 |
-| Ratio, Proportion & Variation | 107 | 93 | 8 | 5 | 106 | 99% | 102 | 95% | 0 |
-| Percentage & Money | 266 | 248 | 11 | 2 | 261 | 98% | 258 | 97% | 0 |
+| Sequences & Series | 101 | 78 | 12 | 5 | 95 | 94% | 91 | 90% | 0 |
+| Ratio, Proportion & Variation | 104 | 90 | 8 | 5 | 103 | 99% | 99 | 95% | 0 |
+| Percentage & Money | 220 | 202 | 11 | 2 | 215 | 98% | 212 | 96% | 0 |
 | Profit & Loss | 175 | 142 | 18 | 13 | 173 | 99% | 164 | 94% | 0 |
 | Simple Interest | 168 | 155 | 5 | 7 | 167 | 99% | 163 | 97% | 0 |
-| Time, Distance & Speed | 173 | 136 | 19 | 15 | 170 | 98% | 160 | 92% | 0 |
-| Angles & Lines | 206 | 154 | 10 | 4 | 168 | 82% | 165 | 80% | 33 |
+| Time, Distance & Speed | 171 | 134 | 19 | 15 | 168 | 98% | 158 | 92% | 0 |
+| Angles & Lines | 133 | 83 | 10 | 4 | 97 | 73% | 94 | 71% | 31 |
 | Triangles | 88 | 63 | 19 | 6 | 88 | 100% | 82 | 93% | 0 |
-| Area & Perimeter | 262 | 217 | 25 | 18 | 260 | 99% | 247 | 94% | 0 |
-| Counting & Number Formation | 89 | 89 | 0 | 0 | 89 | 100% | 89 | 100% | 0 |
-| Measurement | 79 | 65 | 0 | 8 | 73 | 92% | 69 | 87% | 0 |
+| Area & Perimeter | 216 | 171 | 25 | 18 | 214 | 99% | 201 | 93% | 0 |
+| Counting & Number Formation | 86 | 86 | 0 | 0 | 86 | 100% | 86 | 100% | 0 |
+| Measurement | 75 | 61 | 0 | 8 | 69 | 92% | 65 | 87% | 0 |
 | Mixed Problem Solving | 65 | 48 | 2 | 3 | 53 | 82% | 51 | 78% | 0 |
-| **All Grade 5** | **3875** | **3294** | **239** | **207** | **3740** | **97%** | **3602** | **93%** | **33** |
+| **All Grade 5** | **3427** | **2851** | **239** | **205** | **3295** | **96%** | **3158** | **92%** | **31** |
 
 Topics under 70% even on the likely count: none.
 
@@ -500,9 +500,9 @@ Held by an owner decision for now (each would fit a family; revisiting the decis
 
 | Decision | Questions |
 |---|---:|
-| compass turns keep the ordinary lesson (geometry decision) | 19 |
+| compass turns keep the ordinary lesson (geometry decision) | 17 |
 | clock hands keep the ordinary lesson (geometry decision) | 14 |
-| **Total** | **33** |
+| **Total** | **31** |
 
 Groups with no family proposed (reasoning, words, one-off puzzles; they keep the ordinary lesson):
 
@@ -517,12 +517,12 @@ Groups with no family proposed (reasoning, words, one-off puzzles; they keep the
 | Long sums in a story, patterns and carry questions | 3 |
 | Which statement is true | 3 |
 | Other | 3 |
-| Form the equation from words (answer is an equation) | 3 |
 | Answer is a name or a statement (what kind of angle, which statement is true) | 3 |
 | Prime number questions | 2 |
+| Form the equation from words (answer is an equation) | 2 |
 | Units digit of a product or sum | 2 |
 | Special patterns: squares, primes, Roman numerals, fractions, repeating cycles, digit patterns | 1 |
-| **Total** | **78** |
+| **Total** | **77** |
 
 
 <!-- census:end -->

@@ -3103,48 +3103,6 @@
    "Let's verify: After 10 years, Kavita equals 25, and Sunita equals 30. Sum equals 25 plus 30, which is 55. Perfect!"
   ]
  },
- "IPMTB_grade5_ch08_q002": {
-  "q": "The number when divided by 7 gives 25. What will be the equation?",
-  "options": [
-   "x over 7 equals 25",
-   "7 x equals 25",
-   "x over 25 equals 7",
-   "25 x equals 7"
-  ],
-  "hints": [
-   "Think about how to translate words into math: a number divided by 7 gives 25, what operation and what equals what?",
-   "Call the unknown number x. Think about which sign shows divided by 7, and what goes on the other side of the equals sign.",
-   "Here's a similar example: A number divided by 3 gives 10. We'd call the number x, and write x divided by 3 equals 10, which is the same as x over 3 equals 10. And we can check: x equals 30, because 30 divided by 3 equals 10."
-  ],
-  "steps": [
-   "Let the unknown number be x.",
-   "The problem says the number when divided by 7, this translates to x divided by 7, or in fraction form: x over 7.",
-   "Gives 25 means the result equals 25. So we set up the equation: x over 7 equals 25.",
-   "This matches option A: x over 7 equals 25.",
-   "Quick check: If we solve this, x equals 25 times 7, which is 175. And 175 divided by 7 equals 25. It works!"
-  ]
- },
- "IPMTB_grade5_ch08_q007": {
-  "q": "Solve the equation x minus 5 equals 1.",
-  "options": [
-   "5",
-   "1 over 5",
-   "6",
-   "4"
-  ],
-  "hints": [
-   "This is a simple one-step equation! Think about what operation will undo the subtraction to get x all by itself.",
-   "To isolate x, add 5 to both sides of the equation: x minus 5 plus 5 equals 1 plus 5.",
-   "Here's a similar problem: Solve y minus 3 equals 7. Add 3 to both sides: y minus 3 plus 3 equals 7 plus 3, so y equals 10. Now try the same idea with your equation!"
-  ],
-  "steps": [
-   "We start with the equation: x minus 5 equals 1.",
-   "To get x alone, we need to undo the minus 5. The opposite of subtracting 5 is adding 5. So let's add 5 to both sides, what we do to one side, we must do to the other, it's like being fair! x minus 5 plus 5 equals 1 plus 5.",
-   "On the left side, minus 5 plus 5 cancels out, leaving just x: x equals 1 plus 5.",
-   "On the right side, 1 plus 5 equals 6: x equals 6.",
-   "Let's check! Plug x equals 6 back into the original equation: 6 minus 5 equals 1. It works!"
-  ]
- },
  "IPMTB_grade5_ch08_q013": {
   "q": "5 x plus 7 equals 3 x plus 17, then x equals what?",
   "options": [
@@ -3386,25 +3344,6 @@
    "Only one pair gives 2. So x equals 2, y equals 1."
   ]
  },
- "IPMTB_grade5_ch09_q010": {
-  "q": "What will be the answer when 4 is multiplied by, open bracket, x plus y, close bracket?",
-  "options": [
-   "4 x plus 4 y",
-   "4 x plus y",
-   "x plus 4 y",
-   "x plus y, all over 4"
-  ],
-  "hints": [
-   "This is about the distributive property. When you multiply a number by a group of terms inside brackets, you multiply every term inside by that number.",
-   "Start by writing it out: 4 times, open bracket, x plus y, close bracket. Now multiply 4 by the first term, x, then multiply 4 by the second term, y, and add the results together.",
-   "Here's a similar problem: What is 3 times, open bracket, A plus b, close bracket? Using the distributive property: 3 times A plus 3 times b equals 3 A plus 3 b. It's like distributing 3 samosas to each of your 2 friends, everyone gets their fair share!"
-  ],
-  "steps": [
-   "We need 4 times the whole bracket. 4 times, open bracket, x plus y, close bracket.",
-   "The 4 multiplies both things inside the bracket: the x and the y. 4 times x, plus 4 times y.",
-   "So the answer is 4 x plus 4 y."
-  ]
- },
  "IPMTB_grade5_ch09_q011": {
   "q": "If A equals 2, b equals 4, and c equals 1, then which of the following expression has the value zero?",
   "options": [
@@ -3447,26 +3386,6 @@
    "To find c, divide both sides by 5. Think of it like sharing 15 samosas equally among 5 friends, each gets 3! c equals 15 over 5, which is 3.",
    "Now we know A equals 15, and c equals 3. The question asks for A plus c. A plus c equals 15 plus 3, which is 18.",
    "So the answer is 18!"
-  ]
- },
- "IPMTB_grade5_ch09_q014": {
-  "q": "In the formula D equals S times T. If D equals 70, and T equals 10, find the value of S.",
-  "options": [
-   "700",
-   "80",
-   "7",
-   "60"
-  ],
-  "hints": [
-   "This is a formula-rearranging problem! You know the formula D equals S times T, and you're given D and T. Think about what operation undoes multiplication.",
-   "Start by plugging in the values you know: 70 equals S times 10. Now, to find S all by itself, divide both sides by 10.",
-   "Here's a similar problem: If D equals S times T, and D equals 24, and T equals 6, then 24 equals S times 6. Dividing both sides by 6 gives S equals 24 divided by 6, which is 4. Try the same approach with your numbers!"
-  ],
-  "steps": [
-   "Write down the formula and plug in the values you know. D equals S times T, so 70 equals S times 10.",
-   "To isolate S, get S alone, divide both sides of the equation by 10. S equals 70 over 10.",
-   "Now do the division: 70 divided by 10 equals 7.",
-   "Let's verify: S times T equals 7 times 10, which is 70, and that is D. It checks out!"
   ]
  },
  "IPMTB_grade5_ch09_q015": {
@@ -3645,25 +3564,6 @@
    "Option B gives exactly 12! Let's verify the other options just to be sure. Option C: 4 x minus 3 y plus z equals 4 times 5, minus 3 times 3, plus minus 2, which is 20 minus 9 minus 2, which is 9.",
    "Option C gives 9, not 12. Now Option D: x plus y plus z equals 5 plus 3 plus minus 2, which is 6.",
    "Option D gives 6, not 12. So the only expression that equals 12 is Option B: 5 x minus 3 y plus 2 z."
-  ]
- },
- "IPMTB_grade5_ch09_q028": {
-  "q": "What will be the answer when 3 is multiplied by, open bracket, x plus y, close bracket?",
-  "options": [
-   "3 x plus y",
-   "3 x plus 3 y",
-   "3 plus 3 y",
-   "x plus 3 y"
-  ],
-  "hints": [
-   "This is about the distributive property. When you multiply a number by a group of terms inside brackets, you multiply every term inside by that number.",
-   "Start by writing it out: 3 times, open bracket, x plus y, close bracket. Now multiply 3 by the first term inside the parentheses, x, then multiply 3 by the second term, y, and add the results together.",
-   "Here's a similar problem: What is 2 times, open bracket, A plus b, close bracket? Using the distributive property: 2 times A plus 2 times b equals 2 A plus 2 b. It's like distributing samosas equally, if you have 2 plates and each plate needs A samosas and b samosas, every plate gets both!"
-  ],
-  "steps": [
-   "We need 3 times the whole bracket. 3 times, open bracket, x plus y, close bracket.",
-   "The 3 multiplies both things inside the bracket: the x and the y. 3 times x, plus 3 times y.",
-   "So the answer is 3 x plus 3 y."
   ]
  },
  "IPMTB_grade5_ch09_q029": {

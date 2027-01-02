@@ -6,16 +6,16 @@
     "rows_default": 1490,
     "no_useful_note": 800,
     "no_useful_note__default": 800,
-    "no_steps": 772,
-    "no_steps__default": 772,
     "letter_only_step": 272,
     "letter_only_step__default": 272,
+    "no_real_hint": 764,
+    "no_real_hint__default": 764,
+    "no_steps": 772,
+    "no_steps__default": 772,
     "filler_hint": 772,
     "filler_hint__default": 772,
     "steps_lt2": 772,
     "steps_lt2__default": 772,
-    "no_real_hint": 764,
-    "no_real_hint__default": 764,
     "telegraphic": 69,
     "telegraphic__default": 69,
     "duplicate_options": 4,
@@ -26,43 +26,44 @@
     "rows_default": 1606,
     "no_useful_note": 772,
     "no_useful_note__default": 772,
-    "no_steps": 667,
-    "no_steps__default": 667,
     "letter_only_step": 244,
     "letter_only_step__default": 244,
+    "no_real_hint": 667,
+    "no_real_hint__default": 667,
+    "no_steps": 667,
+    "no_steps__default": 667,
     "filler_hint": 681,
     "filler_hint__default": 681,
     "steps_lt2": 667,
     "steps_lt2__default": 667,
-    "no_real_hint": 667,
-    "no_real_hint__default": 667,
     "telegraphic": 104,
     "telegraphic__default": 104,
     "duplicate_options": 1,
     "duplicate_options__default": 1,
+    "names_other_letter": 25,
+    "names_other_letter__default": 25,
     "correct_note_contradicts": 25,
     "correct_note_contradicts__default": 25,
     "wrong_note_praises": 25,
     "wrong_note_praises__default": 25,
-    "names_other_letter": 25,
-    "names_other_letter__default": 25,
     "last_step_no_answer": 14,
     "last_step_no_answer__default": 14
    },
    "4": {
-    "rows": 2997,
-    "rows_default": 2997,
+    "rows": 3166,
+    "rows_default": 3143,
     "telegraphic": 34,
     "telegraphic__default": 34,
+    "rows_gated": 23,
     "no_useful_note": 1,
     "no_useful_note__default": 1,
     "last_step_no_answer": 1,
     "last_step_no_answer__default": 1
    },
    "5": {
-    "rows": 3875,
-    "rows_gated": 960,
-    "rows_default": 2915,
+    "rows": 3427,
+    "rows_gated": 937,
+    "rows_default": 2490,
     "last_step_no_answer": 15,
     "last_step_no_answer__default": 5,
     "last_step_no_answer__gated": 10,
@@ -92,32 +93,32 @@
     "telegraphic__default": 101,
     "duplicate_options": 1,
     "duplicate_options__default": 1,
-    "last_step_no_answer": 4,
-    "last_step_no_answer__default": 4,
     "correct_note_contradicts": 4,
     "correct_note_contradicts__default": 4,
+    "last_step_no_answer": 4,
+    "last_step_no_answer__default": 4,
     "steps_lt2": 482,
     "steps_lt2__default": 482,
-    "no_steps": 478,
-    "no_steps__default": 478,
     "no_real_hint": 478,
-    "no_real_hint__default": 478
+    "no_real_hint__default": 478,
+    "no_steps": 478,
+    "no_steps__default": 478
    },
    "7": {
     "rows": 2272,
     "rows_default": 2272,
-    "steps_lt2": 678,
-    "steps_lt2__default": 678,
-    "last_step_no_answer": 137,
-    "last_step_no_answer__default": 137,
     "no_useful_note": 749,
     "no_useful_note__default": 749,
+    "last_step_no_answer": 137,
+    "last_step_no_answer__default": 137,
+    "steps_lt2": 678,
+    "steps_lt2__default": 678,
     "filler_hint": 612,
     "filler_hint__default": 612,
-    "no_steps": 471,
-    "no_steps__default": 471,
     "no_real_hint": 471,
-    "no_real_hint__default": 471
+    "no_real_hint__default": 471,
+    "no_steps": 471,
+    "no_steps__default": 471
    },
    "8": {
     "rows": 1094,
@@ -128,12 +129,12 @@
     "no_useful_note__default": 478,
     "last_step_no_answer": 2,
     "last_step_no_answer__default": 2,
+    "no_real_hint": 459,
+    "no_real_hint__default": 459,
     "no_steps": 459,
     "no_steps__default": 459,
     "steps_lt2": 459,
     "steps_lt2__default": 459,
-    "no_real_hint": 459,
-    "no_real_hint__default": 459,
     "letter_only_step": 1,
     "letter_only_step__default": 1
    },
@@ -148,12 +149,12 @@
     "forbidden_word__default": 1,
     "letter_only_step": 5,
     "letter_only_step__default": 5,
+    "no_real_hint": 461,
+    "no_real_hint__default": 461,
     "no_steps": 461,
     "no_steps__default": 461,
     "steps_lt2": 461,
-    "steps_lt2__default": 461,
-    "no_real_hint": 461,
-    "no_real_hint__default": 461
+    "steps_lt2__default": 461
    }
   },
   "bank_sources": {
@@ -166,14 +167,15 @@
     "pyq": 244
    },
    "4": {
-    "other": 2623,
-    "pyq": 374
+    "other": 2769,
+    "pyq": 374,
+    "gated:ipm_textbook": 23
    },
    "5": {
     "gated:ai_generated": 658,
     "pyq": 347,
-    "other": 2568,
-    "gated:ipm_textbook": 302
+    "other": 2143,
+    "gated:ipm_textbook": 279
    },
    "6": {
     "other": 3113,
@@ -193,102 +195,105 @@
   },
   "drills_all_unique": {
    "questions": 2100,
-   "no_steps": 178,
    "letter_only_step": 327,
+   "no_real_hint": 175,
+   "no_steps": 178,
    "filler_hint": 432,
    "no_useful_note": 587,
-   "steps_lt2": 272,
    "telegraphic": 86,
-   "no_real_hint": 175,
+   "steps_lt2": 272,
    "last_step_no_answer": 73,
    "forbidden_word": 2,
    "figure_missing": 6,
    "correct_note_contradicts": 3,
-   "wrong_note_praises": 2,
-   "names_other_letter": 2
+   "names_other_letter": 2,
+   "wrong_note_praises": 2
   },
   "drills_served": {
    "2": {
     "questions": 123,
-    "no_steps": 42,
     "letter_only_step": 45,
+    "no_real_hint": 39,
+    "no_steps": 42,
     "filler_hint": 45,
     "no_useful_note": 50,
-    "steps_lt2": 42,
     "telegraphic": 7,
-    "no_real_hint": 39,
+    "steps_lt2": 42,
     "one_above": 45,
     "last_step_no_answer": 3,
+    "names_other_letter": 1,
     "correct_note_contradicts": 1,
-    "wrong_note_praises": 1,
-    "names_other_letter": 1
+    "wrong_note_praises": 1
    },
    "3": {
     "questions": 277,
     "one_below": 119,
-    "no_steps": 91,
     "letter_only_step": 95,
+    "no_real_hint": 88,
+    "no_steps": 91,
     "filler_hint": 102,
     "no_useful_note": 125,
-    "steps_lt2": 91,
     "telegraphic": 17,
-    "no_real_hint": 88,
+    "steps_lt2": 91,
     "last_step_no_answer": 4,
     "one_above": 55,
     "figure_missing": 2,
+    "names_other_letter": 2,
     "correct_note_contradicts": 2,
-    "wrong_note_praises": 2,
-    "names_other_letter": 2
+    "wrong_note_praises": 2
    },
    "4": {
     "questions": 347,
     "telegraphic": 14,
     "two_or_more_below": 65,
-    "no_steps": 64,
     "letter_only_step": 66,
+    "no_real_hint": 63,
+    "no_steps": 64,
     "filler_hint": 77,
     "no_useful_note": 95,
     "steps_lt2": 64,
-    "no_real_hint": 63,
     "one_above": 127,
     "one_below": 80,
+    "bank_grade_differs": 7,
     "forbidden_word": 2,
     "last_step_no_answer": 2,
     "figure_missing": 2,
+    "names_other_letter": 2,
     "correct_note_contradicts": 2,
-    "wrong_note_praises": 2,
-    "names_other_letter": 2
+    "wrong_note_praises": 2
    },
    "5": {
     "questions": 675,
     "one_below": 56,
     "telegraphic": 28,
     "two_or_more_below": 97,
-    "no_steps": 55,
     "letter_only_step": 114,
+    "no_real_hint": 55,
+    "no_steps": 55,
     "filler_hint": 125,
     "no_useful_note": 166,
     "steps_lt2": 55,
-    "no_real_hint": 55,
+    "bank_grade_differs": 10,
     "one_above": 386,
     "forbidden_word": 2,
     "figure_missing": 2,
     "last_step_no_answer": 1,
+    "names_other_letter": 1,
     "correct_note_contradicts": 1,
-    "wrong_note_praises": 1,
-    "names_other_letter": 1
+    "wrong_note_praises": 1
    },
    "6": {
     "questions": 851,
     "one_below": 95,
+    "bank_grade_differs": 7,
+    "no_useful_note": 243,
     "letter_only_step": 102,
     "filler_hint": 141,
-    "no_useful_note": 243,
     "two_or_more_below": 81,
-    "no_steps": 10,
-    "steps_lt2": 50,
-    "telegraphic": 32,
     "no_real_hint": 10,
+    "no_steps": 10,
+    "telegraphic": 32,
+    "steps_lt2": 50,
     "forbidden_word": 1,
     "one_above": 264,
     "last_step_no_answer": 27,
@@ -297,46 +302,47 @@
    "7": {
     "questions": 737,
     "steps_lt2": 65,
+    "no_useful_note": 230,
     "last_step_no_answer": 41,
     "filler_hint": 145,
-    "no_useful_note": 230,
     "two_or_more_below": 129,
     "one_above": 89,
     "one_below": 237,
     "letter_only_step": 94,
     "telegraphic": 39,
     "correct_note_contradicts": 1,
-    "no_steps": 7,
-    "no_real_hint": 7
+    "bank_grade_differs": 4,
+    "no_real_hint": 7,
+    "no_steps": 7
    },
    "8": {
     "questions": 504,
     "one_above": 41,
     "one_below": 194,
-    "steps_lt2": 57,
     "no_useful_note": 171,
+    "steps_lt2": 57,
     "two_or_more_below": 185,
     "filler_hint": 125,
     "last_step_no_answer": 32,
     "letter_only_step": 73,
     "telegraphic": 33,
     "figure_missing": 1,
-    "no_steps": 11,
-    "no_real_hint": 11
+    "no_real_hint": 11,
+    "no_steps": 11
    },
    "9": {
     "questions": 225,
     "one_below": 47,
     "two_or_more_below": 144,
-    "steps_lt2": 30,
     "no_useful_note": 80,
+    "steps_lt2": 30,
     "filler_hint": 67,
     "last_step_no_answer": 14,
     "letter_only_step": 47,
     "telegraphic": 25,
     "figure_missing": 1,
-    "no_steps": 9,
-    "no_real_hint": 9
+    "no_real_hint": 9,
+    "no_steps": 9
    }
   },
   "daily": {
@@ -347,24 +353,24 @@
    },
    "4": {
     "ids": 2928,
-    "unique": 2125,
+    "unique": 2157,
     "no_useful_note": 1,
     "last_step_no_answer": 1
    },
    "5": {
     "ids": 2928,
-    "unique": 1616,
-    "last_step_no_answer": 4,
+    "unique": 1542,
     "telegraphic": 1,
+    "last_step_no_answer": 4,
     "forbidden_word": 2
    },
    "stored_2": {
     "questions": 1485,
-    "no_steps": 497,
     "letter_only_step": 511,
+    "no_real_hint": 489,
+    "no_steps": 497,
     "filler_hint": 511,
     "steps_lt2": 497,
-    "no_real_hint": 489,
     "figure_missing": 10,
     "telegraphic": 78,
     "names_other_letter": 25,
@@ -377,22 +383,22 @@
     "filler_hint": 218,
     "telegraphic": 56,
     "figure_missing": 5,
-    "steps_lt2": 1,
-    "last_step_no_answer": 1
+    "last_step_no_answer": 1,
+    "steps_lt2": 1
    },
    "stored_7": {
     "questions": 1825,
     "steps_lt2": 143,
     "filler_hint": 130,
     "last_step_no_answer": 90,
-    "letter_only_step": 34,
     "telegraphic": 7,
+    "letter_only_step": 34,
     "figure_missing": 2
    },
    "stored_8": {
     "questions": 1555,
-    "steps_lt2": 44,
     "filler_hint": 63,
+    "steps_lt2": 44,
     "forbidden_word": 1,
     "figure_missing": 9,
     "letter_only_step": 17,
@@ -401,8 +407,8 @@
    },
    "stored_9": {
     "questions": 985,
-    "steps_lt2": 16,
     "filler_hint": 32,
+    "steps_lt2": 16,
     "forbidden_word": 1,
     "last_step_no_answer": 8,
     "figure_missing": 5,
@@ -428,12 +434,12 @@
     "generated_no_steps_no_note": 437
    },
    "4": {
-    "generated": 2623,
+    "generated": 2769,
     "pyq": 374
    },
    "5": {
     "pyq": 347,
-    "generated": 2568
+    "generated": 2143
    },
    "6": {
     "generated": 3113,
@@ -474,15 +480,15 @@
    },
    "5": {
     "examples": 87,
-    "practice_link_missing": 60,
-    "practice_link_other_grade": 154,
+    "practice_link_missing": 65,
+    "practice_link_other_grade": 158,
     "telegraphic": 1,
     "figure_missing": 1
    },
    "6": {
     "examples": 65,
-    "practice_link_other_grade": 86,
-    "practice_link_missing": 20,
+    "practice_link_other_grade": 85,
+    "practice_link_missing": 21,
     "telegraphic": 30
    },
    "7": {
@@ -806,8 +812,8 @@
     "flashcards": 166,
     "lessons": 15,
     "concept_trainers": 1,
-    "teach_scripts": 2997,
-    "bank_rows": 2997
+    "teach_scripts": 3166,
+    "bank_rows": 3166
    },
    "5": {
     "stories": 23,
@@ -818,8 +824,8 @@
     "flashcards": 143,
     "lessons": 21,
     "concept_trainers": 2,
-    "teach_scripts": 3875,
-    "bank_rows": 3875
+    "teach_scripts": 3427,
+    "bank_rows": 3427
    },
    "6": {
     "stories": 25,
@@ -928,9 +934,9 @@
   },
   "living_g5": {
    "gr5_placevalue": {
-    "real": 138,
+    "real": 85,
     "ai": 31,
-    "textbook": 40
+    "textbook": 39
    },
    "gr5_operations1": {
     "real": 28,
@@ -953,17 +959,17 @@
     "textbook": 0
    },
    "gr5_bodmas": {
-    "real": 163,
+    "real": 162,
     "ai": 36,
     "textbook": 10
    },
    "gr5_squares": {
-    "real": 86,
+    "real": 70,
     "ai": 27,
-    "textbook": 23
+    "textbook": 22
    },
    "gr5_hcflcm": {
-    "real": 224,
+    "real": 123,
     "ai": 25,
     "textbook": 0
    },
@@ -975,10 +981,10 @@
    "gr5_equations": {
     "real": 199,
     "ai": 73,
-    "textbook": 12
+    "textbook": 10
    },
    "gr5_fractions": {
-    "real": 260,
+    "real": 157,
     "ai": 0,
     "textbook": 0
    },
@@ -988,39 +994,39 @@
     "textbook": 1
    },
    "gr5_sequences": {
-    "real": 41,
+    "real": 36,
     "ai": 15,
-    "textbook": 35
+    "textbook": 26
    },
    "gr5_variation": {
-    "real": 65,
+    "real": 62,
     "ai": 28,
     "textbook": 0
    },
    "gr5_percentage": {
-    "real": 227,
+    "real": 181,
     "ai": 21,
     "textbook": 0
    },
    "gr5_profitloss": {
-    "real": 54,
+    "real": 102,
     "ai": 40,
     "textbook": 0
    },
    "gr5_interest": {
-    "real": 94,
-    "ai": 37,
+    "real": 116,
+    "ai": 39,
     "textbook": 0
    },
    "gr5_speed": {
-    "real": 59,
+    "real": 104,
     "ai": 30,
     "textbook": 0
    },
    "gr5_angles": {
-    "real": 119,
+    "real": 49,
     "ai": 20,
-    "textbook": 15
+    "textbook": 14
    },
    "gr5_triangles": {
     "real": 41,
@@ -1028,17 +1034,17 @@
     "textbook": 0
    },
    "gr5_area": {
-    "real": 156,
+    "real": 114,
     "ai": 28,
-    "textbook": 33
+    "textbook": 29
    },
    "gr5_counting": {
-    "real": 85,
+    "real": 82,
     "ai": 0,
     "textbook": 4
    },
    "gr5_measurement": {
-    "real": 65,
+    "real": 61,
     "ai": 0,
     "textbook": 0
    },
@@ -1050,9 +1056,9 @@
   },
   "living_g4": {
    "gr4_numbers": {
-    "real": 102,
+    "real": 138,
     "ai": 0,
-    "textbook": 0
+    "textbook": 1
    },
    "gr4_factors": {
     "real": 157,
@@ -1060,12 +1066,12 @@
     "textbook": 0
    },
    "gr4_fractions": {
-    "real": 130,
+    "real": 132,
     "ai": 0,
     "textbook": 0
    },
    "gr4_operations": {
-    "real": 174,
+    "real": 207,
     "ai": 0,
     "textbook": 0
    },
@@ -1075,7 +1081,7 @@
     "textbook": 0
    },
    "gr4_units": {
-    "real": 49,
+    "real": 53,
     "ai": 0,
     "textbook": 0
    },
@@ -1087,7 +1093,7 @@
    "gr4_equations": {
     "real": 136,
     "ai": 0,
-    "textbook": 0
+    "textbook": 2
    },
    "gr4_puzzles": {
     "real": 70,
@@ -1095,9 +1101,9 @@
     "textbook": 0
    },
    "gr4_sequences": {
-    "real": 97,
+    "real": 98,
     "ai": 0,
-    "textbook": 0
+    "textbook": 9
    },
    "gr4_time": {
     "real": 89,
@@ -1105,19 +1111,19 @@
     "textbook": 0
    },
    "gr4_angles": {
-    "real": 100,
+    "real": 112,
     "ai": 0,
-    "textbook": 0
+    "textbook": 1
    },
    "gr4_triangles": {
-    "real": 92,
+    "real": 96,
     "ai": 0,
-    "textbook": 0
+    "textbook": 1
    },
    "gr4_quads": {
-    "real": 87,
+    "real": 115,
     "ai": 0,
-    "textbook": 0
+    "textbook": 3
    },
    "gr4_circle": {
     "real": 57,
@@ -1130,12 +1136,12 @@
     "textbook": 0
    },
    "gr4_squares": {
-    "real": 58,
+    "real": 71,
     "ai": 0,
-    "textbook": 0
+    "textbook": 1
    },
    "gr4_ratio": {
-    "real": 53,
+    "real": 56,
     "ai": 0,
     "textbook": 0
    },
@@ -1145,7 +1151,7 @@
     "textbook": 0
    },
    "gr4_counting": {
-    "real": 41,
+    "real": 44,
     "ai": 0,
     "textbook": 0
    }
@@ -1153,9 +1159,9 @@
   "nodes": {
    "gr4_numbers": {
     "grade": 4,
-    "all": 167,
-    "default": 167,
-    "default_easy": 42,
+    "all": 204,
+    "default": 203,
+    "default_easy": 78,
     "default_medium": 81,
     "default_hard": 44
    },
@@ -1169,17 +1175,17 @@
    },
    "gr4_fractions": {
     "grade": 4,
-    "all": 186,
-    "default": 186,
-    "default_easy": 49,
+    "all": 188,
+    "default": 188,
+    "default_easy": 51,
     "default_medium": 96,
     "default_hard": 41
    },
    "gr4_operations": {
     "grade": 4,
-    "all": 261,
-    "default": 261,
-    "default_easy": 79,
+    "all": 301,
+    "default": 301,
+    "default_easy": 119,
     "default_medium": 129,
     "default_hard": 53
    },
@@ -1193,15 +1199,15 @@
    },
    "gr4_units": {
     "grade": 4,
-    "all": 144,
-    "default": 144,
-    "default_easy": 18,
+    "all": 148,
+    "default": 148,
+    "default_easy": 22,
     "default_medium": 89,
     "default_hard": 37
    },
    "gr4_algebra": {
     "grade": 4,
-    "all": 169,
+    "all": 171,
     "default": 169,
     "default_easy": 68,
     "default_medium": 71,
@@ -1209,7 +1215,7 @@
    },
    "gr4_equations": {
     "grade": 4,
-    "all": 174,
+    "all": 177,
     "default": 174,
     "default_easy": 18,
     "default_medium": 118,
@@ -1225,9 +1231,9 @@
    },
    "gr4_sequences": {
     "grade": 4,
-    "all": 129,
-    "default": 129,
-    "default_easy": 28,
+    "all": 139,
+    "default": 130,
+    "default_easy": 29,
     "default_medium": 57,
     "default_hard": 44
    },
@@ -1241,25 +1247,25 @@
    },
    "gr4_angles": {
     "grade": 4,
-    "all": 186,
-    "default": 186,
-    "default_easy": 72,
+    "all": 201,
+    "default": 198,
+    "default_easy": 84,
     "default_medium": 64,
     "default_hard": 50
    },
    "gr4_triangles": {
     "grade": 4,
-    "all": 171,
-    "default": 171,
-    "default_easy": 51,
-    "default_medium": 68,
+    "all": 176,
+    "default": 175,
+    "default_easy": 53,
+    "default_medium": 70,
     "default_hard": 52
    },
    "gr4_quads": {
     "grade": 4,
-    "all": 191,
-    "default": 191,
-    "default_easy": 75,
+    "all": 222,
+    "default": 219,
+    "default_easy": 103,
     "default_medium": 71,
     "default_hard": 45
    },
@@ -1281,17 +1287,17 @@
    },
    "gr4_squares": {
     "grade": 4,
-    "all": 107,
-    "default": 107,
-    "default_easy": 15,
+    "all": 121,
+    "default": 120,
+    "default_easy": 28,
     "default_medium": 52,
     "default_hard": 40
    },
    "gr4_ratio": {
     "grade": 4,
-    "all": 93,
-    "default": 93,
-    "default_easy": 10,
+    "all": 96,
+    "default": 96,
+    "default_easy": 13,
     "default_medium": 57,
     "default_hard": 26
    },
@@ -1305,9 +1311,9 @@
    },
    "gr4_counting": {
     "grade": 4,
-    "all": 94,
-    "default": 94,
-    "default_easy": 15,
+    "all": 97,
+    "default": 97,
+    "default_easy": 18,
     "default_medium": 36,
     "default_hard": 43
    },
@@ -1369,9 +1375,9 @@
    },
    "gr5_placevalue": {
     "grade": 5,
-    "all": 246,
-    "default": 169,
-    "default_easy": 77,
+    "all": 193,
+    "default": 117,
+    "default_easy": 25,
     "default_medium": 64,
     "default_hard": 28
    },
@@ -1409,31 +1415,31 @@
    },
    "gr5_bodmas": {
     "grade": 5,
-    "all": 226,
-    "default": 177,
-    "default_easy": 23,
+    "all": 225,
+    "default": 176,
+    "default_easy": 22,
     "default_medium": 139,
     "default_hard": 15
    },
    "gr5_squares": {
     "grade": 5,
-    "all": 170,
-    "default": 104,
-    "default_easy": 24,
+    "all": 154,
+    "default": 89,
+    "default_easy": 9,
     "default_medium": 68,
     "default_hard": 12
    },
    "gr5_hcflcm": {
     "grade": 5,
-    "all": 263,
-    "default": 236,
-    "default_easy": 156,
-    "default_medium": 71,
+    "all": 172,
+    "default": 145,
+    "default_easy": 66,
+    "default_medium": 70,
     "default_hard": 9
    },
    "gr5_algebra": {
     "grade": 5,
-    "all": 105,
+    "all": 103,
     "default": 83,
     "default_easy": 48,
     "default_medium": 27,
@@ -1441,7 +1447,7 @@
    },
    "gr5_equations": {
     "grade": 5,
-    "all": 307,
+    "all": 304,
     "default": 212,
     "default_easy": 177,
     "default_medium": 17,
@@ -1449,10 +1455,10 @@
    },
    "gr5_fractions": {
     "grade": 5,
-    "all": 296,
-    "default": 293,
-    "default_easy": 160,
-    "default_medium": 112,
+    "all": 204,
+    "default": 201,
+    "default_easy": 69,
+    "default_medium": 111,
     "default_hard": 21
    },
    "gr5_decimals": {
@@ -1465,25 +1471,25 @@
    },
    "gr5_sequences": {
     "grade": 5,
-    "all": 114,
-    "default": 56,
-    "default_easy": 8,
+    "all": 101,
+    "default": 52,
+    "default_easy": 4,
     "default_medium": 30,
     "default_hard": 18
    },
    "gr5_variation": {
     "grade": 5,
-    "all": 107,
-    "default": 78,
-    "default_easy": 15,
+    "all": 104,
+    "default": 75,
+    "default_easy": 12,
     "default_medium": 49,
     "default_hard": 14
    },
    "gr5_percentage": {
     "grade": 5,
-    "all": 266,
-    "default": 245,
-    "default_easy": 148,
+    "all": 220,
+    "default": 199,
+    "default_easy": 102,
     "default_medium": 67,
     "default_hard": 30
    },
@@ -1505,17 +1511,17 @@
    },
    "gr5_speed": {
     "grade": 5,
-    "all": 173,
-    "default": 133,
-    "default_easy": 13,
+    "all": 171,
+    "default": 131,
+    "default_easy": 11,
     "default_medium": 71,
     "default_hard": 49
    },
    "gr5_angles": {
     "grade": 5,
-    "all": 206,
-    "default": 160,
-    "default_easy": 73,
+    "all": 133,
+    "default": 90,
+    "default_easy": 3,
     "default_medium": 42,
     "default_hard": 45
    },
@@ -1529,25 +1535,25 @@
    },
    "gr5_area": {
     "grade": 5,
-    "all": 262,
-    "default": 183,
-    "default_easy": 74,
-    "default_medium": 49,
+    "all": 216,
+    "default": 141,
+    "default_easy": 34,
+    "default_medium": 47,
     "default_hard": 60
    },
    "gr5_counting": {
     "grade": 5,
-    "all": 89,
-    "default": 85,
-    "default_easy": 6,
+    "all": 86,
+    "default": 82,
+    "default_easy": 3,
     "default_medium": 63,
     "default_hard": 16
    },
    "gr5_measurement": {
     "grade": 5,
-    "all": 79,
-    "default": 79,
-    "default_easy": 24,
+    "all": 75,
+    "default": 75,
+    "default_easy": 20,
     "default_medium": 37,
     "default_hard": 18
    },
@@ -1857,7 +1863,7 @@
    "BOOST_EXT_G2_PP_05_004_07",
    "BOOST_EXT_G2_PP_05_026_05"
   ],
-  "g2_no_steps": [
+  "g2_letter_only_step": [
    "EXT_G2_PP_01_001",
    "EXT_G2_PP_01_002",
    "EXT_G2_PP_01_007",
@@ -1869,7 +1875,19 @@
    "EXT_G2_PP_01_014",
    "EXT_G2_PP_01_015"
   ],
-  "g2_letter_only_step": [
+  "g2_no_real_hint": [
+   "EXT_G2_PP_01_001",
+   "EXT_G2_PP_01_002",
+   "EXT_G2_PP_01_007",
+   "EXT_G2_PP_01_009",
+   "EXT_G2_PP_01_010",
+   "EXT_G2_PP_01_011",
+   "EXT_G2_PP_01_012",
+   "EXT_G2_PP_01_013",
+   "EXT_G2_PP_01_014",
+   "EXT_G2_PP_01_015"
+  ],
+  "g2_no_steps": [
    "EXT_G2_PP_01_001",
    "EXT_G2_PP_01_002",
    "EXT_G2_PP_01_007",
@@ -1894,18 +1912,6 @@
    "EXT_G2_PP_01_015"
   ],
   "g2_steps_lt2": [
-   "EXT_G2_PP_01_001",
-   "EXT_G2_PP_01_002",
-   "EXT_G2_PP_01_007",
-   "EXT_G2_PP_01_009",
-   "EXT_G2_PP_01_010",
-   "EXT_G2_PP_01_011",
-   "EXT_G2_PP_01_012",
-   "EXT_G2_PP_01_013",
-   "EXT_G2_PP_01_014",
-   "EXT_G2_PP_01_015"
-  ],
-  "g2_no_real_hint": [
    "EXT_G2_PP_01_001",
    "EXT_G2_PP_01_002",
    "EXT_G2_PP_01_007",
@@ -1947,7 +1953,7 @@
    "BOOST_EXT_G3_MF_2015_004_07",
    "BOOST_EXT_G3_MF_2016_002_05"
   ],
-  "g3_no_steps": [
+  "g3_letter_only_step": [
    "EXT_G3_MF_2008_001",
    "EXT_G3_MF_2008_002",
    "EXT_G3_MF_2008_003",
@@ -1959,7 +1965,19 @@
    "EXT_G3_MF_2008_010",
    "EXT_G3_MF_2008_011"
   ],
-  "g3_letter_only_step": [
+  "g3_no_real_hint": [
+   "EXT_G3_MF_2008_001",
+   "EXT_G3_MF_2008_002",
+   "EXT_G3_MF_2008_003",
+   "EXT_G3_MF_2008_004",
+   "EXT_G3_MF_2008_005",
+   "EXT_G3_MF_2008_007",
+   "EXT_G3_MF_2008_008",
+   "EXT_G3_MF_2008_009",
+   "EXT_G3_MF_2008_010",
+   "EXT_G3_MF_2008_011"
+  ],
+  "g3_no_steps": [
    "EXT_G3_MF_2008_001",
    "EXT_G3_MF_2008_002",
    "EXT_G3_MF_2008_003",
@@ -1995,18 +2013,6 @@
    "EXT_G3_MF_2008_010",
    "EXT_G3_MF_2008_011"
   ],
-  "g3_no_real_hint": [
-   "EXT_G3_MF_2008_001",
-   "EXT_G3_MF_2008_002",
-   "EXT_G3_MF_2008_003",
-   "EXT_G3_MF_2008_004",
-   "EXT_G3_MF_2008_005",
-   "EXT_G3_MF_2008_007",
-   "EXT_G3_MF_2008_008",
-   "EXT_G3_MF_2008_009",
-   "EXT_G3_MF_2008_010",
-   "EXT_G3_MF_2008_011"
-  ],
   "g3_telegraphic": [
    "EXT_G3_MF_2008_007",
    "EXT_G3_MF_2008_010",
@@ -2022,6 +2028,18 @@
   "g3_duplicate_options": [
    "EXT_G3_MF_2012_008"
   ],
+  "g3_names_other_letter": [
+   "EXT_G3_MF_2014_004",
+   "EXT_G3_MF_2014_005",
+   "EXT_G3_MF_2014_006",
+   "EXT_G3_MF_2014_007",
+   "EXT_G3_MF_2014_008",
+   "EXT_G3_MF_2014_009",
+   "EXT_G3_MF_2014_010",
+   "EXT_G3_MF_2014_011",
+   "EXT_G3_MF_2014_014",
+   "EXT_G3_MF_2016_004"
+  ],
   "g3_correct_note_contradicts": [
    "EXT_G3_MF_2014_004",
    "EXT_G3_MF_2014_005",
@@ -2035,18 +2053,6 @@
    "EXT_G3_MF_2016_004"
   ],
   "g3_wrong_note_praises": [
-   "EXT_G3_MF_2014_004",
-   "EXT_G3_MF_2014_005",
-   "EXT_G3_MF_2014_006",
-   "EXT_G3_MF_2014_007",
-   "EXT_G3_MF_2014_008",
-   "EXT_G3_MF_2014_009",
-   "EXT_G3_MF_2014_010",
-   "EXT_G3_MF_2014_011",
-   "EXT_G3_MF_2014_014",
-   "EXT_G3_MF_2016_004"
-  ],
-  "g3_names_other_letter": [
    "EXT_G3_MF_2014_004",
    "EXT_G3_MF_2014_005",
    "EXT_G3_MF_2014_006",
@@ -2184,13 +2190,13 @@
   "g6_duplicate_options": [
    "EXT_G6_FP_2016_007"
   ],
-  "g6_last_step_no_answer": [
+  "g6_correct_note_contradicts": [
    "EXT_G6_FP_2023_037",
    "EXT_G6_FP_2023_038",
    "EXT_G6_FP_2023_039",
    "EXT_G6_FP_2023_040"
   ],
-  "g6_correct_note_contradicts": [
+  "g6_last_step_no_answer": [
    "EXT_G6_FP_2023_037",
    "EXT_G6_FP_2023_038",
    "EXT_G6_FP_2023_039",
@@ -2208,18 +2214,6 @@
    "VAR_G6_vary_angles_V128",
    "VAR_G6_vary_angles_V13"
   ],
-  "g6_no_steps": [
-   "VAR_G6_vary_angles_V02",
-   "VAR_G6_vary_angles_V05",
-   "VAR_G6_vary_angles_V106",
-   "VAR_G6_vary_angles_V108",
-   "VAR_G6_vary_angles_V128",
-   "VAR_G6_vary_angles_V13",
-   "VAR_G6_vary_angles_V130",
-   "VAR_G6_vary_angles_V131",
-   "VAR_G6_vary_angles_V148",
-   "VAR_G6_vary_angles_V167"
-  ],
   "g6_no_real_hint": [
    "VAR_G6_vary_angles_V02",
    "VAR_G6_vary_angles_V05",
@@ -2232,7 +2226,19 @@
    "VAR_G6_vary_angles_V148",
    "VAR_G6_vary_angles_V167"
   ],
-  "g7_steps_lt2": [
+  "g6_no_steps": [
+   "VAR_G6_vary_angles_V02",
+   "VAR_G6_vary_angles_V05",
+   "VAR_G6_vary_angles_V106",
+   "VAR_G6_vary_angles_V108",
+   "VAR_G6_vary_angles_V128",
+   "VAR_G6_vary_angles_V13",
+   "VAR_G6_vary_angles_V130",
+   "VAR_G6_vary_angles_V131",
+   "VAR_G6_vary_angles_V148",
+   "VAR_G6_vary_angles_V167"
+  ],
+  "g7_no_useful_note": [
    "EXT_G7_WS_CH01_001",
    "EXT_G7_WS_CH01_002",
    "EXT_G7_WS_CH01_003",
@@ -2256,7 +2262,7 @@
    "EXT_G7_WS_CH03_002",
    "EXT_G7_WS_CH03_003"
   ],
-  "g7_no_useful_note": [
+  "g7_steps_lt2": [
    "EXT_G7_WS_CH01_001",
    "EXT_G7_WS_CH01_002",
    "EXT_G7_WS_CH01_003",
@@ -2280,7 +2286,7 @@
    "EXT_G7_WS_CH04_004",
    "EXT_G7_WS_CH04_005"
   ],
-  "g7_no_steps": [
+  "g7_no_real_hint": [
    "VAR_G7_vary_angles_V104",
    "VAR_G7_vary_angles_V108",
    "VAR_G7_vary_angles_V110",
@@ -2292,7 +2298,7 @@
    "VAR_G7_vary_angles_V151",
    "VAR_G7_vary_angles_V153"
   ],
-  "g7_no_real_hint": [
+  "g7_no_steps": [
    "VAR_G7_vary_angles_V104",
    "VAR_G7_vary_angles_V108",
    "VAR_G7_vary_angles_V110",
@@ -2332,6 +2338,18 @@
    "EXT_G8_MF_2022_006",
    "EXT_G8_MF_2024_004"
   ],
+  "g8_no_real_hint": [
+   "VAR_G8_vary_equation_V10",
+   "VAR_G8_vary_equation_V106",
+   "VAR_G8_vary_equation_V11",
+   "VAR_G8_vary_equation_V110",
+   "VAR_G8_vary_equation_V115",
+   "VAR_G8_vary_equation_V116",
+   "VAR_G8_vary_equation_V119",
+   "VAR_G8_vary_equation_V121",
+   "VAR_G8_vary_equation_V131",
+   "VAR_G8_vary_equation_V134"
+  ],
   "g8_no_steps": [
    "VAR_G8_vary_equation_V10",
    "VAR_G8_vary_equation_V106",
@@ -2345,18 +2363,6 @@
    "VAR_G8_vary_equation_V134"
   ],
   "g8_steps_lt2": [
-   "VAR_G8_vary_equation_V10",
-   "VAR_G8_vary_equation_V106",
-   "VAR_G8_vary_equation_V11",
-   "VAR_G8_vary_equation_V110",
-   "VAR_G8_vary_equation_V115",
-   "VAR_G8_vary_equation_V116",
-   "VAR_G8_vary_equation_V119",
-   "VAR_G8_vary_equation_V121",
-   "VAR_G8_vary_equation_V131",
-   "VAR_G8_vary_equation_V134"
-  ],
-  "g8_no_real_hint": [
    "VAR_G8_vary_equation_V10",
    "VAR_G8_vary_equation_V106",
    "VAR_G8_vary_equation_V11",
@@ -2405,6 +2411,18 @@
    "EXT_G9_MF_2022_006",
    "EXT_G9_MF_2023_010"
   ],
+  "g9_no_real_hint": [
+   "VAR_G9_vary_equation_V03",
+   "VAR_G9_vary_equation_V09",
+   "VAR_G9_vary_equation_V100",
+   "VAR_G9_vary_equation_V104",
+   "VAR_G9_vary_equation_V105",
+   "VAR_G9_vary_equation_V106",
+   "VAR_G9_vary_equation_V107",
+   "VAR_G9_vary_equation_V108",
+   "VAR_G9_vary_equation_V11",
+   "VAR_G9_vary_equation_V110"
+  ],
   "g9_no_steps": [
    "VAR_G9_vary_equation_V03",
    "VAR_G9_vary_equation_V09",
@@ -2429,19 +2447,7 @@
    "VAR_G9_vary_equation_V11",
    "VAR_G9_vary_equation_V110"
   ],
-  "g9_no_real_hint": [
-   "VAR_G9_vary_equation_V03",
-   "VAR_G9_vary_equation_V09",
-   "VAR_G9_vary_equation_V100",
-   "VAR_G9_vary_equation_V104",
-   "VAR_G9_vary_equation_V105",
-   "VAR_G9_vary_equation_V106",
-   "VAR_G9_vary_equation_V107",
-   "VAR_G9_vary_equation_V108",
-   "VAR_G9_vary_equation_V11",
-   "VAR_G9_vary_equation_V110"
-  ],
-  "drill_g2_no_steps": [
+  "drill_g2_letter_only_step": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2453,7 +2459,19 @@
    "EXT_G3_MF_2012_002",
    "EXT_G2_PP_01_029"
   ],
-  "drill_g2_letter_only_step": [
+  "drill_g2_no_real_hint": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g2_no_steps": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2489,18 +2507,6 @@
    "EXT_G3_MF_2012_002",
    "EXT_G2_PP_01_029"
   ],
-  "drill_g2_steps_lt2": [
-   "EXT_G2_PP_07_013",
-   "EXT_G2_PP_05_034",
-   "EXT_G2_PP_05_018",
-   "EXT_G2_PP_05_020",
-   "EXT_G2_PP_01_023",
-   "EXT_G3_MF_2018_004",
-   "EXT_G2_PP_05_033",
-   "EXT_G2_PP_01_039",
-   "EXT_G3_MF_2012_002",
-   "EXT_G2_PP_01_029"
-  ],
   "drill_g2_telegraphic": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_01_023",
@@ -2510,7 +2516,7 @@
    "EXT_G2_PP_04_035",
    "EXT_G2_PP_04_027"
   ],
-  "drill_g2_no_real_hint": [
+  "drill_g2_steps_lt2": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2527,16 +2533,16 @@
    "EXT_G3_MF_2024_007",
    "EXT_G3_MF_2024_014"
   ],
+  "drill_g2_names_other_letter": [
+   "EXT_G3_MF_2018_008"
+  ],
   "drill_g2_correct_note_contradicts": [
    "EXT_G3_MF_2018_008"
   ],
   "drill_g2_wrong_note_praises": [
    "EXT_G3_MF_2018_008"
   ],
-  "drill_g2_names_other_letter": [
-   "EXT_G3_MF_2018_008"
-  ],
-  "drill_g3_no_steps": [
+  "drill_g3_letter_only_step": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2548,7 +2554,19 @@
    "EXT_G3_MF_2012_002",
    "EXT_G2_PP_01_029"
   ],
-  "drill_g3_letter_only_step": [
+  "drill_g3_no_real_hint": [
+   "EXT_G2_PP_07_013",
+   "EXT_G2_PP_05_034",
+   "EXT_G2_PP_05_018",
+   "EXT_G2_PP_05_020",
+   "EXT_G2_PP_01_023",
+   "EXT_G3_MF_2018_004",
+   "EXT_G2_PP_05_033",
+   "EXT_G2_PP_01_039",
+   "EXT_G3_MF_2012_002",
+   "EXT_G2_PP_01_029"
+  ],
+  "drill_g3_no_steps": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2584,18 +2602,6 @@
    "EXT_G3_MF_2012_002",
    "EXT_G2_PP_01_029"
   ],
-  "drill_g3_steps_lt2": [
-   "EXT_G2_PP_07_013",
-   "EXT_G2_PP_05_034",
-   "EXT_G2_PP_05_018",
-   "EXT_G2_PP_05_020",
-   "EXT_G2_PP_01_023",
-   "EXT_G3_MF_2018_004",
-   "EXT_G2_PP_05_033",
-   "EXT_G2_PP_01_039",
-   "EXT_G3_MF_2012_002",
-   "EXT_G2_PP_01_029"
-  ],
   "drill_g3_telegraphic": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_01_023",
@@ -2608,7 +2614,7 @@
    "EXT_G3_MF_2024_008",
    "EXT_G3_MF_2016_013"
   ],
-  "drill_g3_no_real_hint": [
+  "drill_g3_steps_lt2": [
    "EXT_G2_PP_07_013",
    "EXT_G2_PP_05_034",
    "EXT_G2_PP_05_018",
@@ -2630,15 +2636,15 @@
    "EXT_G2_PP_03_005",
    "EXT_G3_MF_2011_010"
   ],
+  "drill_g3_names_other_letter": [
+   "EXT_G3_MF_2016_013",
+   "EXT_G3_MF_2018_008"
+  ],
   "drill_g3_correct_note_contradicts": [
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
   "drill_g3_wrong_note_praises": [
-   "EXT_G3_MF_2016_013",
-   "EXT_G3_MF_2018_008"
-  ],
-  "drill_g3_names_other_letter": [
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
@@ -2654,7 +2660,7 @@
    "EXT_G4_FP_2025_015",
    "EXT_G4_FP_2024_011"
   ],
-  "drill_g4_no_steps": [
+  "drill_g4_letter_only_step": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
    "EXT_G2_PP_03_033",
@@ -2666,7 +2672,19 @@
    "EXT_G2_PP_03_006",
    "EXT_G2_PP_07_001"
   ],
-  "drill_g4_letter_only_step": [
+  "drill_g4_no_real_hint": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g4_no_steps": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
    "EXT_G2_PP_03_033",
@@ -2714,18 +2732,6 @@
    "EXT_G2_PP_03_006",
    "EXT_G2_PP_07_001"
   ],
-  "drill_g4_no_real_hint": [
-   "EXT_G2_PP_03_002",
-   "EXT_G2_PP_04_003",
-   "EXT_G2_PP_03_033",
-   "EXT_G2_PP_05_028",
-   "EXT_G3_MF_2009_010",
-   "EXT_G2_PP_05_004",
-   "EXT_G2_PP_02_050",
-   "EXT_G2_PP_03_047",
-   "EXT_G2_PP_03_006",
-   "EXT_G2_PP_07_001"
-  ],
   "drill_g4_forbidden_word": [
    "EXT_G5_WS_B4_021",
    "EXT_G5_WS_B2_020"
@@ -2738,15 +2744,15 @@
    "EXT_G2_PP_03_005",
    "EXT_G3_MF_2011_010"
   ],
+  "drill_g4_names_other_letter": [
+   "EXT_G3_MF_2016_013",
+   "EXT_G3_MF_2018_008"
+  ],
   "drill_g4_correct_note_contradicts": [
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
   "drill_g4_wrong_note_praises": [
-   "EXT_G3_MF_2016_013",
-   "EXT_G3_MF_2018_008"
-  ],
-  "drill_g4_names_other_letter": [
    "EXT_G3_MF_2016_013",
    "EXT_G3_MF_2018_008"
   ],
@@ -2762,7 +2768,7 @@
    "EXT_G6_FP_2017_023",
    "EXT_G3_MF_2019_011"
   ],
-  "drill_g5_no_steps": [
+  "drill_g5_letter_only_step": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
    "EXT_G2_PP_03_033",
@@ -2774,7 +2780,19 @@
    "EXT_G2_PP_03_006",
    "EXT_G2_PP_07_001"
   ],
-  "drill_g5_letter_only_step": [
+  "drill_g5_no_real_hint": [
+   "EXT_G2_PP_03_002",
+   "EXT_G2_PP_04_003",
+   "EXT_G2_PP_03_033",
+   "EXT_G2_PP_05_028",
+   "EXT_G3_MF_2009_010",
+   "EXT_G2_PP_05_004",
+   "EXT_G2_PP_02_050",
+   "EXT_G2_PP_03_047",
+   "EXT_G2_PP_03_006",
+   "EXT_G2_PP_07_001"
+  ],
+  "drill_g5_no_steps": [
    "EXT_G2_PP_03_002",
    "EXT_G2_PP_04_003",
    "EXT_G2_PP_03_033",
@@ -2822,18 +2840,6 @@
    "EXT_G2_PP_03_006",
    "EXT_G2_PP_07_001"
   ],
-  "drill_g5_no_real_hint": [
-   "EXT_G2_PP_03_002",
-   "EXT_G2_PP_04_003",
-   "EXT_G2_PP_03_033",
-   "EXT_G2_PP_05_028",
-   "EXT_G3_MF_2009_010",
-   "EXT_G2_PP_05_004",
-   "EXT_G2_PP_02_050",
-   "EXT_G2_PP_03_047",
-   "EXT_G2_PP_03_006",
-   "EXT_G2_PP_07_001"
-  ],
   "drill_g5_forbidden_word": [
    "EXT_G5_WS_B4_021",
    "EXT_G5_WS_B2_020"
@@ -2845,14 +2851,26 @@
   "drill_g5_last_step_no_answer": [
    "EXT_G3_MF_2024_008"
   ],
+  "drill_g5_names_other_letter": [
+   "EXT_G3_MF_2016_013"
+  ],
   "drill_g5_correct_note_contradicts": [
    "EXT_G3_MF_2016_013"
   ],
   "drill_g5_wrong_note_praises": [
    "EXT_G3_MF_2016_013"
   ],
-  "drill_g5_names_other_letter": [
-   "EXT_G3_MF_2016_013"
+  "drill_g6_no_useful_note": [
+   "EXT_G6_FP_2023_011",
+   "EXT_G6_FP_2016_002",
+   "EXT_G6_FP_2020_016",
+   "EXT_G6_FP_2019_010",
+   "EXT_G6_FP_2016_031",
+   "EXT_G6_FP_2017_024",
+   "EXT_G3_MF_2009_003",
+   "EXT_G6_FP_2019_005",
+   "EXT_G6_FP_2016_010",
+   "EXT_G6_FP_2020_019"
   ],
   "drill_g6_letter_only_step": [
    "EXT_G6_FP_2023_011",
@@ -2878,17 +2896,17 @@
    "EXT_G6_FP_2019_005",
    "EXT_G6_FP_2016_010"
   ],
-  "drill_g6_no_useful_note": [
-   "EXT_G6_FP_2023_011",
-   "EXT_G6_FP_2016_002",
-   "EXT_G6_FP_2020_016",
-   "EXT_G6_FP_2019_010",
-   "EXT_G6_FP_2016_031",
-   "EXT_G6_FP_2017_024",
+  "drill_g6_no_real_hint": [
    "EXT_G3_MF_2009_003",
-   "EXT_G6_FP_2019_005",
-   "EXT_G6_FP_2016_010",
-   "EXT_G6_FP_2020_019"
+   "EXT_G2_PP_04_012",
+   "EXT_G4_FP_2021_032",
+   "EXT_G3_MF_2014_015",
+   "EXT_G3_MF_2016_009",
+   "EXT_G4_FP_2020_006",
+   "EXT_G2_PP_01_024",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022",
+   "EXT_G3_MF_2021_003"
   ],
   "drill_g6_no_steps": [
    "EXT_G3_MF_2009_003",
@@ -2902,18 +2920,6 @@
    "EXT_G2_PP_03_022",
    "EXT_G3_MF_2021_003"
   ],
-  "drill_g6_steps_lt2": [
-   "EXT_G3_MF_2009_003",
-   "EXT_G2_PP_04_012",
-   "EXT_G4_FP_2021_032",
-   "EXT_G7_WS_CH12_001",
-   "EXT_G7_WS_CH25_005",
-   "EXT_G7_WS_CH11_002",
-   "EXT_G7_WS_CH01_001",
-   "EXT_G7_WS_CH28_001",
-   "EXT_G7_WS_CH12_002",
-   "EXT_G7_WS_CH08_006"
-  ],
   "drill_g6_telegraphic": [
    "EXT_G3_MF_2009_003",
    "EXT_G6_FP_2016_010",
@@ -2926,17 +2932,17 @@
    "EXT_G6_FP_2021_023",
    "EXT_G6_FP_2017_033"
   ],
-  "drill_g6_no_real_hint": [
+  "drill_g6_steps_lt2": [
    "EXT_G3_MF_2009_003",
    "EXT_G2_PP_04_012",
    "EXT_G4_FP_2021_032",
-   "EXT_G3_MF_2014_015",
-   "EXT_G3_MF_2016_009",
-   "EXT_G4_FP_2020_006",
-   "EXT_G2_PP_01_024",
-   "EXT_G2_PP_05_011",
-   "EXT_G2_PP_03_022",
-   "EXT_G3_MF_2021_003"
+   "EXT_G7_WS_CH12_001",
+   "EXT_G7_WS_CH25_005",
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH28_001",
+   "EXT_G7_WS_CH12_002",
+   "EXT_G7_WS_CH08_006"
   ],
   "drill_g6_forbidden_word": [
    "EXT_G5_WS_B4_021"
@@ -2968,6 +2974,18 @@
    "EXT_G7_WS_CH15_007",
    "EXT_G7_WS_CH23_003"
   ],
+  "drill_g7_no_useful_note": [
+   "EXT_G7_WS_CH25_005",
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH28_001",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G7_WS_CH12_008",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003"
+  ],
   "drill_g7_last_step_no_answer": [
    "EXT_G7_WS_CH25_005",
    "EXT_G7_WS_CH01_001",
@@ -2991,18 +3009,6 @@
    "EXT_G4_WS2_CH11_007",
    "EXT_G7_WS_CH03_002",
    "EXT_G4_WS2_CH11_003"
-  ],
-  "drill_g7_no_useful_note": [
-   "EXT_G7_WS_CH25_005",
-   "EXT_G7_WS_CH11_002",
-   "EXT_G7_WS_CH01_001",
-   "EXT_G7_WS_CH28_001",
-   "EXT_G7_WS_CH08_006",
-   "EXT_G7_WS_CH12_008",
-   "EXT_G7_WS_CH15_007",
-   "EXT_G7_WS_CH23_003",
-   "EXT_G7_WS_CH03_001",
-   "EXT_G7_WS_CH03_003"
   ],
   "drill_g7_letter_only_step": [
    "EXT_G8_MF_2020_006",
@@ -3031,15 +3037,6 @@
   "drill_g7_correct_note_contradicts": [
    "EXT_G6_FP_2023_038"
   ],
-  "drill_g7_no_steps": [
-   "EXT_G3_MF_2014_015",
-   "EXT_G3_MF_2016_009",
-   "EXT_G2_PP_03_028",
-   "EXT_G2_PP_05_011",
-   "EXT_G2_PP_03_022",
-   "EXT_G3_MF_2023_003",
-   "EXT_G3_MF_2021_003"
-  ],
   "drill_g7_no_real_hint": [
    "EXT_G3_MF_2014_015",
    "EXT_G3_MF_2016_009",
@@ -3049,17 +3046,14 @@
    "EXT_G3_MF_2023_003",
    "EXT_G3_MF_2021_003"
   ],
-  "drill_g8_steps_lt2": [
-   "EXT_G7_WS_CH11_002",
-   "EXT_G7_WS_CH01_001",
-   "EXT_G7_WS_CH15_007",
-   "EXT_G7_WS_CH08_006",
-   "EXT_G7_WS_CH23_003",
-   "EXT_G7_WS_CH03_001",
-   "EXT_G7_WS_CH03_003",
-   "EXT_G7_WS_CH03_002",
-   "EXT_G7_WS_CH17_010",
-   "EXT_G7_WS_CH18_001"
+  "drill_g7_no_steps": [
+   "EXT_G3_MF_2014_015",
+   "EXT_G3_MF_2016_009",
+   "EXT_G2_PP_03_028",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022",
+   "EXT_G3_MF_2023_003",
+   "EXT_G3_MF_2021_003"
   ],
   "drill_g8_no_useful_note": [
    "EXT_G7_WS_CH11_002",
@@ -3072,6 +3066,18 @@
    "EXT_G7_WS_CH03_001",
    "EXT_G7_WS_CH03_003",
    "EXT_G7_WS_CH03_002"
+  ],
+  "drill_g8_steps_lt2": [
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH03_001",
+   "EXT_G7_WS_CH03_003",
+   "EXT_G7_WS_CH03_002",
+   "EXT_G7_WS_CH17_010",
+   "EXT_G7_WS_CH18_001"
   ],
   "drill_g8_filler_hint": [
    "EXT_G9_MF_2020_007",
@@ -3124,18 +3130,6 @@
   "drill_g8_figure_missing": [
    "EXT_G8_MF_2022_008"
   ],
-  "drill_g8_no_steps": [
-   "EXT_G3_MF_2021_013",
-   "EXT_G2_PP_03_028",
-   "EXT_G2_PP_07_009",
-   "EXT_G3_MF_2020_006",
-   "EXT_G2_PP_06_009",
-   "EXT_G3_MF_2017_014",
-   "EXT_G2_PP_06_030",
-   "EXT_G2_PP_05_019",
-   "EXT_G2_PP_05_011",
-   "EXT_G2_PP_03_022"
-  ],
   "drill_g8_no_real_hint": [
    "EXT_G3_MF_2021_013",
    "EXT_G2_PP_03_028",
@@ -3148,17 +3142,17 @@
    "EXT_G2_PP_05_011",
    "EXT_G2_PP_03_022"
   ],
-  "drill_g9_steps_lt2": [
-   "EXT_G7_WS_CH11_002",
-   "EXT_G7_WS_CH01_001",
-   "EXT_G7_WS_CH15_007",
-   "EXT_G7_WS_CH08_006",
-   "EXT_G7_WS_CH23_003",
-   "EXT_G7_WS_CH18_001",
-   "EXT_G7_WS_CH18_010",
-   "EXT_G7_WS_CH20_005",
-   "EXT_G7_WS_CH18_002",
-   "EXT_G7_WS_CH18_009"
+  "drill_g8_no_steps": [
+   "EXT_G3_MF_2021_013",
+   "EXT_G2_PP_03_028",
+   "EXT_G2_PP_07_009",
+   "EXT_G3_MF_2020_006",
+   "EXT_G2_PP_06_009",
+   "EXT_G3_MF_2017_014",
+   "EXT_G2_PP_06_030",
+   "EXT_G2_PP_05_019",
+   "EXT_G2_PP_05_011",
+   "EXT_G2_PP_03_022"
   ],
   "drill_g9_no_useful_note": [
    "EXT_G7_WS_CH11_002",
@@ -3171,6 +3165,18 @@
    "EXT_G8_MF_2024_008",
    "EXT_G7_WS_CH18_001",
    "EXT_G9_MF_2022_014"
+  ],
+  "drill_g9_steps_lt2": [
+   "EXT_G7_WS_CH11_002",
+   "EXT_G7_WS_CH01_001",
+   "EXT_G7_WS_CH15_007",
+   "EXT_G7_WS_CH08_006",
+   "EXT_G7_WS_CH23_003",
+   "EXT_G7_WS_CH18_001",
+   "EXT_G7_WS_CH18_010",
+   "EXT_G7_WS_CH20_005",
+   "EXT_G7_WS_CH18_002",
+   "EXT_G7_WS_CH18_009"
   ],
   "drill_g9_filler_hint": [
    "EXT_G9_MF_2020_007",
@@ -3223,17 +3229,6 @@
   "drill_g9_figure_missing": [
    "EXT_G8_MF_2022_008"
   ],
-  "drill_g9_no_steps": [
-   "EXT_G3_MF_2021_013",
-   "EXT_G2_PP_03_028",
-   "EXT_G2_PP_07_009",
-   "EXT_G3_MF_2020_006",
-   "EXT_G2_PP_06_009",
-   "EXT_G3_MF_2017_014",
-   "EXT_G2_PP_06_030",
-   "EXT_G2_PP_05_019",
-   "EXT_G3_MF_2023_003"
-  ],
   "drill_g9_no_real_hint": [
    "EXT_G3_MF_2021_013",
    "EXT_G2_PP_03_028",
@@ -3245,17 +3240,28 @@
    "EXT_G2_PP_05_019",
    "EXT_G3_MF_2023_003"
   ],
+  "drill_g9_no_steps": [
+   "EXT_G3_MF_2021_013",
+   "EXT_G2_PP_03_028",
+   "EXT_G2_PP_07_009",
+   "EXT_G3_MF_2020_006",
+   "EXT_G2_PP_06_009",
+   "EXT_G3_MF_2017_014",
+   "EXT_G2_PP_06_030",
+   "EXT_G2_PP_05_019",
+   "EXT_G3_MF_2023_003"
+  ],
   "daily_g3_no_useful_note": [
-   "VAR2_EXT_G3_MF_2008_011_04_p2b",
-   "BOOST_EXT_G3_MF_2016_002_05",
-   "VAR2_EXT_G3_MF_2018_002_02",
-   "BOOST_EXT_G3_MF_2018_003_07",
-   "VAR2_EXT_G3_MF_2016_002_01",
    "VAR2_EXT_G3_MF_2017_006_04_p2b",
-   "BOOST_EXT_G3_MF_2018_006_07",
-   "VAR2_EXT_G3_MF_2008_001_02",
-   "VAR2_EXT_G3_MF_2021_003_02",
-   "VAR2_EXT_G3_MF_2015_004_04_p2b"
+   "VAR2_EXT_G3_MF_2016_002_04",
+   "VAR2_EXT_G3_MF_2020_005_04_p2b",
+   "VAR2_EXT_G3_MF_2016_002_02",
+   "BOOST_EXT_G3_MF_2015_004_07",
+   "VAR2_EXT_G3_MF_2017_010_02",
+   "BOOST_EXT_G3_MF_2021_003_06",
+   "VAR2_EXT_G3_MF_2020_008_02",
+   "BOOST_EXT_G3_MF_2017_010_05",
+   "BOOST_EXT_G3_MF_2018_002_05"
   ],
   "daily_g4_no_useful_note": [
    "Q_DH_016"
@@ -3263,20 +3269,20 @@
   "daily_g4_last_step_no_answer": [
    "Q_CH09_015"
   ],
-  "daily_g5_last_step_no_answer": [
-   "EXT_G5_WS_B2_005",
-   "EXT_G5_WS_B4_024",
-   "EXT_G5_WS_B4_023",
-   "EXT_G5_WS_B4_025"
-  ],
   "daily_g5_telegraphic": [
    "EXT_G5_WS_B6_022"
   ],
-  "daily_g5_forbidden_word": [
-   "EXT_G5_WS_B4_021",
-   "EXT_G5_WS_B3_018"
+  "daily_g5_last_step_no_answer": [
+   "EXT_G5_WS_B2_005",
+   "EXT_G5_WS_B4_023",
+   "EXT_G5_WS_B4_024",
+   "EXT_G5_WS_B4_025"
   ],
-  "daily_stored_g2_no_steps": [
+  "daily_g5_forbidden_word": [
+   "EXT_G5_WS_B3_018",
+   "EXT_G5_WS_B4_021"
+  ],
+  "daily_stored_g2_letter_only_step": [
    "EXT_G3_MF_2015_006",
    "EXT_G3_MF_2012_001",
    "EXT_G3_MF_2009_008",
@@ -3288,7 +3294,19 @@
    "EXT_G3_MF_2011_012",
    "EXT_G3_MF_2021_014"
   ],
-  "daily_stored_g2_letter_only_step": [
+  "daily_stored_g2_no_real_hint": [
+   "EXT_G3_MF_2015_006",
+   "EXT_G3_MF_2012_001",
+   "EXT_G3_MF_2009_008",
+   "EXT_G3_MF_2011_003",
+   "EXT_G2_PP_04_023",
+   "EXT_G2_PP_05_031",
+   "EXT_G3_MF_2023_014",
+   "EXT_G3_MF_2019_003",
+   "EXT_G3_MF_2011_012",
+   "EXT_G3_MF_2021_014"
+  ],
+  "daily_stored_g2_no_steps": [
    "EXT_G3_MF_2015_006",
    "EXT_G3_MF_2012_001",
    "EXT_G3_MF_2009_008",
@@ -3313,18 +3331,6 @@
    "EXT_G3_MF_2021_014"
   ],
   "daily_stored_g2_steps_lt2": [
-   "EXT_G3_MF_2015_006",
-   "EXT_G3_MF_2012_001",
-   "EXT_G3_MF_2009_008",
-   "EXT_G3_MF_2011_003",
-   "EXT_G2_PP_04_023",
-   "EXT_G2_PP_05_031",
-   "EXT_G3_MF_2023_014",
-   "EXT_G3_MF_2019_003",
-   "EXT_G3_MF_2011_012",
-   "EXT_G3_MF_2021_014"
-  ],
-  "daily_stored_g2_no_real_hint": [
    "EXT_G3_MF_2015_006",
    "EXT_G3_MF_2012_001",
    "EXT_G3_MF_2009_008",
@@ -3430,10 +3436,10 @@
    "EXT_G6_FP_2024_017",
    "EXT_G6_FP_2025_026"
   ],
-  "daily_stored_g6_steps_lt2": [
+  "daily_stored_g6_last_step_no_answer": [
    "EXT_G6_FP_2023_038"
   ],
-  "daily_stored_g6_last_step_no_answer": [
+  "daily_stored_g6_steps_lt2": [
    "EXT_G6_FP_2023_038"
   ],
   "daily_stored_g7_steps_lt2": [
@@ -3472,6 +3478,15 @@
    "EXT_G7_WS_CH29_006",
    "EXT_G8_MF_2022_006"
   ],
+  "daily_stored_g7_telegraphic": [
+   "EXT_G6_FP_2020_031",
+   "EXT_G6_FP_2019_040",
+   "EXT_G6_FP_2018_023",
+   "EXT_G6_FP_2019_017",
+   "EXT_G6_FP_2016_009",
+   "EXT_G6_FP_2021_016",
+   "EXT_G6_FP_2016_022"
+  ],
   "daily_stored_g7_letter_only_step": [
    "EXT_G6_FP_2020_031",
    "EXT_G6_FP_2019_040",
@@ -3484,30 +3499,9 @@
    "EXT_G6_FP_2018_023",
    "EXT_G6_FP_2024_018"
   ],
-  "daily_stored_g7_telegraphic": [
-   "EXT_G6_FP_2020_031",
-   "EXT_G6_FP_2019_040",
-   "EXT_G6_FP_2018_023",
-   "EXT_G6_FP_2019_017",
-   "EXT_G6_FP_2016_009",
-   "EXT_G6_FP_2021_016",
-   "EXT_G6_FP_2016_022"
-  ],
   "daily_stored_g7_figure_missing": [
    "EXT_G8_MF_2021_004",
    "EXT_G8_MF_2022_008"
-  ],
-  "daily_stored_g8_steps_lt2": [
-   "EXT_G7_WS_CH14_005",
-   "EXT_G7_WS_CH14_012",
-   "EXT_G7_WS_CH14_010",
-   "EXT_G7_WS_CH15_011",
-   "EXT_G7_WS_CH16_004",
-   "EXT_G7_WS_CH29_003",
-   "EXT_G7_WS_CH16_001",
-   "EXT_G7_WS_CH05_002",
-   "EXT_G7_WS_CH14_009",
-   "EXT_G7_WS_CH11_003"
   ],
   "daily_stored_g8_filler_hint": [
    "EXT_G7_WS_CH14_005",
@@ -3520,6 +3514,18 @@
    "EXT_G7_WS_CH14_010",
    "EXT_G9_MF_2024_011",
    "EXT_G7_WS_CH15_011"
+  ],
+  "daily_stored_g8_steps_lt2": [
+   "EXT_G7_WS_CH14_005",
+   "EXT_G7_WS_CH14_012",
+   "EXT_G7_WS_CH14_010",
+   "EXT_G7_WS_CH15_011",
+   "EXT_G7_WS_CH16_004",
+   "EXT_G7_WS_CH29_003",
+   "EXT_G7_WS_CH16_001",
+   "EXT_G7_WS_CH05_002",
+   "EXT_G7_WS_CH14_009",
+   "EXT_G7_WS_CH11_003"
   ],
   "daily_stored_g8_forbidden_word": [
    "EXT_G9_MF_2020_005"
@@ -3563,18 +3569,6 @@
    "EXT_G6_FP_2019_040",
    "EXT_G6_FP_2020_031"
   ],
-  "daily_stored_g9_steps_lt2": [
-   "EXT_G7_WS_CH15_011",
-   "EXT_G7_WS_CH16_004",
-   "EXT_G7_WS_CH14_005",
-   "EXT_G7_WS_CH14_009",
-   "EXT_G7_WS_CH15_001",
-   "EXT_G7_WS_CH11_003",
-   "EXT_G7_WS_CH29_003",
-   "EXT_G7_WS_CH14_012",
-   "EXT_G7_WS_CH16_001",
-   "EXT_G7_WS_CH14_010"
-  ],
   "daily_stored_g9_filler_hint": [
    "EXT_G7_WS_CH15_011",
    "EXT_G9_MF_2020_002",
@@ -3586,6 +3580,18 @@
    "EXT_G9_MF_2022_010",
    "EXT_G9_MF_2020_009",
    "EXT_G7_WS_CH14_009"
+  ],
+  "daily_stored_g9_steps_lt2": [
+   "EXT_G7_WS_CH15_011",
+   "EXT_G7_WS_CH16_004",
+   "EXT_G7_WS_CH14_005",
+   "EXT_G7_WS_CH14_009",
+   "EXT_G7_WS_CH15_001",
+   "EXT_G7_WS_CH11_003",
+   "EXT_G7_WS_CH29_003",
+   "EXT_G7_WS_CH14_012",
+   "EXT_G7_WS_CH16_001",
+   "EXT_G7_WS_CH14_010"
   ],
   "daily_stored_g9_forbidden_word": [
    "EXT_G9_MF_2020_005"

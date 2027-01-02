@@ -1531,24 +1531,6 @@
    "Number of glasses equals 15000 divided by 200, which is 75."
   ]
  },
- "VAR2_EXT_G5_WS_B2_027_04": {
-  "q": "Convert 7000 metres to kilometres.",
-  "options": [
-   "7000000",
-   "7",
-   "8000",
-   "6000"
-  ],
-  "hints": [
-   "How many metres make 1 kilometre?",
-   "1 kilometre equals 1000 metres.",
-   "Divide to convert from smaller to larger units."
-  ],
-  "steps": [
-   "1 kilometre equals 1000 metres.",
-   "7000 metres equals 7000 divided by 1000, which is 7 kilometres."
-  ]
- },
  "VAR2_EXT_G5_WS_B3_006_01": {
   "q": "Siddharth has 5 bags of rice, each weighing 2 kilograms 750 grams. What is the total weight in grams?",
   "options": [
@@ -1694,24 +1676,6 @@
    "Number of glasses equals 20000 divided by 200, which is 100."
   ]
  },
- "VAR2_EXT_G5_WS_B3_013_04": {
-  "q": "Convert 6000 metres to kilometres.",
-  "options": [
-   "6000000",
-   "5000",
-   "7000",
-   "6"
-  ],
-  "hints": [
-   "How many metres make 1 kilometre?",
-   "1 kilometre equals 1000 metres.",
-   "Divide to convert from smaller to larger units."
-  ],
-  "steps": [
-   "1 kilometre equals 1000 metres.",
-   "6000 metres equals 6000 divided by 1000, which is 6 kilometres."
-  ]
- },
  "VAR2_EXT_G5_WS_B3_037_01": {
   "q": "Neha has 2 bags of lentils, each weighing 3 kilograms 750 grams. What is the total weight in grams?",
   "options": [
@@ -1747,24 +1711,6 @@
    "Change litres to millilitres. 8 litres is 8 times 1000, which equals 8000 millilitres.",
    "See how many 300 millilitre glasses fit. 300 times 26 equals 7800. One more glass would need 300 times 27, which is 8100 millilitres. That is more than the tank holds.",
    "After 26 glasses, 8000 minus 7800 leaves 200 millilitres, which is not enough for another glass. So, 26 glasses can be filled."
-  ]
- },
- "VAR2_EXT_G5_WS_B3_037_04": {
-  "q": "Convert 90 millimetres to centimetres.",
-  "options": [
-   "100",
-   "900",
-   "80",
-   "9"
-  ],
-  "hints": [
-   "How many millimetres make 1 centimetre?",
-   "1 centimetre equals 10 millimetres.",
-   "Divide to convert from smaller to larger units."
-  ],
-  "steps": [
-   "1 centimetre equals 10 millimetres.",
-   "90 millimetres equals 90 divided by 10, which is 9 centimetres."
   ]
  },
  "VAR2_EXT_G5_WS_B6_003_01": {
@@ -1910,24 +1856,6 @@
   "steps": [
    "Convert: 15 litres equals 15000 millilitres.",
    "Number of glasses equals 15000 divided by 300, which is 50."
-  ]
- },
- "VAR2_EXT_G5_WS_B6_005_04": {
-  "q": "Convert 70 millimetres to centimetres.",
-  "options": [
-   "700",
-   "80",
-   "60",
-   "7"
-  ],
-  "hints": [
-   "How many millimetres make 1 centimetre?",
-   "1 centimetre equals 10 millimetres.",
-   "Divide to convert from smaller to larger units."
-  ],
-  "steps": [
-   "1 centimetre equals 10 millimetres.",
-   "70 millimetres equals 70 divided by 10, which is 7 centimetres."
   ]
  },
  "VAR2_EXT_G5_WS_B6_006_01": {
@@ -2289,42 +2217,6 @@
   "steps": [
    "Time equals distance divided by speed.",
    "Time equals 90 divided by 45, which is 2 hours."
-  ]
- },
- "VAR_EXT_G5_WS_B7_027_02": {
-  "q": "A bus travels at 80 kilometres per hour for 2 hours. What distance does it cover?",
-  "options": [
-   "82",
-   "160",
-   "240",
-   "40"
-  ],
-  "hints": [
-   "Use: distance equals speed times time.",
-   "Multiply 80 by 2.",
-   "The answer will be in kilometres."
-  ],
-  "steps": [
-   "Distance equals speed times time.",
-   "Distance equals 80 times 2, which is 160 kilometres."
-  ]
- },
- "VAR_EXT_G5_WS_B7_027_03": {
-  "q": "A train covers 100 kilometres in 5 hours. Find its speed.",
-  "options": [
-   "20",
-   "500",
-   "95",
-   "105"
-  ],
-  "hints": [
-   "Use: speed equals distance divided by time.",
-   "Divide 100 by 5.",
-   "The answer will be in kilometres per hour."
-  ],
-  "steps": [
-   "Speed equals distance divided by time.",
-   "Speed equals 100 divided by 5, which is 20 kilometres per hour."
   ]
  },
  "VAR_EXT_G5_WS_B7_027_04": {

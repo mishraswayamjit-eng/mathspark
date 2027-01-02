@@ -65,6 +65,7 @@ describe('every Grade 5 question served before is served by the same board', () 
     // 2668 until 31 Dec 2026. Three ledger scenes left the fixture then, on purpose: a part of a
     // money bar may no longer be drawn without its own value, and theirs cannot all be written
     // on a phone (AIGEN 25704843, a62bebf7, 4dcb7702; src/lib/__tests__/livingLedger.test.ts).
-    expect(Object.keys(before).length).toBeGreaterThanOrEqual(2665);
+    // 2665 (443 removed from the fixture by id) until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(Object.keys(before).length).toBeGreaterThanOrEqual(2222);
   });
 });

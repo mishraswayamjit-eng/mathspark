@@ -95,10 +95,12 @@ function crossMultiplied(scene: RatioScene): Q | null {
 
 describe('ratio table: every Grade 5 variation and percentage question with a lesson', () => {
   it('serves what the design counted (bar first, then the ratio table)', () => {
-    expect(COUNTS[VARIATION].bar).toBeGreaterThanOrEqual(61);
+    // 61 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(COUNTS[VARIATION].bar).toBeGreaterThanOrEqual(58);
     expect(COUNTS[VARIATION].ratio).toBeGreaterThanOrEqual(32);
     expect(COUNTS[PERCENTAGE].bar).toBeGreaterThanOrEqual(149);
-    expect(COUNTS[PERCENTAGE].ratio).toBeGreaterThanOrEqual(61);
+    // 61 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(COUNTS[PERCENTAGE].ratio).toBeGreaterThanOrEqual(39);
   });
 
   for (const s of SERVED) {
@@ -142,7 +144,8 @@ describe('ratio table: every Grade 5 variation and percentage question with a le
       const money = s.scene.tables[0].cells.map((c) => c.value);
       expect(money.some((v) => R.eq(v, total)), s.id).toBe(true);
     }
-    expect(checked).toBeGreaterThanOrEqual(50);
+    // 50 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(checked).toBeGreaterThanOrEqual(39);
   });
 });
 
@@ -192,7 +195,8 @@ describe('ratio table: shapes and refusals', () => {
       expect(off(s.id, s.beats, s.keyed, PERCENTAGE)).toBeNull();
       on++;
     }
-    expect(on).toBeGreaterThanOrEqual(61);
+    // 61 until 2 Jan 2027: the below-grade questions moved to Grade 4 or retired left (scripts/fixes/g5_below_grade.py).
+    expect(on).toBeGreaterThanOrEqual(39);
     for (const s of SERVED.filter((x) => x.node === VARIATION)) expect(off(s.id, s.beats, s.keyed, VARIATION)).not.toBeNull();
   });
 

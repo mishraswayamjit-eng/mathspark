@@ -35,7 +35,8 @@ describe('sequence strip, Grade 4', () => {
   });
 
   it(`serves at least ${FLOOR} Grade 4 sequences questions on the strip`, () => {
-    expect(qs.length).toBe(129);
+    // 129 until 2 Jan 2027: 10 below-grade Grade 5 questions moved here (scripts/fixes/g5_below_grade.py).
+    expect(qs.length).toBe(139);
     expect(served.length).toBeGreaterThanOrEqual(FLOOR);
   });
 

@@ -1,20 +1,4 @@
 {
- "BOOST_EXT_G5_WS_01_002_06": {
-  "hints": [
-   "A digit's place value is the digit multiplied by what its place is worth.",
-   "The digit 1 sits in the thousands place, so it stands for 1 thousand. How do you write 1 thousand as a number?",
-   "For example, in 365 the digit 6 is in the tens place, so its place value is 6 × 10 = 60."
-  ],
-  "why": "With the digit 1, hint 2 ('The thousands place has value 1000') stated the answer."
- },
- "BOOST_EXT_G5_WS_01_014_07": {
-  "hints": [
-   "A digit's place value is the digit multiplied by what its place is worth.",
-   "The digit 1 sits in the tens place, so it stands for 1 ten. How do you write 1 ten as a number?",
-   "For example, in 4,270 the digit 2 is in the hundreds place, so its place value is 2 × 100 = 200."
-  ],
-  "why": "With the digit 1, hint 2 ('The tens place has value 10') stated the answer."
- },
  "BOOST_EXT_G5_WS_B2_010_06": {
   "steps": [
    {
@@ -86,28 +70,6 @@
   ],
   "why": "Hint 3 stated the answer ('always will be N years')."
  },
- "BOOST_EXT_G5_WS_B2_026_07": {
-  "hints": [
-   "Area is the space inside the shape. For a rectangle, area = length × width.",
-   "Multiply the length, 23 cm, by the width, 13 cm.",
-   "Try a smaller one: a rectangle 5 cm long and 3 cm wide has an area of 5 × 3 = 15 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a rectangle = length × width.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 23 × 13 = 299.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 299 sq.cm.",
-    "latex": "\\boxed{299}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
  "BOOST_EXT_G5_WS_B2_027_07": {
   "hints": [
    "Perimeter is the distance all the way round. A rectangle has two lengths and two widths.",
@@ -134,28 +96,6 @@
   ],
   "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
  },
- "BOOST_EXT_G5_WS_B3_012_05": {
-  "hints": [
-   "Area is the space inside the shape. For a rectangle, area = length × width.",
-   "Multiply the length, 18 cm, by the width, 12 cm.",
-   "Try a smaller one: a rectangle 5 cm long and 3 cm wide has an area of 5 × 3 = 15 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a rectangle = length × width.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 18 × 12 = 216.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 216 sq.cm.",
-    "latex": "\\boxed{216}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
  "BOOST_EXT_G5_WS_B3_016_05": {
   "steps": [
    {
@@ -173,90 +113,6 @@
    {
     "text": "So the HCF of 91 and 52 is 13.",
     "latex": "\\boxed{13}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B3_016_06": {
-  "steps": [
-   {
-    "text": "List the factors of 33: 1, 3, 11 and 33.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 55: 1, 5, 11 and 55.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 11. The largest of them is 11.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 33 and 55 is 11.",
-    "latex": "\\boxed{11}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B3_016_07": {
-  "steps": [
-   {
-    "text": "List the factors of 6: 1, 2, 3 and 6.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 8: 1, 2, 4 and 8.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 2. The largest of them is 2.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 6 and 8 is 2.",
-    "latex": "\\boxed{2}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B3_017_05": {
-  "steps": [
-   {
-    "text": "List the factors of 4: 1, 2 and 4.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 6: 1, 2, 3 and 6.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 2. The largest of them is 2.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 4 and 6 is 2.",
-    "latex": "\\boxed{2}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B3_017_06": {
-  "steps": [
-   {
-    "text": "List the factors of 21: 1, 3, 7 and 21.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 28: 1, 2, 4, 7, 14 and 28.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 7. The largest of them is 7.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 21 and 28 is 7.",
-    "latex": "\\boxed{7}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -439,90 +295,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "BOOST_EXT_G5_WS_B4_001_06": {
-  "steps": [
-   {
-    "text": "List the factors of 88: 1, 2, 4, 8, 11, 22, 44 and 88.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 55: 1, 5, 11 and 55.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 11. The largest of them is 11.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 88 and 55 is 11.",
-    "latex": "\\boxed{11}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B4_001_07": {
-  "steps": [
-   {
-    "text": "List the factors of 8: 1, 2, 4 and 8.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 20: 1, 2, 4, 5, 10 and 20.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2 and 4. The largest of them is 4.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 8 and 20 is 4.",
-    "latex": "\\boxed{4}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B4_002_05": {
-  "steps": [
-   {
-    "text": "List the factors of 6: 1, 2, 3 and 6.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 21: 1, 3, 7 and 21.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 3. The largest of them is 3.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 6 and 21 is 3.",
-    "latex": "\\boxed{3}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B4_002_06": {
-  "steps": [
-   {
-    "text": "List the factors of 28: 1, 2, 4, 7, 14 and 28.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 42: 1, 2, 3, 6, 7, 14, 21 and 42.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 7 and 14. The largest of them is 14.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 28 and 42 is 14.",
-    "latex": "\\boxed{14}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "BOOST_EXT_G5_WS_B4_002_07": {
   "steps": [
    {
@@ -565,48 +337,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "BOOST_EXT_G5_WS_B4_003_06": {
-  "steps": [
-   {
-    "text": "List the factors of 56: 1, 2, 4, 7, 8, 14, 28 and 56.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 42: 1, 2, 3, 6, 7, 14, 21 and 42.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 7 and 14. The largest of them is 14.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 56 and 42 is 14.",
-    "latex": "\\boxed{14}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B4_003_07": {
-  "steps": [
-   {
-    "text": "List the factors of 40: 1, 2, 4, 5, 8, 10, 20 and 40.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 50: 1, 2, 5, 10, 25 and 50.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 5 and 10. The largest of them is 10.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 40 and 50 is 10.",
-    "latex": "\\boxed{10}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "BOOST_EXT_G5_WS_B4_005_05": {
   "steps": [
    {
@@ -624,27 +354,6 @@
    {
     "text": "So the HCF of 48 and 84 is 12.",
     "latex": "\\boxed{12}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B4_005_06": {
-  "steps": [
-   {
-    "text": "List the factors of 14: 1, 2, 7 and 14.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 35: 1, 5, 7 and 35.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 7. The largest of them is 7.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 14 and 35 is 7.",
-    "latex": "\\boxed{7}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -708,27 +417,6 @@
    {
     "text": "So the HCF of 64 and 56 is 8.",
     "latex": "\\boxed{8}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B4_006_07": {
-  "steps": [
-   {
-    "text": "List the factors of 10: 1, 2, 5 and 10.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 14: 1, 2, 7 and 14.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 2. The largest of them is 2.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 10 and 14 is 2.",
-    "latex": "\\boxed{2}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -880,27 +568,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "BOOST_EXT_G5_WS_B4_010_06": {
-  "steps": [
-   {
-    "text": "List the factors of 20: 1, 2, 4, 5, 10 and 20.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 50: 1, 2, 5, 10, 25 and 50.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 5 and 10. The largest of them is 10.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 20 and 50 is 10.",
-    "latex": "\\boxed{10}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "BOOST_EXT_G5_WS_B4_011_05": {
   "steps": [
    {
@@ -1027,69 +694,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "BOOST_EXT_G5_WS_B4_022_05": {
-  "steps": [
-   {
-    "text": "List the factors of 25: 1, 5 and 25.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 30: 1, 2, 3, 5, 6, 10, 15 and 30.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 5. The largest of them is 5.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 25 and 30 is 5.",
-    "latex": "\\boxed{5}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B4_022_06": {
-  "steps": [
-   {
-    "text": "List the factors of 9: 1, 3 and 9.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 6: 1, 2, 3 and 6.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 3. The largest of them is 3.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 9 and 6 is 3.",
-    "latex": "\\boxed{3}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B4_022_07": {
-  "steps": [
-   {
-    "text": "List the factors of 8: 1, 2, 4 and 8.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 12: 1, 2, 3, 4, 6 and 12.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2 and 4. The largest of them is 4.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 8 and 12 is 4.",
-    "latex": "\\boxed{4}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "BOOST_EXT_G5_WS_B4_023_06": {
   "steps": [
    {
@@ -1107,23 +711,6 @@
    {
     "text": "So the answer is 6.",
     "latex": "\\boxed{6}"
-   }
-  ],
-  "why": "Step 1 only recited the BODMAS rule and step 2 was 'The answer is N': no working shown."
- },
- "BOOST_EXT_G5_WS_B4_023_07": {
-  "steps": [
-   {
-    "text": "Multiplication comes before addition and subtraction: 10 × 10 = 100.",
-    "latex": ""
-   },
-   {
-    "text": "Now add: 100 + 6 = 106.",
-    "latex": ""
-   },
-   {
-    "text": "So the answer is 106.",
-    "latex": "\\boxed{106}"
    }
   ],
   "why": "Step 1 only recited the BODMAS rule and step 2 was 'The answer is N': no working shown."
@@ -1165,32 +752,6 @@
    }
   ],
   "why": "Both steps said nothing ('Identify the ratio parts and total', 'Compute the answer')."
- },
- "BOOST_EXT_G5_WS_B4_024_07": {
-  "hints": [
-   "The two ratios are equal. Whatever the first term was multiplied by, the second term must be multiplied by the same number.",
-   "Look at the first terms: what do you multiply 2 by to get 6? Then do the same to 7.",
-   "Try a smaller one: if 1 : 4 = 3 : x, the first term 1 was multiplied by 3 to make 3. Do the same to the second term: x = 4 × 3 = 12."
-  ],
-  "steps": [
-   {
-    "text": "In a proportion the two ratios are equal, so both terms of 2 : 7 are multiplied by the same number.",
-    "latex": ""
-   },
-   {
-    "text": "Compare the first terms: 6 ÷ 2 = 3, so the first term was multiplied by 3.",
-    "latex": ""
-   },
-   {
-    "text": "Multiply the second term by 3 as well: 7 × 3 = 21.",
-    "latex": ""
-   },
-   {
-    "text": "So x = 21.",
-    "latex": "\\boxed{21}"
-   }
-  ],
-  "why": "Hints were for sharing in a ratio ('Sum the ratio parts'), which does not apply to a proportion; both steps said nothing."
  },
  "BOOST_EXT_G5_WS_B4_024_08": {
   "steps": [
@@ -1594,27 +1155,6 @@
   ],
   "why": "Step 1 only recited the BODMAS rule and step 2 was 'The answer is N': no working shown."
  },
- "BOOST_EXT_G5_WS_B6_001_05": {
-  "steps": [
-   {
-    "text": "List the factors of 40: 1, 2, 4, 5, 8, 10, 20 and 40.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 70: 1, 2, 5, 7, 10, 14, 35 and 70.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 5 and 10. The largest of them is 10.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 40 and 70 is 10.",
-    "latex": "\\boxed{10}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "BOOST_EXT_G5_WS_B6_001_06": {
   "steps": [
    {
@@ -1632,27 +1172,6 @@
    {
     "text": "So the HCF of 16 and 56 is 8.",
     "latex": "\\boxed{8}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B6_001_07": {
-  "steps": [
-   {
-    "text": "List the factors of 21: 1, 3, 7 and 21.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 49: 1, 7 and 49.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 7. The largest of them is 7.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 21 and 49 is 7.",
-    "latex": "\\boxed{7}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -1699,27 +1218,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "BOOST_EXT_G5_WS_B6_007_05": {
-  "steps": [
-   {
-    "text": "List the factors of 36: 1, 2, 3, 4, 6, 9, 12, 18 and 36.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 24: 1, 2, 3, 4, 6, 8, 12 and 24.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 3, 4, 6 and 12. The largest of them is 12.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 36 and 24 is 12.",
-    "latex": "\\boxed{12}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "BOOST_EXT_G5_WS_B6_007_06": {
   "steps": [
    {
@@ -1737,27 +1235,6 @@
    {
     "text": "So the HCF of 60 and 72 is 12.",
     "latex": "\\boxed{12}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "BOOST_EXT_G5_WS_B6_007_07": {
-  "steps": [
-   {
-    "text": "List the factors of 12: 1, 2, 3, 4, 6 and 12.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 21: 1, 3, 7 and 21.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 3. The largest of them is 3.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 12 and 21 is 3.",
-    "latex": "\\boxed{3}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -2076,24 +1553,6 @@
   ],
   "why": "Hint 3 said 'one-4th' and stated the working's result (the answer itself when the numerator is 1)."
  },
- "BOOST_EXT_G5_WS_B7_001_06": {
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 7 and 1, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (7 + 1)/9 = 8/9.",
-    "latex": ""
-   },
-   {
-    "text": "8 and 9 have no common factor other than 1, so 8/9 is already in its simplest form.",
-    "latex": "\\boxed{8/9}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
  "BOOST_EXT_G5_WS_B7_004_05": {
   "hints": [
    "To find 3/5 of 80, first find one fifth of 80: divide 80 by 5.",
@@ -2101,24 +1560,6 @@
    "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
   ],
   "why": "Hint 3 said 'one-5th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_004_07": {
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 5 and 6, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (5 + 6)/9 = 11/9.",
-    "latex": ""
-   },
-   {
-    "text": "11 and 9 have no common factor other than 1, so 11/9 is already in its simplest form.",
-    "latex": "\\boxed{11/9}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
  },
  "BOOST_EXT_G5_WS_B7_005_05": {
   "hints": [
@@ -2128,90 +1569,6 @@
   ],
   "why": "Hint 3 said 'one-6th' and stated the working's result (the answer itself when the numerator is 1)."
  },
- "BOOST_EXT_G5_WS_B7_006_05": {
-  "hints": [
-   "To find 1/8 of 48, first find one eighth of 48: divide 48 by 8.",
-   "1/8 means just one eighth, so that single division gives you the answer.",
-   "Try a smaller one: 1/3 of 12. One third of 12 is 12 ÷ 3 = 4."
-  ],
-  "why": "Hint 3 said 'one-8th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_008_05": {
-  "hints": [
-   "To find 2/3 of 90, first find one third of 90: divide 90 by 3.",
-   "That gives you one third of 90. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: 3/4 of 20. One quarter of 20 is 20 ÷ 4 = 5, so three quarters is 3 × 5 = 15."
-  ],
-  "why": "Hint 3 said 'one-3th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_009_06": {
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 9 and 2, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (9 + 2)/12 = 11/12.",
-    "latex": ""
-   },
-   {
-    "text": "11 and 12 have no common factor other than 1, so 11/12 is already in its simplest form.",
-    "latex": "\\boxed{11/12}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "BOOST_EXT_G5_WS_B7_012_05": {
-  "hints": [
-   "To find 1/2 of 24, first find one half of 24: divide 24 by 2.",
-   "1/2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: 1/4 of 20. One quarter of 20 is 20 ÷ 4 = 5."
-  ],
-  "why": "Hint 3 said 'one-2th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_013_05": {
-  "hints": [
-   "To find 1/2 of 56, first find one half of 56: divide 56 by 2.",
-   "1/2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: 1/3 of 12. One third of 12 is 12 ÷ 3 = 4."
-  ],
-  "why": "Hint 3 said 'one-2th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_014_07": {
-  "hints": [
-   "To find 4/8 of 56, first find one eighth of 56: divide 56 by 8.",
-   "That gives you one eighth of 56. You need 4 of them, so multiply your result by 4.",
-   "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
-  ],
-  "why": "Hint 3 said 'one-8th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_015_05": {
-  "hints": [
-   "To find 1/2 of 60, first find one half of 60: divide 60 by 2.",
-   "1/2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: 1/3 of 12. One third of 12 is 12 ÷ 3 = 4."
-  ],
-  "why": "Hint 3 said 'one-2th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_017_06": {
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 6, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (4 + 6)/9 = 10/9.",
-    "latex": ""
-   },
-   {
-    "text": "10 and 9 have no common factor other than 1, so 10/9 is already in its simplest form.",
-    "latex": "\\boxed{10/9}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
  "BOOST_EXT_G5_WS_B7_018_05": {
   "hints": [
    "To find 2/9 of 72, first find one ninth of 72: divide 72 by 9.",
@@ -2220,41 +1577,6 @@
   ],
   "why": "Hint 3 said 'one-9th' and stated the working's result (the answer itself when the numerator is 1)."
  },
- "BOOST_EXT_G5_WS_B7_018_06": {
-  "steps": [
-   {
-    "text": "Find common denominator: LCM of 6 and 3 = 6",
-    "latex": ""
-   },
-   {
-    "text": "1/6 already has the denominator 6. Convert the other one: 2/3 = 4/6.",
-    "latex": ""
-   },
-   {
-    "text": "Compare numerators: 1 vs 4. So 2/3 is greater.",
-    "latex": ""
-   }
-  ],
-  "why": "The middle step 'converted' a fraction to itself (e.g. '2/8 = 2/8')."
- },
- "BOOST_EXT_G5_WS_B7_018_07": {
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 10 and 3, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (10 + 3)/12 = 13/12.",
-    "latex": ""
-   },
-   {
-    "text": "13 and 12 have no common factor other than 1, so 13/12 is already in its simplest form.",
-    "latex": "\\boxed{13/12}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
  "BOOST_EXT_G5_WS_B7_019_05": {
   "hints": [
    "To find 1/4 of 56, first find one quarter of 56: divide 56 by 4.",
@@ -2262,24 +1584,6 @@
    "Try a smaller one: 1/3 of 12. One third of 12 is 12 ÷ 3 = 4."
   ],
   "why": "Hint 3 said 'one-4th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_019_06": {
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 5, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (2 + 5)/9 = 7/9.",
-    "latex": ""
-   },
-   {
-    "text": "7 and 9 have no common factor other than 1, so 7/9 is already in its simplest form.",
-    "latex": "\\boxed{7/9}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
  },
  "BOOST_EXT_G5_WS_B7_020_05": {
   "steps": [
@@ -2298,30 +1602,6 @@
   ],
   "why": "The middle step 'converted' a fraction to itself (e.g. '2/8 = 2/8')."
  },
- "BOOST_EXT_G5_WS_B7_020_07": {
-  "hints": [
-   "To find 1/5 of 80, first find one fifth of 80: divide 80 by 5.",
-   "1/5 means just one fifth, so that single division gives you the answer.",
-   "Try a smaller one: 1/3 of 12. One third of 12 is 12 ÷ 3 = 4."
-  ],
-  "why": "Hint 3 said 'one-5th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_022_06": {
-  "hints": [
-   "To find 3/4 of 48, first find one quarter of 48: divide 48 by 4.",
-   "That gives you one quarter of 48. You need 3 of them, so multiply your result by 3.",
-   "Try a smaller one: 2/5 of 15. One fifth of 15 is 15 ÷ 5 = 3, so two fifths is 2 × 3 = 6."
-  ],
-  "why": "Hint 3 said 'one-4th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_028_05": {
-  "hints": [
-   "To find 2/7 of 84, first find one seventh of 84: divide 84 by 7.",
-   "That gives you one seventh of 84. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: 3/4 of 20. One quarter of 20 is 20 ÷ 4 = 5, so three quarters is 3 × 5 = 15."
-  ],
-  "why": "Hint 3 said 'one-7th' and stated the working's result (the answer itself when the numerator is 1)."
- },
  "BOOST_EXT_G5_WS_B7_032_05": {
   "steps": [
    {
@@ -2339,22 +1619,6 @@
   ],
   "why": "The middle step 'converted' a fraction to itself (e.g. '2/8 = 2/8')."
  },
- "BOOST_EXT_G5_WS_B7_033_05": {
-  "hints": [
-   "To find 2/5 of 90, first find one fifth of 90: divide 90 by 5.",
-   "That gives you one fifth of 90. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
-  ],
-  "why": "Hint 3 said 'one-5th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_034_05": {
-  "hints": [
-   "To find 1/6 of 84, first find one sixth of 84: divide 84 by 6.",
-   "1/6 means just one sixth, so that single division gives you the answer.",
-   "Try a smaller one: 1/3 of 12. One third of 12 is 12 ÷ 3 = 4."
-  ],
-  "why": "Hint 3 said 'one-6th' and stated the working's result (the answer itself when the numerator is 1)."
- },
  "BOOST_EXT_G5_WS_B7_035_07": {
   "hints": [
    "To find 7/9 of 90, first find one ninth of 90: divide 90 by 9.",
@@ -2362,24 +1626,6 @@
    "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
   ],
   "why": "Hint 3 said 'one-9th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "BOOST_EXT_G5_WS_B7_036_06": {
-  "hints": [
-   "Both fractions have the same bottom number, 5. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 1 and 2, and keep the bottom number 5. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (1 + 2)/5 = 3/5.",
-    "latex": ""
-   },
-   {
-    "text": "3 and 5 have no common factor other than 1, so 3/5 is already in its simplest form.",
-    "latex": "\\boxed{3/5}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
  },
  "EXT_G5_FP_2016_004": {
   "steps": [
@@ -3520,28 +2766,6 @@
   ],
   "why": "Hint 3 gave the total outright; the last step ('Total N-digit = X. Even = Y') did not say why half."
  },
- "PH3_EXT_G5_WS_01_003_03": {
-  "hints": [
-   "The smallest 3-digit number is 100 and the largest is 999. You need to count every number from one to the other.",
-   "To count from 100 to 999, subtract and then add 1, so that both ends are counted: 999 − 100 + 1.",
-   "Try a smaller one: from 5 to 9 there are 9 − 5 + 1 = 5 numbers. Count them to check: 5, 6, 7, 8, 9."
-  ],
-  "steps": [
-   {
-    "text": "The smallest 3-digit number is 100 and the largest is 999.",
-    "latex": ""
-   },
-   {
-    "text": "Count from 100 to 999, counting both ends: 999 − 100 + 1 = 900.",
-    "latex": ""
-   },
-   {
-    "text": "So there are 900 3-digit numbers in all.",
-    "latex": "\\boxed{900}"
-   }
-  ],
-  "why": "Hint 3 stated the answer; the last step read 'Total N-digit = X. All = X'."
- },
  "PH3_EXT_G5_WS_01_012_03": {
   "hints": [
    "The smallest 2-digit number is 10 and the largest is 99. Count all of them first, then think about how many are even.",
@@ -3615,28 +2839,6 @@
    }
   ],
   "why": "Hint 3 gave the total outright; the last step ('Total N-digit = X. Even = Y') did not say why half."
- },
- "PH3_EXT_G5_WS_01_019_03": {
-  "hints": [
-   "The smallest 2-digit number is 10 and the largest is 99. You need to count every number from one to the other.",
-   "To count from 10 to 99, subtract and then add 1, so that both ends are counted: 99 − 10 + 1.",
-   "Try a smaller one: from 5 to 9 there are 9 − 5 + 1 = 5 numbers. Count them to check: 5, 6, 7, 8, 9."
-  ],
-  "steps": [
-   {
-    "text": "The smallest 2-digit number is 10 and the largest is 99.",
-    "latex": ""
-   },
-   {
-    "text": "Count from 10 to 99, counting both ends: 99 − 10 + 1 = 90.",
-    "latex": ""
-   },
-   {
-    "text": "So there are 90 2-digit numbers in all.",
-    "latex": "\\boxed{90}"
-   }
-  ],
-  "why": "Hint 3 stated the answer; the last step read 'Total N-digit = X. All = X'."
  },
  "PH3_EXT_G5_WS_01_020_03": {
   "hints": [
@@ -3748,94 +2950,6 @@
   ],
   "why": "Hint 3 stated the answer ('always will be N years')."
  },
- "VAR2_EXT_G5_WS_B2_026_03": {
-  "hints": [
-   "Area is the space inside the shape. For a rectangle, area = length × width.",
-   "Multiply the length, 17 cm, by the width, 6 cm.",
-   "Try a smaller one: a rectangle 5 cm long and 3 cm wide has an area of 5 × 3 = 15 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a rectangle = length × width.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 17 × 6 = 102.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 102 sq.cm.",
-    "latex": "\\boxed{102}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B2_027_03": {
-  "hints": [
-   "Area is the space inside the shape. For a square, area = side × side.",
-   "Every side is 18 cm, so multiply 18 by itself.",
-   "Try a smaller one: a square with side 4 cm has an area of 4 × 4 = 16 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a square = side × side.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 18 × 18 = 324.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 324 sq.cm.",
-    "latex": "\\boxed{324}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B3_006_03": {
-  "hints": [
-   "Area is the space inside the shape. For a square, area = side × side.",
-   "Every side is 5 cm, so multiply 5 by itself.",
-   "Try a smaller one: a square with side 4 cm has an area of 4 × 4 = 16 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a square = side × side.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 5 × 5 = 25.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 25 sq.cm.",
-    "latex": "\\boxed{25}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B3_012_03": {
-  "hints": [
-   "Perimeter is the distance all the way round. A square has 4 equal sides.",
-   "Each side is 16 cm, and there are 4 of them. Multiply.",
-   "Try a smaller one: a square with side 3 cm has a perimeter of 4 × 3 = 12 cm."
-  ],
-  "steps": [
-   {
-    "text": "Perimeter of a square = 4 × side, because all 4 sides are equal.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the number: 4 × 16 = 64.",
-    "latex": ""
-   },
-   {
-    "text": "So the perimeter is 64 cm.",
-    "latex": "\\boxed{64}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
  "VAR2_EXT_G5_WS_B3_013_03": {
   "hints": [
    "Perimeter is the distance all the way round. A rectangle has two lengths and two widths.",
@@ -3862,28 +2976,6 @@
   ],
   "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
  },
- "VAR2_EXT_G5_WS_B3_037_03": {
-  "hints": [
-   "Area is the space inside the shape. For a square, area = side × side.",
-   "Every side is 8 cm, so multiply 8 by itself.",
-   "Try a smaller one: a square with side 4 cm has an area of 4 × 4 = 16 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a square = side × side.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 8 × 8 = 64.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 64 sq.cm.",
-    "latex": "\\boxed{64}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
  "VAR2_EXT_G5_WS_B5_001_01": {
   "hints": [
    "The square root of 484 is the number that, multiplied by itself, gives 484.",
@@ -3900,48 +2992,6 @@
   ],
   "why": "Hint 3 stated the answer ('12² = 144')."
  },
- "VAR2_EXT_G5_WS_B5_001_04": {
-  "steps": [
-   {
-    "text": "Squaring a number means multiplying it by itself, so the square of 9 is 9 × 9.",
-    "latex": ""
-   },
-   {
-    "text": "9 × 9 = 81. So the square of 9 is 81.",
-    "latex": "\\boxed{81}"
-   }
-  ],
-  "why": "Step 1 read as an untrue sum ('Square of 9 = 9 × 9' parses as 9 = 9 × 9); step 2 was a bare number."
- },
- "VAR2_EXT_G5_WS_B5_002_01": {
-  "hints": [
-   "The square root of 196 is the number that, multiplied by itself, gives 196.",
-   "Narrow it down: 10 × 10 = 100 and 20 × 20 = 400. 196 lies between them, so its square root is between 10 and 20. Now use the last digit of 196.",
-   "Try a smaller one: for 169, 10 × 10 = 100 and 20 × 20 = 400, so the root is between 10 and 20. 169 ends in 9, so try 13 or 17: 13 × 13 = 169."
-  ],
-  "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
- },
- "VAR2_EXT_G5_WS_B5_002_04": {
-  "steps": [
-   {
-    "text": "Squaring a number means multiplying it by itself, so the square of 8 is 8 × 8.",
-    "latex": ""
-   },
-   {
-    "text": "8 × 8 = 64. So the square of 8 is 64.",
-    "latex": "\\boxed{64}"
-   }
-  ],
-  "why": "Step 1 read as an untrue sum ('Square of 9 = 9 × 9' parses as 9 = 9 × 9); step 2 was a bare number."
- },
- "VAR2_EXT_G5_WS_B5_002_04_p2b": {
-  "hints": [
-   "The square root of 36 is the number that, multiplied by itself, gives 36.",
-   "Go through the squares in order: 1 × 1, 2 × 2, 3 × 3 and so on. Which one gives 36?",
-   "Try a smaller one: the square root of 49 is 7, because 7 × 7 = 49."
-  ],
-  "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
- },
  "VAR2_EXT_G5_WS_B5_003_01": {
   "hints": [
    "The square root of 900 is the number that, multiplied by itself, gives 900.",
@@ -3949,19 +2999,6 @@
    "Try a smaller one: 400 = 4 × 100. Since 2 × 2 = 4 and 10 × 10 = 100, the square root of 400 is 2 × 10 = 20."
   ],
   "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
- },
- "VAR2_EXT_G5_WS_B5_003_04": {
-  "steps": [
-   {
-    "text": "Squaring a number means multiplying it by itself, so the square of 11 is 11 × 11.",
-    "latex": ""
-   },
-   {
-    "text": "11 × 11 = 121. So the square of 11 is 121.",
-    "latex": "\\boxed{121}"
-   }
-  ],
-  "why": "Step 1 read as an untrue sum ('Square of 9 = 9 × 9' parses as 9 = 9 × 9); step 2 was a bare number."
  },
  "VAR2_EXT_G5_WS_B5_003_04_p2b": {
   "hints": [
@@ -3978,19 +3015,6 @@
    "Try a smaller one: for 169, 10 × 10 = 100 and 20 × 20 = 400, so the root is between 10 and 20. 169 ends in 9, so try 13 or 17: 13 × 13 = 169."
   ],
   "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
- },
- "VAR2_EXT_G5_WS_B5_006_04_p2b": {
-  "steps": [
-   {
-    "text": "Squaring a number means multiplying it by itself, so the square of 6 is 6 × 6.",
-    "latex": ""
-   },
-   {
-    "text": "6 × 6 = 36. So the square of 6 is 36.",
-    "latex": "\\boxed{36}"
-   }
-  ],
-  "why": "Step 1 read as an untrue sum ('Square of 9 = 9 × 9' parses as 9 = 9 × 9); step 2 was a bare number."
  },
  "VAR2_EXT_G5_WS_B5_007_01": {
   "hints": [
@@ -4013,77 +3037,6 @@
   ],
   "why": "Step 1 read as an untrue sum ('Square of 9 = 9 × 9' parses as 9 = 9 × 9); step 2 was a bare number."
  },
- "VAR2_EXT_G5_WS_B5_009_01": {
-  "hints": [
-   "The square root of 225 is the number that, multiplied by itself, gives 225.",
-   "Narrow it down: 10 × 10 = 100 and 20 × 20 = 400. 225 lies between them, so its square root is between 10 and 20. Now use the last digit of 225.",
-   "Try a smaller one: for 169, 10 × 10 = 100 and 20 × 20 = 400, so the root is between 10 and 20. 169 ends in 9, so try 13 or 17: 13 × 13 = 169."
-  ],
-  "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
- },
- "VAR2_EXT_G5_WS_B5_009_04": {
-  "steps": [
-   {
-    "text": "Squaring a number means multiplying it by itself, so the square of 10 is 10 × 10.",
-    "latex": ""
-   },
-   {
-    "text": "10 × 10 = 100. So the square of 10 is 100.",
-    "latex": "\\boxed{100}"
-   }
-  ],
-  "why": "Step 1 read as an untrue sum ('Square of 9 = 9 × 9' parses as 9 = 9 × 9); step 2 was a bare number."
- },
- "VAR2_EXT_G5_WS_B5_011_01": {
-  "hints": [
-   "The square root of 625 is the number that, multiplied by itself, gives 625.",
-   "Narrow it down: 20 × 20 = 400 and 30 × 30 = 900. 625 lies between them, so its square root is between 20 and 30. Now use the last digit of 625.",
-   "Try a smaller one: for 169, 10 × 10 = 100 and 20 × 20 = 400, so the root is between 10 and 20. 169 ends in 9, so try 13 or 17: 13 × 13 = 169."
-  ],
-  "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
- },
- "VAR2_EXT_G5_WS_B5_015_01": {
-  "hints": [
-   "The square root of 361 is the number that, multiplied by itself, gives 361.",
-   "Narrow it down: 10 × 10 = 100 and 20 × 20 = 400. 361 lies between them, so its square root is between 10 and 20. Now use the last digit of 361.",
-   "Try a smaller one: for 169, 10 × 10 = 100 and 20 × 20 = 400, so the root is between 10 and 20. 169 ends in 9, so try 13 or 17: 13 × 13 = 169."
-  ],
-  "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
- },
- "VAR2_EXT_G5_WS_B5_015_04": {
-  "steps": [
-   {
-    "text": "Squaring a number means multiplying it by itself, so the square of 25 is 25 × 25.",
-    "latex": ""
-   },
-   {
-    "text": "25 × 25 = 625. So the square of 25 is 625.",
-    "latex": "\\boxed{625}"
-   }
-  ],
-  "why": "Step 1 read as an untrue sum ('Square of 9 = 9 × 9' parses as 9 = 9 × 9); step 2 was a bare number."
- },
- "VAR2_EXT_G5_WS_B5_017_04": {
-  "steps": [
-   {
-    "text": "Squaring a number means multiplying it by itself, so the square of 21 is 21 × 21.",
-    "latex": ""
-   },
-   {
-    "text": "21 × 21 = 441. So the square of 21 is 441.",
-    "latex": "\\boxed{441}"
-   }
-  ],
-  "why": "Step 1 read as an untrue sum ('Square of 9 = 9 × 9' parses as 9 = 9 × 9); step 2 was a bare number."
- },
- "VAR2_EXT_G5_WS_B5_024_01": {
-  "hints": [
-   "The square root of 25 is the number that, multiplied by itself, gives 25.",
-   "Go through the squares in order: 1 × 1, 2 × 2, 3 × 3 and so on. Which one gives 25?",
-   "Try a smaller one: the square root of 49 is 7, because 7 × 7 = 49."
-  ],
-  "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
- },
  "VAR2_EXT_G5_WS_B5_024_04": {
   "steps": [
    {
@@ -4105,370 +3058,6 @@
   ],
   "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
  },
- "VAR2_EXT_G5_WS_B5_025_01": {
-  "hints": [
-   "The square root of 100 is the number that, multiplied by itself, gives 100.",
-   "Go through the squares in order: 1 × 1, 2 × 2, 3 × 3 and so on. Which one gives 100?",
-   "Try a smaller one: the square root of 49 is 7, because 7 × 7 = 49."
-  ],
-  "why": "Hint 3 stated the answer ('Try 22: 22×22=484. Yes!')."
- },
- "VAR2_EXT_G5_WS_B5_025_04": {
-  "steps": [
-   {
-    "text": "Squaring a number means multiplying it by itself, so the square of 13 is 13 × 13.",
-    "latex": ""
-   },
-   {
-    "text": "13 × 13 = 169. So the square of 13 is 169.",
-    "latex": "\\boxed{169}"
-   }
-  ],
-  "why": "Step 1 read as an untrue sum ('Square of 9 = 9 × 9' parses as 9 = 9 × 9); step 2 was a bare number."
- },
- "VAR2_EXT_G5_WS_B6_003_03": {
-  "hints": [
-   "Area is the space inside the shape. For a square, area = side × side.",
-   "Every side is 9 cm, so multiply 9 by itself.",
-   "Try a smaller one: a square with side 4 cm has an area of 4 × 4 = 16 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a square = side × side.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 9 × 9 = 81.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 81 sq.cm.",
-    "latex": "\\boxed{81}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B6_004_03": {
-  "hints": [
-   "Area is the space inside the shape. For a rectangle, area = length × width.",
-   "Multiply the length, 18 cm, by the width, 4 cm.",
-   "Try a smaller one: a rectangle 5 cm long and 3 cm wide has an area of 5 × 3 = 15 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a rectangle = length × width.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 18 × 4 = 72.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 72 sq.cm.",
-    "latex": "\\boxed{72}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B6_005_03": {
-  "hints": [
-   "Perimeter is the distance all the way round. A square has 4 equal sides.",
-   "Each side is 10 cm, and there are 4 of them. Multiply.",
-   "Try a smaller one: a square with side 3 cm has a perimeter of 4 × 3 = 12 cm."
-  ],
-  "steps": [
-   {
-    "text": "Perimeter of a square = 4 × side, because all 4 sides are equal.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the number: 4 × 10 = 40.",
-    "latex": ""
-   },
-   {
-    "text": "So the perimeter is 40 cm.",
-    "latex": "\\boxed{40}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B6_006_03": {
-  "hints": [
-   "Perimeter is the distance all the way round. A square has 4 equal sides.",
-   "Each side is 11 cm, and there are 4 of them. Multiply.",
-   "Try a smaller one: a square with side 3 cm has a perimeter of 4 × 3 = 12 cm."
-  ],
-  "steps": [
-   {
-    "text": "Perimeter of a square = 4 × side, because all 4 sides are equal.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the number: 4 × 11 = 44.",
-    "latex": ""
-   },
-   {
-    "text": "So the perimeter is 44 cm.",
-    "latex": "\\boxed{44}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B6_008_03": {
-  "hints": [
-   "Area is the space inside the shape. For a square, area = side × side.",
-   "Every side is 15 cm, so multiply 15 by itself.",
-   "Try a smaller one: a square with side 4 cm has an area of 4 × 4 = 16 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a square = side × side.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 15 × 15 = 225.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 225 sq.cm.",
-    "latex": "\\boxed{225}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B6_009_03": {
-  "hints": [
-   "Area is the space inside the shape. For a rectangle, area = length × width.",
-   "Multiply the length, 6 cm, by the width, 3 cm.",
-   "Try a smaller one: a rectangle 4 cm long and 2 cm wide has an area of 4 × 2 = 8 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a rectangle = length × width.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 6 × 3 = 18.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 18 sq.cm.",
-    "latex": "\\boxed{18}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B6_010_03": {
-  "hints": [
-   "Area is the space inside the shape. For a square, area = side × side.",
-   "Every side is 13 cm, so multiply 13 by itself.",
-   "Try a smaller one: a square with side 4 cm has an area of 4 × 4 = 16 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a square = side × side.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 13 × 13 = 169.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 169 sq.cm.",
-    "latex": "\\boxed{169}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B6_012_03": {
-  "hints": [
-   "Area is the space inside the shape. For a rectangle, area = length × width.",
-   "Multiply the length, 6 cm, by the width, 5 cm.",
-   "Try a smaller one: a rectangle 4 cm long and 2 cm wide has an area of 4 × 2 = 8 sq.cm."
-  ],
-  "steps": [
-   {
-    "text": "Area of a rectangle = length × width.",
-    "latex": ""
-   },
-   {
-    "text": "Put in the numbers: 6 × 5 = 30.",
-    "latex": ""
-   },
-   {
-    "text": "So the area is 30 sq.cm.",
-    "latex": "\\boxed{30}"
-   }
-  ],
-  "why": "Hints were a bare formula plus 'Plug in the given values'; steps said only 'Use the formula' and 'Answer = N'."
- },
- "VAR2_EXT_G5_WS_B7_001_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 3 and 4, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (3 + 4)/9 = 7/9.",
-    "latex": ""
-   },
-   {
-    "text": "7 and 9 have no common factor other than 1, so 7/9 is already in its simplest form.",
-    "latex": "\\boxed{7/9}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_002_01": {
-  "steps": [
-   {
-    "text": "Find common denominator: LCM of 3 and 6 = 6",
-    "latex": ""
-   },
-   {
-    "text": "Convert 2/3 = 4/6. The other fraction, 1/6, already has the denominator 6.",
-    "latex": ""
-   },
-   {
-    "text": "Compare numerators: 4 vs 1. So 2/3 is greater.",
-    "latex": ""
-   }
-  ],
-  "why": "The middle step 'converted' a fraction to itself (e.g. '2/8 = 2/8')."
- },
- "VAR2_EXT_G5_WS_B7_002_04_p2b": {
-  "hints": [
-   "To find 4/7 of 42, first find one seventh of 42: divide 42 by 7.",
-   "That gives you one seventh of 42. You need 4 of them, so multiply your result by 4.",
-   "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
-  ],
-  "why": "Hint 3 said 'one-7th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_004_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 7 and 10, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (7 + 10)/12 = 17/12.",
-    "latex": ""
-   },
-   {
-    "text": "17 and 12 have no common factor other than 1, so 17/12 is already in its simplest form.",
-    "latex": "\\boxed{17/12}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_005_01": {
-  "steps": [
-   {
-    "text": "Find common denominator: LCM of 6 and 3 = 6",
-    "latex": ""
-   },
-   {
-    "text": "3/6 already has the denominator 6. Convert the other one: 1/3 = 2/6.",
-    "latex": ""
-   },
-   {
-    "text": "Compare numerators: 3 vs 2. So 3/6 is greater.",
-    "latex": ""
-   }
-  ],
-  "why": "The middle step 'converted' a fraction to itself (e.g. '2/8 = 2/8')."
- },
- "VAR2_EXT_G5_WS_B7_006_01": {
-  "steps": [
-   {
-    "text": "Find common denominator: LCM of 8 and 4 = 8",
-    "latex": ""
-   },
-   {
-    "text": "3/8 already has the denominator 8. Convert the other one: 2/4 = 4/8.",
-    "latex": ""
-   },
-   {
-    "text": "Compare numerators: 3 vs 4. So 2/4 is greater.",
-    "latex": ""
-   }
-  ],
-  "why": "The middle step 'converted' a fraction to itself (e.g. '2/8 = 2/8')."
- },
- "VAR2_EXT_G5_WS_B7_006_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 9, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (2 + 9)/10 = 11/10.",
-    "latex": ""
-   },
-   {
-    "text": "11 and 10 have no common factor other than 1, so 11/10 is already in its simplest form.",
-    "latex": "\\boxed{11/10}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_007_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 6 and 7, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (6 + 7)/10 = 13/10.",
-    "latex": ""
-   },
-   {
-    "text": "13 and 10 have no common factor other than 1, so 13/10 is already in its simplest form.",
-    "latex": "\\boxed{13/10}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_008_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 8, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (2 + 8)/9 = 10/9.",
-    "latex": ""
-   },
-   {
-    "text": "10 and 9 have no common factor other than 1, so 10/9 is already in its simplest form.",
-    "latex": "\\boxed{10/9}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_009_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 7, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (4 + 7)/10 = 11/10.",
-    "latex": ""
-   },
-   {
-    "text": "11 and 10 have no common factor other than 1, so 11/10 is already in its simplest form.",
-    "latex": "\\boxed{11/10}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
  "VAR2_EXT_G5_WS_B7_010_01": {
   "steps": [
    {
@@ -4486,32 +3075,6 @@
   ],
   "why": "The middle step 'converted' a fraction to itself (e.g. '2/8 = 2/8')."
  },
- "VAR2_EXT_G5_WS_B7_010_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 8 and 2, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (8 + 2)/9 = 10/9.",
-    "latex": ""
-   },
-   {
-    "text": "10 and 9 have no common factor other than 1, so 10/9 is already in its simplest form.",
-    "latex": "\\boxed{10/9}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_010_04_p2b": {
-  "hints": [
-   "To find 2/7 of 42, first find one seventh of 42: divide 42 by 7.",
-   "That gives you one seventh of 42. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: 3/4 of 20. One quarter of 20 is 20 ÷ 4 = 5, so three quarters is 3 × 5 = 15."
-  ],
-  "why": "Hint 3 said 'one-7th' and stated the working's result (the answer itself when the numerator is 1)."
- },
  "VAR2_EXT_G5_WS_B7_012_04_p2b": {
   "hints": [
    "To find 2/3 of 30, first find one third of 30: divide 30 by 3.",
@@ -4519,82 +3082,6 @@
    "Try a smaller one: 2/5 of 15. One fifth of 15 is 15 ÷ 5 = 3, so two fifths is 2 × 3 = 6."
   ],
   "why": "Hint 3 said 'one-3th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_013_04_p2b": {
-  "hints": [
-   "To find 2/4 of 72, first find one quarter of 72: divide 72 by 4.",
-   "That gives you one quarter of 72. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
-  ],
-  "why": "Hint 3 said 'one-4th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_014_03_p2b": {
-  "hints": [
-   "To find 2/7 of 56, first find one seventh of 56: divide 56 by 7.",
-   "That gives you one seventh of 56. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
-  ],
-  "why": "Hint 3 said 'one-7th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_015_04_p2b": {
-  "hints": [
-   "To find 4/5 of 60, first find one fifth of 60: divide 60 by 5.",
-   "That gives you one fifth of 60. You need 4 of them, so multiply your result by 4.",
-   "Try a smaller one: 3/4 of 20. One quarter of 20 is 20 ÷ 4 = 5, so three quarters is 3 × 5 = 15."
-  ],
-  "why": "Hint 3 said 'one-5th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_016_04_p2b": {
-  "hints": [
-   "To find 1/2 of 96, first find one half of 96: divide 96 by 2.",
-   "1/2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: 1/3 of 12. One third of 12 is 12 ÷ 3 = 4."
-  ],
-  "why": "Hint 3 said 'one-2th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_017_04_p2b": {
-  "hints": [
-   "To find 5/9 of 90, first find one ninth of 90: divide 90 by 9.",
-   "That gives you one ninth of 90. You need 5 of them, so multiply your result by 5.",
-   "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
-  ],
-  "why": "Hint 3 said 'one-9th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_018_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 9 and 2, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (9 + 2)/10 = 11/10.",
-    "latex": ""
-   },
-   {
-    "text": "11 and 10 have no common factor other than 1, so 11/10 is already in its simplest form.",
-    "latex": "\\boxed{11/10}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_019_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 5. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 4, and keep the bottom number 5. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (4 + 4)/5 = 8/5.",
-    "latex": ""
-   },
-   {
-    "text": "8 and 5 have no common factor other than 1, so 8/5 is already in its simplest form.",
-    "latex": "\\boxed{8/5}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
  },
  "VAR2_EXT_G5_WS_B7_019_04_p2b": {
   "hints": [
@@ -4604,163 +3091,6 @@
   ],
   "why": "Hint 3 said 'one-8th' and stated the working's result (the answer itself when the numerator is 1)."
  },
- "VAR2_EXT_G5_WS_B7_022_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 9. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 7, and keep the bottom number 9. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (4 + 7)/9 = 11/9.",
-    "latex": ""
-   },
-   {
-    "text": "11 and 9 have no common factor other than 1, so 11/9 is already in its simplest form.",
-    "latex": "\\boxed{11/9}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_023_04_p2b": {
-  "hints": [
-   "To find 1/4 of 24, first find one quarter of 24: divide 24 by 4.",
-   "1/4 means just one quarter, so that single division gives you the answer.",
-   "Try a smaller one: 1/3 of 12. One third of 12 is 12 ÷ 3 = 4."
-  ],
-  "why": "Hint 3 said 'one-4th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_024_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 4. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 1, and keep the bottom number 4. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (2 + 1)/4 = 3/4.",
-    "latex": ""
-   },
-   {
-    "text": "3 and 4 have no common factor other than 1, so 3/4 is already in its simplest form.",
-    "latex": "\\boxed{3/4}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_025_01": {
-  "steps": [
-   {
-    "text": "Find common denominator: LCM of 3 and 6 = 6",
-    "latex": ""
-   },
-   {
-    "text": "Convert 2/3 = 4/6. The other fraction, 3/6, already has the denominator 6.",
-    "latex": ""
-   },
-   {
-    "text": "Compare numerators: 4 vs 3. So 2/3 is greater.",
-    "latex": ""
-   }
-  ],
-  "why": "The middle step 'converted' a fraction to itself (e.g. '2/8 = 2/8')."
- },
- "VAR2_EXT_G5_WS_B7_026_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 4. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 1 and 2, and keep the bottom number 4. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (1 + 2)/4 = 3/4.",
-    "latex": ""
-   },
-   {
-    "text": "3 and 4 have no common factor other than 1, so 3/4 is already in its simplest form.",
-    "latex": "\\boxed{3/4}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_026_04_p2b": {
-  "hints": [
-   "To find 2/4 of 40, first find one quarter of 40: divide 40 by 4.",
-   "That gives you one quarter of 40. You need 2 of them, so multiply your result by 2.",
-   "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
-  ],
-  "why": "Hint 3 said 'one-4th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_027_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 4 and 9, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (4 + 9)/12 = 13/12.",
-    "latex": ""
-   },
-   {
-    "text": "13 and 12 have no common factor other than 1, so 13/12 is already in its simplest form.",
-    "latex": "\\boxed{13/12}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_029_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 12. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 10 and 1, and keep the bottom number 12. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (10 + 1)/12 = 11/12.",
-    "latex": ""
-   },
-   {
-    "text": "11 and 12 have no common factor other than 1, so 11/12 is already in its simplest form.",
-    "latex": "\\boxed{11/12}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_030_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 5. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 3 and 3, and keep the bottom number 5. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (3 + 3)/5 = 6/5.",
-    "latex": ""
-   },
-   {
-    "text": "6 and 5 have no common factor other than 1, so 6/5 is already in its simplest form.",
-    "latex": "\\boxed{6/5}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR2_EXT_G5_WS_B7_032_03_p2b": {
-  "hints": [
-   "To find 1/2 of 30, first find one half of 30: divide 30 by 2.",
-   "1/2 means just one half, so that single division gives you the answer.",
-   "Try a smaller one: 1/3 of 12. One third of 12 is 12 ÷ 3 = 4."
-  ],
-  "why": "Hint 3 said 'one-2th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_033_03_p2b": {
-  "hints": [
-   "To find 5/7 of 56, first find one seventh of 56: divide 56 by 7.",
-   "That gives you one seventh of 56. You need 5 of them, so multiply your result by 5.",
-   "Try a smaller one: 2/3 of 12. One third of 12 is 12 ÷ 3 = 4, so two thirds is 2 × 4 = 8."
-  ],
-  "why": "Hint 3 said 'one-7th' and stated the working's result (the answer itself when the numerator is 1)."
- },
  "VAR2_EXT_G5_WS_B7_034_03_p2b": {
   "hints": [
    "To find 2/3 of 36, first find one third of 36: divide 36 by 3.",
@@ -4769,24 +3099,6 @@
   ],
   "why": "Hint 3 said 'one-3th' and stated the working's result (the answer itself when the numerator is 1)."
  },
- "VAR2_EXT_G5_WS_B7_035_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 10. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 5 and 6, and keep the bottom number 10. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (5 + 6)/10 = 11/10.",
-    "latex": ""
-   },
-   {
-    "text": "11 and 10 have no common factor other than 1, so 11/10 is already in its simplest form.",
-    "latex": "\\boxed{11/10}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
  "VAR2_EXT_G5_WS_B7_035_04_p2b": {
   "hints": [
    "To find 1/3 of 60, first find one third of 60: divide 60 by 3.",
@@ -4794,32 +3106,6 @@
    "Try a smaller one: 1/5 of 15. One fifth of 15 is 15 ÷ 5 = 3."
   ],
   "why": "Hint 3 said 'one-3th' and stated the working's result (the answer itself when the numerator is 1)."
- },
- "VAR2_EXT_G5_WS_B7_036_02": {
-  "hints": [
-   "Both fractions have the same bottom number, 5. So the size of the pieces stays the same and you only add the top numbers.",
-   "Add the top numbers 2 and 1, and keep the bottom number 5. Then see whether the result can be simplified.",
-   "Try a smaller one: 1/7 + 2/7 = 3/7. The sevenths stay sevenths; only the top numbers are added. 3 and 7 share no factor, so that is the final answer."
-  ],
-  "steps": [
-   {
-    "text": "The denominators are the same, so add the numerators: (2 + 1)/5 = 3/5.",
-    "latex": ""
-   },
-   {
-    "text": "3 and 5 have no common factor other than 1, so 3/5 is already in its simplest form.",
-    "latex": "\\boxed{3/5}"
-   }
-  ],
-  "why": "Hint 2 worked out the sum (the answer, or one step short of it); the last step was a no-op such as 'Simplify: 8/9 = 8/9' where nothing simplifies."
- },
- "VAR_EXT_G5_WS_01_014_03": {
-  "hints": [
-   "A digit's place value is the digit multiplied by what its place is worth.",
-   "The digit 1 sits in the tens place, so it stands for 1 ten. How do you write 1 ten as a number?",
-   "For example, in 4,270 the digit 2 is in the hundreds place, so its place value is 2 × 100 = 200."
-  ],
-  "why": "With the digit 1, hint 2 ('The tens place has value 10') stated the answer."
  },
  "VAR_EXT_G5_WS_B2_002_01": {
   "steps": [
@@ -5079,40 +3365,6 @@
    }
   ],
   "why": "Both steps said nothing ('Identify the ratio parts and total', 'Compute the answer')."
- },
- "VAR_EXT_G5_WS_B2_010_05": {
-  "hints": [
-   "The two ratios are equal. Whatever the first term was multiplied by, the second term must be multiplied by the same number.",
-   "Look at the first terms: what do you multiply 5 by to get 25? Then do the same to 6.",
-   "Try a smaller one: if 1 : 4 = 3 : x, the first term 1 was multiplied by 3 to make 3. Do the same to the second term: x = 4 × 3 = 12."
-  ],
-  "steps": [
-   {
-    "text": "In a proportion the two ratios are equal, so both terms of 5 : 6 are multiplied by the same number.",
-    "latex": ""
-   },
-   {
-    "text": "Compare the first terms: 25 ÷ 5 = 5, so the first term was multiplied by 5.",
-    "latex": ""
-   },
-   {
-    "text": "Multiply the second term by 5 as well: 6 × 5 = 30.",
-    "latex": ""
-   },
-   {
-    "text": "So x = 30.",
-    "latex": "\\boxed{30}"
-   }
-  ],
-  "why": "Hints were for sharing in a ratio ('Sum the ratio parts'), which does not apply to a proportion; both steps said nothing."
- },
- "VAR_EXT_G5_WS_B3_002_02_b2": {
-  "hints": [
-   "A digit's place value is the digit multiplied by what its place is worth.",
-   "The digit 1 sits in the hundreds place, so it stands for 1 hundred. How do you write 1 hundred as a number?",
-   "For example, in 365 the digit 6 is in the tens place, so its place value is 6 × 10 = 60."
-  ],
-  "why": "With the digit 1, hint 2 ('The hundreds place has value 100') stated the answer."
  },
  "VAR_EXT_G5_WS_B3_016_03": {
   "steps": [
@@ -5445,32 +3697,6 @@
   ],
   "why": "Both steps said nothing ('Identify the ratio parts and total', 'Compute the answer')."
  },
- "VAR_EXT_G5_WS_B3_037_05": {
-  "hints": [
-   "The two ratios are equal. Whatever the first term was multiplied by, the second term must be multiplied by the same number.",
-   "Look at the first terms: what do you multiply 5 by to get 20? Then do the same to 7.",
-   "Try a smaller one: if 1 : 4 = 3 : x, the first term 1 was multiplied by 3 to make 3. Do the same to the second term: x = 4 × 3 = 12."
-  ],
-  "steps": [
-   {
-    "text": "In a proportion the two ratios are equal, so both terms of 5 : 7 are multiplied by the same number.",
-    "latex": ""
-   },
-   {
-    "text": "Compare the first terms: 20 ÷ 5 = 4, so the first term was multiplied by 4.",
-    "latex": ""
-   },
-   {
-    "text": "Multiply the second term by 4 as well: 7 × 4 = 28.",
-    "latex": ""
-   },
-   {
-    "text": "So x = 28.",
-    "latex": "\\boxed{28}"
-   }
-  ],
-  "why": "Hints were for sharing in a ratio ('Sum the ratio parts'), which does not apply to a proportion; both steps said nothing."
- },
  "VAR_EXT_G5_WS_B3_040_01": {
   "steps": [
    {
@@ -5607,48 +3833,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "VAR_EXT_G5_WS_B4_002_03": {
-  "steps": [
-   {
-    "text": "List the factors of 56: 1, 2, 4, 7, 8, 14, 28 and 56.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 21: 1, 3, 7 and 21.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 7. The largest of them is 7.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 56 and 21 is 7.",
-    "latex": "\\boxed{7}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B4_002_04_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 56: 1, 2, 4, 7, 8, 14, 28 and 56.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 35: 1, 5, 7 and 35.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 7. The largest of them is 7.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 56 and 35 is 7.",
-    "latex": "\\boxed{7}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "VAR_EXT_G5_WS_B4_003_03": {
   "steps": [
    {
@@ -5666,48 +3850,6 @@
    {
     "text": "So the HCF of 28 and 24 is 4.",
     "latex": "\\boxed{4}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B4_005_03": {
-  "steps": [
-   {
-    "text": "List the factors of 40: 1, 2, 4, 5, 8, 10, 20 and 40.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 25: 1, 5 and 25.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 5. The largest of them is 5.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 40 and 25 is 5.",
-    "latex": "\\boxed{5}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B4_005_03_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 70: 1, 2, 5, 7, 10, 14, 35 and 70.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 40: 1, 2, 4, 5, 8, 10, 20 and 40.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 5 and 10. The largest of them is 10.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 70 and 40 is 10.",
-    "latex": "\\boxed{10}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -5733,27 +3875,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "VAR_EXT_G5_WS_B4_006_03": {
-  "steps": [
-   {
-    "text": "List the factors of 55: 1, 5, 11 and 55.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 77: 1, 7, 11 and 77.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 11. The largest of them is 11.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 55 and 77 is 11.",
-    "latex": "\\boxed{11}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "VAR_EXT_G5_WS_B4_007_03": {
   "steps": [
    {
@@ -5771,69 +3892,6 @@
    {
     "text": "So the HCF of 35 and 20 is 5.",
     "latex": "\\boxed{5}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B4_009_03": {
-  "steps": [
-   {
-    "text": "List the factors of 28: 1, 2, 4, 7, 14 and 28.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 32: 1, 2, 4, 8, 16 and 32.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2 and 4. The largest of them is 4.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 28 and 32 is 4.",
-    "latex": "\\boxed{4}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B4_010_03": {
-  "steps": [
-   {
-    "text": "List the factors of 22: 1, 2, 11 and 22.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 33: 1, 3, 11 and 33.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 11. The largest of them is 11.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 22 and 33 is 11.",
-    "latex": "\\boxed{11}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B4_010_04_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 12: 1, 2, 3, 4, 6 and 12.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 15: 1, 3, 5 and 15.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 3. The largest of them is 3.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 12 and 15 is 3.",
-    "latex": "\\boxed{3}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -5964,69 +4022,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "VAR_EXT_G5_WS_B4_014_03_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 40: 1, 2, 4, 5, 8, 10, 20 and 40.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 15: 1, 3, 5 and 15.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 5. The largest of them is 5.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 40 and 15 is 5.",
-    "latex": "\\boxed{5}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B4_014_04_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 6: 1, 2, 3 and 6.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 9: 1, 3 and 9.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 3. The largest of them is 3.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 6 and 9 is 3.",
-    "latex": "\\boxed{3}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B4_022_03": {
-  "steps": [
-   {
-    "text": "List the factors of 18: 1, 2, 3, 6, 9 and 18.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 3 and 6. The largest of them is 6.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 18 and 48 is 6.",
-    "latex": "\\boxed{6}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "VAR_EXT_G5_WS_B4_022_03_b2": {
   "steps": [
    {
@@ -6044,27 +4039,6 @@
    {
     "text": "So the HCF of 22 and 77 is 11.",
     "latex": "\\boxed{11}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B4_022_04_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 36: 1, 2, 3, 4, 6, 9, 12, 18 and 36.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 63: 1, 3, 7, 9, 21 and 63.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 3 and 9. The largest of them is 9.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 36 and 63 is 9.",
-    "latex": "\\boxed{9}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -7117,27 +5091,6 @@
   ],
   "why": "The steps named the moves but showed no working and never reached the answer."
  },
- "VAR_EXT_G5_WS_B6_001_03": {
-  "steps": [
-   {
-    "text": "List the factors of 24: 1, 2, 3, 4, 6, 8, 12 and 24.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 42: 1, 2, 3, 6, 7, 14, 21 and 42.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 3 and 6. The largest of them is 6.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 24 and 42 is 6.",
-    "latex": "\\boxed{6}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "VAR_EXT_G5_WS_B6_001_04_b2": {
   "steps": [
    {
@@ -7159,69 +5112,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "VAR_EXT_G5_WS_B6_002_03": {
-  "steps": [
-   {
-    "text": "List the factors of 40: 1, 2, 4, 5, 8, 10, 20 and 40.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 30: 1, 2, 3, 5, 6, 10, 15 and 30.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 5 and 10. The largest of them is 10.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 40 and 30 is 10.",
-    "latex": "\\boxed{10}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B6_002_03_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 9: 1, 3 and 9.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 21: 1, 3, 7 and 21.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 3. The largest of them is 3.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 9 and 21 is 3.",
-    "latex": "\\boxed{3}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B6_002_04_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 30: 1, 2, 3, 5, 6, 10, 15 and 30.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 3 and 6. The largest of them is 6.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 30 and 48 is 6.",
-    "latex": "\\boxed{6}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "VAR_EXT_G5_WS_B6_003_02_b2": {
   "steps": [
    {
@@ -7239,27 +5129,6 @@
    {
     "text": "So the HCF of 39 and 65 is 13.",
     "latex": "\\boxed{13}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B6_003_03": {
-  "steps": [
-   {
-    "text": "List the factors of 30: 1, 2, 3, 5, 6, 10, 15 and 30.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 75: 1, 3, 5, 15, 25 and 75.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 3, 5 and 15. The largest of them is 15.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 30 and 75 is 15.",
-    "latex": "\\boxed{15}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -7370,48 +5239,6 @@
   ],
   "why": "The steps named the moves but showed no working and never reached the answer."
  },
- "VAR_EXT_G5_WS_B6_005_03": {
-  "steps": [
-   {
-    "text": "List the factors of 10: 1, 2, 5 and 10.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 25: 1, 5 and 25.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 5. The largest of them is 5.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 10 and 25 is 5.",
-    "latex": "\\boxed{5}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B6_005_04_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 9: 1, 3 and 9.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 15: 1, 3, 5 and 15.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 3. The largest of them is 3.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 9 and 15 is 3.",
-    "latex": "\\boxed{3}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "VAR_EXT_G5_WS_B6_006_03": {
   "steps": [
    {
@@ -7429,27 +5256,6 @@
    {
     "text": "So the HCF of 72 and 63 is 9.",
     "latex": "\\boxed{9}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B6_006_03_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 12: 1, 2, 3, 4, 6 and 12.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 28: 1, 2, 4, 7, 14 and 28.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2 and 4. The largest of them is 4.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 12 and 28 is 4.",
-    "latex": "\\boxed{4}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
@@ -7580,90 +5386,6 @@
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
  },
- "VAR_EXT_G5_WS_B6_008_03_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 16: 1, 2, 4, 8 and 16.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 14: 1, 2, 7 and 14.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 2. The largest of them is 2.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 16 and 14 is 2.",
-    "latex": "\\boxed{2}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B6_008_04_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 30: 1, 2, 3, 5, 6, 10, 15 and 30.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 18: 1, 2, 3, 6, 9 and 18.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 3 and 6. The largest of them is 6.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 30 and 18 is 6.",
-    "latex": "\\boxed{6}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B6_009_03": {
-  "steps": [
-   {
-    "text": "List the factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 40: 1, 2, 4, 5, 8, 10, 20 and 40.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 4 and 8. The largest of them is 8.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 48 and 40 is 8.",
-    "latex": "\\boxed{8}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B6_009_03_b2": {
-  "steps": [
-   {
-    "text": "List the factors of 30: 1, 2, 3, 5, 6, 10, 15 and 30.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 40: 1, 2, 4, 5, 8, 10, 20 and 40.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1, 2, 5 and 10. The largest of them is 10.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 30 and 40 is 10.",
-    "latex": "\\boxed{10}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
  "VAR_EXT_G5_WS_B6_009_04_b2": {
   "steps": [
    {
@@ -7702,27 +5424,6 @@
    {
     "text": "So the HCF of 78 and 65 is 13.",
     "latex": "\\boxed{13}"
-   }
-  ],
-  "why": "Both steps said nothing: no factors listed, only 'HCF = N'."
- },
- "VAR_EXT_G5_WS_B6_011_03": {
-  "steps": [
-   {
-    "text": "List the factors of 8: 1, 2, 4 and 8.",
-    "latex": ""
-   },
-   {
-    "text": "List the factors of 6: 1, 2, 3 and 6.",
-    "latex": ""
-   },
-   {
-    "text": "The factors in both lists are 1 and 2. The largest of them is 2.",
-    "latex": ""
-   },
-   {
-    "text": "So the HCF of 8 and 6 is 2.",
-    "latex": "\\boxed{2}"
    }
   ],
   "why": "Both steps said nothing: no factors listed, only 'HCF = N'."

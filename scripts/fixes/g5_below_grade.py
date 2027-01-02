@@ -18,14 +18,19 @@ never touched. For each one `plan` decides, in this order:
 
 A move keeps the id, so children's answers stay attached: the row gets the Grade 4 node, that node's
 pool (topicId) and its usual sub-topic label, and lands in data/bank/grade4/<node>.json; its
-narration entry moves from data/question-speech/parts/ to parts-g4/<node>.json. The difficulty label
+narration entry moves from data/question-speech/parts/ to parts-g4/<node>.json, and its fix entry (fixes
+are Grade 5 only, and apply.py has already written each one into the row) comes out of
+data/question-fixes/parts/. The difficulty label
 is kept: the rating rubric (steps, trap, insight) is the same for both grades, and a one-step
 question with no trap is Easy in either. At the next production deploy scripts/bank/sync.mjs sees the
-same id with a new topicId and node and updates the row in place.
+same id with a new topicId and node and updates the row in place. A moved id still names Grade 5, so
+the move also writes it to src/data/movedToGrade4.json, the list Living Maths reads to treat it as
+Grade 4 (src/lib/living/movedToGrade4.ts); `undo move` takes it off again.
 
 A retirement takes the row out of the bank, with its narration, lesson and figure entries, as
-scripts/fixes/remove_flawed.py does. The database keeps the row; it stops being served only when the
-deploy runs with BANK_RETIRE_MISSING=on (the sync then marks every row missing from the bank retired).
+scripts/fixes/remove_flawed.py does. The database keeps the row; the next deploy's sync marks every
+row missing from the bank retired (the default; BANK_RETIRE_MISSING=off stops it), so it stops being
+served.
 
 Decisions: scripts/fixes/g5_below_grade.json. What `apply --write` changed, with every original row
 and entry, is kept in the same file under "applied", so `undo` puts it all back exactly.
@@ -52,6 +57,11 @@ TEACH = os.path.join(ROOT, "data", "teach", "parts")
 FIGURES = os.path.join(ROOT, "data", "question-figures", "parts")
 FIXES = os.path.join(ROOT, "data", "question-fixes", "parts")
 TEMPLATE_CAP = 10
+# The ids moved to Grade 4 keep naming Grade 5; Living Maths reads this list to treat them as Grade 4.
+MOVED = os.path.join(ROOT, "src", "data", "movedToGrade4.json")
+MOVED_ABOUT = ("Written by scripts/fixes/g5_below_grade.py (apply move / undo move). Grade 5 questions moved to "
+               "Grade 4 keep their ids; Living Maths reads this list (src/lib/living/movedToGrade4.ts). "
+               "Do not edit by hand.")
 
 G4_HOME = {
     "gr5_placevalue": "gr4_numbers", "gr5_operations1": "gr4_operations", "gr5_operations2": "gr4_operations",
@@ -211,6 +221,21 @@ def save_record(record):
         f.write(" }\n}\n")
 
 
+def read_moved():
+    if not os.path.exists(MOVED):
+        return []
+    with io.open(MOVED, encoding="utf-8") as f:
+        return json.load(f)["ids"]
+
+
+def save_moved(ids):
+    """The moved list Living Maths reads (src/lib/living/movedToGrade4.ts): one id a line, in id order."""
+    with io.open(MOVED, "w", encoding="utf-8", newline="\n") as f:
+        f.write('{\n "_about": %s,\n "ids": [\n' % json.dumps(MOVED_ABOUT))
+        f.write(",\n".join("  %s" % json.dumps(i) for i in ids))
+        f.write("\n ]\n}\n" if ids else " ]\n}\n")
+
+
 def load_record():
     if not os.path.exists(RECORD):
         raise SystemExit("no decisions yet: run plan first")
@@ -322,9 +347,14 @@ def apply(kind, write):
     ids = set(want)
     if kind == "move":
         speech = take_entries(SPEECH_G5, ids, write)
+        # Fix entries are Grade 5 only (scripts/fixes/apply.py). apply.py has already written every
+        # one into the bank row, which the move keeps as it is, so the entry itself comes out.
+        fixes = take_entries(FIXES, ids, write)
         for qid, d in sorted(want.items()):
             q = by[qid]
             applied[qid] = {"row": dict(q), "speech": speech.get(qid, {})}
+            if qid in fixes:
+                applied[qid]["fixes"] = fixes[qid]
             q["node"], q["topicId"], q["subTopic"] = d["to"], d["topicId"], d["subTopic"]
         moved_speech = {}
         for qid, files in speech.items():
@@ -333,6 +363,7 @@ def apply(kind, write):
         put_entries(moved_speech, write)
         if write:
             bank.save_bank(questions)
+            save_moved(sorted(set(read_moved()) | ids))
     else:
         parts = {}
         for folder in (SPEECH_G5, TEACH, FIGURES, FIXES):
@@ -362,6 +393,7 @@ def undo(kind, write):
     if kind == "move":
         take_entries(SPEECH_G4, set(done), write)
         put_entries({k: v["speech"] for k, v in done.items() if v.get("speech")}, write)
+        put_entries({k: v["fixes"] for k, v in done.items() if v.get("fixes")}, write)
         for qid, v in done.items():
             questions[by[qid]] = v["row"]
     else:
@@ -370,6 +402,8 @@ def undo(kind, write):
     print("undo %s: %d questions%s" % (kind, len(done), "" if write else " (report only; use --write)"))
     if write:
         bank.save_bank(questions)
+        if kind == "move":
+            save_moved(sorted(set(read_moved()) - set(done)))
         del record["applied"][kind]
         save_record(record)
 

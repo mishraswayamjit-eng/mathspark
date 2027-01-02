@@ -2148,6 +2148,27 @@
    "0 picks pass the test."
   ]
  },
+ "IPMTB_grade5_ch19_q001": {
+  "q": "Each side of a equilateral triangle 5.3 centimetres. Find it's perimeter.",
+  "options": [
+   "15.9 centimetres",
+   "10.6 centimetres",
+   "15 centimetres",
+   "16 centimetres"
+  ],
+  "hints": [
+   "This is a perimeter problem! For any polygon, the perimeter is just the total distance around the outside. What's special about an equilateral triangle?",
+   "An equilateral triangle has all three sides equal. So the perimeter equals 3 times, length of one side. Try multiplying 3 times 5.3!",
+   "Here's a similar problem: Find the perimeter of an equilateral triangle with side 4.2 centimetres. Perimeter equals 3 times 4.2, which is 12.6 centimetres. Easy peasy! Now try the same approach with 5.3 centimetres."
+  ],
+  "steps": [
+   "Identify the shape: It's an equilateral triangle, which means all 3 sides are equal in length. Side equals 5.3 centimetres.",
+   "Recall the perimeter formula for an equilateral triangle: Perimeter equals 3 times side length.",
+   "Plug in the side length and multiply! P equals 3 times 5.3.",
+   "Let's do the multiplication step by step: 3 times 5 equals 15, and 3 times 0.3 equals 0.9. Now add them together: 15 plus 0.9 equals 15.9 centimetres.",
+   "So the perimeter of the equilateral triangle is 15.9 centimetres!"
+  ]
+ },
  "PH3_EXT_G4_FP_2016_022_02": {
   "q": "In a triangle, two angles are 41 degrees and 40 degrees. Find the third angle.",
   "options": [
@@ -3373,6 +3394,82 @@
    "Add the two angles you know. 32 plus 73 equals 105.",
    "All three angles of a triangle add up to 180 degrees.",
    "Take the total away from 180 degrees. The third angle is 75 degrees. 180 minus 105 equals 75."
+  ]
+ },
+ "VAR_G5_vary_perimeter_area_V106": {
+  "q": "Find the area of a triangle with base 15 centimetres and height 17 centimetres.",
+  "options": [
+   "129 square centimetres",
+   "32 square centimetres",
+   "255 square centimetres",
+   "127.5 square centimetres"
+  ],
+  "hints": [
+   "A triangle is half of a rectangle that has the same base and height. So its area is half of base times height.",
+   "First multiply the base by the height: 15 times 17. To make it easier, split 17 into 10 and 7: 15 times 17 equals 15 times 10, plus 15 times 7. Then find half of that number.",
+   "Try another one. A triangle with base 5 centimetres and height 7 centimetres. 5 times 7 equals 35, and half of 35 is 17.5. So its area is 17.5 square centimetres."
+  ],
+  "steps": [
+   "A triangle is half of the rectangle drawn around it. So the area of a triangle is half of base times height.",
+   "First multiply the base by the height: 15 times 17 equals 255.",
+   "Now take half: 255 divided by 2 equals 127.5. The area of the triangle is 127.5 square centimetres."
+  ]
+ },
+ "VAR_G5_vary_perimeter_area_V389": {
+  "q": "Find the area of a triangle with base 30 centimetres and height 12 centimetres.",
+  "options": [
+   "180 square centimetres",
+   "186 square centimetres",
+   "42 square centimetres",
+   "360 square centimetres"
+  ],
+  "hints": [
+   "A triangle is half of a rectangle that has the same base and height. So its area is half of base times height.",
+   "First multiply the base by the height: 30 times 12. To make it easier, split 12 into 10 and 2: 30 times 12 equals 30 times 10, plus 30 times 2. Then find half of that number.",
+   "Try another one. A triangle with base 8 centimetres and height 5 centimetres. 8 times 5 equals 40, and half of 40 is 20. So its area is 20 square centimetres."
+  ],
+  "steps": [
+   "A triangle is half of the rectangle drawn around it. So the area of a triangle is half of base times height.",
+   "First multiply the base by the height: 30 times 12 equals 360.",
+   "Now take half: 360 divided by 2 equals 180. The area of the triangle is 180 square centimetres."
+  ]
+ },
+ "VAR_G5_vary_perimeter_area_V498": {
+  "q": "Find the area of a triangle with base 19 centimetres and height 16 centimetres.",
+  "options": [
+   "304 square centimetres",
+   "152 square centimetres",
+   "159 square centimetres",
+   "35 square centimetres"
+  ],
+  "hints": [
+   "A triangle is half of a rectangle that has the same base and height. So its area is half of base times height.",
+   "First multiply the base by the height: 19 times 16. To make it easier, split 19 into 10 and 9: 19 times 16 equals 10 times 16, plus 9 times 16. Then find half of that number.",
+   "Try another one. A triangle with base 6 centimetres and height 4 centimetres. 6 times 4 equals 24, and half of 24 is 12. So its area is 12 square centimetres."
+  ],
+  "steps": [
+   "A triangle is half of the rectangle drawn around it. So the area of a triangle is half of base times height.",
+   "First multiply the base by the height: 19 times 16 equals 304.",
+   "Now take half: 304 divided by 2 equals 152. The area of the triangle is 152 square centimetres."
+  ]
+ },
+ "VAR_G5_vary_perimeter_area_V90": {
+  "q": "Find the area of a triangle with base 16 centimetres and height 15 centimetres.",
+  "options": [
+   "31 square centimetres",
+   "127 square centimetres",
+   "120 square centimetres",
+   "240 square centimetres"
+  ],
+  "hints": [
+   "A triangle is half of a rectangle that has the same base and height. So its area is half of base times height.",
+   "First multiply the base by the height: 16 times 15. To make it easier, split 16 into 10 and 6: 16 times 15 equals 10 times 15, plus 6 times 15. Then find half of that number.",
+   "Try another one. A triangle with base 6 centimetres and height 4 centimetres. 6 times 4 equals 24, and half of 24 is 12. So its area is 12 square centimetres."
+  ],
+  "steps": [
+   "A triangle is half of the rectangle drawn around it. So the area of a triangle is half of base times height.",
+   "First multiply the base by the height: 16 times 15 equals 240.",
+   "Now take half: 240 divided by 2 equals 120. The area of the triangle is 120 square centimetres."
   ]
  }
 }

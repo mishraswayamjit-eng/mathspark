@@ -1971,6 +1971,68 @@
    "The smaller number is 46 and the bigger is 67. The answer is 46."
   ]
  },
+ "IPMTB_grade5_ch08_q002": {
+  "q": "The number when divided by 7 gives 25. What will be the equation?",
+  "options": [
+   "x over 7 equals 25",
+   "7 x equals 25",
+   "x over 25 equals 7",
+   "25 x equals 7"
+  ],
+  "hints": [
+   "Think about how to translate words into math: a number divided by 7 gives 25, what operation and what equals what?",
+   "Call the unknown number x. Think about which sign shows divided by 7, and what goes on the other side of the equals sign.",
+   "Here's a similar example: A number divided by 3 gives 10. We'd call the number x, and write x divided by 3 equals 10, which is the same as x over 3 equals 10. And we can check: x equals 30, because 30 divided by 3 equals 10."
+  ],
+  "steps": [
+   "Let the unknown number be x.",
+   "The problem says the number when divided by 7, this translates to x divided by 7, or in fraction form: x over 7.",
+   "Gives 25 means the result equals 25. So we set up the equation: x over 7 equals 25.",
+   "This matches option A: x over 7 equals 25.",
+   "Quick check: If we solve this, x equals 25 times 7, which is 175. And 175 divided by 7 equals 25. It works!"
+  ]
+ },
+ "IPMTB_grade5_ch08_q007": {
+  "q": "Solve the equation x minus 5 equals 1.",
+  "options": [
+   "5",
+   "1 over 5",
+   "6",
+   "4"
+  ],
+  "hints": [
+   "This is a simple one-step equation! Think about what operation will undo the subtraction to get x all by itself.",
+   "To isolate x, add 5 to both sides of the equation: x minus 5 plus 5 equals 1 plus 5.",
+   "Here's a similar problem: Solve y minus 3 equals 7. Add 3 to both sides: y minus 3 plus 3 equals 7 plus 3, so y equals 10. Now try the same idea with your equation!"
+  ],
+  "steps": [
+   "We start with the equation: x minus 5 equals 1.",
+   "To get x alone, we need to undo the minus 5. The opposite of subtracting 5 is adding 5. So let's add 5 to both sides, what we do to one side, we must do to the other, it's like being fair! x minus 5 plus 5 equals 1 plus 5.",
+   "On the left side, minus 5 plus 5 cancels out, leaving just x: x equals 1 plus 5.",
+   "On the right side, 1 plus 5 equals 6: x equals 6.",
+   "Let's check! Plug x equals 6 back into the original equation: 6 minus 5 equals 1. It works!"
+  ]
+ },
+ "IPMTB_grade5_ch09_q014": {
+  "q": "In the formula D equals S times T. If D equals 70, and T equals 10, find the value of S.",
+  "options": [
+   "700",
+   "80",
+   "7",
+   "60"
+  ],
+  "hints": [
+   "This is a formula-rearranging problem! You know the formula D equals S times T, and you're given D and T. Think about what operation undoes multiplication.",
+   "Start by plugging in the values you know: 70 equals S times 10. Now, to find S all by itself, divide both sides by 10.",
+   "Here's a similar problem: If D equals S times T, and D equals 24, and T equals 6, then 24 equals S times 6. Dividing both sides by 6 gives S equals 24 divided by 6, which is 4. Try the same approach with your numbers!"
+  ],
+  "steps": [
+   "Write down the formula and plug in the values you know. D equals S times T, so 70 equals S times 10.",
+   "To isolate S, get S alone, divide both sides of the equation by 10. S equals 70 over 10.",
+   "Now do the division: 70 divided by 10 equals 7.",
+   "Let's verify: S times T equals 7 times 10, which is 70, and that is D. It checks out!"
+  ]
+ },
  "PYQ_2016_Q07": {
   "q": "If m equals 21, and n equals 3, and m equals n times p, find the value of m divided by p.",
   "options": [

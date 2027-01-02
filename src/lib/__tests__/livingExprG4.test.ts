@@ -20,6 +20,7 @@ import path from 'path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { exprFromLesson } from '@/lib/living/expr/fromLesson';
 import { isGrade4Question } from '@/lib/living/expr/grade4';
+import { MOVED_TO_GRADE_4_IDS } from '@/lib/living/movedToGrade4';
 import { exprProblems } from '@/lib/living/expr/checks';
 import type { ExprScene } from '@/lib/living/expr/types';
 import { numbersIn } from '@/lib/living/lessonParts';
@@ -27,6 +28,8 @@ import { livingLessonFor } from '@/lib/living/registry';
 import { censusQuestions, type CensusQuestion } from '../../../scripts/living/census';
 
 const OPEN = [4, 5] as const;
+/** The id forms of src/lib/living/expr/grade4.ts, without the moved list. */
+const GRADE4_ID_PATTERN_ONLY = (id: string) => /(^|_)G4[A-Z]?_|^Q_CH\d|^Q_DH_|^PYQ_\d/.test(id);
 const TOPICS = ['gr4_algebra', 'gr4_puzzles', 'gr4_numbers', 'gr4_operations', 'gr4_decimals'];
 
 function bankIds(grade: number): string[] {
@@ -47,6 +50,16 @@ describe('Grade 4 question ids', () => {
     expect(g5.length).toBeGreaterThan(1000);
     expect(g4.filter((id) => !isGrade4Question(id))).toEqual([]);
     expect(g5.filter((id) => isGrade4Question(id))).toEqual([]);
+  });
+
+  it('lets through exactly the Grade 5 questions moved to Grade 4, and only by the moved list', () => {
+    // A moved question keeps its G5 id (scripts/fixes/g5_below_grade.py); the list is the one exception.
+    const g4 = bankIds(4);
+    const g5 = new Set(bankIds(5));
+    const namesG5 = g4.filter((id) => /G5|grade5/i.test(id)).sort();
+    expect(namesG5).toEqual([...MOVED_TO_GRADE_4_IDS].sort());
+    expect(MOVED_TO_GRADE_4_IDS.filter((id) => g5.has(id))).toEqual([]);
+    for (const id of namesG5) expect(GRADE4_ID_PATTERN_ONLY(id), id).toBe(false);
   });
 
   it('matches no id of any other grade in the bank', () => {
