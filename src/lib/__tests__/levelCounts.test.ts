@@ -24,9 +24,9 @@ import { chaptersForNode } from '../chapters';
 
 // Level availability: the counts are of the pool a pinned level draws from, with the
 // generated-source switches applied exactly as serving applies them. The known cases:
-// Grade 5 Operations (1) and Triangles have Easy questions only from switched-off
-// sources (IPM textbook, AI-generated), so with the switches at their default they have
-// no Easy level.
+// Grade 5 Operations (1) and Triangles had Easy questions only from switched-off sources
+// (IPM textbook, AI-generated) until the G5C questions (Jan 2027) gave both their own Easy
+// questions; the switches still add exactly the switched-off sources' Easy questions.
 
 interface BankRow {
   id: string;
@@ -67,30 +67,39 @@ afterEach(() => {
   for (const s of SWITCHES) delete process.env[s];
 });
 
+/** Easy rows of a topic that are not from the given sources. */
+function easyWithout(rows: Array<{ source: string; difficulty: string }>, sources: string[]): number {
+  return rows.filter((r) => r.difficulty === 'Easy' && sources.indexOf(r.source) === -1).length;
+}
+
 describe('level counts for a topic page and the practice top bar', () => {
-  it('Grade 5 Triangles: no Easy while AI-generated questions are switched off', async () => {
-    mockBank(bankRows('gr5_triangles'));
+  it('Grade 5 Triangles: only the Easy questions of sources switched on', async () => {
+    const rows = bankRows('gr5_triangles');
+    mockBank(rows);
     const off = await levelCountsFor('grade5', 'triangle', false);
     expect(off).not.toBeNull();
-    expect(off!.all.easy).toBe(0);
+    expect(off!.all.easy).toBe(easyWithout(rows, ['ai_generated', 'ipm_textbook']));
     expect(off!.all.medium).toBeGreaterThan(0);
     expect(off!.all.hard).toBeGreaterThan(0);
 
     process.env.AI_QUESTIONS_SERVE = 'on';
     clearLevelCountCache();
     const on = await levelCountsFor('grade5', 'triangle', false);
-    expect(on!.all.easy).toBeGreaterThan(0);
+    expect(on!.all.easy).toBe(easyWithout(rows, ['ipm_textbook']));
+    expect(on!.all.easy).toBeGreaterThan(off!.all.easy);
   });
 
-  it('Grade 5 Operations (1): no Easy while IPM-textbook questions are switched off', async () => {
-    mockBank(bankRows('gr5_operations1'));
+  it('Grade 5 Operations (1): only the Easy questions of sources switched on', async () => {
+    const rows = bankRows('gr5_operations1');
+    mockBank(rows);
     const off = await levelCountsFor('grade5', 'addition', false);
-    expect(off!.all.easy).toBe(0);
+    expect(off!.all.easy).toBe(easyWithout(rows, ['ai_generated', 'ipm_textbook']));
 
     process.env.AI_TEXTBOOK_SERVE = 'on';
     clearLevelCountCache();
     const on = await levelCountsFor('grade5', 'addition', false);
-    expect(on!.all.easy).toBeGreaterThan(0);
+    expect(on!.all.easy).toBe(easyWithout(rows, ['ai_generated']));
+    expect(on!.all.easy).toBeGreaterThan(off!.all.easy);
   });
 
   it('reads with the usable-row filter and the source switches, as serving does', async () => {
