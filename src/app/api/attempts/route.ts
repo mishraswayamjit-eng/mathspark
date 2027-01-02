@@ -28,6 +28,11 @@ function replayTime(answeredAt: string | undefined): Date | null {
 
 // POST /api/attempts
 // body: { questionId, topicId, selected, isCorrect, hintUsed?, timeTakenMs?, isBonusQuestion? }
+// Answers sent together (the sign-up quiz sends five at once) queue on the child's daily-log
+// row. Prisma's default 5 s limit ended some of them with a 500 and the answer was lost, so
+// the transaction may wait for its turn and take longer.
+const ATTEMPT_TX_OPTIONS = { maxWait: 10_000, timeout: 15_000 } as const;
+
 export async function POST(req: Request) {
   try {
     const studentId = await getAuthenticatedStudentId();
@@ -240,7 +245,7 @@ export async function POST(req: Request) {
       // `xpCapped`: the day's cap held some of this answer's XP back (display only:
       // the end screen says why, instead of a bare "+0 XP").
       return { attempt: created, xpAwarded: awarded, xpCapped: heldBackByDailyCap(rawXP, awarded) };
-    });
+    }, ATTEMPT_TX_OPTIONS);
 
     // ── Progress update — fire-and-forget (safe if it lags; idempotent) ────────
     // Use the question's REAL server-side topicId (not the client-supplied
