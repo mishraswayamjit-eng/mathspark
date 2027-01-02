@@ -202,6 +202,14 @@ export interface PairsDef {
   check: 'two' | 'one';
   /** The times row as the lesson writes it: "6 × 2 = 12" (pairs first) or "2 × 45 = 90". */
   timesOrder?: 'pairs-first' | 'times-first';
+  /**
+   * The other way round (round 43): the lines are told and the dots are asked. Dots arrive one at
+   * a time ('dot:<j>', numbered 1, 2, 3 …), each joining every dot before it, so `fans` is then
+   * 1, 2, …, n − 1 (fan i: dot i + 1's lines to the dots before it). 'run': the lesson keeps a
+   * running total ("3 points: 1 + 2 = 3"); 'sum': it adds them in one row ("1 + 2 + … + 8 = 36")
+   * and the last dot is one more than the last new lines ("8 + 1 = 9"). The answer is n.
+   */
+  grow?: 'run' | 'sum';
 }
 
 /** A piece of a written row: "139", "−", "first". */
@@ -218,7 +226,8 @@ export type CountRowKind =
   | 'pages' | 'band' | 'sum' | 'pagecheck'         // pages
   | 'hunt'                                         // hunt
   | 'number' | 'order' | 'rival'                   // greatest
-  | 'pairsum' | 'games' | 'both' | 'halve';        // pairs
+  | 'pairsum' | 'games' | 'both' | 'halve'         // pairs
+  | 'grow' | 'plus1' | 'dotcount';                // pairs, the other way round
 
 export interface CountRow {
   id: string;
@@ -250,7 +259,7 @@ export interface CountAsk extends StepAsk {
 export interface CountFrame extends BaseFrame {
   /**
    * Parts of the picture that appear now: 'strip', 'post:from', 'post:to', 'mark:first',
-   * 'mark:last', 'runs', 'pool', 'slot:<id>', 'band:<id>', 'list:<id>', 'tower', 'dots', 'fan:<i>'.
+   * 'mark:last', 'runs', 'pool', 'slot:<id>', 'band:<id>', 'list:<id>', 'tower', 'dots', 'dot:<j>', 'fan:<i>'.
    */
   show?: string[];
   /** Rows written now. */
@@ -259,7 +268,7 @@ export interface CountFrame extends BaseFrame {
    * Where a row token comes from, keyed 'r:<row>:<token>': a picture key ('mark:first',
    * 'post:to', 'step', 'fence', 'run', 'runs', 'extra', 'k', 'slot:<id>', 'run:hi',
    * 'run:short', 'turns', 'list:<id>', 'band:<id>:<field>', 'kept:<band>', 'box:<i>', 'dots',
-   * 'fan:<i>', 'games', 'ends') or a
+   * 'dot:<j>', 'fan:<i>', 'games', 'ends') or a
    * token already written ('r:<row>:<token>').
    */
   from?: Record<string, string[]>;

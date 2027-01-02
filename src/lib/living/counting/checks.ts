@@ -173,6 +173,12 @@ function pictureValue(scene: CountScene, key: string): number | undefined {
     if (key === 'ends') return 2;
     const m = /^fan:(\d+)$/.exec(key);
     if (m) return pr.fans[Number(m[1])];
+    if (pr.grow) {
+      // The other way round: each dot carries its number; "self" is the new dot itself, one more.
+      const d = /^dot:(\d+)$/.exec(key);
+      if (d && Number(d[1]) < pr.n) return Number(d[1]) + 1;
+      if (key === 'self') return 1;
+    }
   }
   return undefined;
 }
@@ -189,8 +195,8 @@ function partShown(scene: CountScene, key: string, st: ReturnType<typeof countBo
   if (key.startsWith('band:')) return st.shown.has('band:' + key.split(':')[1]) || st.shown.has('tower');
   if (key.startsWith('kept:')) return st.shown.has('list:' + key.slice(5));
   if (key.startsWith('box:')) return st.placed.has(Number(key.slice(4)));
-  if (key === 'games' || key === 'ends') return true;
-  if (key === 'dots' || key.startsWith('fan:')) return st.shown.has(key);
+  if (key === 'games' || key === 'ends' || key === 'self') return true;
+  if (key === 'dots' || key.startsWith('fan:') || key.startsWith('dot:')) return st.shown.has(key);
   return false;
 }
 
@@ -372,7 +378,9 @@ function validPart(scene: CountScene, k: string, lists: Set<string>): boolean {
     case 'hunt': return false;
     case 'greatest': return k === 'pool' || k === 'boxes';
     case 'pairs': {
-      if (k === 'dots') return true;
+      if (k === 'dots') return !scene.pairs?.grow;
+      const d = /^dot:(\d+)$/.exec(k);
+      if (d) return !!scene.pairs?.grow && Number(d[1]) < scene.pairs.n;
       const m = /^fan:(\d+)$/.exec(k);
       return !!m && !!scene.pairs && Number(m[1]) < scene.pairs.fans.length;
     }
@@ -673,6 +681,7 @@ function greatestChecks(scene: CountScene, rows: Map<string, CountRow>, bad: Bad
 const MAX_DOTS = 10;
 
 function pairsChecks(scene: CountScene, p: PairsDef, rows: Map<string, CountRow>, bad: Bad): void {
+  if (p.grow) { growChecks(scene, p, rows, bad); return; }
   const n = p.n;
   // H1: the group and its names.
   if (!Number.isInteger(n) || n < 4 || n > MAX_DOTS) { bad('H1: a group of 4 to 10 dots'); return; }
@@ -712,4 +721,67 @@ function pairsChecks(scene: CountScene, p: PairsDef, rows: Map<string, CountRow>
   if (!sameList(order.map((k) => Number(k.slice(4))), p.fans.map((_, i) => i))) bad('H5: the dots do not draw their lines once each, in order');
   if (sumAt < 0) bad('H5: the new lines are never added');
   if (askAnswer(scene, 'fan') !== String(p.fans[1])) bad('H5: the turn must have the second dot\'s new lines as its right choice');
+}
+
+/**
+ * Pairs the other way round (round 43): the lines are told, the dots asked.
+ *   H1 4 to 10 unnamed dots, one line a pair
+ *   H2 dot j + 1 brings j new lines (to every dot before it): 1, 2, …, n − 1
+ *   G1 a walk over every pair finds the lines told; the answer is the dots
+ *   H4 the rows: the running total (or the one sum and "last + 1"), then the quick rule
+ *   H5 the dots arrive in order, each with its own lines, all before the count is ringed
+ */
+function growChecks(scene: CountScene, p: PairsDef, rows: Map<string, CountRow>, bad: Bad): void {
+  const n = p.n;
+  if (!Number.isInteger(n) || n < 4 || n > MAX_DOTS) { bad('H1: a group of 4 to 10 dots'); return; }
+  if (p.names || p.times !== 1 || p.game) bad('H1: the other way round has unnamed dots and one line a pair');
+  if (!sameList(p.fans, Array.from({ length: n - 1 }, (_, i) => i + 1))) bad('H2: the new lines are not 1 up to n − 1');
+  let walked = 0;
+  for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) walked++;
+  if (p.pairs !== walked || p.total !== walked || p.fans.reduce((t, x) => t + x, 0) !== walked) bad(`G1: the walk finds ${walked} pairs, the scene says ${p.pairs}`);
+  if (scene.answer !== n) bad('G1: the answer is not the number of dots');
+  if (p.grow === 'run') {
+    let so = 1;
+    for (let j = 2; j < n; j++) {
+      expectRow(rows, `g${j}`, `${so} + ${j} = ${so + j}`, 'H4', bad);
+      so += j;
+    }
+    if (so !== walked) bad('H4: the running total does not reach the lines told');
+    expectRow(rows, 'dots', String(n), 'H4', bad);
+  } else {
+    expectRow(rows, 'sum', `${p.fans.join(' + ')} = ${walked}`, 'H4', bad);
+    expectRow(rows, 'plus1', `${n - 1} + 1 = ${n}`, 'H4', bad);
+  }
+  if (p.check === 'one') expectRow(rows, 'both', `${n} × ${n - 1} ÷ 2 = ${walked}`, 'H4', bad);
+  else {
+    expectRow(rows, 'both', `${n} × ${n - 1} = ${n * (n - 1)}`, 'H4', bad);
+    expectRow(rows, 'halve', `${n * (n - 1)} ÷ 2 = ${walked}`, 'H4', bad);
+  }
+  // H5: dot j + 1 and its lines together, in order; every one before the ring.
+  const dots: number[] = [];
+  const fansSeen: number[] = [];
+  let ringAt = -1;
+  let idx = 0;
+  for (const l of scene.lines) for (const f of l.frames) {
+    for (const k of f.show ?? []) {
+      const d = /^dot:(\d+)$/.exec(k);
+      if (d) dots.push(Number(d[1]));
+      const m = /^fan:(\d+)$/.exec(k);
+      if (m) {
+        const i = Number(m[1]);
+        // Fan i is dot i + 1's lines: that dot and every dot before it are down already.
+        if (!(f.show ?? []).includes(`dot:${i + 1}`) && !dots.includes(i + 1)) bad('H5: lines drawn before their dot');
+        fansSeen.push(i);
+      }
+    }
+    if (f.ringRow) {
+      ringAt = idx;
+      if (fansSeen.length !== p.fans.length) bad('H5: the dots are counted before every dot is down');
+    }
+    idx++;
+  }
+  if (!sameList(dots, Array.from({ length: n }, (_, i) => i))) bad('H5: the dots do not arrive once each, in order');
+  if (!sameList(fansSeen, p.fans.map((_, i) => i))) bad('H5: the lines are not drawn once each, in order');
+  if (ringAt < 0) bad('H5: the dots are never counted');
+  if (askAnswer(scene, 'fan') !== String(p.fans[1])) bad("H5: the turn must have the third dot's new lines as its right choice");
 }
