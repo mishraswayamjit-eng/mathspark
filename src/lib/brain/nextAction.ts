@@ -71,6 +71,7 @@
 import { prisma } from '@/lib/db';
 import { MS_PER_DAY, MS_PER_HOUR } from '@/lib/timeConstants';
 import { nodeIdForQuestion } from '@/lib/sharedUtils';
+import { TIMED_SET_TYPE } from '@/lib/timedSet';
 import { DAILY_CHALLENGE_KIND } from '@/lib/dailyChallenge';
 import { getTopicsForGrade } from '@/data/topicTree';
 import { getTopicContent } from '@/data/topicContentMap';
@@ -736,7 +737,7 @@ export async function getNextActions(
     }),
     prisma.mockTest.findMany({
       where: { studentId, startedAt: { gte: since30 } },
-      select: { status: true, startedAt: true, timeLimitMs: true },
+      select: { status: true, startedAt: true, timeLimitMs: true, type: true },
       orderBy: { startedAt: 'desc' },
       take: 10,
     }),
@@ -758,7 +759,8 @@ export async function getNextActions(
     const startedMs = new Date(m.startedAt).getTime();
     // A test left open long after its time ran out no longer counts as in progress.
     if (m.status === 'in_progress' && nowMs < startedMs + m.timeLimitMs + 10 * 60_000) mockInProgress = true;
-    if (daysSinceLastMock === null) daysSinceLastMock = Math.floor((nowMs - startedMs) / MS_PER_DAY);
+    // Any open test counts above; only a whole paper counts as the last mock (not a timed set).
+    if (daysSinceLastMock === null && m.type !== TIMED_SET_TYPE) daysSinceLastMock = Math.floor((nowMs - startedMs) / MS_PER_DAY);
   }
   if (mockInProgress) return [];
 

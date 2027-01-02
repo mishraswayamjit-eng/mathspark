@@ -5,6 +5,7 @@ import { parseStringArray } from '@/lib/jsonFields';
 import { computeStreak, nodeIdForQuestion } from '@/lib/sharedUtils';
 import { loadStreakAttempts } from '@/lib/student/streakData';
 import { practiceUrlForNode, practiceUrlForNodeId } from './practiceUrl';
+import { TIMED_SET_TYPE } from '@/lib/timedSet';
 import {
   buildNudges,
   findAccuracyDropNodeIds,
@@ -272,8 +273,9 @@ export async function computeExamReadiness(
   const oneWeekAgo  = new Date(Date.now() - 7  * MS_PER_DAY);
 
   const [recentMocks, twoWeekAttempts] = await Promise.all([
+    // Whole papers only: a timed set on one topic (src/lib/timedSet.ts) is not a mock.
     prisma.mockTest.findMany({
-      where: { studentId, status: 'completed' },
+      where: { studentId, status: 'completed', type: { not: TIMED_SET_TYPE } },
       orderBy: { completedAt: 'desc' },
       take: 5,
       select: { score: true, totalQuestions: true },
@@ -463,8 +465,9 @@ export async function generateDailyPlan(
   topicItem(1);
 
   // Mock test check
+  // A timed set on one topic does not count as the practice test this suggests.
   const latestMock = await prisma.mockTest.findFirst({
-    where: { studentId },
+    where: { studentId, type: { not: TIMED_SET_TYPE } },
     orderBy: { startedAt: 'desc' },
     select: { startedAt: true },
   });
@@ -541,8 +544,9 @@ export async function generateNudges(
         question: { select: { topicId: true, subTopic: true, nodeId: true } },
       },
     }),
+    // A timed set on one topic does not count as a mock here (mockIsDue in rules.ts).
     prisma.mockTest.findFirst({
-      where: { studentId },
+      where: { studentId, type: { not: TIMED_SET_TYPE } },
       orderBy: { startedAt: 'desc' },
       select: { startedAt: true },
     }),

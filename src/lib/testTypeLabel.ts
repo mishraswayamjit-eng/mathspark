@@ -12,5 +12,6 @@ export function testTypeLabel(type: string, pastPapersOn: boolean = true): strin
   if (type === 'ipm') return 'Full mock';
   if (type === 'pyq') return pastPapersOn ? 'Past paper' : PAST_PAPER_NEUTRAL_LABEL;
   if (type === 'mega') return 'Mega final';
+  if (type === 'timed') return 'Timed set';
   return 'Full paper';
 }

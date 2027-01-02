@@ -9,10 +9,15 @@ import { checkRateLimit } from '@/lib/rateLimit';
 import { validateBody, ValidationError } from '@/lib/validateBody';
 import { logError } from '@/lib/logger';
 import { PAST_PAPERS_OFF_MESSAGE, isPastPapersEnabled } from '@/lib/pastPapers';
+import { TIMED_SET_OTHER_GRADE, TIMED_SET_SIZE, TIMED_SET_TYPE, TIMED_SET_UNAVAILABLE, timedSetNode } from '@/lib/timedSet';
+import { generateTimedSet, timedSetOfferFor } from '@/lib/timedSetPaper';
 import type { PYQYear } from '@/types';
 
-/** The kinds of test the Tests screen offers. Nothing else can be started. */
-const STARTABLE_TYPES = ['quick', 'ipm', 'pyq'] as const;
+/**
+ * The kinds of test that can be started: the Tests screen's three, and the timed set
+ * a topic page offers (src/lib/timedSet.ts). Nothing else can be started.
+ */
+const STARTABLE_TYPES = ['quick', 'ipm', 'pyq', TIMED_SET_TYPE] as const;
 type StartableType = typeof STARTABLE_TYPES[number];
 
 function isStartableType(value: unknown): value is StartableType {
@@ -120,8 +125,10 @@ export async function GET() {
 }
 
 // POST /api/mock-tests
-// Body: { type: 'quick' | 'ipm' | 'pyq', year?, replace? }
-// The paper is always built for the student's own grade, read on the server.
+// Body: { type: 'quick' | 'ipm' | 'pyq', year?, replace? } or { type: 'timed', topic, replace? }
+// The paper is always built for the student's own grade, read on the server. A timed
+// set (`topic`: a topic-tree node id) is on one topic of that grade, and only where the
+// topic offers one (src/lib/timedSet.ts); it takes no year, and no other test takes a topic.
 // With a test already open: `replace: true` closes it and starts the new one;
 // otherwise the open test is returned ({ resumed: true }) and nothing is created.
 export async function POST(req: Request) {
@@ -136,16 +143,26 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Too many tests created. Try again later.' }, { status: 429 });
     }
 
-    const { type, year, replace } = validateBody<{
+    const { type, year, replace, topic } = validateBody<{
       type: string;
       year?: PYQYear;
       replace?: boolean;
+      topic?: string;
     }>(
       await req.json(),
-      { type: 'string', year: 'number?', replace: 'boolean?' },
+      { type: 'string', year: 'number?', replace: 'boolean?', topic: 'string?' },
     );
 
     if (!isStartableType(type)) {
+      return NextResponse.json({ error: 'Invalid test type' }, { status: 400 });
+    }
+    // A timed set is on one known topic and takes no year; no other test takes a topic.
+    // Anything else is refused with a kind line the topic page shows as it is.
+    const timedNode = type === TIMED_SET_TYPE ? timedSetNode(topic) : null;
+    if (type === TIMED_SET_TYPE && (!timedNode || year != null)) {
+      return NextResponse.json({ error: TIMED_SET_UNAVAILABLE }, { status: 400 });
+    }
+    if (type !== TIMED_SET_TYPE && topic != null) {
       return NextResponse.json({ error: 'Invalid test type' }, { status: 400 });
     }
     // Past papers switched off (PAST_PAPERS_ENABLED): none can be started. A kind line the
@@ -165,6 +182,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Student not found' }, { status: 404 });
     }
     const grade = student.grade;
+
+    // A timed set is for a topic of the child's own grade, and only where that topic has
+    // enough questions for a whole set. Checked before any open test is closed.
+    if (timedNode) {
+      if (timedNode.grade !== grade) {
+        return NextResponse.json({ error: TIMED_SET_OTHER_GRADE }, { status: 400 });
+      }
+      if (!(await timedSetOfferFor(timedNode.id))) {
+        return NextResponse.json({ error: TIMED_SET_UNAVAILABLE }, { status: 400 });
+      }
+    }
 
     // A past paper must be one this grade really has: the year decides which
     // real questions are served, so it is never taken on trust.
@@ -188,8 +216,15 @@ export async function POST(req: Request) {
 
     // Generate paper OUTSIDE the transaction — these run multiple DB queries
     // and would cause lock contention / timeouts inside a transaction
-    const paper = await generateMockPaper(studentId, type, type === 'pyq' ? year : undefined, grade);
+    const paper = timedNode
+      ? await generateTimedSet(studentId, timedNode)
+      : await generateMockPaper(studentId, type as Exclude<StartableType, typeof TIMED_SET_TYPE>, type === 'pyq' ? year : undefined, grade);
 
+    // A timed set is whole or not at all (never a short set).
+    if (timedNode && paper.questions.length < TIMED_SET_SIZE) {
+      logError(`[mock-tests POST] timed set short: ${paper.questions.length} for ${timedNode.id} student=${studentId}`);
+      return NextResponse.json({ error: TIMED_SET_UNAVAILABLE }, { status: 400 });
+    }
     if (paper.questions.length === 0) {
       logError(`[mock-tests POST] 0 questions for type=${type} grade=${grade} student=${studentId}`);
       return NextResponse.json({ error: 'Not enough questions available for this test type. Please try a different test.' }, { status: 500 });

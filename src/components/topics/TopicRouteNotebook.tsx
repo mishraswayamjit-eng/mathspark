@@ -7,6 +7,7 @@ import ChapterPicker from '@/components/topics/ChapterPicker';
 import Icon from '@/components/ui/Icon';
 import { withCommas } from '@/lib/livingHub';
 import type { ChapterChoice } from '@/lib/chapters/offer';
+import type { TimedSetOffer } from '@/lib/timedSet';
 import { standingFor, type StandingNode, type TopicProgressData } from '@/components/topics/topicStanding';
 
 // The body of a topic page in the Notebook look, as a page of the notebook (learn.html).
@@ -48,14 +49,30 @@ export interface TopicRouteProps {
   living?: TopicLivingCounts | null;
   /** "Pick a level" (LevelPicker), drawn after the Practise row, before any chapter list. */
   levelPicker?: ReactNode;
+  /** The server's offer of a timed set on this topic (src/lib/timedSet.ts); null or absent: none. */
+  timedSetOffer?: TimedSetOffer | null;
+  /** "Timed set" (TimedSetEntry), drawn after the level picker, before any chapter list. */
+  timedSet?: ReactNode;
 }
 
-/** The Practise stop's extras after its first row: the level picker, then the chapter list (both looks). */
-export function practiseExtras({ levelPicker, chapters }: { levelPicker?: ReactNode; chapters?: ReactNode }): ReactNode {
-  if (!levelPicker && !chapters) return undefined;
+/**
+ * The Practise stop's extras after its first row: the level picker, the timed set, then
+ * the chapter list (both looks).
+ */
+export function practiseExtras({
+  levelPicker,
+  timedSet,
+  chapters,
+}: {
+  levelPicker?: ReactNode;
+  timedSet?: ReactNode;
+  chapters?: ReactNode;
+}): ReactNode {
+  if (!levelPicker && !timedSet && !chapters) return undefined;
   return (
     <div className="space-y-6">
       {levelPicker}
+      {timedSet}
       {chapters}
     </div>
   );
@@ -93,6 +110,7 @@ export default function TopicRouteNotebook({
   chapters,
   living,
   levelPicker,
+  timedSet,
 }: TopicRouteProps) {
   const standing = standingFor(node, progress);
   const waiting = !standing && !settled;
@@ -113,6 +131,7 @@ export default function TopicRouteNotebook({
           stops={stops}
           chapters={practiseExtras({
             levelPicker,
+            timedSet,
             chapters:
               chapters && chapters.length > 0 && topicName ? (
                 <ChapterPicker

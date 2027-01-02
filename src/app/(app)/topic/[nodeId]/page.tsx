@@ -10,6 +10,7 @@ import { chapterChoicesForNode } from '@/lib/chapters/counts';
 import { livingForTopic } from '@/lib/livingAvailability';
 import { buildTopicGroups, practiceSummary } from './topicContent';
 import { isPastPapersEnabled } from '@/lib/pastPapers';
+import { timedSetOfferFor } from '@/lib/timedSetPaper';
 
 // One page per topic: the home of everything for it, laid out as a page of the
 // notebook (design/looks/notebook/learn.html).
@@ -29,6 +30,9 @@ import { isPastPapersEnabled } from '@/lib/pastPapers';
 //   living  how many of the topic's questions (and of each chapter's) have an animated
 //          explanation (src/lib/livingAvailability.ts: counted ahead, no read here). Only
 //          for the grades in LIVING_GRADES (default 5); null when Living Maths is switched off.
+//   timedSet  "Timed set" (src/lib/timedSet.ts): offered when the topic has ten eligible
+//          Medium/Hard questions (Grade 5 exam chapters), from one light read per topic,
+//          cached in server memory (src/lib/timedSetPaper.ts). Not in sample mode.
 
 interface TopicPageProps {
   params: { nodeId: string };
@@ -82,7 +86,10 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
     ? `${basePracticeHref}${basePracticeHref.indexOf('?') === -1 ? '?' : '&'}sample=true`
     : basePracticeHref;
   const groups = buildTopicGroups(node);
-  const chapters = await chapterChoicesForNode(node.id);
+  const [chapters, timedSetOffer] = await Promise.all([
+    chapterChoicesForNode(node.id),
+    sample ? Promise.resolve(null) : timedSetOfferFor(node.id),
+  ]);
   const living = livingForTopic(node.id);
 
   return (
@@ -100,6 +107,7 @@ export default async function TopicPage({ params, searchParams }: TopicPageProps
           topicName={node.name}
           chapters={chapters}
           living={living ? { served: living.served, chapters: living.chapters } : null}
+          timedSetOffer={timedSetOffer}
         />
       </div>
     </WidePage>

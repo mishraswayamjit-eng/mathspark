@@ -171,6 +171,7 @@ export default function TopicRouteWorld({
   chapters,
   living,
   levelPicker,
+  timedSet,
 }: TopicRouteProps) {
   const family = topicFamily(node.id);
   const standing = standingFor(node, progress);
@@ -218,7 +219,7 @@ export default function TopicRouteWorld({
                   stop={stop}
                   topicId={node.id}
                   last={i === rest.length - 1}
-                  after={stop.id === 'practise' ? practiseExtras({ levelPicker, chapters: picker }) : undefined}
+                  after={stop.id === 'practise' ? practiseExtras({ levelPicker, timedSet, chapters: picker }) : undefined}
                 />
               ))}
             </div>

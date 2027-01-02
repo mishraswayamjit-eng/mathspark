@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import KatexRenderer from '@/components/KatexRenderer';
 import ShareSheet from '@/components/ShareSheet';
@@ -24,6 +24,10 @@ import { optionNote } from '@/lib/kindNote';
 import type { MockTestDetail, MockTestResponse, TopicResult, Recommendation } from '@/types';
 import { testTypeLabel } from '@/lib/testTypeLabel';
 import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting';
+import NoSolutionNote from '@/components/practice/NoSolutionNote';
+import { realSteps } from '@/lib/drillHelp';
+import { publishScreenContext, clearScreenContext } from '@/lib/sparkyContext';
+import { TIMED_SET_TYPE, timedSetTopic } from '@/lib/timedSet';
 
 // Test results, drawn (Notebook look). The page (results/page.tsx) loads the
 // test and decides where to send a child whose test is not graded; this file
@@ -34,6 +38,13 @@ import { usePastPapersEnabled } from '@/components/pastPapers/PastPapersSetting'
 // step", then the details ("A closer look"), then the other ways on.
 //   Phone: one column.
 //   From `tab`: two panes. Left: the score and the next step. Right: the details.
+//
+// Every question in "All Qs" shows its verified steps where it has real ones, and
+// otherwise the "no worked solution yet" note with Ask Sparky (the test is graded, so
+// Sparky may help here; the chat sees the question opened last, never while a test runs).
+//
+// A timed set (src/lib/timedSet.ts: ten questions on one topic) opens on "All Qs", is
+// titled with its topic, and its ways on lead back to that topic.
 
 // ── Topic metadata ────────────────────────────────────────────────────────────
 
@@ -178,12 +189,39 @@ function BandMeter({ fraction, barClass }: { fraction: number; barClass: string 
   );
 }
 
+/**
+ * True when a graded question has a worked solution to show: real steps (not only a
+ * letter or filler, see realSteps) or the figure steps worked out for it.
+ */
+export function reviewHasSolution(q: ResultQuestion): boolean {
+  if (!hasSolutionSteps(q)) return false;
+  if (realSteps(q.stepByStep).length > 0) return true;
+  return !!(q.visual && q.visual.steps && q.visual.steps.length > 0);
+}
+
 /** One question of the test, opened to show the answers, the common mistake and the steps. */
 function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
   const [open, setOpen] = useState(false);
-  if (!r.question) return null;
-
   const q = r.question;
+
+  // While a question is open, Sparky's chat knows which one it is (the test is graded,
+  // so the question is no longer held back). Never the keyed answer itself.
+  useEffect(() => {
+    if (!open || !q) return;
+    publishScreenContext({
+      screen: 'practice',
+      questionId: q.id,
+      topicName: topicBucketFor(q).name,
+      questionText: q.questionText,
+      options: [q.option1, q.option2, q.option3, q.option4],
+      chosen: r.selectedAnswer ?? undefined,
+      outcome: r.isCorrect ? 'right' : r.selectedAnswer ? 'not yet' : undefined,
+    });
+    return () => clearScreenContext();
+  }, [open, q, r.selectedAnswer, r.isCorrect]);
+
+  if (!q) return null;
+
   const options: Array<{ key: string; text: string }> = [
     { key: 'A', text: q.option1 }, { key: 'B', text: q.option2 },
     { key: 'C', text: q.option3 }, { key: 'D', text: q.option4 },
@@ -253,13 +291,18 @@ function QuestionAccordion({ r, idx }: { r: MockTestResponse; idx: number }) {
             </div>
           )}
 
-          {/* The solution, one step at a time, with the figure for each step */}
-          {hasSolutionSteps(q) && (
+          {/* The solution, one step at a time, with the figure for each step; with no
+              worked solution, a kind line and the way to Sparky instead. */}
+          {reviewHasSolution(q) ? (
             <div className="bg-card border-2 border-line rounded-control p-3">
               <p className="text-label font-extrabold text-ink mb-3 inline-flex items-center gap-1.5">
                 <Icon name="book" size={20} tone="action" /> Step by step
               </p>
               <StepPlayer question={q} />
+            </div>
+          ) : (
+            <div data-testid="review-no-solution">
+              <NoSolutionNote />
             </div>
           )}
 
@@ -307,9 +350,18 @@ export interface ResultsViewProps {
 }
 
 export default function ResultsView({ test, shareInfo, showShare, onOpenShare, onCloseShare }: ResultsViewProps) {
-  const [activeSection, setActiveSection] = useState<string>('topics');
+  // A timed set is one topic: its review opens on the questions themselves.
+  const isTimed = test.type === TIMED_SET_TYPE;
+  const timedTopic = isTimed ? timedSetTopic(test.responses.map((r) => r.question)) : null;
+  const [activeSection, setActiveSection] = useState<string>(isTimed ? 'playback' : 'topics');
   // The kind of test, in the words the Tests screen uses (PAST_PAPERS_ENABLED decides "Past paper").
   const pastPapersOn = usePastPapersEnabled();
+  const typeLabel = testTypeLabel(test.type, pastPapersOn);
+  const subtitle = timedTopic ? `${typeLabel} · ${timedTopic.name}` : typeLabel;
+  // Where "another" goes: the topic page for a timed set, the Tests screen otherwise.
+  const another = timedTopic
+    ? { href: `/topic/${timedTopic.id}`, label: 'Another timed set' }
+    : { href: '/test', label: 'Take another test' };
 
   const score    = test.score ?? 0;
   const total    = test.totalQuestions;
@@ -349,9 +401,10 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
   const wentWell: string[] = [];
   wentWell.push(score > 0
     ? `You got ${score} of ${total} right.`
-    : 'You sat a whole test. That takes courage!');
+    : isTimed ? 'You took on a whole timed set. That takes courage!' : 'You sat a whole test. That takes courage!');
   // Not when that topic is also the one to practise next: the two lines would pull against each other.
-  if (strongestTopic && strongestTopic.correct > 0 && strongestTopic !== nextTopic) {
+  // Not on a timed set either: it has one topic.
+  if (!isTimed && strongestTopic && strongestTopic.correct > 0 && strongestTopic !== nextTopic) {
     wentWell.push(`Your best topic was ${strongestTopic.topicName}: ${strongestTopic.correct} of ${strongestTopic.total} right.`);
   }
   if (hardRight > 0) {
@@ -416,9 +469,11 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
         </div>
       ) : (
         <div className="bg-card border-2 border-line rounded-card p-4 grid gap-4">
-          <p className="text-body font-bold text-ink">You got every topic right! Try another test when you are ready.</p>
-          <Button full icon="paper" href="/test">
-            Take another test
+          <p className="text-body font-bold text-ink">
+            {isTimed ? 'You got every question right! Try another timed set when you are ready.' : 'You got every topic right! Try another test when you are ready.'}
+          </p>
+          <Button full icon={isTimed ? 'clock' : 'paper'} href={another.href}>
+            {another.label}
           </Button>
         </div>
       )}
@@ -627,8 +682,8 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
   const otherWays = (
     <div className="grid gap-3 tab:grid-cols-2">
       {nextTopic && (
-        <Button variant="secondary" full icon="paper" href="/test">
-          Take another test
+        <Button variant="secondary" full icon={isTimed ? 'clock' : 'paper'} href={another.href}>
+          {another.label}
         </Button>
       )}
       <Button variant="secondary" full icon="calendar" href="/test/history">
@@ -669,7 +724,13 @@ export default function ResultsView({ test, shareInfo, showShare, onOpenShare, o
         />
       )}
 
-      <PageHeader title="Your results" subtitle={testTypeLabel(test.type, pastPapersOn)} backHref="/test" backLabel="Back to tests" column="max-w-[1240px]" />
+      <PageHeader
+        title="Your results"
+        subtitle={subtitle}
+        backHref={timedTopic ? `/topic/${timedTopic.id}` : '/test'}
+        backLabel={timedTopic ? 'Back to the topic' : 'Back to tests'}
+        column="max-w-[1240px]"
+      />
 
       <div className="px-4 pt-5 tab:px-8 tab:pt-3 lap:px-12">
         <div className="mx-auto w-full max-w-[1240px]">
