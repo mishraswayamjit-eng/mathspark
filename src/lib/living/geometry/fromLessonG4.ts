@@ -26,6 +26,7 @@ import { cmp, eq, q, sub } from '../build/rational';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import { isMovedToGrade4 } from '../movedToGrade4';
 import { buildGeoScene } from './build';
+import { buildTriPerimeter } from './buildMore';
 import { buildCircleScene, type CircleInput } from './buildG4Circle';
 import { geometryProblems } from './checks';
 import { beatReaching, firstFigure, numbersOf, workStarts } from './lessonRead';
@@ -258,7 +259,7 @@ export function g4FromLesson(
 /**
  * Every lesson the readers above would make for this question, in the order they are tried (the
  * Grade 5 readers on the lesson as written, then on its first figure read as the board's own, the
- * rectangle's first step, the circle stage), each made only when asked for. ./fromLessonG4Then.ts goes
+ * rectangle's first step, the circle stage, the triangle's first step), each made only when asked for. ./fromLessonG4Then.ts goes
  * on from these when the Grade 4 gate refuses them all.
  */
 export function g4Candidates(
@@ -283,6 +284,7 @@ export function g4Candidates(
     return first && rd ? restore(first, rd.swap) : first;
   });
   out.push(() => circleFromLesson(questionId, beats, correctOptionText));
+  out.push(() => triFirstStep(questionId, beats));
   return out;
 }
 
@@ -324,6 +326,52 @@ function rectFirstStep(questionId: string, beats: TeachBeat[]): LivingLesson<Geo
     if (!best || reached < best.reached) best = { scene, reached };
   }
   return best ? assembleLesson(beats, best.scene, start, best.reached) : null;
+}
+
+/**
+ * A triangle whose question goes on past its perimeter (a square with the same perimeter): the
+ * scene walks round the triangle the question draws and hands back where the lesson writes that
+ * perimeter. Every side on the stage is one the question states, the question does not state the
+ * perimeter itself, and the lesson works it out before it answers. Tried only by
+ * ./fromLessonG4Then.ts, which goes on from it or drops it.
+ */
+function triFirstStep(questionId: string, beats: TeachBeat[]): LivingLesson<GeoScene> | null {
+  const fig = firstFigure(beats);
+  const start = workStarts(beats);
+  if (!fig || !start || fig.spec.kind !== 'triangle' || !figureFirst(beats, fig)) return null;
+  const f: TriangleFigure = fig.spec;
+  if (f.angles || f.height !== undefined || !f.sides) return null;
+  const shape = f.shape === 'equilateral' || f.shape === 'isosceles' || f.shape === 'scalene' ? f.shape : null;
+  if (!shape) return null;
+  const [ab, bc, ca] = [f.sides.ab, f.sides.bc, f.sides.ca].map((s) => (s ? parseLength(s) : null));
+  if ((f.sides.ab && !ab) || (f.sides.bc && !bc) || (f.sides.ca && !ca) || !bc) return null;
+  let sides: [NonNullable<typeof bc>, NonNullable<typeof bc>, NonNullable<typeof bc>];
+  let unwritten: number[] = [];
+  if (shape === 'isosceles' && (!ab || !ca)) {
+    const e = ab ?? ca;
+    if (!e) return null;
+    sides = [e, bc, e];
+    unwritten = [ab ? 2 : 0];
+  } else {
+    if (!ab || !ca) return null;
+    sides = [ab, bc, ca];
+  }
+  if (sides.some((s) => s.unit !== sides[0].unit)) return null;
+  const given: string[] = [];
+  for (const b of beats) for (const o of b.board ?? []) if (o.op === 'write' && o.tone === 'given') given.push(o.text);
+  if (given.length === 0) return null;
+  const statedNumbers = numbersOf(given.join(' \n '));
+  const scene = buildTriPerimeter({
+    id: questionId, unit: sides[0].unit, fraction: sides.some((s) => s.fraction), shape,
+    sides: [sides[0].value, sides[1].value, sides[2].value], unwritten,
+  });
+  if (!scene || geometryProblems(scene).length > 0) return null;
+  if (statedNumbers.some((v) => eq(v, scene.result.value))) return null;
+  if (scene.stage.measures.some((m) => !m.unknown && !m.hidden && !statedNumbers.some((v) => eq(v, m.value)))) return null;
+  const answered = answeredAt(beats);
+  const reached = beatReaching(beats, fig.beat, scene.result.value);
+  if (reached < 0 || reached >= beats.length - 1 || (answered >= 0 && reached >= answered)) return null;
+  return assembleLesson(beats, scene, start, reached);
 }
 
 // ── The circle stage ──────────────────────────────────────────────────────────

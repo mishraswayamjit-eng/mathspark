@@ -101,6 +101,7 @@ const IDEA: Partial<Record<GeoScene['kind'], { names: RegExp; not?: RegExp }>> =
   rectPerimeter: { names: /\bperimeters?\b|\bround\b|\bwire\b|\bfenc\w*|\bborder\b|\bedges?\b|\blace\b|\bboundary\b/i, not: /\bareas?\b/i },
   angles: { names: /\bcomplement\w*|\bsupplement\w*|\bsquare corner|\bstraight line|\bright angle/i },
   circleDia: { names: /\bdiameter\b/i },
+  triPerimeter: { names: /\bperimeters?\b/i, not: /\bareas?\b/i },
 };
 
 /** The lesson names the stage's idea in the beats the stage works in, and not the other idea (outside the question). */
