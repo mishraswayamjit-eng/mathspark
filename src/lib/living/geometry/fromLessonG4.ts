@@ -255,6 +255,37 @@ export function g4FromLesson(
   return ok(circleFromLesson(questionId, beats, correctOptionText));
 }
 
+/**
+ * Every lesson the readers above would make for this question, in the order they are tried (the
+ * Grade 5 readers on the lesson as written, then on its first figure read as the board's own, the
+ * rectangle's first step, the circle stage), each made only when asked for. ./fromLessonG4Then.ts goes
+ * on from these when the Grade 4 gate refuses them all.
+ */
+export function g4Candidates(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  readers: GeoReader[],
+): Array<() => LivingLesson<GeoScene> | null> {
+  const out: Array<() => LivingLesson<GeoScene> | null> = readers.map((r) => () => r(questionId, beats, correctOptionText));
+  let read: ReturnType<typeof readFirstPolygon> | undefined;
+  const readOnce = () => (read === undefined ? (read = readFirstPolygon(beats)) : read);
+  for (const r of readers) {
+    out.push(() => {
+      const rd = readOnce();
+      const lesson = rd ? r(questionId, rd.beats, correctOptionText) : null;
+      return lesson && rd ? restore(lesson, rd.swap) : null;
+    });
+  }
+  out.push(() => {
+    const rd = readOnce();
+    const first = rectFirstStep(questionId, rd ? rd.beats : beats);
+    return first && rd ? restore(first, rd.swap) : first;
+  });
+  out.push(() => circleFromLesson(questionId, beats, correctOptionText));
+  return out;
+}
+
 /** No working before the lesson's first figure, and its answer comes after it. */
 function figureFirst(beats: TeachBeat[], fig: { beat: number; op: number }): boolean {
   const answered = answeredAt(beats);
