@@ -273,13 +273,14 @@ export interface PairsGeom {
   dot: number;
   /** Each dot's place, the first at the top, going round clockwise. */
   pts: Array<{ x: number; y: number }>;
-  /** Where each dot's letter sits (outside the ring), when the dots are named. */
+  /** Where each dot's letter (or, the other way round, its number) sits, outside the ring. */
   labels: Array<{ x: number; y: number }>;
 }
 
 export function pairsGeom(scene: CountScene, width: number, u: number, f: Fonts): PairsGeom {
   const p = scene.pairs!;
-  const named = !!p.names;
+  // Named dots carry their letter; dots that arrive one at a time carry their number.
+  const named = !!p.names || !!p.grow;
   // Room round the ring for the letters (a label font high) or just the dots.
   const margin = named ? Math.round(f.label * 1.3) : Math.round(u * 0.4);
   const side = Math.round(Math.min(width, u * 7.5));
