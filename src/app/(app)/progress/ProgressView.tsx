@@ -31,14 +31,17 @@ import {
 import type { BandedTopic, ProgressFact, ProgressTopic, TopicBandGroup } from '@/lib/student/progressView';
 import { PageDoodle, ReadinessMeter, StatChip, WeekChart } from './progressParts';
 import SendProgressButton from '@/components/progress/SendProgressButton';
+import ExamReadyCard from '@/components/examReady/ExamReadyCard';
+import { examReadyFrom, type ExamReadyView } from '@/lib/examReady';
 
 // The Progress screen without its data loading (page.tsx does that), so the dev
 // story page can show it with sample numbers. Both looks, three layouts:
 //
 //   Phone     one column: the switch to League, the headline numbers (ring and
-//             chips), this week, the facts card (topics started, topics
-//             Strong, the last test; the exam-readiness score instead only
-//             when EXAM_READINESS=on), the topics by mastery band,
+//             chips), exam readiness (Grade 5: src/lib/examReady), this week,
+//             the facts card (topics started, topics Strong, the last test; the
+//             old exam-readiness score instead only when EXAM_READINESS=on and
+//             there is no exam-readiness card), the topics by mastery band,
 //             then Sparky's note on what to do next, "Lately" and two links.
 //   Tablet    two panes: numbers, week, facts and the note on the left;
 //             the topics on the right.
@@ -71,6 +74,8 @@ export interface NodeTopic {
 export type ProgressData = DashboardData & {
   nodeTopics?: NodeTopic[] | null;
   nodeTopicsMastered?: number | null;
+  /** Exam readiness for the child's grade, worked out on the server (null where not offered). */
+  examReady?: ExamReadyView | null;
 };
 
 /** What Sparky suggests next, from the bands already worked out (never a telling-off). */
@@ -304,6 +309,7 @@ export default function ProgressView({ data, lately }: ProgressViewProps) {
   // plain facts stand in its place.
   const readinessShown = showsReadiness(data);
   const facts = progressFacts(groups, data.lastMockTest);
+  const examReady = examReadyFrom(data.examReady);
   const weekTotal = week.reduce((s, d) => s + d.count, 0);
 
   const numbers = (
@@ -340,6 +346,9 @@ export default function ProgressView({ data, lately }: ProgressViewProps) {
         )}
       </Card>
 
+      {/* ── How ready am I for the exam? (src/lib/examReady; Grade 5) ── */}
+      {examReady && <ExamReadyCard view={examReady} />}
+
       {/* ── This week ── */}
       {week.length > 0 && (
         <Card as="section">
@@ -351,8 +360,8 @@ export default function ProgressView({ data, lately }: ProgressViewProps) {
         </Card>
       )}
 
-      {/* ── How ready am I for the exam? (only when EXAM_READINESS=on) ── */}
-      {hasPractised && readinessShown && (
+      {/* ── The old readiness score (only when EXAM_READINESS=on, and never beside the card above) ── */}
+      {hasPractised && readinessShown && !examReady && (
         <Card as="section">
           <SectionTitle size="title">How ready am I for the exam?</SectionTitle>
           <ReadinessMeter score={readiness} words={readinessWords.text} />

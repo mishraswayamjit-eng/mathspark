@@ -12,6 +12,8 @@ import { loadStreakAttempts } from '@/lib/student/streakData';
 import { isExamReadinessShown } from '@/lib/examReadiness';
 import { nodeTopicRows } from '@/lib/student/nodeTopics';
 import { loadGradeAnswerCounts } from '@/lib/student/nodeCounts';
+import { buildExamReadyView, examReadyOffered } from '@/lib/examReady';
+import { loadNodesWithQuestions } from '@/lib/examReady/load';
 
 /**
  * The weakest topic-tree node the child has started, from the Brain Engine's
@@ -121,8 +123,15 @@ export async function GET() {
     // Keyed grades: one row per topic-tree node (null for a grade with no keyed
     // nodes). Answers per topic are counted from the Attempt rows, so they are
     // right before Home has recomputed the stored analytics (as in the parent's report).
-    const answerCounts = await loadGradeAnswerCounts(studentId, student.grade);
+    const offerExamReady = examReadyOffered(student.grade);
+    const [answerCounts, withQuestions] = await Promise.all([
+      loadGradeAnswerCounts(studentId, student.grade),
+      // Exam readiness (src/lib/examReady): which topics have questions. Null on a failed read.
+      offerExamReady ? loadNodesWithQuestions(student.grade) : Promise.resolve(null),
+    ]);
     const nodeTopics = nodeTopicRows(analytics?.topicMastery, student.grade, answerCounts);
+    // From the same rows as the topic list, so the card and the topics never disagree.
+    const examReady = offerExamReady ? buildExamReadyView(nodeTopics, withQuestions) : null;
 
     const topicMap = buildTopicNameMap(allTopics);
 
@@ -187,6 +196,8 @@ export async function GET() {
           : UNLIMITED_TIER,
         // The readiness score stays hidden unless EXAM_READINESS=on (src/lib/examReadiness.ts).
         examReadinessShown: isExamReadinessShown(),
+        // Exam readiness for the child's grade (null where not offered or nothing to show).
+        examReady,
         lastMockTest: lastMock && lastMock.score !== null
           ? { score: lastMock.score, totalQuestions: lastMock.totalQuestions }
           : null,

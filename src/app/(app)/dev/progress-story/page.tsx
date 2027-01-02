@@ -27,6 +27,7 @@ import {
 import SectionTitle from '@/components/ui/SectionTitle';
 import Card from '@/components/ui/Card';
 import { getTopicsForGrade } from '@/data/topicTree';
+import { buildExamReadyView } from '@/lib/examReady';
 import { PARENT_EMAIL_PIN_NOT_RIGHT_LINE, maskEmail, type ParentContact } from '@/lib/parentEmail';
 
 /**
@@ -37,6 +38,7 @@ import { PARENT_EMAIL_PIN_NOT_RIGHT_LINE, maskEmail, type ParentContact } from '
  *
  *   /dev/progress-story?view=progress            a child with history (Grade 5)
  *   /dev/progress-story?view=progress&who=new    a new child (nothing yet)
+ *   /dev/progress-story?view=progress&exam=done | exam=unavailable   exam readiness: all strong, or not worked out
  *   /dev/progress-story?view=progress-loading | progress-error
  *   /dev/progress-story?view=report (&who=new) | report-loading | report-error
  *   /dev/progress-story?view=league (&who=new: a low rank, demoted; &promo=1) | league-loading
@@ -66,7 +68,10 @@ const NAMES: Array<[string, string, number, number]> = [
   ['gr5_area', 'Area & Perimeter', 3, 1],
 ];
 
-function sampleProgress(fresh: boolean): ProgressData {
+/** Exam readiness: every Grade 5 topic has questions in the sample bank. */
+const WITH_QUESTIONS = new Set(getTopicsForGrade(5).map((n) => n.id));
+
+function sampleProgress(fresh: boolean, exam = ''): ProgressData {
   const nodeTopics = NAMES.map(([id, name, a, c]) => ({
     id,
     name,
@@ -97,6 +102,15 @@ function sampleProgress(fresh: boolean): ProgressData {
     subscriptionTier: 0,
     nodeTopics,
     nodeTopicsMastered: 2,
+    // Built by the same code as GET /api/dashboard. `done`: every exam topic fully practised.
+    examReady: exam === 'unavailable'
+      ? { status: 'unavailable' }
+      : buildExamReadyView(
+        exam === 'done'
+          ? getTopicsForGrade(5).map((n) => ({ id: n.id, name: n.name, attempted: 12, correct: 12 }))
+          : nodeTopics,
+        WITH_QUESTIONS,
+      ),
   };
 }
 
@@ -110,6 +124,8 @@ function StoryNav() {
   const links: Array<[string, string]> = [
     ['?view=progress', 'Progress'],
     ['?view=progress&who=new', 'Progress: new'],
+    ['?view=progress&exam=done', 'Progress: exam topics all strong'],
+    ['?view=progress&exam=unavailable', 'Progress: exam plan not worked out'],
     ['?view=progress-loading', 'Progress loading'],
     ['?view=progress-error', 'Progress error'],
     ['?view=report', 'Report'],
@@ -341,7 +357,7 @@ export default function ProgressStoryPage({ searchParams }: StoryProps) {
   else if (view === 'public') body = <PublicProfileView profile={PUBLIC} isMe={param(searchParams, 'who') === 'me'} targetId="s1" onBack={noop} />;
   else if (view === 'public-loading') body = <PublicProfileSkeleton onBack={noop} />;
   else if (view === 'public-missing') body = <PublicProfileMessage onBack={noop} />;
-  else body = <ProgressView data={sampleProgress(fresh)} lately={fresh ? [] : LATELY} />;
+  else body = <ProgressView data={sampleProgress(fresh, param(searchParams, 'exam'))} lately={fresh ? [] : LATELY} />;
 
   return (
     <>
