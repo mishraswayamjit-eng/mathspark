@@ -23,7 +23,8 @@ turn counter under it ("2 turns + 15").
 **The calendar.** A month page, Sunday first, whose dates light up: the date given (outlined), jumps of 7 (topic
 colour), days being counted (soft), the answer (success), the extra days past the 28th (hint colour). Under the page:
 a **weekday row** (Sun to Sat) with a marker that steps along day by day; a **weeks strip** ("52 weeks = 364 days"
-and the days left over as small numbered squares); and a **row of years** for the same date in later years, each
+and the days left over as small numbered squares, on a row under the strip when its label would not fit
+beside them at the 15px label size); and a **row of years** for the same date in later years, each
 chip with its weekday and "+1" or "+2" over it (the "+2" chips in the hint colour: a 29 February came in between).
 A question that names no month ("the 5th is a Tuesday") gets a page called "This month" showing the first 28 days,
 which every month has, the 1st placed by counting back. A count of days with no year gets plain rows of seven with

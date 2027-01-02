@@ -23,7 +23,7 @@ import gsap from 'gsap';
 import { useStageRoom } from '../tape/room';
 import type { LivingBoardProps } from '../boardViews';
 import {
-  CHAR_W, LABEL_PX, SIDE_CHAR_W, cellOf, handAngles, ledgerRows, timeBoardAt, timeLayout, turnAngle,
+  CHAR_W, LABEL_PX, SIDE_CHAR_W, cellOf, handAngles, ledgerRows, timeBoardAt, timeLayout, turnAngle, weeksLabel, weeksParts,
   type DateTone, type TimeBoardState, type TimeLayout,
 } from '@/lib/living/time/board';
 import { MONTHS, WEEKDAYS, WEEKDAY_SHORT } from '@/lib/living/time/calendar';
@@ -65,7 +65,7 @@ function describe(scene: TimeScene, s: TimeBoardState): string {
     parts.push(`${name}${lit.length ? `, dates marked: ${lit.join(', ')}` : ''}.`);
   }
   if (s.wheel) parts.push(`The weekday marker is on ${WEEKDAYS[s.wheel.at]}.`);
-  if (s.weeks) parts.push(`${s.weeks.total} days: ${s.weeks.weeks} whole weeks and ${s.weeks.left} days left over.`);
+  if (s.weeks) parts.push(`${s.weeks.total} days: ${s.weeks.weeks} whole ${s.weeks.weeks === 1 ? 'week' : 'weeks'} and ${s.weeks.left} ${s.weeks.left === 1 ? 'day' : 'days'} left over.`);
   if (s.years.length) parts.push(`Years: ${s.years.map((y) => `${y.year} ${WEEKDAYS[y.weekday]}`).join(', ')}.`);
   if (s.card) parts.push(`Answer: ${s.card}.`);
   else if (s.note) parts.push(`Working: ${s.note}.`);
@@ -229,23 +229,22 @@ function Weeks({ layout, s }: { layout: TimeLayout; s: TimeBoardState }) {
   const B = layout.weeks;
   const k = s.weeks;
   if (!B || !k) return null;
-  const cell = 28;
-  const leftW = k.left * (cell + 3);
-  const weeksW = k.weeks > 0 ? B.w - leftW - 6 : 0;
+  // Beside the bar, or on a row under it when the label would not fit beside them (./board.ts).
+  const { bar, font, cells } = weeksParts(k, B);
   return (
     <g data-weeks="">
-      {k.weeks > 0 ? (
+      {bar ? (
         <g>
-          <rect x={B.x} y={B.y} width={weeksW} height={B.h} rx={8} fill={TOPIC_SOFT} stroke={TOPIC} strokeWidth={2} />
-          <text x={B.x + weeksW / 2} y={B.y + B.h / 2 + 5} textAnchor="middle" fontSize={17} fontWeight={800} fill="var(--color-ink)">
-            {`${k.weeks} ${k.weeks === 1 ? 'week' : 'weeks'} = ${k.weeks * 7} days`}
+          <rect x={bar.x} y={bar.y} width={bar.w} height={bar.h} rx={8} fill={TOPIC_SOFT} stroke={TOPIC} strokeWidth={2} />
+          <text x={bar.x + bar.w / 2} y={bar.y + bar.h / 2 + font * 0.32} textAnchor="middle" fontSize={font} fontWeight={800} fill="var(--color-ink)">
+            {weeksLabel(k)}
           </text>
         </g>
       ) : null}
-      {Array.from({ length: k.left }, (_, i) => (
+      {cells.map((c, i) => (
         <g key={i} data-left={i}>
-          <rect x={B.x + weeksW + 6 + i * (cell + 3)} y={B.y + 2} width={cell} height={B.h - 4} rx={6} fill={HINT_SOFT} stroke="var(--color-hint)" strokeWidth={2} />
-          <text x={B.x + weeksW + 6 + i * (cell + 3) + cell / 2} y={B.y + B.h / 2 + 6} textAnchor="middle" fontSize={16} fontWeight={800} fill="var(--color-ink)">{i + 1}</text>
+          <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={6} fill={HINT_SOFT} stroke="var(--color-hint)" strokeWidth={2} />
+          <text x={c.x + c.w / 2} y={c.y + c.h / 2 + 6} textAnchor="middle" fontSize={16} fontWeight={800} fill="var(--color-ink)">{i + 1}</text>
         </g>
       ))}
     </g>

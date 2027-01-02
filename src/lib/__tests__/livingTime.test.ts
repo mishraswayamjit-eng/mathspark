@@ -26,7 +26,7 @@ import { format12, format24, hopLabel, hopMinutes, parseTime } from '@/lib/livin
 import { ledgerProblem, timeProblems } from '@/lib/living/time/checks';
 import { solve, solveAgain, sameAnswer } from '@/lib/living/time/solve';
 import { keyAs, timeFromLesson, whyNotTime } from '@/lib/living/time/fromLesson';
-import { CHAR_W, LABEL_PX, SIDE_CHAR_W, ledgerRows, timeBoardAt, timeLayout } from '@/lib/living/time/board';
+import { CHAR_W, LABEL_PX, SIDE_CHAR_W, ledgerRows, timeBoardAt, timeLayout, weeksLabel, weeksParts, weeksStacked } from '@/lib/living/time/board';
 import { buildDaysBetween, buildWeekdayAfter } from '@/lib/living/time/buildCalendar';
 import { buildTogether } from '@/lib/living/time/buildClock';
 import type { TimeScene, TimeSpec } from '@/lib/living/time/types';
@@ -213,6 +213,18 @@ describe('type size', () => {
     };
     expect(`${LABEL_PX}px`).toBe(tokens.typography.label.$value.fontSize);
   });
+
+  it('a long whole-weeks label with six days left puts the days on a row under the bar (Q_CH17_025)', () => {
+    const k = { total: 1826, weeks: 260, left: 6 };
+    const B = { x: 12, y: 0, w: 316, h: 0, stacked: weeksStacked(k, 316) };
+    expect(B.stacked).toBe(true);
+    const { bar, font, cells } = weeksParts(k, B);
+    expect(bar!.w).toBe(316);
+    expect(bar!.w - 12).toBeGreaterThanOrEqual(weeksLabel(k).length * CHAR_W * font);
+    expect(cells.every((c) => c.y >= bar!.y + bar!.h && c.x >= 12)).toBe(true);
+    // A short label still sits beside the days.
+    expect(weeksStacked({ total: 17, weeks: 2, left: 3 }, 316)).toBe(false);
+  });
 });
 
 describe('census: every served time scene', () => {
@@ -260,6 +272,21 @@ describe('census: every served time scene', () => {
         }
         for (const t of [f.note, f.card].filter((x): x is string => !!x)) {
           expect((layout.side.w - 14) / (t.length * SIDE_CHAR_W), `${q.id}: ${t}`).toBeGreaterThanOrEqual(LABEL_PX);
+        }
+        // The whole-weeks strip: its label fits its bar at LABEL_PX or more, and the left-over day
+        // boxes stay inside the strip, clear of the bar ("260 weeks = 1820 days" with six days left).
+        if (f.weeks) {
+          const B = layout.weeks!;
+          const { bar, font, cells } = weeksParts(f.weeks, B);
+          expect(font, q.id).toBeGreaterThanOrEqual(LABEL_PX);
+          if (bar) {
+            const label = weeksLabel(f.weeks);
+            expect(bar.w - 12, `${q.id}: ${label}`).toBeGreaterThanOrEqual(label.length * CHAR_W * font);
+          }
+          for (const c of cells) {
+            expect(c.x >= B.x && c.x + c.w <= B.x + B.w && c.y >= B.y && c.y + c.h <= B.y + B.h, `${q.id} day box ${JSON.stringify(c)}`).toBe(true);
+            if (bar) expect(c.x >= bar.x + bar.w || c.y >= bar.y + bar.h, `${q.id} day box over the bar`).toBe(true);
+          }
         }
       }
       if (layout.line && !layout.line.stagger) {
