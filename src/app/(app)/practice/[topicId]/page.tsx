@@ -21,7 +21,7 @@ import { saveSessionData } from '@/lib/nudges';
 import { formatMinutes, isUnlimitedPlan } from '@/lib/usageLimits';
 import { MONETIZATION_ENABLED } from '@/lib/monetization';
 import {
-  LESSON_SIZE, XP_CORRECT, XP_REVIEW,
+  LESSON_SIZE,
   SPEED_DRILL_MS, MAX_BONUS_PER_LESSON, MAX_BONUS_PER_ORIGIN,
   TOPIC_EMOJI,
   type Phase, type TrialStatus, type BonusMode, type QuestionResult,
@@ -248,6 +248,9 @@ export default function PracticePage() {
 
   // Animations
   const [showXpFloat,      setShowXpFloat]      = useState(false);
+  // The XP the server credited for the answer on screen (null until it replies, or when it
+  // credited none): the "+XP" pill and float show this, never a fixed number.
+  const [answerXp, setAnswerXp] = useState<number | null>(null);
   const [showMiniConfetti, setShowMiniConfetti] = useState(false);
 
   // Similar question (fetched on wrong answer for "Practice Similar" button)
@@ -1333,6 +1336,7 @@ export default function PracticePage() {
 
     // Record attempt (offline-aware); show XP float only when server confirms XP was awarded.
     // Sent before the next question is asked for below, so the save gate holds it.
+    setAnswerXp(null);
     if (studentId) {
       submitAttempt(
         {
@@ -1351,6 +1355,7 @@ export default function PracticePage() {
         (awarded) => {
           if (awarded > 0) {
             setXp((x) => x + awarded);
+            setAnswerXp(awarded);
             setShowXpFloat(true);
             setTimeout(() => setShowXpFloat(false), 1500);
           }
@@ -2048,7 +2053,7 @@ export default function PracticePage() {
       {showMiniConfetti && <D.Cheer onDone={() => setShowMiniConfetti(false)} quest={quest} />}
 
       {/* XP Float */}
-      {showXpFloat && <D.XpGain amount={isReviewing ? XP_REVIEW : XP_CORRECT} quest={quest} />}
+      {showXpFloat && answerXp !== null && <D.XpGain amount={answerXp} quest={quest} />}
 
       {header}
 
@@ -2179,7 +2184,7 @@ export default function PracticePage() {
                           firstPick={selected}
                           praise={feedback}
                           streak={streak}
-                          xpEarned={xpCapped ? 0 : isReviewing ? XP_REVIEW : XP_CORRECT}
+                          xpEarned={answerXp ?? 0}
                           onPictureSteps={hasPictureSteps ? () => setShowSteps(true) : undefined}
                           onWatchSolution={() => setShowWalkthrough(true)}
                           onTrySimilar={() => requestBonus(currentQuestion, lastCorrect)}

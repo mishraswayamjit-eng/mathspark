@@ -215,7 +215,7 @@ export default function Camp({
             data-quest-tiles=""
           >
             <div className="rounded-tile bg-star-soft border-2 border-sparky-edge p-2.5">
-              <p className="inline-flex items-center justify-center gap-1 font-display text-heading text-star-ink">
+              <p className="flex flex-wrap items-center justify-center gap-x-1 font-display text-heading text-star-ink">
                 <SparkMark size={22} />
                 <span aria-hidden="true">+{shownXp}</span>
                 <span className="sr-only">+{totalXp}</span>
