@@ -261,6 +261,42 @@ export function huntHeight(scene: CountScene, width: number, u: number, f: Fonts
   return h;
 }
 
+// ── Pairs: dots on a ring ───────────────────────────────────────────────────
+
+export interface PairsGeom {
+  width: number;
+  height: number;
+  /** The ring's centre and radius. */
+  cx: number;
+  cy: number;
+  r: number;
+  dot: number;
+  /** Each dot's place, the first at the top, going round clockwise. */
+  pts: Array<{ x: number; y: number }>;
+  /** Where each dot's letter sits (outside the ring), when the dots are named. */
+  labels: Array<{ x: number; y: number }>;
+}
+
+export function pairsGeom(scene: CountScene, width: number, u: number, f: Fonts): PairsGeom {
+  const p = scene.pairs!;
+  const named = !!p.names;
+  // Room round the ring for the letters (a label font high) or just the dots.
+  const margin = named ? Math.round(f.label * 1.3) : Math.round(u * 0.4);
+  const side = Math.round(Math.min(width, u * 7.5));
+  const r = Math.max(u * 1.5, side / 2 - margin);
+  const cx = width / 2;
+  const cy = margin + r;
+  const pts: Array<{ x: number; y: number }> = [];
+  const labels: Array<{ x: number; y: number }> = [];
+  for (let i = 0; i < p.n; i++) {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / p.n;
+    pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) });
+    const lr = r + f.label * 0.75;
+    labels.push({ x: cx + lr * Math.cos(a), y: cy + lr * Math.sin(a) + f.label * 0.35 });
+  }
+  return { width, height: Math.round(cy + r + margin), cx, cy, r, dot: Math.max(5, Math.round(u * 0.24)), pts, labels };
+}
+
 // ── The whole board ─────────────────────────────────────────────────────────
 
 /** What the card beside the rows (or over the picture on a phone) holds. */
@@ -336,6 +372,7 @@ function layoutAt(scene: CountScene, W: number, H: number, u: number, measure: M
   else if (scene.shape === 'slots' || scene.shape === 'greatest') pictureH = slotsGeom(scene, innerW, u, f, measure).height;
   else if (scene.shape === 'hunt') pictureH = huntHeight(scene, innerW, u, f, measure);
   else if (scene.shape === 'pages') pictureH = bandsGeom(scene, u, f, measure).height;
+  else if (scene.shape === 'pairs') pictureH = pairsGeom(scene, innerW, u, f).height;
 
   let lines: string[][];
   let ledgerY: number;
