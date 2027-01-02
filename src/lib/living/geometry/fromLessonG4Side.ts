@@ -7,15 +7,18 @@
  * Both of the lesson's lines must be on its board, in that order, by the beat it answers in (the
  * mental-maths lines it writes between them, "36 − 20 = 16", are its own working of the same
  * sum). The scene ends on the keyed answer. Every number on the stage is one the question states.
+ * And a rectangle's other side back from the area the question states (./buildG4RectBack.ts): the
+ * lesson writes "A ÷ K = x" by the beat it answers in, and x is the keyed answer.
  * Tried only after every other reader (and the rows that go on) has refused, and only with the
  * Grade 4 gate (`accept`), so no Grade 5 scene and no scene served before changes.
  */
 
-import type { TriangleFigure } from '@/lib/figures/types';
+import type { RectangleFigure, TriangleFigure } from '@/lib/figures/types';
 import type { TeachBeat } from '@/lib/teach/types';
 import { eq, q, type Q } from '../build/rational';
 import { answeredAt, assembleLesson, type LivingLesson } from '../lessonParts';
 import type { LessonAccept } from '../registry';
+import { buildG4RectBack } from './buildG4RectBack';
 import { buildG4SideBack, type G4SideBackInput } from './buildG4SideBack';
 import { geometryProblems } from './checks';
 import { figureFirst, isGrade4Reader, polygonAsTriangle } from './fromLessonG4';
@@ -105,6 +108,59 @@ export function g4SideFromPerimeter(
   if (!scene || geometryProblems(scene).length > 0) return null;
   // The lesson's lines say what the scene works out, and it ends on the keyed answer.
   const keyed = keyedNumber(correctOptionText, 'length', P.unit);
+  if (!keyed || !eq(keyed, scene.result.value)) return null;
+  const lesson = assembleLesson(beats, scene, start);
+  return accept(lesson) ? lesson : null;
+}
+
+const AREA = /area\s*(?:of|=|is|:)?\s*(\d[\d,]*(?:\.\d+)?)\s*(?:sq\.?\s*(mm|cm|m|km)\b|(mm|cm|m|km)\s*²)/gi;
+
+/** The one area the question states (every mention agrees), or null. */
+function statedArea(text: string): Length | null {
+  const found: Length[] = [];
+  for (const m of Array.from(text.matchAll(AREA))) {
+    const v = parseLength(`${m[1]} ${m[2] ?? m[3]}`);
+    if (!v) return null;
+    found.push(v);
+  }
+  if (found.length === 0 || found.some((f) => !eq(f.value, found[0].value) || f.unit !== found[0].unit)) return null;
+  return found[0];
+}
+
+export function g4RectSideFromArea(
+  questionId: string,
+  beats: TeachBeat[],
+  correctOptionText: string,
+  accept?: LessonAccept<GeoScene>,
+): LivingLesson<GeoScene> | null {
+  if (!accept || !isGrade4Reader(questionId)) return null;
+  const fig = firstFigure(beats);
+  const start = workStarts(beats);
+  if (!fig || !start || fig.spec.kind !== 'rectangle' || !figureFirst(beats, fig)) return null;
+  const f: RectangleFigure = fig.spec;
+  if (f.square) return null;
+  const given = beats.flatMap((b) => (b.board ?? []).flatMap((o) => (o.op === 'write' && o.tone === 'given' ? [o.text] : [])));
+  if (given.length === 0) return null;
+  const stated = given.join(' \n ');
+  const A = statedArea([stated, f.inside ? `area ${f.inside.replace(/^\s*area\s*=?\s*/i, '')}` : ''].join(' \n '));
+  if (!A || /\bperimeter\b/i.test(stated)) return null;
+  const L = isMystery(f.length) ? null : parseLength(f.length);
+  const B = isMystery(f.breadth) ? null : parseLength(f.breadth);
+  if ((f.length && !L && !isMystery(f.length)) || (f.breadth && !B && !isMystery(f.breadth))) return null;
+  const K = L ?? B;
+  if (!K || (L && B) || K.unit !== A.unit) return null;
+  const knownIs = L ? 'length' : 'breadth';
+  const statedNumbers = numbersOf(stated);
+  if (![A.value, K.value].every((v) => statedNumbers.some((w) => eq(v, w)))) return null;
+  // The lesson's own line, by the beat it answers in.
+  const answered = answeredAt(beats);
+  if (answered < 0) return null;
+  const writes = beats.slice(0, answered + 1).flatMap((b) => (b.board ?? []).flatMap((o) => (o.op === 'write' && o.tone !== 'given' && !o.label ? [o.text] : [])));
+  const other = writes.map(readRow).find((r) => r && r.op === '÷' && eq(r.a, A.value) && eq(r.b, K.value));
+  if (!other) return null;
+  const scene = buildG4RectBack({ id: questionId, unit: A.unit, fraction: A.fraction || K.fraction, area: A.value, known: K.value, knownIs });
+  if (!scene || geometryProblems(scene).length > 0 || !eq(scene.result.value, other.c)) return null;
+  const keyed = keyedNumber(correctOptionText, 'length', A.unit);
   if (!keyed || !eq(keyed, scene.result.value)) return null;
   const lesson = assembleLesson(beats, scene, start);
   return accept(lesson) ? lesson : null;
