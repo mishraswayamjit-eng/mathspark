@@ -28,7 +28,8 @@ import { isOp, opsOf, type Op } from './ops';
 import { buildAgeShift } from './recipesMixed';
 import { buildAverageJoin } from './recipesMixed2';
 import { COUNT } from './recipes';
-import { buildAverageRun, buildGroups, buildTimes } from './recipesG4';
+import { buildAverageRun, buildGroups, buildMissingPart, buildTimes } from './recipesG4';
+import { isGrade4Question } from '../expr/grade4';
 
 function keyedOne(keyed: string): number | null {
   const ns = numbersIn(keyed);
@@ -251,6 +252,66 @@ const averageJoinG4: Recipe = (beats, lines, id, keyed) => {
   return [match(scene, totOp.line, div.line, R.q(V))];
 };
 
+// ── The missing part of a table's total (round 43, Grade 4 questions only) ──
+
+/** "Mon 41", "Kho-kho 8", "Fri ?": a name and its number (or "?") as a table line writes them. */
+const NAMED = /\b([A-Z][a-z]+(?:-[a-z]+)?) (\d+|\?)(?=[,.\s]|$)/g;
+
+const missingPartG4: Recipe = (beats, lines, id, keyed) => {
+  if (!isGrade4Question(id)) return [];
+  const V = keyedOne(keyed);
+  if (V === null || !Number.isInteger(V) || V <= 0) return [];
+  const labels = questionLabels(beats);
+  const items: Array<{ name: string; value: Q }> = [];
+  const asked: string[] = [];
+  let totalText: number | null = null;
+  for (const l of labels) {
+    // "Total 139." names the total; every other "Name N" is a part.
+    for (const m of Array.from(l.matchAll(NAMED))) {
+      if (m[1] === 'Total') { if (m[2] !== '?') totalText = Number(m[2]); continue; }
+      if (m[2] === '?') asked.push(m[1]);
+      else items.push({ name: m[1], value: R.q(Number(m[2])) });
+    }
+    // "Kabaddi = ?" names the part asked for when the table leaves it out.
+    const eq = /^([A-Z][a-z]+(?:-[a-z]+)?) = \?$/.exec(l);
+    if (eq && !asked.includes(eq[1])) asked.push(eq[1]);
+    // "40 children." states the total before the parts.
+    const lead = /^(\d+) ([a-z]+)\. /.exec(l);
+    if (lead && totalText === null) totalText = Number(lead[1]);
+  }
+  // A "Fri = ?" line repeats the "Fri ?" of the table: one part asked for, never a told one.
+  const missing = Array.from(new Set(asked));
+  if (missing.length !== 1 || items.length < 2 || items.some((x) => x.name === missing[0]) || totalText === null) return [];
+  if (new Set(items.map((x) => x.name)).size !== items.length) return [];
+  const total = R.q(totalText);
+  const known = items.reduce((s, x) => R.add(s, x.value), R.ZERO);
+  if (!R.eq(R.sub(total, known), R.q(V))) return [];
+  // The question itself tells the total and every part.
+  const question = storyText(beats, 1);
+  if (!told(question, total) || items.some((x) => !told(question, x.value))) return [];
+  // The lesson's running total over the known parts, then the total take away it.
+  const ops = opsOf(lines);
+  const end = ops.find((o) => isOp(o, '−', total, known, R.q(V)));
+  if (!end) return [];
+  const sums = lines
+    .map((l, i) => ({ l, i, s: sumLine(l.text) }))
+    .filter((x): x is { l: Line; i: number; s: { terms: Q[]; total: Q } } => x.s !== null && x.i < end.i);
+  if (sums.length === 0 || !R.eq(sums[sums.length - 1].s.total, known)) return [];
+  // Nothing else is worked between the first sum and the take-away: the scene is the lesson's whole route.
+  const firstAt = sums[0].i;
+  if (lines.slice(firstAt, end.i).some((l) => !sumLine(l.text))) return [];
+  if (ops.some((o) => o.i < firstAt)) return [];
+  // What is counted, from the keyed answer or the lesson's answer line ("20 children", "16 laddoos").
+  const texts = [keyed, ...beats.flatMap((b) => (b.board ?? []).flatMap((op) => (op.op === 'write' && op.label ? [op.text] : [])))];
+  const anyNoun = texts.map((t) => new RegExp(`\\b${V} ([a-z]+)\\b`).exec(t)).find(Boolean)?.[1];
+  const name = anyNoun ? cap(anyNoun) : 'All';
+  // The scene starts at the lesson's first sum: the question (and any picture of it) plays first, as written.
+  const start = { beat: sums[0].l.beat, op: sums[0].l.op };
+  if (start.beat === 0) return [];
+  const scene = buildMissingPart({ id, givens: givensBefore(beats, start), name, items, missing: missing[0], total, steps: sums.map((x) => x.s) });
+  return [{ ...match(scene, sums[0].l, end.line, R.q(V)), start }];
+};
+
 // ── Dozens and scores ────────────────────────────────────────────────────────
 
 const GROUP_SIZE: Record<string, number> = { dozen: 12, score: 20 };
@@ -347,5 +408,5 @@ const equalGroups: Recipe = (beats, lines, id, keyed) => {
 };
 
 /** Every Grade 4 reader, in the order tried (after every other recipe of the chapter). */
-export const G4_MIXED_RECIPES: Recipe[] = [ageShiftG4, timesAsOld, averageRun, averageJoinG4];
+export const G4_MIXED_RECIPES: Recipe[] = [ageShiftG4, timesAsOld, averageRun, averageJoinG4, missingPartG4];
 export const G4_MEASUREMENT_RECIPES: Recipe[] = [dozens, equalGroups];
