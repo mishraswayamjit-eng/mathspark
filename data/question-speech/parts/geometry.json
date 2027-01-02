@@ -9117,5 +9117,243 @@
    "Height equals 132 divided by 33 equals 4 centimetres.",
    "So the height to the 33 centimetres side is 4 centimetres."
   ]
+ },
+ "G5D_ANGLES_001": {
+  "q": "Two rays start from the same point on a straight line and split the angle on one side of the line into three angles. Two of these angles are 56 degrees and 98 degrees. What is the third angle?",
+  "options": [
+   "26 degrees",
+   "206 degrees",
+   "154 degrees",
+   "124 degrees"
+  ],
+  "hints": [
+   "Angles that sit side by side on a straight line add up to 180 degrees.",
+   "Add 56 degrees and 98 degrees first, then take the total away from 180 degrees.",
+   "A similar one: 35 degrees and 85 degrees on a straight line leave 180 minus 120 equals 60 degrees for the third angle."
+  ],
+  "steps": [
+   "Angles side by side on a straight line add up to 180 degrees.",
+   "The two known angles make 56 plus 98 equals 154 degrees.",
+   "The third angle equals 180 minus 154 equals 26 degrees.",
+   "So the third angle is 26 degrees."
+  ]
+ },
+ "G5D_ANGLES_002": {
+  "q": "Rahul draws a straight road on a map. From one point on the road, two paths go off on the same side, making three angles side by side along the road. Two of them are 28 degrees and 72 degrees. What is the third angle?",
+  "options": [
+   "260 degrees",
+   "80 degrees",
+   "100 degrees",
+   "152 degrees"
+  ],
+  "hints": [
+   "Angles that sit side by side on a straight line add up to 180 degrees.",
+   "Add 28 degrees and 72 degrees first, then take the total away from 180 degrees.",
+   "A similar one: 35 degrees and 85 degrees on a straight line leave 180 minus 120 equals 60 degrees for the third angle."
+  ],
+  "steps": [
+   "Angles side by side on a straight line add up to 180 degrees.",
+   "The two known angles make 28 plus 72 equals 100 degrees.",
+   "The third angle equals 180 minus 100 equals 80 degrees.",
+   "So the third angle is 80 degrees."
+  ]
+ },
+ "G5D_ANGLES_003": {
+  "q": "Four straight paths meet at the centre of a park. Going round, the angles between neighbouring paths are 56 degrees, 64 degrees, 101 degrees and one more angle. What is that fourth angle?",
+  "options": [
+   "221 degrees",
+   "240 degrees",
+   "195 degrees",
+   "139 degrees"
+  ],
+  "hints": [
+   "The angles all the way round a point add up to 360 degrees, one full turn.",
+   "Add 56 degrees, 64 degrees and 101 degrees, then take the total away from 360 degrees.",
+   "A similar one: 100 degrees, 120 degrees and 90 degrees round a point leave 360 minus 310 equals 50 degrees for the fourth angle."
+  ],
+  "steps": [
+   "Angles all the way round a point add up to 360 degrees.",
+   "The three known angles make 56 plus 64 plus 101 equals 221 degrees.",
+   "The fourth angle equals 360 minus 221 equals 139 degrees.",
+   "So the fourth angle is 139 degrees."
+  ]
+ },
+ "G5D_ANGLES_004": {
+  "q": "Sameer draws four rays from one point. Three of the angles between neighbouring rays are 79 degrees, 65 degrees and 148 degrees. What is the fourth angle?",
+  "options": [
+   "292 degrees",
+   "216 degrees",
+   "68 degrees",
+   "147 degrees"
+  ],
+  "hints": [
+   "The angles all the way round a point add up to 360 degrees, one full turn.",
+   "Add 79 degrees, 65 degrees and 148 degrees, then take the total away from 360 degrees.",
+   "A similar one: 100 degrees, 120 degrees and 90 degrees round a point leave 360 minus 310 equals 50 degrees for the fourth angle."
+  ],
+  "steps": [
+   "Angles all the way round a point add up to 360 degrees.",
+   "The three known angles make 79 plus 65 plus 148 equals 292 degrees.",
+   "The fourth angle equals 360 minus 292 equals 68 degrees.",
+   "So the fourth angle is 68 degrees."
+  ]
+ },
+ "G5D_ANGLES_005": {
+  "q": "Two straight roads cross each other. One of the four angles at the crossing is 36 degrees. What is the sum of the two obtuse angles at the crossing?",
+  "options": [
+   "144 degrees",
+   "72 degrees",
+   "288 degrees",
+   "324 degrees"
+  ],
+  "hints": [
+   "Two next-door angles at a crossing make a straight line, 180 degrees. Opposite angles are equal.",
+   "Find one obtuse angle from 180 minus 36, then remember there are two equal ones.",
+   "A similar one: if one angle is 70 degrees, each obtuse angle is 110 degrees, and the two together make 220 degrees."
+  ],
+  "steps": [
+   "An obtuse angle sits next to the 36 degrees angle on a straight line: 180 minus 36 equals 144 degrees.",
+   "The other obtuse angle is opposite it, so it is also 144 degrees.",
+   "Sum equals 144 plus 144 equals 288 degrees.",
+   "So the two obtuse angles add up to 288 degrees."
+  ]
+ },
+ "G5D_ANGLES_006": {
+  "q": "Lakshmi makes an X with two straight sticks. One of the four angles between the sticks is 42 degrees. What is the sum of the two obtuse angles between the sticks?",
+  "options": [
+   "276 degrees",
+   "138 degrees",
+   "84 degrees",
+   "318 degrees"
+  ],
+  "hints": [
+   "Two next-door angles at a crossing make a straight line, 180 degrees. Opposite angles are equal.",
+   "Find one obtuse angle from 180 minus 42, then remember there are two equal ones.",
+   "A similar one: if one angle is 70 degrees, each obtuse angle is 110 degrees, and the two together make 220 degrees."
+  ],
+  "steps": [
+   "An obtuse angle sits next to the 42 degrees angle on a straight line: 180 minus 42 equals 138 degrees.",
+   "The other obtuse angle is opposite it, so it is also 138 degrees.",
+   "Sum equals 138 plus 138 equals 276 degrees.",
+   "So the two obtuse angles add up to 276 degrees."
+  ]
+ },
+ "G5D_ANGLES_007": {
+  "q": "Neha's school bus comes at 10 o'clock in the morning. What is the smaller angle between the hour hand and the minute hand of a clock at that time?",
+  "options": [
+   "300 degrees",
+   "120 degrees",
+   "12 degrees",
+   "60 degrees"
+  ],
+  "hints": [
+   "The 12 numbers on a clock face split the full turn of 360 degrees into 12 equal gaps.",
+   "At 10 o'clock the minute hand points at the 12. Count the hour gaps the short way, from the 10 to the 12.",
+   "A similar one: at 9 o'clock the hands are 3 gaps apart, so the angle is 3 times 30 equals 90 degrees."
+  ],
+  "steps": [
+   "At 10 o'clock the minute hand points at the 12 and the hour hand at the 10.",
+   "Each gap between two numbers on the dial is 360 divided by 12 equals 30 degrees.",
+   "The short way from the 10 to the 12 is 2 gaps: 2 times 30 equals 60 degrees.",
+   "So the smaller angle is 60 degrees."
+  ]
+ },
+ "G5D_ANGLES_008": {
+  "q": "A temple bell rings at 8 o'clock every night. At that moment, what is the smaller angle between the hour hand and the minute hand of a clock?",
+  "options": [
+   "240 degrees",
+   "120 degrees",
+   "60 degrees",
+   "24 degrees"
+  ],
+  "hints": [
+   "The 12 numbers on a clock face split the full turn of 360 degrees into 12 equal gaps.",
+   "At 8 o'clock the minute hand points at the 12. Count the hour gaps the short way, from the 8 to the 12.",
+   "A similar one: at 9 o'clock the hands are 3 gaps apart, so the angle is 3 times 30 equals 90 degrees."
+  ],
+  "steps": [
+   "At 8 o'clock the minute hand points at the 12 and the hour hand at the 8.",
+   "Each gap between two numbers on the dial is 360 divided by 12 equals 30 degrees.",
+   "The short way from the 8 to the 12 is 4 gaps: 4 times 30 equals 120 degrees.",
+   "So the smaller angle is 120 degrees."
+  ]
+ },
+ "G5D_ANGLES_009": {
+  "q": "Kavya is facing South-East. She turns clockwise until she faces West. Through how many degrees has she turned?",
+  "options": [
+   "225 degrees",
+   "135 degrees",
+   "270 degrees",
+   "180 degrees"
+  ],
+  "hints": [
+   "A compass has 8 directions, equally spaced round a full turn of 360 degrees.",
+   "Count the steps clockwise from South-East to West, then multiply by the size of one step.",
+   "A similar one: clockwise from North to West is 6 steps, so the turn is 6 times 45 equals 270 degrees."
+  ],
+  "steps": [
+   "The 8 directions split the full turn, so each step is 360 divided by 8 equals 45 degrees.",
+   "Clockwise from South-East to West is 3 steps.",
+   "Turn equals 3 times 45 equals 135 degrees.",
+   "So Kavya has turned through 135 degrees."
+  ]
+ },
+ "G5D_ANGLES_010": {
+  "q": "The arrow of a weather vane points North. The wind turns it clockwise until it points South-West. Through how many degrees has the arrow turned?",
+  "options": [
+   "135 degrees",
+   "450 degrees",
+   "225 degrees",
+   "270 degrees"
+  ],
+  "hints": [
+   "A compass has 8 directions, equally spaced round a full turn of 360 degrees.",
+   "Count the steps clockwise from North to South-West, then multiply by the size of one step.",
+   "A similar one: clockwise from North to West is 6 steps, so the turn is 6 times 45 equals 270 degrees."
+  ],
+  "steps": [
+   "The 8 directions split the full turn, so each step is 360 divided by 8 equals 45 degrees.",
+   "Clockwise from North to South-West is 5 steps.",
+   "Turn equals 5 times 45 equals 225 degrees.",
+   "So the arrow has turned through 225 degrees."
+  ]
+ },
+ "G5D_ANGLES_011": {
+  "q": "A round cake is cut into 9 equal slices from the centre. Dev takes 2 of the slices. What angle do his slices make together at the centre?",
+  "options": [
+   "80 degrees",
+   "40 degrees",
+   "280 degrees",
+   "60 degrees"
+  ],
+  "hints": [
+   "All the slices together go once round the centre, a full turn of 360 degrees.",
+   "Find the angle of one slice first: 360 degrees divided by 9.",
+   "A similar one: 5 equal slices have 72 degrees each, so 2 of them make 2 times 72 equals 144 degrees."
+  ],
+  "steps": [
+   "The 9 equal slices share the full turn, so each one has 360 divided by 9 equals 40 degrees.",
+   "2 of them make 2 times 40 equals 80 degrees.",
+   "So the angle at the centre is 80 degrees."
+  ]
+ },
+ "G5D_ANGLES_012": {
+  "q": "A round rangoli is split into 9 equal parts by straight lines from its centre. Neha colours 6 of the parts red. What angle do the red parts make together at the centre?",
+  "options": [
+   "40 degrees",
+   "120 degrees",
+   "180 degrees",
+   "240 degrees"
+  ],
+  "hints": [
+   "All the parts together go once round the centre, a full turn of 360 degrees.",
+   "Find the angle of one part first: 360 degrees divided by 9.",
+   "A similar one: 5 equal slices have 72 degrees each, so 2 of them make 2 times 72 equals 144 degrees."
+  ],
+  "steps": [
+   "The 9 equal parts share the full turn, so each one has 360 divided by 9 equals 40 degrees.",
+   "6 of them make 6 times 40 equals 240 degrees.",
+   "So the angle at the centre is 240 degrees."
+  ]
  }
 }

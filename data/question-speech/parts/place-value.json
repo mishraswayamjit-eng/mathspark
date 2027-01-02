@@ -5383,5 +5383,243 @@
    "Multiply the choices. 4 times 10 equals 40.",
    "There are 40 even 4-digit palindromes."
   ]
+ },
+ "G5D_COUNTING_001": {
+  "q": "Raffle tickets at a school fair are numbered from 1 to 244. Every ticket whose number is a multiple of 12 wins a small prize. How many tickets win a prize?",
+  "options": [
+   "21",
+   "4",
+   "20",
+   "224"
+  ],
+  "hints": [
+   "The tickets that win a prize are numbers 12, 24, 36 and so on: the multiples of 12.",
+   "Find how many times 12 goes into 244. Only whole groups of 12 count.",
+   "A similar one: from 1 to 100, 100 equals 7 times 14 plus 2, so 14 numbers are multiples of 7."
+  ],
+  "steps": [
+   "The tickets that win a prize are the multiples of 12: 12, 24, 36, and so on.",
+   "244 equals 12 times 20 plus 4, so the last multiple of 12 up to 244 is 12 times 20 equals 240.",
+   "That makes 20 multiples of 12, from 1 times 12 up to 20 times 12.",
+   "So 20 tickets win a prize."
+  ]
+ },
+ "G5D_COUNTING_002": {
+  "q": "A long row of 351 bulbs is numbered from 1. Siddharth checks bulb number 15 and then every 15th bulb after that. How many bulbs does he check?",
+  "options": [
+   "23",
+   "24",
+   "6",
+   "328"
+  ],
+  "hints": [
+   "The bulbs that are checked are numbers 15, 30, 45 and so on: the multiples of 15.",
+   "Find how many times 15 goes into 351. Only whole groups of 15 count.",
+   "A similar one: from 1 to 100, 100 equals 7 times 14 plus 2, so 14 numbers are multiples of 7."
+  ],
+  "steps": [
+   "The bulbs that are checked are the multiples of 15: 15, 30, 45, and so on.",
+   "351 equals 15 times 23 plus 6, so the last multiple of 15 up to 351 is 15 times 23 equals 345.",
+   "That makes 23 multiples of 15, from 1 times 15 up to 23 times 15.",
+   "So 23 bulbs are checked."
+  ]
+ },
+ "G5D_COUNTING_003": {
+  "q": "Lamp posts stand along one side of a straight road 160 metres long, one every 8 metres, with a post at both ends of the road. How many lamp posts are there?",
+  "options": [
+   "20",
+   "19",
+   "22",
+   "21"
+  ],
+  "hints": [
+   "Think about the gaps between the lamp posts first, then the lamp posts themselves.",
+   "Divide 160 by 8 to count the gaps. With one at both ends, there is one more lamp post than gaps.",
+   "A similar one: a 30 metres fence with a post every 5 metres has 30 divided by 5 equals 6 gaps, so it has 7 posts."
+  ],
+  "steps": [
+   "Number of gaps equals 160 divided by 8 equals 20.",
+   "With one at both ends, there is one more lamp post than gaps.",
+   "Lamp posts equals 20 plus 1 equals 21.",
+   "So there are 21 lamp posts."
+  ]
+ },
+ "G5D_COUNTING_004": {
+  "q": "Nandini plants saplings in a straight line along a path 555 metres long, one every 15 metres, starting at one end of the path and finishing at the other. How many saplings does she plant?",
+  "options": [
+   "37",
+   "38",
+   "36",
+   "39"
+  ],
+  "hints": [
+   "Think about the gaps between the saplings first, then the saplings themselves.",
+   "Divide 555 by 15 to count the gaps. With one at both ends, there is one more sapling than gaps.",
+   "A similar one: a 30 metres fence with a post every 5 metres has 30 divided by 5 equals 6 gaps, so it has 7 posts."
+  ],
+  "steps": [
+   "Number of gaps equals 555 divided by 15 equals 37.",
+   "With one at both ends, there is one more sapling than gaps.",
+   "Saplings equals 37 plus 1 equals 38.",
+   "So there are 38 saplings."
+  ]
+ },
+ "G5D_COUNTING_005": {
+  "q": "At a club meeting, each of the 14 members shakes hands once with every other member. How many handshakes are there in all?",
+  "options": [
+   "182",
+   "91",
+   "105",
+   "13"
+  ],
+  "hints": [
+   "Each of the members shakes hands with all the others, but one handshake always needs two of them.",
+   "Multiply 14 by 14 minus 1, then halve, because each handshake is counted by both members in it.",
+   "A similar one: 6 people make 6 times 5 divided by 2 equals 15 handshakes."
+  ],
+  "steps": [
+   "Each of the 14 members shakes hands with the other 13: 14 times 13 equals 182.",
+   "That counts every handshake twice, once for each of the two members in it.",
+   "Handshakes equals 182 divided by 2 equals 91.",
+   "So there are 91 handshakes."
+  ]
+ },
+ "G5D_COUNTING_006": {
+  "q": "In a chess tournament, each of the 15 players plays exactly one game against every other player. How many games are played in all?",
+  "options": [
+   "210",
+   "120",
+   "105",
+   "14"
+  ],
+  "hints": [
+   "Each of the players plays all the others, but one game always needs two of them.",
+   "Multiply 15 by 15 minus 1, then halve, because each game is counted by both players in it.",
+   "A similar one: 6 people make 6 times 5 divided by 2 equals 15 handshakes."
+  ],
+  "steps": [
+   "Each of the 15 players plays the other 14: 15 times 14 equals 210.",
+   "That counts every game twice, once for each of the two players in it.",
+   "Games equals 210 divided by 2 equals 105.",
+   "So there are 105 games."
+  ]
+ },
+ "G5D_COUNTING_007": {
+  "q": "A school uniform shop has 4 kinds of shirt, 4 kinds of trousers and 3 kinds of belt. A uniform is one shirt, one pair of trousers and one belt. How many different uniforms can be made?",
+  "options": [
+   "48",
+   "11",
+   "16",
+   "19"
+  ],
+  "hints": [
+   "For every choice of the first thing there is a choice of the second, and then of the third.",
+   "Pair up the first two things first: 4 times 4. Then multiply by the 3 choices of the last one.",
+   "A similar one: 2 caps, 3 shirts and 4 pairs of socks make 2 times 3 times 4 equals 24 outfits."
+  ],
+  "steps": [
+   "The first two things pair up in 4 times 4 equals 16 ways.",
+   "Each pair goes with any of the 3 belts: 16 times 3 equals 48.",
+   "So 48 different uniforms can be made."
+  ]
+ },
+ "G5D_COUNTING_008": {
+  "q": "A canteen thali has one roti, one dal and one sabzi. There are 2 kinds of roti, 5 kinds of dal and 6 kinds of sabzi. How many different thalis can be made?",
+  "options": [
+   "13",
+   "10",
+   "16",
+   "60"
+  ],
+  "hints": [
+   "For every choice of the first thing there is a choice of the second, and then of the third.",
+   "Pair up the first two things first: 2 times 5. Then multiply by the 6 choices of the last one.",
+   "A similar one: 2 caps, 3 shirts and 4 pairs of socks make 2 times 3 times 4 equals 24 outfits."
+  ],
+  "steps": [
+   "The first two things pair up in 2 times 5 equals 10 ways.",
+   "Each pair goes with any of the 6 sabzis: 10 times 6 equals 60.",
+   "So 60 different thalis can be made."
+  ]
+ },
+ "G5D_COUNTING_009": {
+  "q": "Meera has 4 number cards: 1, 4, 5, 8. She puts two of the cards side by side to make a 2-digit number. How many different 2-digit numbers can she make?",
+  "options": [
+   "12",
+   "16",
+   "6",
+   "7"
+  ],
+  "hints": [
+   "Choose the card for the tens place first, then the card for the ones place from the cards that are left.",
+   "There are 4 choices for the tens place. How many cards are left for the ones place?",
+   "A similar one: with cards 1, 2 and 3 there are 3 choices for the tens and 2 for the ones, so 3 times 2 equals 6 numbers."
+  ],
+  "steps": [
+   "Tens place: any of the 4 cards, so 4 choices.",
+   "Ones place: any of the other 3 cards.",
+   "Numbers equals 4 times 3 equals 12.",
+   "So she can make 12 different numbers."
+  ]
+ },
+ "G5D_COUNTING_010": {
+  "q": "Pooja has 4 number cards: 0, 3, 6, 7. She puts two of the cards side by side to make a 2-digit number. How many different 2-digit numbers can she make?",
+  "options": [
+   "12",
+   "6",
+   "9",
+   "16"
+  ],
+  "hints": [
+   "A 2-digit number cannot start with 0, so be careful with the tens place.",
+   "The tens place can take any card except 0. After that, how many cards are left, 0 included?",
+   "A similar one: with cards 0, 4 and 7 the tens can be 4 or 7 and the ones either of the other two, so 2 times 2 equals 4 numbers."
+  ],
+  "steps": [
+   "Tens place: any card except 0, so 3 choices.",
+   "Ones place: any of the other 3 cards, and 0 is allowed here.",
+   "Numbers equals 3 times 3 equals 9.",
+   "So she can make 9 different numbers."
+  ]
+ },
+ "G5D_COUNTING_011": {
+  "q": "The pages of a story book are numbered from 1 to 45. How many digits are printed to number all the pages?",
+  "options": [
+   "90",
+   "81",
+   "72",
+   "79"
+  ],
+  "hints": [
+   "The pages 1 to 9 use one digit each; from 10 on, each uses two digits.",
+   "Count the 2-digit pages from 10 to 45: that is 45 minus 9 of them.",
+   "A similar one: 1 to 20 uses 9 plus 11 times 2 equals 31 digits."
+  ],
+  "steps": [
+   "1 to 9 use 9 digits, one each.",
+   "10 to 45 are 45 minus 9 equals 36 pages of two digits: 36 times 2 equals 72 digits.",
+   "Digits equals 9 plus 72 equals 81.",
+   "So 81 digits are used in all."
+  ]
+ },
+ "G5D_COUNTING_012": {
+  "q": "Pranav writes every number from 1 to 68 in a long line on the board. How many digits does he write in all?",
+  "options": [
+   "136",
+   "118",
+   "125",
+   "127"
+  ],
+  "hints": [
+   "The numbers 1 to 9 use one digit each; from 10 on, each uses two digits.",
+   "Count the 2-digit numbers from 10 to 68: that is 68 minus 9 of them.",
+   "A similar one: 1 to 20 uses 9 plus 11 times 2 equals 31 digits."
+  ],
+  "steps": [
+   "1 to 9 use 9 digits, one each.",
+   "10 to 68 are 68 minus 9 equals 59 numbers of two digits: 59 times 2 equals 118 digits.",
+   "Digits equals 9 plus 118 equals 127.",
+   "So 127 digits are used in all."
+  ]
  }
 }

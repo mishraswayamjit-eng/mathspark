@@ -1,0 +1,4482 @@
+{
+ "G5D_ANGLES_001": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Three angles sit side by side on a straight line. We know two of them, 56 and 98 degrees. What is the third?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "On a straight line: 56°, 98° and ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Third angle = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What do angles side by side on a straight line add up to?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "180°",
+      "90°",
+      "360°"
+     ],
+     "answer": 0,
+     "ifNot": "A straight line is a half turn, which is 180 degrees."
+    }
+   },
+   {
+    "say": "First put together the two angles we know: 56 plus 98 is 154.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "56 + 98 = 154"
+     }
+    ]
+   },
+   {
+    "say": "The third angle is what is left of 180: 180 minus 154 is 26.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "180 − 154 = 26"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Third angle = 26°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "26°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: all three together should make 180. 56 plus 98 plus 26 is 180.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "56 + 98 + 26 = 180"
+     }
+    ]
+   },
+   {
+    "say": "So the third angle is 26 degrees. On a straight line, take the known angles from 180."
+   }
+  ]
+ },
+ "G5D_ANGLES_002": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Three angles sit side by side on a straight line. We know two of them, 28 and 72 degrees. What is the third?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "On a straight line: 28°, 72° and ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Third angle = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What do angles side by side on a straight line add up to?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "90°",
+      "360°",
+      "180°"
+     ],
+     "answer": 2,
+     "ifNot": "A straight line is a half turn, which is 180 degrees."
+    }
+   },
+   {
+    "say": "First put together the two angles we know: 28 plus 72 is 100.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "28 + 72 = 100"
+     }
+    ]
+   },
+   {
+    "say": "The third angle is what is left of 180: 180 minus 100 is 80.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "180 − 100 = 80"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Third angle = 80°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "80°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: all three together should make 180. 28 plus 72 plus 80 is 180.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "28 + 72 + 80 = 180"
+     }
+    ]
+   },
+   {
+    "say": "So the third angle is 80 degrees. On a straight line, take the known angles from 180."
+   }
+  ]
+ },
+ "G5D_ANGLES_003": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Four angles go all the way round one point. Three of them are 56, 64 and 101 degrees. What is the fourth?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Round a point: 56°, 64°, 101° and ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Fourth angle = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What do the angles all the way round a point add up to?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "360°",
+      "180°",
+      "90°"
+     ],
+     "answer": 0,
+     "ifNot": "Going all the way round a point is one full turn, 360 degrees."
+    }
+   },
+   {
+    "say": "Put together the three angles we know: 56 plus 64 plus 101 is 221.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "56 + 64 + 101 = 221"
+     }
+    ]
+   },
+   {
+    "say": "The fourth angle is what is left of 360: 360 minus 221 is 139.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "360 − 221 = 139"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Fourth angle = 139°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "139°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: all four together should make 360. 221 plus 139 is 360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "221 + 139 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the fourth angle is 139 degrees. Round a point, take the known angles from 360."
+   }
+  ]
+ },
+ "G5D_ANGLES_004": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Four angles go all the way round one point. Three of them are 79, 65 and 148 degrees. What is the fourth?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Round a point: 79°, 65°, 148° and ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Fourth angle = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "What do the angles all the way round a point add up to?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "180°",
+      "90°",
+      "360°"
+     ],
+     "answer": 2,
+     "ifNot": "Going all the way round a point is one full turn, 360 degrees."
+    }
+   },
+   {
+    "say": "Put together the three angles we know: 79 plus 65 plus 148 is 292.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "79 + 65 + 148 = 292"
+     }
+    ]
+   },
+   {
+    "say": "The fourth angle is what is left of 360: 360 minus 292 is 68.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "360 − 292 = 68"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Fourth angle = 68°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "68°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: all four together should make 360. 292 plus 68 is 360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "292 + 68 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the fourth angle is 68 degrees. Round a point, take the known angles from 360."
+   }
+  ]
+ },
+ "G5D_ANGLES_005": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two straight lines cross and make four angles. One of them is 36 degrees. We want the two obtuse angles added together.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Two lines cross; one angle is 36°",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Sum of the two obtuse angles = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The angle next door to the 36 degree angle sits with it on a straight line. What do they add up to?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "180°",
+      "90°",
+      "360°"
+     ],
+     "answer": 0,
+     "ifNot": "Next-door angles along a straight line make a half turn, 180 degrees."
+    }
+   },
+   {
+    "say": "So one obtuse angle is 180 minus 36, which is 144 degrees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "180 − 36 = 144"
+     }
+    ]
+   },
+   {
+    "say": "The other obtuse angle is opposite this one. Opposite angles at a crossing are equal, so it is 144 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "Opposite angle = 144°",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add the two: 144 plus 144 is 288.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "144 + 144 = 288"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Sum = 288°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "288°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the four angles make a full turn. 36 plus 36 plus 144 plus 144 is 360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "36 + 36 + 144 + 144 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the two obtuse angles add up to 288 degrees."
+   }
+  ]
+ },
+ "G5D_ANGLES_006": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Two straight lines cross and make four angles. One of them is 42 degrees. We want the two obtuse angles added together.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Two lines cross; one angle is 42°",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Sum of the two obtuse angles = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The angle next door to the 42 degree angle sits with it on a straight line. What do they add up to?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "90°",
+      "360°",
+      "180°"
+     ],
+     "answer": 2,
+     "ifNot": "Next-door angles along a straight line make a half turn, 180 degrees."
+    }
+   },
+   {
+    "say": "So one obtuse angle is 180 minus 42, which is 138 degrees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "180 − 42 = 138"
+     }
+    ]
+   },
+   {
+    "say": "The other obtuse angle is opposite this one. Opposite angles at a crossing are equal, so it is 138 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "Opposite angle = 138°",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Add the two: 138 plus 138 is 276.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "138 + 138 = 276"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Sum = 276°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "276°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the four angles make a full turn. 42 plus 42 plus 138 plus 138 is 360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "42 + 42 + 138 + 138 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the two obtuse angles add up to 276 degrees."
+   }
+  ]
+ },
+ "G5D_ANGLES_007": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "At 10 o'clock, how far apart are the two hands of a clock?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Smaller angle between the hands at 10 o'clock",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Angle = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 12 numbers split a full turn into 12 equal gaps. 360 divided by 12 is 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "360 ÷ 12 = 30"
+     }
+    ]
+   },
+   {
+    "say": "The minute hand points at the 12 and the hour hand at the 10. Which way round is shorter?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "from the 10 on to the 12",
+      "from the 12 round to the 10"
+     ],
+     "answer": 0,
+     "ifNot": "Going on from the 10 to the 12 passes fewer numbers, so that way is shorter."
+    }
+   },
+   {
+    "say": "That is 2 gaps of 30 degrees each: 2 times 30 is 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2 × 30 = 60"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Smaller angle = 60°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "60°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the two ways round make a full turn. 60 plus 300 is 360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c0",
+      "text": "10 × 30 = 300"
+     },
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "60 + 300 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the smaller angle between the hands is 60 degrees. Each hour gap is 30 degrees."
+   }
+  ]
+ },
+ "G5D_ANGLES_008": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "At 8 o'clock, how far apart are the two hands of a clock?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Smaller angle between the hands at 8 o'clock",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Angle = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 12 numbers split a full turn into 12 equal gaps. 360 divided by 12 is 30.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "360 ÷ 12 = 30"
+     }
+    ]
+   },
+   {
+    "say": "The minute hand points at the 12 and the hour hand at the 8. Which way round is shorter?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "from the 12 round to the 8",
+      "from the 8 on to the 12"
+     ],
+     "answer": 1,
+     "ifNot": "Going on from the 8 to the 12 passes fewer numbers, so that way is shorter."
+    }
+   },
+   {
+    "say": "That is 4 gaps of 30 degrees each: 4 times 30 is 120.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4 × 30 = 120"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Smaller angle = 120°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "120°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the two ways round make a full turn. 120 plus 240 is 360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c0",
+      "text": "8 × 30 = 240"
+     },
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "120 + 240 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the smaller angle between the hands is 120 degrees. Each hour gap is 30 degrees."
+   }
+  ]
+ },
+ "G5D_ANGLES_009": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We start facing South-East and turn clockwise until we face West. How big is the turn?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Clockwise: South-East to West",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Turn = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 8 directions of the compass share a full turn. 360 divided by 8 is 45, so each step is 45 degrees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "360 ÷ 8 = 45"
+     }
+    ]
+   },
+   {
+    "say": "Now count the steps clockwise from South-East to West. How many are there?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3 steps",
+      "4 steps",
+      "5 steps"
+     ],
+     "answer": 0,
+     "ifNot": "Count the moves from one direction to the next, not the directions themselves: there are 3."
+    }
+   },
+   {
+    "say": "3 steps of 45 degrees: 3 times 45 is 135.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3 × 45 = 135"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Turn = 135°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "135°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the turn the other way would be 5 steps, and the two turns together make a full turn.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "5 × 45 = 225"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "135 + 225 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the turn is 135 degrees. Each step on the compass is 45 degrees."
+   }
+  ]
+ },
+ "G5D_ANGLES_010": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We start facing North and turn clockwise until we face South-West. How big is the turn?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Clockwise: North to South-West",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Turn = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The 8 directions of the compass share a full turn. 360 divided by 8 is 45, so each step is 45 degrees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "360 ÷ 8 = 45"
+     }
+    ]
+   },
+   {
+    "say": "Now count the steps clockwise from North to South-West. How many are there?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "6 steps",
+      "3 steps",
+      "5 steps"
+     ],
+     "answer": 2,
+     "ifNot": "Count the moves from one direction to the next, not the directions themselves: there are 5."
+    }
+   },
+   {
+    "say": "5 steps of 45 degrees: 5 times 45 is 225.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "5 × 45 = 225"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Turn = 225°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "225°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the turn the other way would be 3 steps, and the two turns together make a full turn.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "3 × 45 = 135"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "225 + 135 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the turn is 225 degrees. Each step on the compass is 45 degrees."
+   }
+  ]
+ },
+ "G5D_ANGLES_011": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A circle is cut into 9 equal slices from the centre, and we want the angle made by 2 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "9 equal slices; 2 of them",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Angle at the centre = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "All the slices together go once round the centre. What angle is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "360°",
+      "180°",
+      "90°"
+     ],
+     "answer": 0,
+     "ifNot": "Once round the centre is a full turn, 360 degrees."
+    }
+   },
+   {
+    "say": "So one slice has 360 divided by 9, which is 40 degrees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "360 ÷ 9 = 40"
+     }
+    ]
+   },
+   {
+    "say": "2 of them make 2 times 40, which is 80.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2 × 40 = 80"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Angle = 80°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "80°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the slices left over make the rest of the turn. 80 plus 280 is 360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "7 × 40 = 280"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "80 + 280 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the slices make 80 degrees at the centre. Find one slice first, then multiply."
+   }
+  ]
+ },
+ "G5D_ANGLES_012": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A circle is cut into 9 equal parts from the centre, and we want the angle made by 6 of them.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "9 equal parts; 6 of them",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Angle at the centre = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "All the parts together go once round the centre. What angle is that?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "180°",
+      "90°",
+      "360°"
+     ],
+     "answer": 2,
+     "ifNot": "Once round the centre is a full turn, 360 degrees."
+    }
+   },
+   {
+    "say": "So one part has 360 divided by 9, which is 40 degrees.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "360 ÷ 9 = 40"
+     }
+    ]
+   },
+   {
+    "say": "6 of them make 6 times 40, which is 240.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "6 × 40 = 240"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Angle = 240°",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "240°"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the parts left over make the rest of the turn. 240 plus 120 is 360.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "3 × 40 = 120"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "240 + 120 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So the parts make 240 degrees at the centre. Find one part first, then multiply."
+   }
+  ]
+ },
+ "G5D_COUNTING_001": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "The tickets are numbered 1 to 244, and the multiples of 12 count. How many are there?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "1 to 244: count the multiples of 12",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "How many = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The multiples of 12 come one group of 12 at a time. Which sum counts the groups?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "244 ÷ 12",
+      "244 − 12",
+      "244 × 12"
+     ],
+     "answer": 0,
+     "ifNot": "Each multiple is one more group of 12, so see how many groups of 12 fit into 244."
+    }
+   },
+   {
+    "say": "12 goes into 244 exactly 20 times, with 4 left over.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "12 × 20 + 4 = 244"
+     }
+    ]
+   },
+   {
+    "say": "So the last multiple is 12 times 20, which is 240. That is the 20th multiple.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "12 × 20 = 240"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "How many = 20",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "20"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the next multiple would be 240 plus 12, which is 252, more than 244.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "240 + 12 = 252"
+     }
+    ]
+   },
+   {
+    "say": "So 20 tickets win a prize. Count the whole groups of 12 and leave the remainder out."
+   }
+  ]
+ },
+ "G5D_COUNTING_002": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "The bulbs are numbered 1 to 351, and the multiples of 15 count. How many are there?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "1 to 351: count the multiples of 15",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "How many = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The multiples of 15 come one group of 15 at a time. Which sum counts the groups?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "351 − 15",
+      "351 × 15",
+      "351 ÷ 15"
+     ],
+     "answer": 2,
+     "ifNot": "Each multiple is one more group of 15, so see how many groups of 15 fit into 351."
+    }
+   },
+   {
+    "say": "15 goes into 351 exactly 23 times, with 6 left over.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "15 × 23 + 6 = 351"
+     }
+    ]
+   },
+   {
+    "say": "So the last multiple is 15 times 23, which is 345. That is the 23rd multiple.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "15 × 23 = 345"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "How many = 23",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "23"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the next multiple would be 345 plus 15, which is 360, more than 351.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "345 + 15 = 360"
+     }
+    ]
+   },
+   {
+    "say": "So 23 bulbs are checked. Count the whole groups of 15 and leave the remainder out."
+   }
+  ]
+ },
+ "G5D_COUNTING_003": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A line 160 metres long has a lamp post every 8 metres, with one at both ends. How many lamp posts?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "160 m long, one every 8 m, both ends",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "How many = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First count the gaps: 160 divided by 8 is 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "160 ÷ 8 = 20"
+     }
+    ]
+   },
+   {
+    "say": "With a lamp post at both ends, how do the lamp posts compare with the gaps?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "one more than the gaps",
+      "the same as the gaps",
+      "one fewer than the gaps"
+     ],
+     "answer": 0,
+     "ifNot": "The first lamp post comes before the first gap, and then each gap ends with a lamp post, so there is one extra."
+    }
+   },
+   {
+    "say": "So there are 20 plus 1, which is 21.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "20 + 1 = 21"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "How many = 21",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "21"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the 21 lamp posts sit 20 gaps apart, and 20 times 8 is 160 metres, the whole length.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "20 × 8 = 160"
+     }
+    ]
+   },
+   {
+    "say": "So there are 21 lamp posts. With one at both ends, add 1 to the gaps."
+   }
+  ]
+ },
+ "G5D_COUNTING_004": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A line 555 metres long has a sapling every 15 metres, with one at both ends. How many saplings?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "555 m long, one every 15 m, both ends",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "How many = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First count the gaps: 555 divided by 15 is 37.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "555 ÷ 15 = 37"
+     }
+    ]
+   },
+   {
+    "say": "With a sapling at both ends, how do the saplings compare with the gaps?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "the same as the gaps",
+      "one fewer than the gaps",
+      "one more than the gaps"
+     ],
+     "answer": 2,
+     "ifNot": "The first sapling comes before the first gap, and then each gap ends with a sapling, so there is one extra."
+    }
+   },
+   {
+    "say": "So there are 37 plus 1, which is 38.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "37 + 1 = 38"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "How many = 38",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "38"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the 38 saplings sit 37 gaps apart, and 37 times 15 is 555 metres, the whole length.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "37 × 15 = 555"
+     }
+    ]
+   },
+   {
+    "say": "So there are 38 saplings. With one at both ends, add 1 to the gaps."
+   }
+  ]
+ },
+ "G5D_COUNTING_005": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "14 members, and each pair meets exactly once. How many handshakes is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "14 members, each pair once",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Handshakes = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each of the 14 members meets the other 13. That gives 14 times 13, which is 182.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "14 × 13 = 182"
+     }
+    ]
+   },
+   {
+    "say": "But look at one handshake between two members. How many times has it been counted?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "twice",
+      "once",
+      "three times"
+     ],
+     "answer": 0,
+     "ifNot": "Each of the two members counted it, so every handshake is in the 182 twice."
+    }
+   },
+   {
+    "say": "So halve it: 182 divided by 2 is 91.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "182 ÷ 2 = 91"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Handshakes = 91",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "91"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by counting on: the first meets 13, the next meets 12 new ones, and so on down to 1. That adds up to 91 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "13 + 12 + … + 2 + 1 = 91",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So there are 91 handshakes. Multiply, then halve, so no pair is counted twice."
+   }
+  ]
+ },
+ "G5D_COUNTING_006": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "15 players, and each pair meets exactly once. How many games is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "15 players, each pair once",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Games = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Each of the 15 players meets the other 14. That gives 15 times 14, which is 210.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "15 × 14 = 210"
+     }
+    ]
+   },
+   {
+    "say": "But look at one game between two players. How many times has it been counted?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "once",
+      "three times",
+      "twice"
+     ],
+     "answer": 2,
+     "ifNot": "Each of the two players counted it, so every game is in the 210 twice."
+    }
+   },
+   {
+    "say": "So halve it: 210 divided by 2 is 105.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "210 ÷ 2 = 105"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Games = 105",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "105"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by counting on: the first meets 14, the next meets 13 new ones, and so on down to 1. That adds up to 105 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "14 + 13 + … + 2 + 1 = 105",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "So there are 105 games. Multiply, then halve, so no pair is counted twice."
+   }
+  ]
+ },
+ "G5D_COUNTING_007": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We choose one from 4, one from 4 and one from 3. How many different uniforms?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Choices: 4, 4 and 3",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Different uniforms = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Should the numbers of choices be added or multiplied?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiplied",
+      "added"
+     ],
+     "answer": 0,
+     "ifNot": "Every choice of one thing goes with every choice of the others, so multiply."
+    }
+   },
+   {
+    "say": "The first two things: 4 times 4 is 16 pairs.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "4 × 4 = 16"
+     }
+    ]
+   },
+   {
+    "say": "Each pair goes with any of the 3 belts: 16 times 3 is 48.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "16 × 3 = 48"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Different uniforms = 48",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "48"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check in another order: 4 times 3 is 12, and 4 times that is 48 again.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "4 × 3 = 12"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "4 × 12 = 48"
+     }
+    ]
+   },
+   {
+    "say": "So 48 different uniforms can be made. One of each: multiply the choices."
+   }
+  ]
+ },
+ "G5D_COUNTING_008": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We choose one from 2, one from 5 and one from 6. How many different thalis?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Choices: 2, 5 and 6",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Different thalis = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Should the numbers of choices be added or multiplied?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "added",
+      "multiplied"
+     ],
+     "answer": 1,
+     "ifNot": "Every choice of one thing goes with every choice of the others, so multiply."
+    }
+   },
+   {
+    "say": "The first two things: 2 times 5 is 10 pairs.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "2 × 5 = 10"
+     }
+    ]
+   },
+   {
+    "say": "Each pair goes with any of the 6 sabzis: 10 times 6 is 60.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "10 × 6 = 60"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Different thalis = 60",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "60"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check in another order: 5 times 6 is 30, and 2 times that is 60 again.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "5 × 6 = 30"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "2 × 30 = 60"
+     }
+    ]
+   },
+   {
+    "say": "So 60 different thalis can be made. One of each: multiply the choices."
+   }
+  ]
+ },
+ "G5D_COUNTING_009": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We have the cards 1, 4, 5, 8 and make 2-digit numbers from two of them. How many different numbers?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Cards 1, 4, 5, 8; two side by side",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Different numbers = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Fill the tens place first. Any card can go first. After that, one card is used."
+   },
+   {
+    "say": "So there are 4 choices for the tens place.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "Tens: 4 choices",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the ones place. How many cards are left for it?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "3",
+      "4",
+      "2"
+     ],
+     "answer": 0,
+     "ifNot": "One card is already in the tens place, so 3 cards are left for the ones place."
+    }
+   },
+   {
+    "say": "Each tens card goes with each ones card: 4 times 3 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "4 × 3 = 12"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Different numbers = 12",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "12"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: each of the 4 tens cards starts 3 numbers, and 4 lots of 3 is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "3 + 3 + 3 + 3 = 12"
+     }
+    ]
+   },
+   {
+    "say": "So she can make 12 different numbers. Fill the tens place first, then the ones."
+   }
+  ]
+ },
+ "G5D_COUNTING_010": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We have the cards 0, 3, 6, 7 and make 2-digit numbers from two of them. How many different numbers?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Cards 0, 3, 6, 7; two side by side",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Different numbers = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Fill the tens place first. The tens place cannot take the 0 card. How many cards can go there?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4, every card",
+      "3, every card but 0"
+     ],
+     "answer": 1,
+     "ifNot": "A 2-digit number cannot start with 0, so the 0 card cannot go in the tens place."
+    }
+   },
+   {
+    "say": "So there are 3 choices for the tens place.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "Tens: 3 choices",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Now the ones place: the 3 cards not used, and 0 may go here."
+   },
+   {
+    "say": "Each tens card goes with each ones card: 3 times 3 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "3 × 3 = 9"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Different numbers = 9",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: each of the 3 tens cards starts 3 numbers, and 3 lots of 3 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "3 + 3 + 3 = 9"
+     }
+    ]
+   },
+   {
+    "say": "So she can make 9 different numbers. Fill the tens place first, then the ones."
+   }
+  ]
+ },
+ "G5D_COUNTING_011": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We write every number from 1 to 45. How many digits is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Numbers 1 to 45: count the digits",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Digits = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Do all the numbers from 1 to 45 use the same number of digits?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no: 1 to 9 use one digit",
+      "yes: they all use two digits"
+     ],
+     "answer": 0,
+     "ifNot": "1 to 9 are written with a single digit; only 10 and after use two."
+    }
+   },
+   {
+    "say": "1 to 9 are nine numbers of one digit each: 9 digits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 to 9: 9 digits",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "From 10 to 45 there are 45 minus 9, which is 36 numbers, each with two digits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "45 − 9 = 36"
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "36 × 2 = 72"
+     }
+    ]
+   },
+   {
+    "say": "Add the two parts: 9 plus 72 is 81.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "9 + 72 = 81"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Digits = 81",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "81"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check another way: if every number had two digits there would be 45 times 2, which is 90; 1 to 9 each have one fewer, so take away 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "45 × 2 = 90"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "90 − 9 = 81"
+     }
+    ]
+   },
+   {
+    "say": "So 81 digits are used. Count the one-digit and the two-digit numbers apart."
+   }
+  ]
+ },
+ "G5D_COUNTING_012": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We write every number from 1 to 68. How many digits is that?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Numbers 1 to 68: count the digits",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Digits = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Do all the numbers from 1 to 68 use the same number of digits?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "yes: they all use two digits",
+      "no: 1 to 9 use one digit"
+     ],
+     "answer": 1,
+     "ifNot": "1 to 9 are written with a single digit; only 10 and after use two."
+    }
+   },
+   {
+    "say": "1 to 9 are nine numbers of one digit each: 9 digits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 to 9: 9 digits",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "From 10 to 68 there are 68 minus 9, which is 59 numbers, each with two digits.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "68 − 9 = 59"
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "59 × 2 = 118"
+     }
+    ]
+   },
+   {
+    "say": "Add the two parts: 9 plus 118 is 127.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "9 + 118 = 127"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Digits = 127",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "127"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check another way: if every number had two digits there would be 68 times 2, which is 136; 1 to 9 each have one fewer, so take away 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "68 × 2 = 136"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "136 − 9 = 127"
+     }
+    ]
+   },
+   {
+    "say": "So 127 digits are used. Count the one-digit and the two-digit numbers apart."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_001": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "It starts at 14 and goes up by 3 each time. What is it at row 12?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Start 14, add 3 each time: row 12 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "14, 17, 20, …",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How many jumps of 3 are there from row 1 to row 12?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "11",
+      "12",
+      "13"
+     ],
+     "answer": 0,
+     "ifNot": "Row 1 already has its 14. Each step after it is one jump, so there are 12 minus 1 jumps."
+    }
+   },
+   {
+    "say": "So there are 11 jumps. 11 jumps of 3 make 33.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "12 − 1 = 11"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "11 × 3 = 33"
+     }
+    ]
+   },
+   {
+    "say": "Add them to the start: 14 plus 33 is 47.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "14 + 33 = 47"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Row 12 = 47",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "47"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check backwards: 47 take away 14 is 33, and 33 divided by 3 is 11 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "47 − 14 = 33"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "33 ÷ 3 = 11"
+     }
+    ]
+   },
+   {
+    "say": "So row 12 has 47 chairs. The first term needs no jump, so use one jump fewer than the position."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_002": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "It starts at 24 and goes up by 5 each time. What is it at week 9?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Start 24, add 5 each time: week 9 = ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "24, 29, 34, …",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How many jumps of 5 are there from week 1 to week 9?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "9",
+      "10",
+      "8"
+     ],
+     "answer": 2,
+     "ifNot": "Week 1 already has its 24. Each step after it is one jump, so there are 9 minus 1 jumps."
+    }
+   },
+   {
+    "say": "So there are 8 jumps. 8 jumps of 5 make 40.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "9 − 1 = 8"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "8 × 5 = 40"
+     }
+    ]
+   },
+   {
+    "say": "Add them to the start: 24 plus 40 is 64.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "24 + 40 = 64"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Week 9 = 64",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "64"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check backwards: 64 take away 24 is 40, and 40 divided by 5 is 8 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "64 − 24 = 40"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "40 ÷ 5 = 8"
+     }
+    ]
+   },
+   {
+    "say": "So week 9 has 64 rupees. The first term needs no jump, so use one jump fewer than the position."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_003": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "The numbers start at 4 and go up by 7 each time. Where does 151 come?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Start 4, add 7 each time; where is 151?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Position = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, how far is it from 4 up to 151? 151 take away 4 is 147.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "151 − 4 = 147"
+     }
+    ]
+   },
+   {
+    "say": "Each jump is 7, so that is 147 divided by 7, which is 21 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "147 ÷ 7 = 21"
+     }
+    ]
+   },
+   {
+    "say": "Is the position the same as the number of jumps?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, it is 1 more",
+      "yes, the same",
+      "no, it is 1 less"
+     ],
+     "answer": 0,
+     "ifNot": "The first term is already there before any jump, so the position is one more than the jumps."
+    }
+   },
+   {
+    "say": "So the position is 21 plus 1, which is 22.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "21 + 1 = 22"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Position = 22",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "22"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: start at 4 and add 21 jumps of 7. 4 plus 21 times 7 is 151.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "4 + 21 × 7 = 151"
+     }
+    ]
+   },
+   {
+    "say": "So 151 is at position 22. Jumps plus 1 gives the position."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_004": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "The numbers start at 6 and go up by 9 each time. Where does 213 come?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Start 6, add 9 each time; where is 213?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Position = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First, how far is it from 6 up to 213? 213 take away 6 is 207.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "213 − 6 = 207"
+     }
+    ]
+   },
+   {
+    "say": "Each jump is 9, so that is 207 divided by 9, which is 23 jumps.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "207 ÷ 9 = 23"
+     }
+    ]
+   },
+   {
+    "say": "Is the position the same as the number of jumps?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "yes, the same",
+      "no, it is 1 less",
+      "no, it is 1 more"
+     ],
+     "answer": 2,
+     "ifNot": "The first day is already there before any jump, so the position is one more than the jumps."
+    }
+   },
+   {
+    "say": "So the position is 23 plus 1, which is 24.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "23 + 1 = 24"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Position = 24",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "24"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: start at 6 and add 23 jumps of 9. 6 plus 23 times 9 is 213.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "6 + 23 × 9 = 213"
+     }
+    ]
+   },
+   {
+    "say": "So 213 is at position 24. Jumps plus 1 gives the position."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_005": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Each number is the same amount less than the one before, and one number is missing. What is it?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "480, 451, ?, 393, 364",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Missing number = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump from the first two numbers: it is 29.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "480 − 451 = 29"
+     }
+    ]
+   },
+   {
+    "say": "The last two numbers have the same jump, so the pattern holds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "393 − 364 = 29"
+     }
+    ]
+   },
+   {
+    "say": "The missing number comes straight after 451. What do we do to 451?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 29",
+      "add 29"
+     ],
+     "answer": 0,
+     "ifNot": "The numbers go down, so the next one is 29 less."
+    }
+   },
+   {
+    "say": "451 minus 29 is 422.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "451 − 29 = 422"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Missing number = 422",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "422"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: one more jump from 422 should land on 393.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "422 − 29 = 393"
+     }
+    ]
+   },
+   {
+    "say": "So the missing number is 422. Find the jump, then step from the number before the gap."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_006": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Each number is the same amount more than the one before, and one number is missing. What is it?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "433, 462, ?, 520, 549",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Missing number = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First find the jump from the first two numbers: it is 29.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "462 − 433 = 29"
+     }
+    ]
+   },
+   {
+    "say": "The last two numbers have the same jump, so the pattern holds.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "549 − 520 = 29"
+     }
+    ]
+   },
+   {
+    "say": "The missing number comes straight after 462. What do we do to 462?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "take away 29",
+      "add 29"
+     ],
+     "answer": 1,
+     "ifNot": "The numbers go up, so the next one is 29 more."
+    }
+   },
+   {
+    "say": "462 plus 29 is 491.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "462 + 29 = 491"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Missing number = 491",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "491"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: one more jump from 491 should land on 520.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "491 + 29 = 520"
+     }
+    ]
+   },
+   {
+    "say": "So the missing number is 491. Find the jump, then step from the number before the gap."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_007": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Here is the pattern: 9, 13, 19, 27, 37. What comes next?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "9, 13, 19, 27, 37, ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Next = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the gaps between neighbours. They are 4, 6, 8 and 10.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "Gaps: 4, 6, 8, 10",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How do the gaps change?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "they grow by 2",
+      "they stay the same",
+      "they grow by 3"
+     ],
+     "answer": 0,
+     "ifNot": "Each gap is 2 more than the one before it."
+    }
+   },
+   {
+    "say": "So the next gap is 10 plus 2, which is 12.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "10 + 2 = 12"
+     }
+    ]
+   },
+   {
+    "say": "Add it to the last number: 37 plus 12 is 49.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "37 + 12 = 49"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Next = 49",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "49"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the gaps are now 4, 6, 8, 10 and 12, still growing by 2 each time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "49 − 37 = 12"
+     }
+    ]
+   },
+   {
+    "say": "So the next number is 49. When the gaps grow, find the next gap first."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_008": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "Here is the pattern: 14, 15, 18, 23, 30. What comes next?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "14, 15, 18, 23, 30, ?",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Next = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the gaps between neighbours. They are 1, 3, 5 and 7.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "Gaps: 1, 3, 5, 7",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How do the gaps change?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "they stay the same",
+      "they grow by 3",
+      "they grow by 2"
+     ],
+     "answer": 2,
+     "ifNot": "Each gap is 2 more than the one before it."
+    }
+   },
+   {
+    "say": "So the next gap is 7 plus 2, which is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "7 + 2 = 9"
+     }
+    ]
+   },
+   {
+    "say": "Add it to the last number: 30 plus 9 is 39.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "30 + 9 = 39"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Next = 39",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "39"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the gaps are now 1, 3, 5, 7 and 9, still growing by 2 each time.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "39 − 30 = 9"
+     }
+    ]
+   },
+   {
+    "say": "So the next tower is 39. When the gaps grow, find the next gap first."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_009": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "One rupee on day 1, two on day 2, and so on up to day 36. How much in all?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "1 + 2 + 3 + … + 36",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Total = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Write the days forwards, then backwards underneath: 1 under 36, 2 under 35, and so on.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 + 36 = 37"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "2 + 35 = 37"
+     }
+    ]
+   },
+   {
+    "say": "What does every pair add up to?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "37",
+      "36",
+      "35"
+     ],
+     "answer": 0,
+     "ifNot": "1 and 36 make 37, and every other pair does too."
+    }
+   },
+   {
+    "say": "There are 36 pairs of 37: 36 times 37 is 1332. But that is the sum written twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "36 × 37 = 1332"
+     }
+    ]
+   },
+   {
+    "say": "So halve it: 1332 divided by 2 is 666.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "1332 ÷ 2 = 666"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Total = ₹666",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "666"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the average day is halfway between 1 and 36, and 36 days at that make 666.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "(1 + 36) ÷ 2 × 36 = 666"
+     }
+    ]
+   },
+   {
+    "say": "So he has saved 666 rupees. Pair the first and the last, then halve."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_010": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "20 rows of cups: 2, then 4, then 6, and so on. How many cups in all?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "2 + 4 + 6 + … for 20 rows",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Cups = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How many cups are in the bottom row, row 20?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "20",
+      "22",
+      "40"
+     ],
+     "answer": 2,
+     "ifNot": "Row 1 has 2 and each row adds 2, so row 20 has 2 times 20."
+    }
+   },
+   {
+    "say": "Row 20 has 2 times 20 cups. Each row is 2 times its row number, so the total is twice 1 plus 2 plus and so on up to 20.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s0",
+      "text": "2 × 20 = 40"
+     },
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "Cups = 2 × (1 + 2 + … + 20)",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "1 up to 20 adds to 20 times 21 divided by 2, which is 210.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "20 × 21 ÷ 2 = 210"
+     }
+    ]
+   },
+   {
+    "say": "Double it: 2 times 210 is 420.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "2 × 210 = 420"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Cups = 420",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "420"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by pairing: top and bottom rows make 2 plus 40, and there are 20 such pairs counted twice.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "(2 + 40) × 20 ÷ 2 = 420"
+     }
+    ]
+   },
+   {
+    "say": "So there are 420 cups. Twice 1 up to 20 is the same as 2 up to 40."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_011": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We add the odd numbers 1, 3, 5 and so on, up to 55. What is the total?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "1 + 3 + 5 + … + 55",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Sum = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the first few: 1 plus 3 is 4, and 1 plus 3 plus 5 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 + 3 = 4"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "1 + 3 + 5 = 9"
+     }
+    ]
+   },
+   {
+    "say": "What kind of numbers are 4 and 9?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "square numbers",
+      "odd numbers",
+      "multiples of 3"
+     ],
+     "answer": 0,
+     "ifNot": "4 is 2 times 2 and 9 is 3 times 3: two odd numbers make 2 squared, three make 3 squared."
+    }
+   },
+   {
+    "say": "So count the odd numbers. From 1 to 55 there are 55 plus 1, halved, which is 28.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "(55 + 1) ÷ 2 = 28"
+     }
+    ]
+   },
+   {
+    "say": "28 odd numbers add up to 28 times 28, which is 784.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "28 × 28 = 784"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Sum = 784",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "784"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by pairing: 1 and 55 make 56, and half of 28 pairs of 56 is 784.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c0",
+      "text": "1 + 55 = 56"
+     },
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "56 × 28 ÷ 2 = 784"
+     }
+    ]
+   },
+   {
+    "say": "So he uses 784 tiles. Count the odd numbers, then square the count."
+   }
+  ]
+ },
+ "G5D_SEQUENCES_012": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We add the odd numbers 1, 3, 5 and so on, up to 25. What is the total?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "1 + 3 + 5 + … + 25",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Sum = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Look at the first few: 1 plus 3 is 4, and 1 plus 3 plus 5 is 9.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "1 + 3 = 4"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "1 + 3 + 5 = 9"
+     }
+    ]
+   },
+   {
+    "say": "What kind of numbers are 4 and 9?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "odd numbers",
+      "multiples of 3",
+      "square numbers"
+     ],
+     "answer": 2,
+     "ifNot": "4 is 2 times 2 and 9 is 3 times 3: two odd numbers make 2 squared, three make 3 squared."
+    }
+   },
+   {
+    "say": "So count the odd numbers. From 1 to 25 there are 25 plus 1, halved, which is 13.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "(25 + 1) ÷ 2 = 13"
+     }
+    ]
+   },
+   {
+    "say": "13 odd numbers add up to 13 times 13, which is 169.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "13 × 13 = 169"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Sum = 169",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "169"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check by pairing: 1 and 25 make 26, and half of 13 pairs of 26 is 169.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c0",
+      "text": "1 + 25 = 26"
+     },
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "26 × 13 ÷ 2 = 169"
+     }
+    ]
+   },
+   {
+    "say": "So the sum is 169. Count the odd numbers, then square the count."
+   }
+  ]
+ },
+ "G5D_SQUARES_001": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A square garden covers 2,704 square metres. How long is one side?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Square, area 2,704 sq m",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Side = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How do we get the area of a square from its side?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "side times side",
+      "4 times the side",
+      "side plus side"
+     ],
+     "answer": 0,
+     "ifNot": "A square's area is its side multiplied by itself."
+    }
+   },
+   {
+    "say": "So we want the number that times itself makes 2,704. Try round numbers first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "50 × 50 = 2500"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "60 × 60 = 3600"
+     }
+    ]
+   },
+   {
+    "say": "2,704 is between them, so the side is between 50 and 60. It ends in 4, so the side ends in 2 or 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "Side ends in 2 or 8",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Try 52: 52 times 52 is 2,704.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "52 × 52 = 2704"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Side = 52 m",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "52"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the other choice: 58 times 58 is not 2,704, so 52 is the one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "58 × 58 ≠ 2704"
+     }
+    ]
+   },
+   {
+    "say": "So each side of the garden is 52 metres. The side of a square is the square root of its area."
+   }
+  ]
+ },
+ "G5D_SQUARES_002": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A square hall covers 3,364 square metres. How long is one side?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Square, area 3,364 sq m",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Side = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How do we get the area of a square from its side?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 times the side",
+      "side plus side",
+      "side times side"
+     ],
+     "answer": 2,
+     "ifNot": "A square's area is its side multiplied by itself."
+    }
+   },
+   {
+    "say": "So we want the number that times itself makes 3,364. Try round numbers first.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "50 × 50 = 2500"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "60 × 60 = 3600"
+     }
+    ]
+   },
+   {
+    "say": "3,364 is between them, so the side is between 50 and 60. It ends in 4, so the side ends in 2 or 8.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "Side ends in 2 or 8",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "Try 58: 58 times 58 is 3,364.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "58 × 58 = 3364"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Side = 58 m",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "58"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the other choice: 52 times 52 is not 3,364, so 58 is the one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "52 × 52 ≠ 3364"
+     }
+    ]
+   },
+   {
+    "say": "So each side of the hall is 58 metres. The side of a square is the square root of its area."
+   }
+  ]
+ },
+ "G5D_SQUARES_003": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "The area left is the courtyard's area take away the pond's: 53 squared take away 51 squared.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "53² − 51²",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Value = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "A difference of two squares can be written another way. Which?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "(53 + 51) × (53 − 51)",
+      "(53 − 51) × (53 − 51)",
+      "(53 + 51) × (53 + 51)"
+     ],
+     "answer": 0,
+     "ifNot": "The difference of two squares is the sum of the two numbers times their difference."
+    }
+   },
+   {
+    "say": "So it is 53 plus 51, times 53 minus 51.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "53² − 51² = (53 + 51) × (53 − 51)"
+     }
+    ]
+   },
+   {
+    "say": "53 plus 51 is 104, and 53 minus 51 is 2.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "53 + 51 = 104"
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "53 − 51 = 2"
+     }
+    ]
+   },
+   {
+    "say": "104 times 2 is 208.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "104 × 2 = 208"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Value = 208",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "208"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the long way: 53 squared is 2,809 and 51 squared is 2,601; the gap is 208.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "53 × 53 = 2809"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "51 × 51 = 2601"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "2809 − 2601 = 208"
+     }
+    ]
+   },
+   {
+    "say": "So the area left is 208 square metres. Sum times difference saves two long squares."
+   }
+  ]
+ },
+ "G5D_SQUARES_004": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want 78 squared take away 74 squared, without squaring either one.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "78² − 74²",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Value = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "A difference of two squares can be written another way. Which?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "(78 − 74) × (78 − 74)",
+      "(78 + 74) × (78 + 74)",
+      "(78 + 74) × (78 − 74)"
+     ],
+     "answer": 2,
+     "ifNot": "The difference of two squares is the sum of the two numbers times their difference."
+    }
+   },
+   {
+    "say": "So it is 78 plus 74, times 78 minus 74.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "78² − 74² = (78 + 74) × (78 − 74)"
+     }
+    ]
+   },
+   {
+    "say": "78 plus 74 is 152, and 78 minus 74 is 4.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "78 + 74 = 152"
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "78 − 74 = 4"
+     }
+    ]
+   },
+   {
+    "say": "152 times 4 is 608.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "152 × 4 = 608"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Value = 608",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "608"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check the long way: 78 squared is 6,084 and 74 squared is 5,476; the gap is 608.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "78 × 78 = 6084"
+     },
+     {
+      "op": "write",
+      "id": "c2",
+      "text": "74 × 74 = 5476"
+     },
+     {
+      "op": "write",
+      "id": "c3",
+      "text": "6084 − 5476 = 608"
+     }
+    ]
+   },
+   {
+    "say": "So 78 squared minus 74 squared is 608. Sum times difference saves two long squares."
+   }
+  ]
+ },
+ "G5D_SQUARES_005": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We count the whole numbers between 27 squared and 28 squared, leaving out both squares.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Between 27² and 28²",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "How many = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First the squares: 27 times 27 is 729, and 28 times 28 is 784.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "27 × 27 = 729"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "28 × 28 = 784"
+     }
+    ]
+   },
+   {
+    "say": "The gap from 729 to 784 is 55. Does that count the numbers between them?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "784 − 729 = 55"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "no, it is one too many",
+      "yes, exactly",
+      "no, it is one too few"
+     ],
+     "answer": 0,
+     "ifNot": "Counting up from 729 to 784 lands on 784 itself, which is not between, so take 1 away."
+    }
+   },
+   {
+    "say": "So take 1 away: 55 minus 1 is 54.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "55 − 1 = 54"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "How many = 54",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "54"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the numbers run from 730 up to 783, and 783 minus 730 plus 1 is 54.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "783 − 730 + 1 = 54"
+     }
+    ]
+   },
+   {
+    "say": "So there are 54 whole numbers between the two squares. The gap counts one end, so take 1 away."
+   }
+  ]
+ },
+ "G5D_SQUARES_006": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We count the whole numbers between 19 squared and 21 squared, leaving out both squares.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Between 19² and 21²",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "How many = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "First the squares: 19 times 19 is 361, and 21 times 21 is 441.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "19 × 19 = 361"
+     },
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "21 × 21 = 441"
+     }
+    ]
+   },
+   {
+    "say": "The gap from 361 to 441 is 80. Does that count the numbers between them?",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "441 − 361 = 80"
+     }
+    ],
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "yes, exactly",
+      "no, it is one too few",
+      "no, it is one too many"
+     ],
+     "answer": 2,
+     "ifNot": "Counting up from 361 to 441 lands on 441 itself, which is not between, so take 1 away."
+    }
+   },
+   {
+    "say": "So take 1 away: 80 minus 1 is 79.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "80 − 1 = 79"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "How many = 79",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "79"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: the numbers run from 362 up to 440, and 440 minus 362 plus 1 is 79.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "440 − 362 + 1 = 79"
+     }
+    ]
+   },
+   {
+    "say": "So there are 79 whole numbers between the two squares. The gap counts one end, so take 1 away."
+   }
+  ]
+ },
+ "G5D_SQUARES_007": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want 95 times 95. 95 is close to a hundred, so we can use that.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "95 × 95",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Value = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How can we write 95 using 100?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100 − 5",
+      "100 + 5",
+      "10 × 5"
+     ],
+     "answer": 0,
+     "ifNot": "95 is 5 less than 100, so it is 100 minus 5."
+    }
+   },
+   {
+    "say": "Then 95 times 95 is 100 times 100, minus 2 times 100 times 5, plus 5 times 5.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "95 × 95 = 100 × 100 − 2 × 100 × 5 + 5 × 5"
+     }
+    ]
+   },
+   {
+    "say": "The three parts are 10,000, then 1,000, then 25.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "100 × 100 = 10,000"
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "2 × 100 × 5 = 1,000"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "5 × 5 = 25"
+     }
+    ]
+   },
+   {
+    "say": "Put them together: 10,000 minus 1,000 plus 25 is 9,025.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s5",
+      "text": "10,000 − 1,000 + 25 = 9,025"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Value = 9,025",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "9,025"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 95 times 95, worked the long way, is 9,025 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "95 × 95 = 9,025"
+     }
+    ]
+   },
+   {
+    "say": "So 9,025 tiles cover the floor. Near 100, use 100 and fix up the difference."
+   }
+  ]
+ },
+ "G5D_SQUARES_008": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "We want 106 times 106. 106 is close to a hundred, so we can use that.",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "106 × 106",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Value = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How can we write 106 using 100?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "100 − 6",
+      "10 × 6",
+      "100 + 6"
+     ],
+     "answer": 2,
+     "ifNot": "106 is 6 more than 100, so it is 100 plus 6."
+    }
+   },
+   {
+    "say": "Then 106 times 106 is 100 times 100, plus 2 times 100 times 6, plus 6 times 6.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "106 × 106 = 100 × 100 + 2 × 100 × 6 + 6 × 6"
+     }
+    ]
+   },
+   {
+    "say": "The three parts are 10,000, then 1,200, then 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "100 × 100 = 10,000"
+     },
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "2 × 100 × 6 = 1,200"
+     },
+     {
+      "op": "write",
+      "id": "s4",
+      "text": "6 × 6 = 36"
+     }
+    ]
+   },
+   {
+    "say": "Put them together: 10,000 plus 1,200 plus 36 is 11,236.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s5",
+      "text": "10,000 + 1,200 + 36 = 11,236"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Value = 11,236",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "11,236"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check: 106 times 106, worked the long way, is 11,236 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "106 × 106 = 11,236"
+     }
+    ]
+   },
+   {
+    "say": "So the area of the field is 11,236 square metres. Near 100, use 100 and fix up the difference."
+   }
+  ]
+ },
+ "G5D_SQUARES_009": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A square floor 8 metres long on each side is covered with square tiles 20 centimetres wide. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Square floor 8 m; tiles 20 cm",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Tiles = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The two lengths use different units. 8 metres is 8 times 100, which is 800 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "8 × 100 = 800"
+     }
+    ]
+   },
+   {
+    "say": "Along one side, 800 divided by 20 is 40 tiles.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "800 ÷ 20 = 40"
+     }
+    ]
+   },
+   {
+    "say": "The floor has 40 rows with 40 tiles in each. What do we do with the two numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "multiply them",
+      "add them"
+     ],
+     "answer": 0,
+     "ifNot": "Rows of equal length: the number of rows times the number in each row."
+    }
+   },
+   {
+    "say": "40 times 40 is 1,600.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "40 × 40 = 1,600"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Tiles = 1,600",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "1,600"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with areas: the floor is 800 times 800 square centimetres, and each piece is 20 times 20. Dividing gives 1,600 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "(800 × 800) ÷ (20 × 20) = 1,600"
+     }
+    ]
+   },
+   {
+    "say": "So 1,600 tiles are needed. Same units first, then rows times columns."
+   }
+  ]
+ },
+ "G5D_SQUARES_010": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A square courtyard 6 metres long on each side is covered with square stones 50 centimetres wide. How many?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Square courtyard 6 m; stones 50 cm",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Stones = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "The two lengths use different units. 6 metres is 6 times 100, which is 600 centimetres.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "6 × 100 = 600"
+     }
+    ]
+   },
+   {
+    "say": "Along one side, 600 divided by 50 is 12 stones.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "600 ÷ 50 = 12"
+     }
+    ]
+   },
+   {
+    "say": "The courtyard has 12 rows with 12 stones in each. What do we do with the two numbers?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "add them",
+      "multiply them"
+     ],
+     "answer": 1,
+     "ifNot": "Rows of equal length: the number of rows times the number in each row."
+    }
+   },
+   {
+    "say": "12 times 12 is 144.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s3",
+      "text": "12 × 12 = 144"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Stones = 144",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "144"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with areas: the courtyard is 600 times 600 square centimetres, and each piece is 50 times 50. Dividing gives 144 too.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "(600 × 600) ÷ (50 × 50) = 144"
+     }
+    ]
+   },
+   {
+    "say": "So 144 stones are needed. Same units first, then rows times columns."
+   }
+  ]
+ },
+ "G5D_SQUARES_011": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A square tile has sides of 0.6 metres. What is its area?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Square, side 0.6 m",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Area = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How do we find the area of a square?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "side times side",
+      "4 times the side",
+      "2 times the side"
+     ],
+     "answer": 0,
+     "ifNot": "A square's area is its side multiplied by itself."
+    }
+   },
+   {
+    "say": "So we want 0.6 times 0.6. First multiply without the decimal points: 6 times 6 is 36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "6 × 6 = 36"
+     }
+    ]
+   },
+   {
+    "say": "How many decimal places will the answer have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "one",
+      "none",
+      "two, one from each"
+     ],
+     "answer": 2,
+     "ifNot": "Each 0.6 has one decimal place, and the two together make two."
+    }
+   },
+   {
+    "say": "So 36 becomes 0.36.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "0.6 × 0.6 = 0.36"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Area = 0.36 sq m",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "0.36"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with fractions: 0.6 is 6 tenths, and 6 tenths times 6 tenths is 36 hundredths.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "36 ÷ 100 = 0.36"
+     }
+    ]
+   },
+   {
+    "say": "So the area of the tile is 0.36 square metres. Multiply, then count the decimal places."
+   }
+  ]
+ },
+ "G5D_SQUARES_012": {
+  "origin": "authored",
+  "beats": [
+   {
+    "say": "A square carpet has sides of 1.7 metres. What is its area?",
+    "board": [
+     {
+      "op": "write",
+      "id": "q",
+      "text": "Square, side 1.7 m",
+      "label": true,
+      "tone": "given"
+     },
+     {
+      "op": "write",
+      "id": "q2",
+      "text": "Area = ?",
+      "label": true
+     }
+    ]
+   },
+   {
+    "say": "How do we find the area of a square?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "4 times the side",
+      "2 times the side",
+      "side times side"
+     ],
+     "answer": 2,
+     "ifNot": "A square's area is its side multiplied by itself."
+    }
+   },
+   {
+    "say": "So we want 1.7 times 1.7. First multiply without the decimal points: 17 times 17 is 289.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s1",
+      "text": "17 × 17 = 289"
+     }
+    ]
+   },
+   {
+    "say": "How many decimal places will the answer have?",
+    "ask": {
+     "kind": "choose",
+     "choices": [
+      "none",
+      "two, one from each",
+      "one"
+     ],
+     "answer": 1,
+     "ifNot": "Each 1.7 has one decimal place, and the two together make two."
+    }
+   },
+   {
+    "say": "So 289 becomes 2.89.",
+    "board": [
+     {
+      "op": "write",
+      "id": "s2",
+      "text": "1.7 × 1.7 = 2.89"
+     },
+     {
+      "op": "write",
+      "id": "ans",
+      "text": "Area = 2.89 sq m",
+      "label": true,
+      "tone": "answer"
+     },
+     {
+      "op": "mark",
+      "line": "ans",
+      "target": {
+       "text": "2.89"
+      },
+      "shape": "circle"
+     }
+    ]
+   },
+   {
+    "say": "Check with fractions: 1.7 is 17 tenths, and 17 tenths times 17 tenths is 289 hundredths.",
+    "board": [
+     {
+      "op": "write",
+      "id": "c1",
+      "text": "289 ÷ 100 = 2.89"
+     }
+    ]
+   },
+   {
+    "say": "So the area of the carpet is 2.89 square metres. Multiply, then count the decimal places."
+   }
+  ]
+ }
+}
