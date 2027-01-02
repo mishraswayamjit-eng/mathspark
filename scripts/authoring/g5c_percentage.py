@@ -58,7 +58,7 @@ def tens(lo, hi):
 
 # ── 1. Per cent rise or fall (Medium) ────────────────────────────────────────
 
-ITEMS = ["school bag", "cricket bat", "table fan", "pressure cooker", "bicycle", "pair of shoes", "mixer", "water bottle"]
+ITEMS = ["school bag", "cricket bat", "ceiling fan", "pressure cooker", "bicycle", "pair of shoes", "mixer", "water bottle"]
 
 
 def m_change(rng, k):
