@@ -388,7 +388,8 @@ describe('expressions board: an independent check of every newly served scene', 
       const scene = living.scene;
       const shape = scene.claim ? 'claim:' + scene.claim.kind : scene.run ? 'run' : scene.lines[0].tokens.some((t) => t.kind === 'sq') ? 'squares' : 'later';
       shapes[shape] = (shapes[shape] ?? 0) + 1;
-      expect(['gr5_bodmas', 'gr5_algebra', 'gr5_integers', 'gr5_operations1', 'gr5_operations2', 'gr5_squares'], id).toContain(node);
+      // gr5_decimals is in EXPR_NODES (two or more operations); its first newly served scene came with G5C (Jan 2027).
+      expect(['gr5_bodmas', 'gr5_algebra', 'gr5_integers', 'gr5_operations1', 'gr5_operations2', 'gr5_squares', 'gr5_decimals'], id).toContain(node);
 
       const letters: Record<string, Frac> = {};
       for (const g of scene.given ?? []) letters[g.letter] = work(g.value);

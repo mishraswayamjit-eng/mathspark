@@ -199,7 +199,11 @@ describe('integer scenes: every gr5_integers question with a lesson', () => {
     it(`${q.id}: ${living.scene.title}`, () => {
       const scene = living.scene;
       expect(exprProblems(scene)).toEqual([]);
-      expect(scene.numberLine).toBeDefined();
+      // A line of two or more operations with products too big for a strip ("(−6) × 5 × (−6) × (−3)",
+      // G5C, Jan 2027) is worked as a ladder with no number line, as in the other chapters: it has no
+      // hops (exprProblems), and livingExprMore.test.ts works out every one of its lines on its own.
+      const ladder = !scene.numberLine && scene.lines.every((l) => l.frames.every((f) => !f.hop));
+      expect(scene.numberLine !== undefined || ladder).toBe(true);
       expect(living.intro).toEqual(lesson.beats.slice(0, living.intro.length));
       // Not a trap lesson: the working starts before the lesson writes its answer.
       const answered = answeredAt(lesson.beats);
@@ -222,6 +226,7 @@ describe('integer scenes: every gr5_integers question with a lesson', () => {
       expect(plan.parts.filter((p) => p === 'scene').length).toBe(cursorsOf(scene).length);
       for (const line of livingSpokenLines(plan)) expect(line).not.toMatch(FORBIDDEN);
       // The marker ends on the check's landing (a gap's check is worked in writing, with no hop: it ends at the higher end).
+      if (ladder) return;
       const end = exprStripAt(scene, cursorsOf(scene)[cursorsOf(scene).length - 1]);
       if (scene.gap) expect(end.at).toBe(R.toNumber(numValue(scene.gap.high)));
       else expect(end.at).toBe(R.toNumber(numValue(scene.lines[scene.lines.length - 1].text)));
