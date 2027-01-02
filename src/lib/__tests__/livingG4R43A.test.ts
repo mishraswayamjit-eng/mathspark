@@ -6,13 +6,15 @@ import { eq, q } from '@/lib/living/build/rational';
 import { g4GateProblems } from '@/lib/living/g4Gate';
 import { geometryProblems } from '@/lib/living/geometry/checks';
 import { GEOMETRY_NODES } from '@/lib/living/geometry/fromLesson';
-import { g4SideFromPerimeter } from '@/lib/living/geometry/fromLessonG4Side';
+import { g4RectSideFromArea, g4SideFromPerimeter } from '@/lib/living/geometry/fromLessonG4Side';
 import { g4Continued, questionRules, readRow } from '@/lib/living/geometry/fromLessonG4Then';
 import { beatReaching } from '@/lib/living/geometry/lessonRead';
 import { withThenRows } from '@/lib/living/geometry/thenRows';
 import type { GeoScene } from '@/lib/living/geometry/types';
 import { buildGeoScene } from '@/lib/living/geometry/build';
 import { livingLessonFor } from '@/lib/living/registry';
+import { itemById } from '@/lib/living/geometry/state';
+import { LABEL_PX, labelRect, layoutLabels, sketchNote, textWidth } from '@/components/living/geometry/draw';
 import { numbersIn } from '@/lib/living/lessonParts';
 import { teachFor } from '@/lib/teach/lookup';
 import type { TeachBeat } from '@/lib/teach/types';
@@ -37,6 +39,8 @@ const NEW_IDS = [
 
 /** A side of a triangle back from the stated perimeter (fromLessonG4Side.ts): the scene ends on the keyed answer. */
 const SIDE_IDS = ['G4A_TRIANGLES_008', 'G4D_TRIANGLES_045', 'G4D_TRIANGLES_046', 'Q_CH19_018'];
+/** A rectangle's other side back from its area (buildG4RectBack.ts): the scene ends on the keyed answer. */
+const RECT_IDS = ['G4D_QUADS_023', 'G4D_QUADS_024', 'G4D_QUADS_025', 'Q_CH20_024'];
 
 interface BankRow { id: string; node?: string; options: Array<{ id: string; text: string }>; correctAnswer: string }
 
@@ -99,7 +103,7 @@ describe('Grade 4 geometry scenes that go on past the stage (R4.3 A)', () => {
     expect(g4Continued('G4D_QUADS_009', lesson.beats, '606 m', [])).toBeNull();
   });
 
-  for (const id of SIDE_IDS) {
+  for (const id of [...SIDE_IDS, ...RECT_IDS]) {
     it(`${id}: a side back from the perimeter, true, through the Grade 4 gate, ending on the keyed answer`, () => {
       const row = rows.get(id)!;
       const lesson = teachFor(id)!;
@@ -107,7 +111,7 @@ describe('Grade 4 geometry scenes that go on past the stage (R4.3 A)', () => {
       const living = livingLessonFor(row.node ?? row.topic, id, lesson.beats, keyed, [4, 5]);
       expect(living, id).not.toBeNull();
       const scene = living!.scene as GeoScene;
-      expect(scene.kind).toBe('sideBack');
+      expect(scene.kind).toBe(RECT_IDS.includes(id) ? 'rectBack' : 'sideBack');
       expect(geometryProblems(scene)).toEqual([]);
       expect(g4GateProblems(living!, lesson.beats)).toEqual([]);
       expect(living!.after).toEqual([]);
@@ -123,7 +127,7 @@ describe('Grade 4 geometry scenes that go on past the stage (R4.3 A)', () => {
     });
   }
 
-  it('the side back from the perimeter gives nothing for any Grade 5 question, or without the Grade 4 accept', () => {
+  it('the sides back from the perimeter or the area give nothing for any Grade 5 question, or without the Grade 4 accept', () => {
     let seen = 0;
     for (const topic of getTopicsForGrade(5)) {
       const file = path.join(process.cwd(), 'data', 'bank', 'grade5', `${topic.id}.json`);
@@ -133,12 +137,47 @@ describe('Grade 4 geometry scenes that go on past the stage (R4.3 A)', () => {
         if (!lesson) continue;
         seen++;
         expect(g4SideFromPerimeter(row.id, lesson.beats, keyedText(row), () => true), row.id).toBeNull();
+        expect(g4RectSideFromArea(row.id, lesson.beats, keyedText(row), () => true), row.id).toBeNull();
       }
     }
     expect(seen).toBeGreaterThan(300);
     const lesson = teachFor('Q_CH19_018')!;
     expect(g4SideFromPerimeter('Q_CH19_018', lesson.beats, '15 cm')).toBeNull();
     expect(g4SideFromPerimeter('Q_CH19_018', lesson.beats, '15 cm', () => true)).not.toBeNull();
+    const rect = teachFor('Q_CH20_024')!;
+    expect(g4RectSideFromArea('Q_CH20_024', rect.beats, '8 cm')).toBeNull();
+    expect(g4RectSideFromArea('Q_CH20_024', rect.beats, '8 cm', () => true)).not.toBeNull();
+    // Not the keyed answer: nothing.
+    expect(g4RectSideFromArea('Q_CH20_024', rect.beats, '9 cm', () => true)).toBeNull();
+  });
+});
+
+describe('the new Grade 4 scenes on the stage', () => {
+  const rows = new Map(bank(4).map((r) => [r.id, r]));
+  const overlap = (a: { x0: number; y0: number; x1: number; y1: number }, b: typeof a) => a.x0 < b.x1 - 0.01 && b.x0 < a.x1 - 0.01 && a.y0 < b.y1 - 0.01 && b.y0 < a.y1 - 0.01;
+  it('keep every label on the stage and clear of the others, and draw the shape big enough to read', () => {
+    for (const id of [...NEW_IDS, ...SIDE_IDS, ...RECT_IDS]) {
+      const row = rows.get(id)!;
+      const lesson = teachFor(id)!;
+      const scene = livingLessonFor(row.node ?? row.topic, id, lesson.beats, keyedText(row), [4, 5])!.scene as GeoScene;
+      const layout = layoutLabels(scene, (x) => itemById(scene, x), (t) => textWidth(t, LABEL_PX));
+      const rects = Array.from(layout.values()).map((p) => labelRect(p, p.w));
+      const note = sketchNote(scene);
+      if (note) rects.push(note.rect);
+      rects.forEach((r, i) => {
+        expect(r.x0 >= -0.5 && r.y0 >= -0.5 && r.x1 <= scene.stage.w + 0.5 && r.y1 <= scene.stage.h + 0.5, id + ' label off the stage').toBe(true);
+        for (const o of rects.slice(i + 1)) expect(overlap(r, o), id + ' labels overlap').toBe(false);
+      });
+      const fig = scene.stage.items.find((i) => i.kind === 'poly' && i.role === 'figure');
+      if (!fig || fig.kind !== 'poly') continue;
+      const { ox, oy, sx, sy } = scene.stage.map;
+      const xs = fig.pts.map((p) => ox + p[0] * sx);
+      const ys = fig.pts.map((p) => oy + p[1] * sy);
+      const [w, h] = [Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+      if (scene.kind === 'angles') continue;
+      expect(Math.min(w, h), id).toBeGreaterThanOrEqual(34);
+      expect(Math.max(w, h), id).toBeGreaterThanOrEqual(100);
+    }
   });
 });
 
